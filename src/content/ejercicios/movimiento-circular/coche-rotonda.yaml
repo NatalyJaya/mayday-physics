@@ -1,0 +1,93 @@
+titulo: Un coche en la rotonda
+tema: movimiento-circular
+orden: 2
+procedencia: original
+inspirado_en: [superprof-mcu]
+dificultad: intermedio
+habilidades: [unidades, matematicas, conceptual]
+resumen: Un coche da la vuelta a una rotonda de 25 m de radio a 54 km/h. Velocidad angular, periodo y aceleración normal.
+enunciado: |
+  Un coche recorre una rotonda de **25 m de radio** con el velocímetro marcando siempre **54 km/h**.
+figura:
+  tipo: circular
+  estilo: pista
+  radio: 'R = 25 m'
+  puntos:
+    - { angulo: 60, etiqueta: 'coche', v: 'v = 54 km/h', a: 'aₙ' }
+datos:
+  - { simbolo: '\clin{v}', valor: '54\un{km/h}', significado: 'rapidez constante: hay que pasarla a m/s' }
+  - { simbolo: 'R', valor: '25\un{m}', significado: 'radio de la rotonda' }
+incognitas:
+  - La velocidad en m/s y la velocidad angular.
+  - El tiempo que tardaría en dar una vuelta completa.
+  - La aceleración del coche.
+conceptos:
+  - 'De km/h a m/s: dividir entre 3,6.'
+  - '$\cang{\omega} = \clin{v}/R$ y $T = 2\pi/\cang{\omega}$'
+  - '$\cg{a_n} = \clin{v}^2/R$'
+apartados:
+  - id: a
+    enunciado: Pasa la velocidad a m/s y calcula la velocidad angular del coche y el tiempo que tardaría en dar una vuelta entera.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\clin{v}'
+          etiqueta: Velocidad
+          unidad: m/s
+          valor: 15
+          trampas:
+            - { valor: 194.4, explicacion: 'Para pasar de km/h a m/s se **divide** entre 3,6.' }
+        - simbolo: '\cang{\omega}'
+          etiqueta: Velocidad angular
+          unidad: rad/s
+          valor: 0.6
+          tolerancia_abs: 0.005
+          trampas:
+            - { valor: 2.16, explicacion: 'Has usado 54 en lugar de 15 m/s. Pasa la velocidad al SI antes de dividir.' }
+        - simbolo: 'T'
+          etiqueta: Tiempo de una vuelta
+          unidad: s
+          valor: 10.47
+          trampas:
+            - { valor: 1.667, explicacion: 'Has dividido $R/v$. Una vuelta son $2\pi R$ de recorrido.' }
+    pistas:
+      - '$54/3,6 = 15$ m/s.'
+      - '$\omega = v/R$ y $T = 2\pi/\omega$ (o $T = 2\pi R/v$).'
+    pasos:
+      - titulo: Velocidad en el SI
+        desarrollo: '$\clin{v} = 54/3,6 = 15$ m/s.'
+      - titulo: Velocidad angular
+        desarrollo: |
+          $$\cang{\omega} = \frac{\clin{v}}{R} = \frac{15}{25} = 0,6\un{rad/s}$$
+      - titulo: Periodo
+        desarrollo: |
+          $$T = \frac{2\pi}{\cang{\omega}} = \frac{2\pi}{0,6} \approx 10,5\un{s}$$
+        porque: 'La rotonda mide $2\pi\cdot 25 \approx 157$ m de perímetro; a 15 m/s se recorre en unos 10,5 s.'
+    resultado: '$v =$ **15 m/s**, $\omega =$ **0,6 rad/s** y $T \approx$ **10,5 s**.'
+  - id: b
+    enunciado: Si la velocidad es constante, ¿tiene aceleración el coche? Calcúlala.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cg{a_n}'
+          etiqueta: Aceleración normal
+          unidad: m/s²
+          valor: 9
+          trampas:
+            - { valor: 0, explicacion: 'La rapidez es constante, pero la dirección de la velocidad cambia: hay aceleración normal.' }
+            - { valor: 0.6, explicacion: 'Has hecho $v/R$, que es la velocidad angular. La aceleración es $v^2/R$.' }
+            - { valor: 116.6, explicacion: 'Has usado $v = 54$ km/h sin pasar a m/s.' }
+    pistas:
+      - 'Velocidad constante en módulo no significa velocidad constante como vector.'
+      - '$a_n = v^2/R$ o $a_n = \omega^2 R$.'
+    pasos:
+      - titulo: Aceleración normal
+        desarrollo: |
+          $$\cg{a_n} = \frac{\clin{v}^2}{R} = \frac{15^2}{25} = 9\un{m/s^2}$$
+        porque: 'Casi $g$. La proporciona el rozamiento lateral de los neumáticos; con el suelo mojado podría no bastar y el coche se saldría por la tangente.'
+    resultado: 'Sí: **9 m/s²**, dirigida hacia el centro de la rotonda.'
+errores:
+  - error: Operar con km/h
+    explicacion: 'Con $v = 54$, $a_n$ sale en (km/h)²/m, una unidad sin sentido. Pasa siempre al SI.'
+  - error: Decir que no hay aceleración porque el velocímetro no cambia
+    explicacion: 'El velocímetro mide el módulo. La aceleración normal cambia la dirección, y el velocímetro no la ve.'

@@ -1,0 +1,92 @@
+titulo: Dos poleas unidas por una correa
+tema: movimiento-circular
+orden: 7
+procedencia: original
+inspirado_en: [artur-sjo-engranajes]
+dificultad: intermedio
+habilidades: [planteamiento, conceptual]
+resumen: Un motor con una polea pequeña mueve una grande mediante una correa. ¿Qué se conserva y qué no?
+enunciado: |
+  El eje de un motor lleva una polea de **4 cm de radio** que gira a **1500 rpm**. Mediante una correa que no desliza, mueve otra polea de **12 cm de radio**.
+figura:
+  tipo: transmision
+  ruedas:
+    - { r: 4, etiqueta: 'Motor', nota: 'R₁ = 4 cm · 1500 rpm' }
+    - { r: 12, etiqueta: 'Polea', nota: 'R₂ = 12 cm · ω₂ = ?', union: correa }
+datos:
+  - { simbolo: 'R_1', valor: '0,04\un{m}', significado: 'polea del motor' }
+  - { simbolo: '\cang{\omega_1}', valor: '1500\un{rpm}', significado: 'velocidad del motor' }
+  - { simbolo: 'R_2', valor: '0,12\un{m}', significado: 'polea arrastrada' }
+incognitas:
+  - La velocidad angular del motor en rad/s y la velocidad de la correa.
+  - La velocidad angular de la segunda polea.
+conceptos:
+  - 'La correa no desliza: todos sus puntos, y los bordes de las dos poleas, llevan la misma $\clin{v}$.'
+  - '$\clin{v} = \cang{\omega_1}R_1 = \cang{\omega_2}R_2$, así que $\cang{\omega_2} = \cang{\omega_1}\,\dfrac{R_1}{R_2}$.'
+apartados:
+  - id: a
+    enunciado: Calcula la velocidad angular del motor en rad/s y la velocidad lineal de la correa.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega_1}'
+          etiqueta: Velocidad angular del motor
+          unidad: rad/s
+          valor: 157.08
+          trampas:
+            - { valor: 25, explicacion: 'Eso son vueltas por segundo. Multiplica por $2\pi$.' }
+        - simbolo: '\clin{v}'
+          etiqueta: Velocidad de la correa
+          unidad: m/s
+          valor: 6.283
+          trampas:
+            - { valor: 628.3, explicacion: 'Has usado el radio en centímetros.' }
+            - { valor: 18.85, explicacion: 'Has usado el radio de la polea grande con la $\omega$ del motor. Cada polea tiene su propia $\omega$.' }
+    pistas:
+      - 'La correa se mueve a la misma velocidad que el borde de la polea del motor.'
+    pasos:
+      - titulo: Velocidad angular del motor
+        desarrollo: |
+          $$\cang{\omega_1} = 1500\cdot\frac{2\pi}{60} = 50\pi \approx 157,1\un{rad/s}$$
+      - titulo: Velocidad de la correa
+        desarrollo: |
+          $$\clin{v} = \cang{\omega_1}R_1 = 50\pi\cdot 0,04 = 2\pi \approx 6,28\un{m/s}$$
+        porque: 'Si la correa no desliza, va pegada al borde de la polea: lleva su velocidad lineal.'
+    resultado: '$\omega_1 = 50\pi \approx$ **157 rad/s** y $v = 2\pi \approx$ **6,28 m/s**.'
+  - id: b
+    enunciado: ¿Con qué velocidad angular gira la segunda polea? Dala en rad/s y en rpm.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega_2}'
+          etiqueta: Velocidad angular de la polea grande
+          unidad: rad/s
+          valor: 52.36
+          trampas:
+            - { valor: 471.2, explicacion: 'Has multiplicado por $R_2/R_1$. La polea grande tiene que girar **más despacio**: $\omega_2 = \omega_1 R_1/R_2$.' }
+            - { valor: 157.08, explicacion: 'Las poleas unidas por correa no comparten $\omega$, sino $v$. Eso pasa solo si van en el mismo eje.' }
+        - simbolo: '\cang{\omega_2}'
+          etiqueta: Velocidad angular de la polea grande
+          unidad: rpm
+          valor: 500
+          trampas:
+            - { valor: 4500, explicacion: 'Has invertido la proporción. La polea grande gira más despacio.' }
+    pistas:
+      - 'Iguala las velocidades lineales: $\omega_1 R_1 = \omega_2 R_2$.'
+      - 'La polea es el triple de grande, así que gira…'
+    pasos:
+      - titulo: Misma velocidad lineal
+        desarrollo: |
+          $$\cang{\omega_2} = \frac{\clin{v}}{R_2} = \frac{2\pi}{0,12} \approx 52,4\un{rad/s}$$
+      - titulo: En rpm
+        desarrollo: '$\omega_2 = 1500\cdot\dfrac{4}{12} = 500$ rpm.'
+        porque: 'Como la relación es un cociente de radios, se puede hacer directamente en rpm, sin pasar a rad/s.'
+    resultado: '$\omega_2 \approx$ **52,4 rad/s = 500 rpm**: la polea grande gira 3 veces más despacio.'
+errores:
+  - error: Pensar que las dos poleas giran igual de rápido
+    explicacion: 'Con correa o cadena se iguala la velocidad **lineal**. La $\omega$ solo es la misma para ruedas montadas en el **mismo eje**.'
+  - error: Invertir la proporción
+    explicacion: 'Comprueba con el sentido común: la polea grande tiene más perímetro, así que necesita menos vueltas para «tragar» la misma correa.'
+alternativas:
+  - titulo: Directamente con la relación de radios
+    desarrollo: '$\omega_2/\omega_1 = R_1/R_2 = 1/3$. Así se usa en talleres: se habla de «relación de transmisión».'

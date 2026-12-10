@@ -1,0 +1,21 @@
+---
+// Qué hace una piedra que gira atada a una cuerda cuando la sueltas.
+import Icon from '../ui/Icon.astro';
+---
+
+<release-demo class="sim wide">
+	<div class="sim-head">
+		<h4>Experimento: suelta la cuerda</h4>
+		<p class="muted">Flecha naranja: velocidad. Flecha verde: aceleración (la cuerda tira hacia la mano).</p>
+	</div>
+	<svg class="sim-svg" viewBox="0 0 640 380" role="img" aria-label="Una piedra gira atada a una cuerda. Al soltarla, sale en línea recta en la dirección de su velocidad, tangente a la circunferencia."></svg>
+	<p class="mc-note" data-out="msg" hidden aria-live="polite"></p>
+	<div class="sim-controls">
+		<button type="button" class="btn btn-primary cut"><Icon name="play" size={16} /> Soltar la cuerda</button>
+		<button type="button" class="btn btn-ghost btn-sm reset"><Icon name="reset" size={16} /> Volver a girar</button>
+	</div>
+</release-demo>
+
+<script>
+	import '../../sims/release-demo';
+</script>

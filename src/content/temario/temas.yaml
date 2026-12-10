@@ -45,19 +45,44 @@
     - Tiempo de vuelo, altura máxima y alcance
     - Lanzamientos desde el suelo y desde una altura
   requisitos: [mru, mrua]
+  antes: 'Este tema junta dos movimientos que ya conoces:'
+  repaso: repaso-exprés-mru-y-mrua
+  esquema: descomposicion
+  mapa:
+    - { pregunta: '¿Cuándo llega al suelo?', condicion: '\cy{y} = 0', da: 'el tiempo de vuelo (descarta t = 0 o la raíz negativa)' }
+    - { pregunta: '¿Dónde cae? (alcance)', condicion: '\cx{x}(t_{\text{vuelo}})', da: 'sustituye el tiempo de vuelo en el eje X' }
+    - { pregunta: '¿Qué altura máxima alcanza?', condicion: '\cy{v_y} = 0', da: 'el tiempo de subida; luego sustitúyelo en y' }
+    - { pregunta: '¿Con qué velocidad llega?', condicion: 'v = \sqrt{\cx{v_x}^2 + \cy{v_y}^2}', da: 'cada componente en el instante del impacto' }
+    - { pregunta: '¿Supera un obstáculo a distancia d?', condicion: '\cx{x} = d', da: 'el instante en que llega allí; luego su altura y' }
+    - { pregunta: '¿Está subiendo o bajando?', condicion: '\text{signo de } \cy{v_y}', da: 'positivo: sube · negativo: baja' }
 
 - id: movimiento-circular
   bloque: cinematica
-  titulo: Movimiento circular
-  sigla: MCU · MCUA
-  estado: proximamente
+  titulo: Movimiento circular uniforme
+  sigla: MCU
+  estado: disponible
   orden: 4
-  resumen: Magnitudes angulares, periodo y frecuencia. Por qué hay aceleración aunque la rapidez no cambie.
+  resumen: Giros a ritmo constante. Radianes, velocidad angular, periodo y frecuencia, y por qué hay aceleración aunque la rapidez no cambie.
+  esencia: En un MCU el objeto barre ángulos iguales en tiempos iguales. Su rapidez no cambia, pero la dirección de su velocidad sí, y eso exige una aceleración que apunta siempre al centro.
   aprenderas:
-    - Radianes, velocidad angular y su relación con la lineal
-    - Periodo y frecuencia
-    - Aceleración normal (centrípeta) y tangencial
-  requisitos: [mru, mrua]
+    - Medir ángulos en radianes y pasar de vueltas y rpm a rad/s
+    - Velocidad angular, periodo y frecuencia, y cómo se relacionan
+    - La relación entre lo angular y lo lineal, s = φ·R y v = ω·R
+    - La aceleración normal (centrípeta), aₙ = v²/R = ω²·R
+    - Encuentros, engranajes y correas, y los giros de la Tierra y los satélites
+  requisitos: [mru]
+  antes: 'El MCU es un «MRU sobre una circunferencia». Te conviene tener fresco:'
+  repaso: repaso-exprés-del-mru-a-los-ángulos
+  esquema: circular
+  mapa:
+    - { pregunta: '¿Te dan rpm, vueltas o el periodo?', condicion: '\cang{\omega} = \dfrac{2\pi}{T} = 2\pi f', da: 'la velocidad angular en rad/s (rpm · 2π/60)' }
+    - { pregunta: '¿Cuánto tarda en dar una vuelta?', condicion: 'T = \dfrac{2\pi}{\cang{\omega}}', da: 'el periodo; la frecuencia es f = 1/T' }
+    - { pregunta: '¿Cuántas vueltas da en un tiempo t?', condicion: '\cang{\varphi} = \cang{\omega}\,t', da: 'el ángulo en rad; divide entre 2π' }
+    - { pregunta: '¿Qué distancia recorre?', condicion: '\clin{s} = \cang{\varphi}\,R', da: 'el arco (φ en radianes, R en metros)' }
+    - { pregunta: '¿A qué velocidad va un punto?', condicion: '\clin{v} = \cang{\omega}\,R', da: 'la velocidad lineal, tangente a la trayectoria' }
+    - { pregunta: '¿Qué aceleración tiene?', condicion: '\cg{a_n} = \dfrac{\clin{v}^2}{R} = \cang{\omega}^2 R', da: 'la aceleración normal, hacia el centro' }
+    - { pregunta: '¿Cuándo se encuentran dos móviles?', condicion: '\cang{\varphi_1} = \cang{\varphi_2} + 2\pi k', da: 'el instante del encuentro (k vueltas de diferencia)' }
+    - { pregunta: '¿Correa, cadena o engranajes?', condicion: '\cang{\omega_1} R_1 = \cang{\omega_2} R_2', da: 'la velocidad angular de la otra rueda (mismo eje: misma ω)' }
 
 # ─── Dinámica ─────────────────────────────────────────────────────────────
 

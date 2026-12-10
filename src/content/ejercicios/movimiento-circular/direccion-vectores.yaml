@@ -1,0 +1,95 @@
+titulo: Hacia dónde apuntan los vectores
+tema: movimiento-circular
+orden: 6
+procedencia: original
+inspirado_en: [fisiquimicamente-circular, artur-sjo-parcial-circular]
+dificultad: basico
+habilidades: [conceptual, vectores]
+resumen: Preguntas de comprensión sobre la dirección de la velocidad y la aceleración en un MCU, y qué pasa al soltar el objeto.
+enunciado: |
+  Una piedra atada a una cuerda gira en un plano horizontal con **movimiento circular uniforme**, en sentido antihorario visto desde arriba. En el instante del dibujo pasa por el punto **P**, a la derecha del centro.
+figura:
+  tipo: circular
+  estilo: disco
+  radio: 'R'
+  centro: 'O'
+  puntos:
+    - { angulo: 0, etiqueta: 'P', v: 'v', a: 'a' }
+incognitas:
+  - La dirección de la velocidad y de la aceleración en P.
+  - Qué trayectoria sigue la piedra si se rompe la cuerda.
+conceptos:
+  - 'La velocidad es siempre **tangente** a la trayectoria, en el sentido del movimiento.'
+  - 'En un MCU la aceleración es solo **normal**: perpendicular a la velocidad y dirigida hacia el centro.'
+  - 'Sin fuerzas, un cuerpo sigue en línea recta (primera ley de Newton).'
+apartados:
+  - id: a
+    enunciado: ¿Hacia dónde apunta la velocidad de la piedra en P?
+    respuesta:
+      tipo: opciones
+      opciones:
+        - texto: Hacia el centro O.
+          explicacion: 'Eso es la aceleración. La velocidad indica hacia dónde se mueve la piedra en ese instante.'
+        - texto: Hacia arriba en el dibujo, tangente a la circunferencia.
+          correcta: true
+          explicacion: 'Gira en sentido antihorario: en el punto de la derecha se está moviendo hacia arriba, perpendicular al radio.'
+        - texto: Hacia fuera, alejándose del centro.
+          explicacion: 'Si la velocidad apuntara hacia fuera, el radio crecería y no sería un movimiento circular.'
+        - texto: Hacia abajo, tangente a la circunferencia.
+          explicacion: 'Es tangente, pero ese sería el sentido horario.'
+    pistas:
+      - 'Imagina la piedra un instante después: ¿hacia dónde se ha desplazado?'
+    pasos:
+      - titulo: Tangente y en el sentido del giro
+        desarrollo: 'En P el radio es horizontal, así que la tangente es vertical. Como gira en sentido antihorario, sube.'
+    resultado: '**Tangente, hacia arriba.**'
+  - id: b
+    enunciado: ¿Hacia dónde apunta la aceleración en P?
+    respuesta:
+      tipo: opciones
+      opciones:
+        - texto: No tiene aceleración, porque la rapidez es constante.
+          explicacion: 'La rapidez es constante, pero la dirección de la velocidad cambia todo el rato. Cambiar la dirección también es acelerar.'
+        - texto: Tangente, en el sentido del movimiento.
+          explicacion: 'Una aceleración tangente cambiaría la rapidez. En un MCU la aceleración tangencial es cero.'
+        - texto: Hacia el centro O.
+          correcta: true
+          explicacion: 'Es la aceleración normal (o centrípeta), $a_n = v^2/R$. La proporciona la tensión de la cuerda.'
+        - texto: Hacia fuera, por la fuerza centrífuga.
+          explicacion: 'La «fuerza centrífuga» es lo que se siente desde dentro del objeto que gira. Desde fuera, la única fuerza horizontal es la cuerda, que tira hacia el centro.'
+    pistas:
+      - 'Quien obliga a la piedra a curvar es la cuerda. ¿Hacia dónde tira?'
+    pasos:
+      - titulo: Aceleración normal
+        desarrollo: 'La velocidad gira hacia el interior de la curva, así que el cambio de velocidad, y con él la aceleración, apunta hacia el centro.'
+        porque: 'Por eso se llama centrípeta: «que busca el centro».'
+    resultado: '**Hacia el centro.**'
+  - id: c
+    enunciado: Justo en P se rompe la cuerda. ¿Qué trayectoria sigue la piedra (vista desde arriba)?
+    respuesta:
+      tipo: opciones
+      opciones:
+        - texto: Sigue la circunferencia un rato y luego se va frenando.
+          explicacion: 'Sin cuerda nada la obliga a curvar. No hay «memoria» del giro.'
+        - texto: Sale disparada hacia fuera, en la dirección del radio.
+          explicacion: 'Es el error más común. Saldría así solo si algo la empujara hacia fuera, y no hay nada que lo haga.'
+        - texto: Sale en línea recta, tangente a la circunferencia en P (hacia arriba).
+          correcta: true
+          explicacion: 'Conserva la velocidad que tenía en ese instante: tangente, hacia arriba. Es la primera ley de Newton.'
+        - texto: Sale en una espiral que se va abriendo.
+          explicacion: 'Una espiral exigiría una fuerza que siguiera actuando, y la cuerda ya no está.'
+    pistas:
+      - 'Sin fuerza horizontal, la velocidad no cambia: ni de módulo ni de dirección.'
+      - 'Puedes probarlo en la simulación «Soltar la cuerda» de la lección del fenómeno.'
+    pasos:
+      - titulo: Primera ley de Newton
+        desarrollo: 'Al romperse la cuerda desaparece la única fuerza horizontal. La piedra sigue con la velocidad que tenía en P: recta y tangente.'
+        porque: 'Por eso las chispas de una amoladora salen tangentes al disco.'
+    resultado: '**En línea recta, tangente en P.**'
+errores:
+  - error: Dibujar la velocidad hacia el centro
+    explicacion: 'Hacia el centro va la aceleración. La velocidad es siempre tangente.'
+  - error: Creer que «uniforme» significa «sin aceleración»
+    explicacion: 'En el MCU es uniforme el módulo de la velocidad. La dirección cambia, y eso necesita aceleración normal.'
+  - error: Pensar que al soltar sale hacia fuera
+    explicacion: 'Sale tangente. La sensación de «ser lanzado hacia fuera» es la tendencia a seguir recto mientras la trayectoria curva.'

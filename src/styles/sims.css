@@ -1106,3 +1106,199 @@ projectile-lab .theta-desc {
 		margin: 0.1rem 0 0.15rem;
 	}
 }
+
+/* ─── Movimiento circular ────────────────────────────────────────────────
+   Mismos colores con otro papel: azul = lo angular (ángulo, ω), naranja =
+   lo lineal sobre la trayectoria (arco, v) y verde = aceleración normal. */
+circular-lab,
+radian-explorer,
+velocity-change,
+belt-transmission,
+release-demo,
+circle-diagram {
+	display: block;
+}
+.sim-svg .mc-disc {
+	fill: var(--surface-2);
+	stroke: var(--line-strong);
+	stroke-width: 2;
+}
+.sim-svg .mc-path {
+	fill: none;
+	stroke: var(--ink-3);
+	stroke-width: 1.5;
+	stroke-dasharray: 5 6;
+}
+.sim-svg .mc-sector {
+	fill: var(--q-x-soft);
+	stroke: none;
+}
+.sim-svg .mc-ang {
+	fill: none;
+	stroke: var(--q-x);
+	stroke-width: 2.5;
+}
+.sim-svg .mc-arc {
+	fill: none;
+	stroke: var(--q-y);
+	stroke-width: 6;
+	stroke-linecap: round;
+}
+.sim-svg .mc-radius {
+	stroke: var(--ink-2);
+	stroke-width: 1.5;
+	stroke-dasharray: 5 4;
+}
+.sim-svg .mc-rope {
+	stroke: var(--ink-2);
+	stroke-width: 2;
+}
+.sim-svg .mc-center {
+	fill: var(--ink-2);
+}
+.sim-svg .mc-ball {
+	fill: var(--q-y);
+	stroke: var(--surface);
+	stroke-width: 2.5;
+}
+.sim-svg .mc-ball-2 {
+	fill: var(--surface);
+	stroke: var(--q-y);
+	stroke-width: 2.5;
+}
+.sim-svg .mc-strobe {
+	fill: var(--surface);
+	stroke: var(--ink-3);
+	stroke-width: 1.5;
+}
+.sim-svg .mc-tick {
+	stroke: var(--q-x);
+	stroke-width: 2;
+}
+.sim-svg .mc-rad-tick {
+	stroke: var(--q-y);
+	stroke-width: 3;
+}
+.sim-svg .mc-ghost {
+	fill: none;
+	stroke: var(--q-ghost);
+	stroke-width: 2;
+	stroke-dasharray: 2 5;
+}
+.sim-svg .mc-straight {
+	fill: none;
+	stroke: var(--q-y);
+	stroke-width: 2;
+	stroke-dasharray: 6 5;
+}
+.sim-svg .mc-wheel {
+	fill: var(--surface-2);
+	fill-opacity: 0.8;
+	stroke: var(--ink-3);
+	stroke-width: 2;
+}
+.sim-svg .mc-spoke {
+	stroke: var(--ink-2);
+	stroke-width: 3;
+	stroke-linecap: round;
+}
+.sim-svg .mc-belt {
+	stroke: var(--q-y);
+	stroke-width: 4;
+	stroke-dasharray: 10 8;
+}
+.sim-svg .lbl-w {
+	fill: var(--q-x-text);
+}
+.sim-svg .lbl-s {
+	fill: var(--q-y-text);
+}
+.sim-svg .lbl-a {
+	fill: var(--q-g-text);
+}
+.sim-svg .lbl-w,
+.sim-svg .lbl-s,
+.sim-svg .lbl-a {
+	font-size: 15px;
+	font-weight: 700;
+	paint-order: stroke;
+	stroke: var(--surface);
+	stroke-width: 4px;
+}
+.mc-panel dl {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+}
+.mc-panel dl > div {
+	background: var(--surface-2);
+	border-radius: 10px;
+	padding: 0.4rem 0.7rem;
+}
+.mc-panel dt {
+	font-size: 0.78rem;
+	font-weight: 700;
+	color: var(--ink-3);
+}
+.mc-panel dd {
+	margin: 0;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+.mc-panel .w dt {
+	color: var(--q-x-text);
+}
+.mc-panel .l dt {
+	color: var(--q-y-text);
+}
+.mc-panel .a dt {
+	color: var(--q-g-text);
+}
+.mc-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	gap: 1.25rem;
+	align-items: start;
+}
+.mc-param {
+	margin-bottom: 0.75rem;
+}
+.mc-param label {
+	display: block;
+	font-weight: 700;
+	font-size: 0.93rem;
+}
+.mc-param input[type='range'] {
+	width: 100%;
+}
+.mc-toggles {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 14px;
+	margin: 0.5rem 0 0.75rem;
+	font-size: 0.9rem;
+}
+.mc-toggles label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+.mc-play .i-pause,
+.mc-play[data-state='playing'] .i-play {
+	display: none;
+}
+.mc-play[data-state='playing'] .i-pause {
+	display: inline-flex;
+}
+.mc-note {
+	margin: 0.6rem 0 0;
+	padding: 0.55rem 0.8rem;
+	border-radius: 10px;
+	background: var(--surface-2);
+	font-size: 0.93rem;
+}
+@media (max-width: 760px) {
+	.mc-layout {
+		grid-template-columns: 1fr;
+	}
+}

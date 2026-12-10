@@ -1,0 +1,282 @@
+---
+tema: movimiento-circular
+etapa: ecuaciones
+titulo: De dónde salen las ecuaciones
+descripcion: Deducimos todas las fórmulas del MCU a partir de dos ideas (ángulos iguales en tiempos iguales y la definición de radián), incluida la aceleración normal. Cuándo usar cada una y cuándo no.
+minutos: 25
+---
+
+## Dos ideas de partida
+
+Todo lo que viene a continuación sale de dos hechos que ya conoces:
+
+1. **El objeto barre ángulos iguales en tiempos iguales.** Es decir, la velocidad angular $\omega = \Delta\varphi/\Delta t$ es **constante**.
+2. **Un ángulo en radianes es arco dividido entre radio**, $\varphi = s/R$.
+
+Con la primera saldrán las ecuaciones del giro; con la segunda, el puente entre lo angular y lo lineal.
+
+## La ecuación del movimiento
+
+<Derivation titulo="Posición angular en cualquier instante">
+	<Paso titulo="Parte de la definición de velocidad angular" porque="Es exactamente lo mismo que $v = \Delta x/\Delta t$ en el MRU, pero con ángulos en lugar de distancias.">
+		$$
+		\cang{\omega} = \frac{\Delta\varphi}{\Delta t} = \frac{\varphi - \varphi_0}{t - t_0}
+		$$
+	</Paso>
+	<Paso titulo="Despeja la posición angular" porque="Si $\omega$ es constante, el ángulo crece lo mismo cada segundo. Empezamos a contar el tiempo en $t_0 = 0$.">
+		$$
+		\cang{\varphi} = \cang{\varphi_0} + \cang{\omega}\,t
+		$$
+	</Paso>
+	<Paso titulo="Cuenta las vueltas" porque="Una vuelta son $2\pi$ rad, así que el número de vueltas es el ángulo recorrido dividido entre $2\pi$.">
+		$$
+		N = \frac{\Delta\varphi}{2\pi} = \frac{\cang{\omega}\,t}{2\pi} = f\,t
+		$$
+	</Paso>
+</Derivation>
+
+<Formula
+	titulo="Ecuación del MCU"
+	usala="te preguntan dónde está el objeto en un instante, cuánto ha girado, cuántas vueltas ha dado o cuándo llega a una posición. También para los encuentros entre dos móviles."
+	nousar="el ritmo de giro cambia (un motor que arranca o una rueda que frena). Entonces es un MCUA, con aceleración angular."
+>
+	$$
+	\cang{\varphi} = \cang{\varphi_0} + \cang{\omega}\,t \qquad\qquad N = \frac{\Delta\varphi}{2\pi}
+	$$
+</Formula>
+
+<Callout tipo="ojo">
+	Si el giro es en **sentido horario**, con el convenio habitual (positivo, antihorario) $\omega$ es **negativa** y el ángulo disminuye. En la mayoría de problemas solo importa cuánto gira, y se trabaja con $\omega$ positiva. El signo es importante cuando hay **dos móviles en sentidos contrarios**.
+</Callout>
+
+## Periodo y frecuencia
+
+<Derivation titulo="De la velocidad angular al periodo y la frecuencia">
+	<Paso titulo="Una vuelta es un ángulo de 2π rad y dura un periodo" porque="Es la definición de periodo: el tiempo de una vuelta completa. Sustituimos en $\omega = \Delta\varphi/\Delta t$.">
+		$$
+		\cang{\omega} = \frac{2\pi}{T} \quad\Longleftrightarrow\quad T = \frac{2\pi}{\cang{\omega}}
+		$$
+	</Paso>
+	<Paso titulo="La frecuencia es el inverso del periodo" porque="Si una vuelta dura $T$ segundos, en un segundo cabe $1/T$ vueltas.">
+		$$
+		f = \frac{1}{T} = \frac{\cang{\omega}}{2\pi} \quad\Longleftrightarrow\quad \cang{\omega} = 2\pi f
+		$$
+	</Paso>
+</Derivation>
+
+<Formula
+	titulo="Velocidad angular, periodo y frecuencia"
+	usala="te dan una de las tres (o las rpm, o «da tantas vueltas en tanto tiempo») y necesitas otra."
+	nousar="el giro no es uniforme: el periodo solo tiene sentido si todas las vueltas duran lo mismo."
+>
+	$$
+	\cang{\omega} = \frac{2\pi}{T} = 2\pi f \qquad\qquad T = \frac{1}{f}
+	$$
+</Formula>
+
+## Del ángulo al arco: la velocidad lineal
+
+<Derivation titulo="Relación entre las magnitudes angulares y las lineales">
+	<Paso titulo="Usa la definición de radián" porque="El ángulo en radianes es el arco entre el radio. Despejando, el arco es ángulo por radio. Esta es la razón por la que trabajamos en radianes.">
+		$$
+		\cang{\varphi} = \frac{\clin{s}}{R} \quad\Longrightarrow\quad \clin{s} = \cang{\varphi}\,R
+		$$
+	</Paso>
+	<Paso titulo="Divide entre el tiempo" porque="El arco recorrido cada segundo es la velocidad lineal, y el ángulo recorrido cada segundo es la velocidad angular. $R$ es constante, así que sale fuera.">
+		$$
+		\frac{\Delta s}{\Delta t} = \frac{\Delta\varphi}{\Delta t}\,R \quad\Longrightarrow\quad \clin{v} = \cang{\omega}\,R
+		$$
+	</Paso>
+	<Paso titulo="Compruébalo con una vuelta" porque="En una vuelta recorre la longitud de la circunferencia, $2\pi R$, y tarda un periodo. Velocidad = distancia / tiempo.">
+		$$
+		\clin{v} = \frac{2\pi R}{T} = \frac{2\pi}{T}\,R = \cang{\omega}\,R \qquad\checkmark
+		$$
+	</Paso>
+</Derivation>
+
+<Formula
+	titulo="Relación entre lo angular y lo lineal"
+	usala="necesitas pasar de cuánto gira a cuánto avanza (o al revés): la distancia recorrida, la velocidad de un punto, la velocidad de un vehículo a partir del giro de sus ruedas…"
+	nousar="el ángulo está en grados o en vueltas, o la velocidad angular en rpm: primero pásalos a radianes y a rad/s."
+>
+	$$
+	\clin{s} = \cang{\varphi}\,R \qquad\qquad \clin{v} = \cang{\omega}\,R
+	$$
+</Formula>
+
+<Callout tipo="idea" titulo="La rueda que rueda sin deslizar">
+	Cuando una rueda rueda por el suelo sin patinar, en cada vuelta el vehículo avanza **la longitud de su circunferencia**, $2\pi R$. Por eso la velocidad del coche (o de la bici) es la velocidad lineal del borde de la rueda: $v_{\text{coche}} = \omega_{\text{rueda}}\,R$.
+</Callout>
+
+## La aceleración normal: de dónde sale $v^2/R$
+
+En la etapa 1 vimos que la velocidad cambia de dirección y que, por tanto, hay aceleración. Ahora vamos a calcularla. Mira primero la simulación: compara la velocidad en dos instantes y fíjate en hacia dónde apunta la diferencia.
+
+<VelocityChange />
+
+<Derivation titulo="Deducción de la aceleración normal">
+	<Paso titulo="Compara la velocidad en dos instantes cercanos" porque="La aceleración es el cambio de velocidad dividido entre el tiempo: $\vec a = \Delta\vec v/\Delta t$. Hay que restar vectores, no módulos: los dos miden $v$, pero apuntan en direcciones distintas.">
+		$$
+		\Delta\vec v = \vec v_2 - \vec v_1 \neq \vec 0 \qquad\text{aunque}\qquad |\vec v_1| = |\vec v_2| = v
+		$$
+	</Paso>
+	<Paso titulo="Los dos triángulos son semejantes" porque="El radio es perpendicular a la velocidad, así que si el radio gira un ángulo $\Delta\varphi$, la velocidad gira el mismo ángulo. El triángulo de las posiciones (lados $R$, $R$ y la cuerda $\Delta r$) y el de las velocidades (lados $v$, $v$ y $\Delta v$) tienen el mismo ángulo entre lados iguales.">
+		$$
+		\frac{\Delta v}{v} = \frac{\Delta r}{R}
+		$$
+	</Paso>
+	<Paso titulo="Para un intervalo muy corto, la cuerda es casi el arco" porque="Cuando $\Delta t$ es muy pequeño, el segmento que une las dos posiciones casi coincide con el arco recorrido, que vale $v\,\Delta t$.">
+		$$
+		\Delta r \approx \clin{s} = v\,\Delta t \quad\Longrightarrow\quad \Delta v \approx \frac{v}{R}\,v\,\Delta t
+		$$
+	</Paso>
+	<Paso titulo="Divide entre el tiempo" porque="Es la definición de aceleración. Al hacer $\Delta t$ cada vez más pequeño, la aproximación se vuelve exacta: es lo que ves en la simulación, donde $|\Delta v|/\Delta t$ se acerca a $v^2/R$.">
+		$$
+		a_n = \frac{\Delta v}{\Delta t} = \frac{v^2}{R}
+		$$
+	</Paso>
+	<Paso titulo="Dirección: hacia el centro" porque="En la simulación, $\Delta\vec v$ apunta hacia dentro de la curva. Cuando los dos instantes se juntan, apunta exactamente hacia el centro, perpendicular a la velocidad.">
+		Es una aceleración **normal** (perpendicular a la trayectoria) o **centrípeta** (hacia el centro).
+	</Paso>
+	<Paso titulo="Escríbela también con ω" porque="Sustituyendo $v = \omega R$ se obtiene otra forma, más cómoda cuando conoces la velocidad angular.">
+		$$
+		\cg{a_n} = \frac{(\omega R)^2}{R} = \cang{\omega}^2\,R = \cang{\omega}\,\clin{v}
+		$$
+	</Paso>
+</Derivation>
+
+<Formula
+	titulo="Aceleración normal (centrípeta)"
+	usala="te preguntan por la aceleración de un objeto que gira. Usa $v^2/R$ si conoces la velocidad lineal (un coche en una curva) y $\omega^2 R$ si conoces el ritmo de giro (una centrifugadora)."
+	nousar="la rapidez también cambia: entonces hay además una aceleración tangencial y la aceleración total ya no apunta al centro."
+>
+	$$
+	\cg{a_n} = \frac{\clin{v}^2}{R} = \cang{\omega}^2\,R
+	$$
+</Formula>
+
+<Callout tipo="porque" titulo="¿Crece o decrece con el radio?">
+	Parece una contradicción: con $v^2/R$ la aceleración **disminuye** al aumentar el radio, y con $\omega^2 R$ **aumenta**. Las dos son ciertas, pero en situaciones distintas:
+	- **Misma velocidad lineal** (un coche a 50 km/h): en una curva **cerrada** (poco radio) la aceleración es mayor. Por eso las curvas cerradas son peligrosas.
+	- **Misma velocidad angular** (puntos de un mismo disco): el punto **más alejado** del centro tiene más aceleración. Por eso en el borde de un tiovivo cuesta más sujetarse.
+
+	Pregúntate siempre **qué es lo que no cambia** en tu problema y elige la forma que lo contiene.
+</Callout>
+
+<Callout tipo="ojo" titulo="Aceleración constante… en módulo">
+	En un MCU el **módulo** de la aceleración normal es constante, pero su **dirección** cambia en cada instante (siempre apunta al centro). Así que el vector aceleración **no** es constante: por eso las ecuaciones del MRUA **no sirven** para un movimiento circular.
+</Callout>
+
+## Problemas de encuentro
+
+Dos móviles giran en la **misma circunferencia** (dos corredores en una pista, las agujas de un reloj, dos satélites). ¿Cuándo coinciden?
+
+<Derivation titulo="Encuentro de dos móviles en una circunferencia">
+	<Paso titulo="Escribe la ecuación del movimiento de cada uno" porque="Igual que en los encuentros del MRU, cada móvil tiene su propia posición, pero el reloj es el mismo para los dos. Con el mismo origen de ángulos y el mismo sentido positivo.">
+		$$
+		\varphi_1 = \varphi_{01} + \omega_1\,t \qquad\qquad \varphi_2 = \varphi_{02} + \omega_2\,t
+		$$
+	</Paso>
+	<Paso titulo="Se encuentran cuando sus ángulos difieren en un número entero de vueltas" porque="Un ángulo y ese mismo ángulo más $2\pi$ son la misma posición. En el MRU bastaba con $x_1 = x_2$; aquí, además, el más rápido puede «doblar» al lento.">
+		$$
+		\varphi_1 = \varphi_2 + 2\pi k \qquad (k = 0,\ \pm 1,\ \pm 2,\ \dots)
+		$$
+	</Paso>
+	<Paso titulo="Si salen juntos en el mismo sentido, el primer encuentro es cuando el rápido le saca una vuelta" porque="Con $\varphi_{01} = \varphi_{02}$ y $k = 1$, el que va más rápido ha girado $2\pi$ rad más que el otro.">
+		$$
+		\omega_1\,t = \omega_2\,t + 2\pi \quad\Longrightarrow\quad t = \frac{2\pi}{\omega_1 - \omega_2}
+		$$
+	</Paso>
+	<Paso titulo="Si van en sentidos contrarios, entre los dos completan una vuelta" porque="Si uno gira en un sentido y el otro en el contrario, se acercan por los dos lados: se encuentran cuando la suma de los ángulos que han girado es una vuelta.">
+		$$
+		\omega_1\,t + \omega_2\,t = 2\pi \quad\Longrightarrow\quad t = \frac{2\pi}{\omega_1 + \omega_2}
+		$$
+	</Paso>
+</Derivation>
+
+<Callout tipo="idea" titulo="El truco de la velocidad relativa">
+	Fíjate en que las dos fórmulas son $t = \dfrac{\text{ángulo que hay que recuperar}}{\text{velocidad angular relativa}}$. En el mismo sentido, las velocidades se **restan**; en sentidos contrarios, se **suman**. Si uno sale con ventaja, en lugar de $2\pi$ pon el ángulo de ventaja.
+</Callout>
+
+## Transmisión del movimiento: correas, cadenas y engranajes
+
+Muchas máquinas pasan el giro de una rueda a otra. Hay dos casos, y no hay que confundirlos:
+
+<Derivation titulo="Ruedas unidas por una correa o una cadena">
+	<Paso titulo="La correa no se estira ni patina" porque="Todos los puntos de la correa avanzan igual de rápido, y los bordes de las dos ruedas van «pegados» a ella. Lo que comparten es la **velocidad lineal** del borde.">
+		$$
+		\clin{v_1} = \clin{v_2}
+		$$
+	</Paso>
+	<Paso titulo="Sustituye v = ωR en cada rueda" porque="Cada rueda tiene su radio y su velocidad angular.">
+		$$
+		\cang{\omega_1}\,R_1 = \cang{\omega_2}\,R_2 \quad\Longrightarrow\quad \cang{\omega_2} = \cang{\omega_1}\,\frac{R_1}{R_2}
+		$$
+	</Paso>
+	<Paso titulo="Con engranajes, cuenta dientes" porque="Los dientes de dos engranajes que encajan tienen el mismo tamaño, así que el número de dientes $z$ es proporcional al radio. Pasan los mismos dientes por segundo en los dos.">
+		$$
+		\cang{\omega_1}\,z_1 = \cang{\omega_2}\,z_2
+		$$
+	</Paso>
+</Derivation>
+
+<Formula
+	titulo="Transmisión del giro"
+	usala="dos ruedas están unidas por una correa o una cadena, o sus dientes encajan. La rueda **pequeña gira más deprisa** que la grande."
+	nousar="las dos ruedas están **en el mismo eje** (el piñón y la rueda trasera de una bici). Entonces comparten la velocidad angular: $\omega_1 = \omega_2$."
+>
+	$$
+	\cang{\omega_1}\,R_1 = \cang{\omega_2}\,R_2 \qquad\qquad \cang{\omega_1}\,z_1 = \cang{\omega_2}\,z_2
+	$$
+</Formula>
+
+<Callout tipo="analogia" titulo="La bicicleta, todo a la vez">
+	Los pedales hacen girar el **plato**. La **cadena** pasa el movimiento al **piñón** (misma velocidad lineal: el piñón, más pequeño, gira más deprisa). El piñón y la **rueda trasera** están en el **mismo eje** (misma velocidad angular). Y la rueda, al rodar, hace avanzar la bici a la velocidad de su borde, $v = \omega R$. En la etapa 5 lo resolveremos paso a paso.
+</Callout>
+
+## Resumen: todas las fórmulas del MCU
+
+| Qué relaciona | Fórmula | Unidades (SI) |
+| --- | --- | --- |
+| Ecuación del movimiento | $\cang{\varphi} = \cang{\varphi_0} + \cang{\omega}\,t$ | rad, rad/s, s |
+| Velocidad angular, periodo y frecuencia | $\cang{\omega} = \dfrac{2\pi}{T} = 2\pi f$ · $f = \dfrac1T$ | rad/s, s, Hz |
+| Número de vueltas | $N = \dfrac{\Delta\varphi}{2\pi} = f\,t$ | adimensional |
+| Arco recorrido | $\clin{s} = \cang{\varphi}\,R$ | m |
+| Velocidad lineal | $\clin{v} = \cang{\omega}\,R = \dfrac{2\pi R}{T}$ | m/s |
+| Aceleración normal | $\cg{a_n} = \dfrac{\clin{v}^2}{R} = \cang{\omega}^2 R$ | m/s² |
+| rpm → rad/s | $\cang{\omega} = \text{rpm}\cdot\dfrac{2\pi}{60}$ | rad/s |
+| Encuentros | $\cang{\varphi_1} = \cang{\varphi_2} + 2\pi k$ | rad |
+| Correa, cadena, engranajes | $\omega_1 R_1 = \omega_2 R_2$ · $\omega_1 z_1 = \omega_2 z_2$ | rad/s |
+
+## Para saber más
+
+<Reveal titulo="Las coordenadas del punto: el MCU y las «sombras»">
+	Si pones el centro de la circunferencia en el origen, la posición del punto en cada instante es:
+
+	$$
+	x = R\cos(\varphi_0 + \omega t) \qquad\qquad y = R\operatorname{sen}(\varphi_0 + \omega t)
+	$$
+
+	La «sombra» del punto sobre cada eje va y viene, como un muelle o un péndulo: es un **movimiento armónico simple**, que se estudia más adelante. Aquí el ángulo $\omega t$ está en radianes, así que si usas la calculadora para estas expresiones, ponla en **modo radianes (RAD)**.
+</Reveal>
+
+<Reveal titulo="Cuando el giro no es uniforme: el MCUA">
+	Si el ritmo de giro cambia siempre al mismo ritmo (un ventilador que arranca o una rueda que frena), el movimiento es **circular uniformemente acelerado**. Aparece la **aceleración angular** $\alpha$ (en rad/s²), y las ecuaciones son las del MRUA con letras angulares:
+
+	$$
+	\omega = \omega_0 + \alpha\,t \qquad\qquad \varphi = \varphi_0 + \omega_0\,t + \tfrac12\,\alpha\,t^2
+	$$
+
+	Además de la aceleración normal ($a_n = \omega^2 R$, que ahora cambia de valor), hay una **aceleración tangencial** $a_t = \alpha R$, que cambia la rapidez. La aceleración total es $a = \sqrt{a_t^2 + a_n^2}$. En el MCU, $\alpha = 0$ y $a_t = 0$: solo queda la normal.
+</Reveal>
+
+## Cuándo NO sirven estas ecuaciones
+
+<Callout tipo="limite">
+	- **Cuando el giro se acelera o se frena**: arranques, frenadas o cambios de marcha. Es un MCUA.
+	- **Cuando la trayectoria no es una circunferencia**: una órbita elíptica, una curva que se va cerrando o un coche que cambia de carril en la rotonda.
+	- **Cuando la rueda patina**: si derrapa, la velocidad del vehículo ya no es $\omega R$. Lo mismo con una correa que resbala.
+	- **Con ángulos en grados o vueltas**: $s = \varphi R$ y $v = \omega R$ exigen radianes.
+</Callout>
+
+En los problemas de 1.º de Bachillerato, salvo que digan lo contrario, se supone que el giro es uniforme, que las ruedas no patinan y que las correas no se estiran.

@@ -1,0 +1,139 @@
+titulo: Las marchas de una bicicleta
+tema: movimiento-circular
+rol: ejemplo
+orden: 2
+procedencia: original
+inspirado_en: [artur-sjo-engranajes]
+dificultad: intermedio
+habilidades: [planteamiento, multipaso, unidades]
+resumen: Plato de 44 dientes, piñón de 11 y rueda de 68 cm. A qué velocidad va la bici si pedaleas a 60 rpm, y qué pasa al cambiar de piñón.
+enunciado: |
+  Una ciclista pedalea a **60 rpm**. El plato (la rueda dentada de los pedales) tiene **44 dientes** y la cadena lo une a un piñón de **11 dientes**, montado en el eje de la rueda trasera. La rueda tiene **68 cm de diámetro** y rueda sin deslizar.
+figura:
+  tipo: transmision
+  ruedas:
+    - { r: 44, etiqueta: 'Plato', nota: '44 dientes · 60 rpm' }
+    - { r: 11, etiqueta: 'Piñón', nota: '11 dientes', union: correa }
+    - { r: 68, etiqueta: 'Rueda', nota: 'D = 68 cm', union: eje }
+datos:
+  - { simbolo: '\cang{\omega_{\text{plato}}}', valor: '60\un{rpm}', significado: 'el plato gira con los pedales' }
+  - { simbolo: 'z_{\text{plato}}', valor: '44', significado: 'dientes del plato' }
+  - { simbolo: 'z_{\text{piñón}}', valor: '11', significado: 'dientes del piñón' }
+  - { simbolo: 'R', valor: '0,34\un{m}', significado: 'radio de la rueda: la mitad del diámetro de 68 cm' }
+incognitas:
+  - La velocidad angular del plato y la del piñón.
+  - La velocidad de la bicicleta, en m/s y en km/h.
+  - La velocidad si cambia a un piñón de 22 dientes sin cambiar el pedaleo.
+interpretacion: |
+  El giro pasa por tres ruedas, y en cada unión se conserva algo distinto:
+
+  - **Plato → piñón**, por la cadena: la cadena avanza igual de rápido en los dos, así que comparten la **velocidad lineal** del borde (o, lo que es lo mismo, pasan los mismos dientes por segundo).
+  - **Piñón → rueda**, por el eje: giran a la vez, así que comparten la **velocidad angular**.
+  - **Rueda → suelo**: al rodar sin deslizar, la bici avanza a la velocidad del borde de la rueda, $v = \omega R$.
+conceptos:
+  - 'Cadena o engranajes: $\cang{\omega_1}\,z_1 = \cang{\omega_2}\,z_2$ (misma velocidad lineal)'
+  - 'Mismo eje: misma $\cang{\omega}$'
+  - 'Rodar sin deslizar: $\clin{v} = \cang{\omega}\,R$'
+visual:
+  - titulo: Qué se conserva en cada unión
+    figura:
+      tipo: flujo
+      pasos:
+        - { eje: w, titulo: 'Plato', texto: '60 rpm → $\omega_{\text{plato}}$ en rad/s' }
+        - { eje: l, titulo: 'Cadena', texto: 'misma $v$: $\omega_{\text{plato}}\,z_{\text{plato}} = \omega_{\text{piñón}}\,z_{\text{piñón}}$' }
+        - { eje: w, titulo: 'Eje', texto: 'misma $\omega$: $\omega_{\text{rueda}} = \omega_{\text{piñón}}$' }
+        - { eje: l, titulo: 'Suelo', texto: '$v_{\text{bici}} = \omega_{\text{rueda}}\,R$' }
+apartados:
+  - id: a
+    enunciado: Calcula la velocidad angular del plato y la del piñón, en rad/s.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega_{\text{plato}}}'
+          etiqueta: Velocidad angular del plato
+          unidad: rad/s
+          valor: 6.2832
+          trampas:
+            - { valor: 60, explicacion: 'Son las rpm sin convertir: multiplica por $2\pi/60$.' }
+        - simbolo: '\cang{\omega_{\text{piñón}}}'
+          etiqueta: Velocidad angular del piñón
+          unidad: rad/s
+          valor: 25.13
+          trampas:
+            - { valor: 1.571, explicacion: 'Has invertido la relación. El piñón es **más pequeño**: tiene que girar **más** deprisa para soltar la misma cadena.' }
+            - { valor: 6.283, explicacion: 'Eso pasaría si estuvieran en el mismo eje. Con cadena se conserva la velocidad lineal, no la angular.' }
+    pistas:
+      - '60 rpm es justo una vuelta por segundo.'
+      - 'Por la cadena pasan los mismos dientes por segundo en el plato que en el piñón: $\omega_{\text{plato}}\,z_{\text{plato}} = \omega_{\text{piñón}}\,z_{\text{piñón}}$.'
+    pasos:
+      - titulo: Velocidad angular del plato
+        piensa: ¿Cuántas vueltas por segundo son 60 rpm?
+        desarrollo: |
+          $$\cang{\omega_{\text{plato}}} = 60\cdot\frac{2\pi}{60} = 2\pi \approx 6,28\un{rad/s}$$
+        porque: 60 rpm es una vuelta por segundo, y una vuelta son $2\pi$ rad.
+      - titulo: Del plato al piñón, por la cadena
+        piensa: ¿Qué tienen en común el plato y el piñón? ¿Qué rueda gira más rápido?
+        desarrollo: |
+          $$\cang{\omega_{\text{plato}}}\,z_{\text{plato}} = \cang{\omega_{\text{piñón}}}\,z_{\text{piñón}} \;\Rightarrow\; \cang{\omega_{\text{piñón}}} = 2\pi\cdot\frac{44}{11} = 8\pi \approx 25,1\un{rad/s}$$
+        porque: 'La cadena no se estira: los dos bordes avanzan igual de rápido. Como los dientes tienen el mismo tamaño, el número de dientes es proporcional al radio y vale $\omega_1 z_1 = \omega_2 z_2$. El piñón tiene 4 veces menos dientes, así que da 4 vueltas por cada vuelta de los pedales.'
+    resultado: '$\omega_{\text{plato}} = 2\pi \approx$ **6,28 rad/s** y $\omega_{\text{piñón}} = 8\pi \approx$ **25,1 rad/s**.'
+  - id: b
+    enunciado: ¿A qué velocidad avanza la bicicleta? Dala en m/s y en km/h.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\clin{v}'
+          etiqueta: Velocidad de la bici
+          unidad: m/s
+          valor: 8.545
+          trampas:
+            - { valor: 17.09, explicacion: 'Has usado el diámetro (0,68 m) como radio. El radio es la mitad: 0,34 m.' }
+            - { valor: 2.136, explicacion: 'Has usado la velocidad angular del plato. La rueda gira con el **piñón**, que comparte eje con ella.' }
+        - simbolo: '\clin{v}'
+          etiqueta: Velocidad de la bici
+          unidad: km/h
+          valor: 30.76
+    pistas:
+      - 'La rueda trasera está en el mismo eje que el piñón: ¿qué tienen en común?'
+      - 'La bici avanza a la velocidad del borde de la rueda: $v = \omega R$, con $R = 0,34$ m.'
+    pasos:
+      - titulo: Del piñón a la rueda, por el eje
+        piensa: El piñón y la rueda trasera están en el mismo eje. ¿Qué comparten?
+        desarrollo: |
+          $$\cang{\omega_{\text{rueda}}} = \cang{\omega_{\text{piñón}}} = 8\pi\un{rad/s}$$
+        porque: 'Si están unidos al mismo eje, giran a la vez. Aquí ya no se conserva la velocidad lineal: el borde de la rueda va mucho más rápido que el del piñón.'
+      - titulo: De la rueda al suelo
+        piensa: Si la rueda rueda sin deslizar, ¿cuánto avanza la bici en cada vuelta de la rueda?
+        desarrollo: |
+          $$\clin{v} = \cang{\omega_{\text{rueda}}}\,R = 8\pi\cdot 0,34 \approx 8,55\un{m/s} \qquad 8,55\cdot 3,6 \approx 30,8\un{km/h}$$
+        porque: En cada vuelta la bici avanza la longitud de la rueda, $2\pi R$. Por eso la velocidad de la bici es la velocidad lineal del borde de la rueda.
+    resultado: 'La bici va a **8,55 m/s**, unos **30,8 km/h**.'
+  - id: c
+    enunciado: Sube una cuesta y cambia a un piñón de **22 dientes**, sin cambiar el ritmo de pedaleo. ¿A qué velocidad va ahora (en km/h)?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\clin{v}'
+          etiqueta: Velocidad con el piñón de 22 dientes
+          unidad: km/h
+          valor: 15.38
+          trampas:
+            - { valor: 61.52, explicacion: 'Al revés: con un piñón **más grande**, el piñón (y la rueda) giran **más despacio**.' }
+    pistas:
+      - 'Con el doble de dientes en el piñón, ¿cuántas vueltas da la rueda por cada pedalada?'
+    pasos:
+      - titulo: Nueva relación de transmisión
+        desarrollo: |
+          $$\cang{\omega_{\text{piñón}}} = 2\pi\cdot\frac{44}{22} = 4\pi\un{rad/s} \qquad \clin{v} = 4\pi\cdot 0,34 = 4,27\un{m/s} = 15,4\un{km/h}$$
+        porque: Ahora la rueda da 2 vueltas por pedalada en lugar de 4. La bici va a la mitad de velocidad, pero cada pedalada cuesta menos esfuerzo. Para eso sirven las marchas.
+    resultado: 'Va a **15,4 km/h**, la mitad que antes.'
+errores:
+  - error: Pensar que el plato y el piñón giran igual de rápido porque los une la cadena
+    explicacion: 'La cadena iguala la velocidad **lineal** de los bordes, no la angular. El piñón, más pequeño, gira más deprisa.'
+  - error: Usar el diámetro de la rueda como radio
+    explicacion: 'En las bicis se suele dar el diámetro (68 cm, 26 pulgadas…). En $v = \omega R$ va el radio.'
+  - error: Usar la velocidad angular del plato en la rueda
+    explicacion: 'La rueda trasera gira con el piñón (mismo eje), no con el plato.'
+alternativas:
+  - titulo: Contando vueltas
+    desarrollo: 'Cada pedalada (1 s) el piñón da $44/11 = 4$ vueltas, y la rueda también. En cada vuelta la bici avanza $2\pi\cdot 0,34 = 2,14$ m, así que avanza $4\cdot 2,14 = 8,55$ m cada segundo.'

@@ -1,0 +1,129 @@
+titulo: Dos trenes en una maqueta circular
+tema: movimiento-circular
+orden: 103
+procedencia: original
+inspirado_en: [yoquieroaprobar-encuentros, artur-sjo-parcial-circular]
+nota_fuente: Ejercicio 3 del examen de práctica A de MCU.
+coleccion: examen-circular-a
+dificultad: examen
+habilidades: [planteamiento, multipaso, matematicas]
+resumen: Dos trenes en la misma vía circular, uno con ventaja de un cuarto de vuelta. Ecuaciones del movimiento, alcance y cruce.
+enunciado: |
+  En una maqueta, dos trenes recorren la misma vía circular de **1,5 m de radio**, en sentido antihorario. El tren A tarda **12 s** en dar una vuelta y el tren B, **20 s**. En $t = 0$, A pasa por la estación ($\varphi = 0$) y B está **un cuarto de vuelta por delante**.
+figura:
+  tipo: circular
+  estilo: pista
+  radio: 'R = 1,5 m'
+  arco: { desde: 0, hasta: 90, angulo: 'π/2' }
+  puntos:
+    - { angulo: 0, etiqueta: 'A (estación)', v: 'v_A' }
+    - { angulo: 90, etiqueta: 'B', v: 'v_B' }
+datos:
+  - { simbolo: 'R', valor: '1,5\un{m}', significado: 'radio de la vía' }
+  - { simbolo: 'T_A', valor: '12\un{s}', significado: 'periodo del tren A' }
+  - { simbolo: 'T_B', valor: '20\un{s}', significado: 'periodo del tren B' }
+  - { simbolo: '\cang{\varphi_{0B}}', valor: '\pi/2\un{rad}', significado: 'B empieza un cuarto de vuelta por delante' }
+incognitas:
+  - Velocidades angulares y lineales.
+  - Ecuaciones del movimiento.
+  - Cuándo y dónde alcanza A a B.
+  - Cuándo se cruzarían si B fuera en sentido contrario.
+conceptos:
+  - '$\cang{\varphi}(t) = \cang{\varphi_0} + \cang{\omega}\,t$'
+  - 'Alcance (mismo sentido): $\cang{\varphi_A}(t) = \cang{\varphi_B}(t)$ la primera vez.'
+apartados:
+  - id: a
+    enunciado: Calcula la velocidad angular y la velocidad lineal de cada tren.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega_A}'
+          etiqueta: Velocidad angular de A
+          unidad: rad/s
+          valor: 0.5236
+          trampas:
+            - { valor: 0.0833, explicacion: 'Esa es la frecuencia. Multiplica por $2\pi$.' }
+        - simbolo: '\cang{\omega_B}'
+          etiqueta: Velocidad angular de B
+          unidad: rad/s
+          valor: 0.31416
+        - simbolo: '\clin{v_A}'
+          etiqueta: Velocidad de A
+          unidad: m/s
+          valor: 0.7854
+        - simbolo: '\clin{v_B}'
+          etiqueta: Velocidad de B
+          unidad: m/s
+          valor: 0.4712
+    pistas:
+      - '$\omega = 2\pi/T$ y $v = \omega R$.'
+    pasos:
+      - titulo: Velocidades angulares
+        desarrollo: '$\cang{\omega_A} = \dfrac{2\pi}{12} = \dfrac{\pi}{6} \approx 0,524$ rad/s; $\cang{\omega_B} = \dfrac{2\pi}{20} = \dfrac{\pi}{10} \approx 0,314$ rad/s.'
+      - titulo: Velocidades lineales
+        desarrollo: '$\clin{v_A} = \dfrac{\pi}{6}\cdot 1,5 \approx 0,785$ m/s; $\clin{v_B} = \dfrac{\pi}{10}\cdot 1,5 \approx 0,471$ m/s.'
+    resultado: '$\omega_A = \pi/6$, $\omega_B = \pi/10$ rad/s; $v_A \approx$ **0,785 m/s**, $v_B \approx$ **0,471 m/s**.'
+  - id: b
+    enunciado: Escribe las ecuaciones del movimiento de los dos trenes y calcula cuándo alcanza A a B, en qué posición angular (en rad y en grados) y cuántos metros ha recorrido A.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 't'
+          etiqueta: Instante del alcance
+          unidad: s
+          valor: 7.5
+          trampas:
+            - { valor: 30, explicacion: 'Has igualado la diferencia a $2\pi$. B empieza solo $\pi/2$ por delante: A tiene que recuperar un cuarto de vuelta, no una entera.' }
+            - { valor: 1.875, explicacion: 'Has sumado las velocidades angulares. Van en el mismo sentido: se restan.' }
+        - simbolo: '\cang{\varphi}'
+          etiqueta: Posición angular del alcance
+          unidad: rad
+          valor: 3.927
+        - simbolo: '\cang{\varphi}'
+          etiqueta: Posición angular del alcance
+          unidad: '°'
+          valor: 225
+        - simbolo: '\clin{s_A}'
+          etiqueta: Distancia recorrida por A
+          unidad: m
+          valor: 5.890
+    pistas:
+      - '$\varphi_A = \frac{\pi}{6}t$ y $\varphi_B = \frac{\pi}{2} + \frac{\pi}{10}t$.'
+      - 'Iguala las dos posiciones.'
+    pasos:
+      - titulo: Ecuaciones
+        desarrollo: '$\cang{\varphi_A}(t) = \dfrac{\pi}{6}t \qquad \cang{\varphi_B}(t) = \dfrac{\pi}{2} + \dfrac{\pi}{10}t$'
+      - titulo: Igualar
+        desarrollo: |
+          $$\frac{\pi}{6}t = \frac{\pi}{2} + \frac{\pi}{10}t \;\Rightarrow\; \left(\frac{1}{6} - \frac{1}{10}\right)t = \frac12 \;\Rightarrow\; \frac{t}{15} = \frac12 \;\Rightarrow\; t = 7,5\un{s}$$
+        porque: 'Dividir todo entre $\pi$ simplifica mucho los cálculos.'
+      - titulo: Posición y distancia
+        desarrollo: '$\cang{\varphi} = \dfrac{\pi}{6}\cdot 7,5 = \dfrac{5\pi}{4} \approx 3,93$ rad $= 225°$; $\clin{s_A} = \dfrac{5\pi}{4}\cdot 1,5 \approx 5,89$ m.'
+        porque: 'Comprobación con B: $\pi/2 + 7,5\pi/10 = 5\pi/4$. Coinciden.'
+    resultado: 'A alcanza a B a los **7,5 s**, en $\varphi = 5\pi/4$ rad (**225°**), tras recorrer **5,89 m**.'
+  - id: c
+    enunciado: Si B circulara en sentido horario (partiendo del mismo sitio), ¿cuándo se cruzarían por primera vez?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 't'
+          etiqueta: Primer cruce
+          unidad: s
+          valor: 1.875
+          trampas:
+            - { valor: 7.5, explicacion: 'Ese es el alcance en el mismo sentido. En sentidos contrarios se acercan: los ángulos girados se suman.' }
+            - { valor: 5.625, explicacion: 'Has hecho que cubran los $3\pi/2$ del otro lado. A va hacia B por el lado corto: el hueco es $\pi/2$.' }
+    pistas:
+      - 'Con signo: $\varphi_B = \frac{\pi}{2} - \frac{\pi}{10}t$.'
+    pasos:
+      - titulo: Igualar con ω de signo contrario
+        desarrollo: |
+          $$\frac{\pi}{6}t = \frac{\pi}{2} - \frac{\pi}{10}t \;\Rightarrow\; \left(\frac16 + \frac1{10}\right)t = \frac12 \;\Rightarrow\; t = 1,875\un{s}$$
+        porque: 'A sube desde 0 y B baja desde $\pi/2$: se encuentran en el cuarto de vuelta que los separa.'
+    resultado: 'Se cruzan a los **1,875 s**.'
+errores:
+  - error: Olvidar la posición inicial de B
+    explicacion: 'Si B empieza adelantado, su ecuación tiene $\varphi_0 = \pi/2$. Sin ella, saldría $t = 0$.'
+  - error: Mezclar grados y radianes en la misma ecuación
+    explicacion: 'Si $\omega$ va en rad/s, $\varphi_0$ también tiene que ir en radianes: $\pi/2$, no 90.'
+laboratorio: { radio: 1.5, omega: 0.5236 }

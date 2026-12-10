@@ -1,0 +1,128 @@
+---
+// Laboratorio de movimiento circular uniforme. Lógica en src/sims/circular-lab.ts.
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+	id?: string;
+	/** Radio inicial (m), entre 0,5 y 5. */
+	radio?: number;
+	/** Velocidad angular inicial (rad/s), entre 0,2 y 3. */
+	omega?: number;
+	/** Lee ?R=&w= de la URL (para abrir ejercicios en el laboratorio). */
+	leerUrl?: boolean;
+}
+const { id = 'laboratorio', radio = 3, omega = 1, leerUrl = false } = Astro.props;
+const toggles = [
+	{ k: 'v', label: 'Velocidad v' },
+	{ k: 'a', label: 'Aceleración normal aₙ' },
+	{ k: 'arc', label: 'Ángulo φ y arco s' },
+	{ k: 'strobe', label: 'Posición cada Δt' },
+	{ k: 'second', label: 'Segundo punto a R/2' },
+	{ k: 'cw', label: 'Sentido horario' },
+];
+---
+
+<circular-lab id={id} class="sim wide mc-lab" data-r={radio} data-w={omega} data-url={leerUrl ? '' : undefined}>
+	<div class="sim-head">
+		<h4>Laboratorio de movimiento circular uniforme</h4>
+		<p class="muted">Todo a la misma escala: los círculos grises están cada metro.</p>
+	</div>
+	<div class="mc-layout">
+		<div>
+			<svg class="sim-svg" viewBox="0 0 560 560" role="img" aria-label="Un punto gira alrededor de un centro. La velocidad es tangente a la circunferencia y la aceleración normal apunta al centro."></svg>
+			<div class="sim-controls">
+				<button type="button" class="btn btn-primary mc-play" data-state="paused">
+					<span class="i-play"><Icon name="play" size={16} /></span><span class="i-pause"><Icon name="pause" size={16} /></span>
+					<span>Girar</span>
+				</button>
+				<button type="button" class="btn btn-sm mc-step" title="Avanzar un intervalo Δt = T/12"><Icon name="step" size={16} /> Δt</button>
+				<button type="button" class="btn btn-ghost btn-sm mc-reset" aria-label="Volver a t = 0"><Icon name="reset" size={16} /></button>
+				<label class="speed">
+					Ritmo
+					<select aria-label="Ritmo de la animación">
+						<option value="0.25">× 0,25</option>
+						<option value="0.5">× 0,5</option>
+						<option value="1" selected>× 1 (real)</option>
+						<option value="2">× 2</option>
+					</select>
+				</label>
+			</div>
+		</div>
+		<div class="mc-panel">
+			<div class="mc-param">
+				<label for={`${id}-R`}>Radio <i>R</i> (m)</label>
+				<div class="row">
+					<input id={`${id}-R`} type="range" data-k="R" min="0.5" max="5" step="0.1" />
+					<input type="number" data-k="R" min="0.5" max="5" step="0.1" inputmode="decimal" aria-label="Radio (m)" />
+				</div>
+			</div>
+			<div class="mc-param">
+				<label for={`${id}-w`}>Velocidad angular <i>ω</i> (rad/s)</label>
+				<div class="row">
+					<input id={`${id}-w`} type="range" data-k="w" min="0.2" max="3" step="0.05" />
+					<input type="number" data-k="w" min="0.2" max="3" step="0.05" inputmode="decimal" aria-label="Velocidad angular (rad/s)" />
+				</div>
+			</div>
+			<div class="mc-toggles" role="group" aria-label="Qué se dibuja">
+				{
+					toggles.map((t) => (
+						<label>
+							<input type="checkbox" data-t={t.k} /> {t.label}
+						</label>
+					))
+				}
+			</div>
+			<dl>
+				<div><dt>Tiempo</dt><dd data-out="t"></dd></div>
+				<div class="w"><dt>Ángulo recorrido φ</dt><dd data-out="phi"></dd></div>
+				<div class="l"><dt>Arco recorrido</dt><dd data-out="s"></dd></div>
+				<div class="w"><dt>Velocidad angular</dt><dd data-out="w"></dd></div>
+				<div class="w"><dt>Periodo y frecuencia</dt><dd data-out="T"></dd></div>
+				<div class="l"><dt>Velocidad lineal (tangente)</dt><dd data-out="v"></dd></div>
+				<div class="a"><dt>Aceleración normal (hacia el centro)</dt><dd data-out="a"></dd></div>
+			</dl>
+			<p class="mc-note num" data-out="wrap"></p>
+			<p class="mc-note num" data-out="second" hidden></p>
+		</div>
+	</div>
+</circular-lab>
+
+<style>
+	.row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 5.2rem;
+		gap: 0.6rem;
+		align-items: center;
+	}
+	.row input[type='number'] {
+		width: 100%;
+		padding: 0.3rem 0.45rem;
+		border: 1px solid var(--line-strong);
+		border-radius: 8px;
+		background: var(--surface);
+		color: var(--ink);
+		font: inherit;
+	}
+	.speed {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: 0.9rem;
+		color: var(--ink-2);
+	}
+	.speed select {
+		font: inherit;
+		padding: 0.25rem 0.4rem;
+		border-radius: 8px;
+		border: 1px solid var(--line-strong);
+		background: var(--surface);
+		color: var(--ink);
+	}
+	.mc-lab {
+		scroll-margin-top: 80px;
+	}
+</style>
+
+<script>
+	import '../../sims/circular-lab';
+</script>

@@ -74,3 +74,59 @@
   licencia: Material privado de clase, usado con permiso
   consultado: '2026-11-25'
   uso: Los siete ejercicios de la colección «Review», con los enunciados en catalán tal cual aparecen en la hoja y sus resultados. Las pistas, las soluciones paso a paso y los errores frecuentes son nuevos.
+
+# ─── Movimiento circular uniforme (consultado el 10 de diciembre de 2026) ───
+
+- id: fisiquimicamente-circular
+  tipo: referencia
+  titulo: Movimiento circular (apuntes de 1.º de Bachillerato)
+  autor: Rodrigo Alcaraz de la Osa (Fisiquimicamente)
+  url: https://fisiquimicamente.com/recursos-fisica-quimica/apuntes/1bach/movimiento-circular/
+  licencia: CC BY-SA
+  consultado: '2026-12-10'
+  uso: Solo como referencia del alcance del tema en 1.º (MCU, aceleración normal y avance del MCUA). No se adapta ningún texto ni ejercicio.
+
+- id: uv-bosch-repaso-circular
+  tipo: referencia
+  titulo: Ejercicios de repaso de movimiento circular y parabólico (con soluciones)
+  autor: Juan Bosch, Universitat de València
+  url: https://www.uv.es/jbosch/PDF/RepasoFisicaParCir.pdf
+  licencia: No indicada
+  consultado: '2026-12-10'
+  uso: Solo como referencia de tipos de problema. Molino o aerogenerador en rpm (velocidad angular, periodo, frecuencia, velocidad de la punta y aceleración centrípeta) y rueda que frena (MCUA). No se reproduce ningún enunciado.
+
+- id: artur-sjo-parcial-circular
+  tipo: referencia
+  titulo: Física 1r de Batxillerat. Examen parcial de moviment circular (curs 2024-25)
+  autor: Artur Sjö, materiales de Física de 1r de Batxillerat
+  url: https://artur-sjo.github.io/Fisica_1r_Batx/curs_24_25/parcial_circular_24_25.pdf
+  licencia: No indicada
+  consultado: '2026-12-10'
+  uso: Solo como referencia del nivel y del formato de examen en Cataluña. Ecuación del movimiento angular de un disco, ruedas de un camión que frena y una estación espacial en órbita (radio de la Tierra más la altura). No se reproduce ningún enunciado.
+
+- id: artur-sjo-engranajes
+  tipo: referencia
+  titulo: Transmissió de moviment. Engranatges (Tecnologia Industrial, 1r de Batxillerat)
+  autor: Artur Sjö
+  url: https://artur-sjo.github.io/Tecno_1r_Batx/gears.pdf
+  licencia: No indicada
+  consultado: '2026-12-10'
+  uso: Solo como referencia de la relación de transmisión con correas y engranajes (velocidad angular y número de dientes). No se reproduce ningún enunciado.
+
+- id: superprof-mcu
+  tipo: referencia
+  titulo: Ejercicios de movimiento circular uniforme (MCU)
+  autor: Superprof
+  url: https://www.superprof.es/apuntes/escolar/fisica/mecanica-clasica/cinematica/ejercicios-de-movimiento-circular-uniforme-mcu.html
+  licencia: No indicada
+  consultado: '2026-12-10'
+  uso: Solo como referencia de ejercicios de aplicación directa (periodo y frecuencia a partir de las vueltas, velocidad lineal, aceleración centrípeta, ruedas de vehículos). No se reproduce ningún enunciado.
+
+- id: yoquieroaprobar-encuentros
+  tipo: referencia
+  titulo: Problemas de encuentro en movimiento circular
+  autor: yoquieroaprobar.es
+  url: https://yoquieroaprobar.es/_pdf/04833.pdf
+  licencia: No indicada
+  consultado: '2026-12-10'
+  uso: Solo como referencia del tipo de problema de dos móviles en una trayectoria circular (en el mismo sentido y en sentidos contrarios). No se reproduce ningún enunciado.

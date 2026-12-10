@@ -1,0 +1,223 @@
+---
+tema: movimiento-circular
+etapa: variables
+titulo: Las magnitudes del movimiento circular
+descripcion: Radianes, ángulo, arco, velocidad angular, periodo, frecuencia, velocidad lineal y aceleración normal. Qué mide cada una, en qué unidades y cómo se pasa de una a otra.
+minutos: 20
+---
+
+## Repaso exprés: del MRU a los ángulos
+
+El MCU es un MRU «enrollado» en una circunferencia. Esto es todo lo que necesitas recordar:
+
+| | MRU (en línea recta) | MCU (en la circunferencia) |
+| --- | --- | --- |
+| Qué se repite | Distancias iguales en tiempos iguales | Ángulos (y arcos) iguales en tiempos iguales |
+| Posición | $x = x_0 + v\,t$ | $\cang{\varphi} = \cang{\varphi_0} + \cang{\omega}\,t$ |
+| Velocidad | $v = \dfrac{\Delta x}{\Delta t}$, constante | $\cang{\omega} = \dfrac{\Delta\varphi}{\Delta t}$, constante |
+| Gráfica posición–tiempo | Recta de pendiente $v$ | Recta de pendiente $\cang{\omega}$ |
+| Aceleración | $0$ | Hay aceleración normal, hacia el centro |
+
+<Callout tipo="repaso" titulo="Lo que hay que recordar de geometría">
+	- La **longitud de una circunferencia** de radio $R$ es $L = 2\pi R$. Es lo que recorre un punto en **una vuelta**.
+	- $\pi \approx 3,1416$ es un número fijo: el cociente entre la longitud de cualquier circunferencia y su diámetro.
+	- El **diámetro** es el doble del radio: $D = 2R$. Muchos enunciados dan el diámetro de una rueda, ¡y las fórmulas usan el radio!
+	- Una **vuelta** completa son **360°**.
+</Callout>
+
+## Primero: medir ángulos en radianes
+
+En la vida diaria medimos los ángulos en grados, pero en física se usan los **radianes**. La idea es muy sencilla: un ángulo se mide por **cuánto arco abarca, comparado con el radio**.
+
+$$
+\cang{\varphi}\ (\text{en rad}) = \frac{\text{arco que abarca}}{\text{radio}} = \frac{\clin{s}}{R}
+$$
+
+Un ángulo de **1 radián** es el que abarca un arco **igual de largo que el radio**. Como en una vuelta el arco es $2\pi R$, una vuelta mide $\dfrac{2\pi R}{R} = 2\pi$ rad, es decir, un poco más de 6 radios de arco.
+
+<RadianExplorer />
+
+Prueba esto en el simulador:
+
+- Pon el ángulo a 57° y comprueba que el arco mide lo mismo que el radio: **1 rad ≈ 57,3°**.
+- Cambia el radio sin tocar el ángulo. El arco cambia, pero el **ángulo en radianes no**: el cociente $s/R$ se mantiene. Por eso es una buena medida del ángulo.
+- Pon 180°: el arco es media circunferencia, $\pi R$, y el ángulo vale $\pi$ rad.
+
+| Vueltas | Grados | Radianes |
+| --- | --- | --- |
+| 1 | 360° | $2\pi \approx 6,28$ |
+| 1/2 | 180° | $\pi \approx 3,14$ |
+| 1/4 | 90° | $\pi/2 \approx 1,57$ |
+| 1/6 | 60° | $\pi/3 \approx 1,05$ |
+| 1/12 | 30° | $\pi/6 \approx 0,52$ |
+| ≈ 0,159 | ≈ 57,3° | 1 |
+
+Para pasar de una unidad a otra basta una regla de tres con la equivalencia **$2\pi$ rad = 360° = 1 vuelta**:
+
+$$
+135° \cdot \frac{2\pi\ \text{rad}}{360°} = \frac{3\pi}{4}\ \text{rad} \approx 2,36\ \text{rad} \qquad\qquad 5\ \text{vueltas}\cdot \frac{2\pi\ \text{rad}}{1\ \text{vuelta}} = 10\pi\ \text{rad} \approx 31,4\ \text{rad}
+$$
+
+<Callout tipo="porque" titulo="¿Por qué radianes y no grados?">
+	Porque con radianes la relación entre el ángulo y el arco es directa, $s = \varphi\,R$, **sin factores raros**. Con grados habría que escribir $s = \dfrac{2\pi R}{360°}\cdot\varphi$. Todas las fórmulas del tema (las de $v$ y de $a_n$ también) **solo funcionan con el ángulo en radianes**.
+</Callout>
+
+<Callout tipo="ojo" titulo="El radián «no se ve» en las unidades">
+	Como es un cociente de dos longitudes (m/m), el radián es una unidad **adimensional**. Por eso, al multiplicar $\omega$ (rad/s) por $R$ (m) sale $v$ en **m/s**, sin «rad». No es un error: el radián desaparece porque nunca fue una unidad «de verdad» como el metro.
+</Callout>
+
+## Dónde está y cuánto ha recorrido
+
+<VariableGrid>
+	<Variable
+		simbolo="R"
+		nombre="Radio"
+		unidad="m"
+		mide="La distancia del objeto al centro de giro. En un MCU no cambia."
+		cambia="Con el mismo ritmo de giro, más radio significa más metros por vuelta: más velocidad lineal y más aceleración normal."
+		relacion="Una vuelta mide $2\pi R$. Si te dan el **diámetro**, divídelo entre 2."
+	/>
+	<Variable
+		simbolo="\varphi"
+		nombre="Posición angular"
+		unidad="rad"
+		eje="x"
+		mide="El ángulo que forma el radio del objeto con una dirección de referencia (normalmente, la horizontal hacia la derecha). Dice **dónde está** el objeto en la circunferencia."
+		cambia="Crece lo mismo cada segundo (es el equivalente de $x$ en el MRU). Se suele tomar $\varphi_0 = 0$ en el instante inicial."
+		relacion="$\cang{\varphi} = \cang{\varphi_0} + \cang{\omega}\,t$. El ángulo **recorrido** es $\Delta\varphi = \varphi - \varphi_0$."
+	/>
+	<Variable
+		simbolo="s"
+		nombre="Arco recorrido"
+		unidad="m"
+		eje="y"
+		mide="La distancia que ha recorrido el objeto **sobre la circunferencia**, la que marcaría un cuentakilómetros."
+		cambia="Para el mismo ángulo, crece con el radio."
+		relacion="$\clin{s} = \cang{\Delta\varphi}\cdot R$, con el ángulo en radianes."
+	/>
+</VariableGrid>
+
+## Lo rápido que gira: velocidad angular, periodo y frecuencia
+
+Estas tres magnitudes dicen **lo mismo de tres maneras distintas**. Si conoces una, conoces las otras dos. Además, son **iguales para todos los puntos** de un objeto que gira.
+
+<VariableGrid>
+	<Variable
+		simbolo="\omega"
+		nombre="Velocidad angular"
+		unidad="rad/s"
+		eje="x"
+		mide="El ángulo que barre el radio **cada segundo**: $\omega = \dfrac{\Delta\varphi}{\Delta t}$. En un MCU es constante (de ahí lo de «uniforme»)."
+		cambia="Si se duplica, el objeto da el doble de vueltas por segundo, tarda la mitad en cada vuelta y va al doble de velocidad lineal."
+		relacion="$\cang{\omega} = \dfrac{2\pi}{T} = 2\pi f$. A menudo viene en **rpm** (vueltas por minuto) y hay que pasarla a rad/s."
+	/>
+	<Variable
+		simbolo="T"
+		nombre="Periodo"
+		unidad="s"
+		mide="El tiempo que tarda en dar **una vuelta completa**."
+		cambia="Cuanto más rápido gira, menor es el periodo."
+		relacion="$T = \dfrac{2\pi}{\omega} = \dfrac{1}{f}$"
+	/>
+	<Variable
+		simbolo="f"
+		nombre="Frecuencia"
+		unidad="Hz = s⁻¹"
+		mide="El número de **vueltas que da cada segundo**. Un hercio (Hz) es una vuelta por segundo."
+		cambia="Cuanto más rápido gira, mayor es la frecuencia."
+		relacion="$f = \dfrac{1}{T} = \dfrac{\omega}{2\pi}$. También: $f = \dfrac{\text{vueltas}}{\text{tiempo}}$."
+	/>
+</VariableGrid>
+
+<Callout tipo="analogia" titulo="Periodo y frecuencia, dos caras de la misma moneda">
+	Si un tiovivo tarda **4 segundos** en dar una vuelta ($T = 4$ s), en cada segundo da **un cuarto de vuelta** ($f = 0,25$ Hz). Uno es el inverso del otro: $T\cdot f = 1$. Cuando una sube, la otra baja.
+</Callout>
+
+### De rpm a rad/s
+
+Los motores, ventiladores, lavadoras y tocadiscos se describen en **rpm**: revoluciones (vueltas) por minuto. Para usarlas en las fórmulas hay que pasarlas a rad/s, con dos factores de conversión: **1 vuelta = 2π rad** y **1 min = 60 s**.
+
+$$
+1200\ \frac{\text{vueltas}}{\text{min}} \cdot \frac{2\pi\ \text{rad}}{1\ \text{vuelta}} \cdot \frac{1\ \text{min}}{60\ \text{s}} = 40\pi\ \frac{\text{rad}}{\text{s}} \approx 125,7\ \frac{\text{rad}}{\text{s}}
+$$
+
+Truco: de rpm a rad/s se **multiplica por $2\pi/60 = \pi/30 \approx 0,105$**. Y para comprobar: **60 rpm es una vuelta por segundo**, es decir, $2\pi \approx 6,28$ rad/s.
+
+<Callout tipo="ojo" titulo="rpm no es lo mismo que frecuencia">
+	La frecuencia va en vueltas **por segundo** (Hz). Si te dan 1200 rpm, la frecuencia es $1200/60 = 20$ Hz, no 1200 Hz.
+</Callout>
+
+## Lo rápido que avanza y hacia dónde: los vectores
+
+<VariableGrid>
+	<Variable
+		simbolo="v"
+		nombre="Velocidad lineal"
+		unidad="m/s"
+		eje="y"
+		tipo="vector"
+		mide="Lo rápido que avanza el objeto **sobre la circunferencia**: los metros de arco que recorre cada segundo. Como vector, es **tangente** a la circunferencia y apunta en el sentido de giro."
+		cambia="Su módulo es constante en un MCU, pero su **dirección cambia** en cada instante."
+		relacion="$\clin{v} = \cang{\omega}\,R = \dfrac{2\pi R}{T}$ (una vuelta de longitud $2\pi R$ cada periodo)."
+	/>
+	<Variable
+		simbolo="a_n"
+		nombre="Aceleración normal (o centrípeta)"
+		unidad="m/s²"
+		eje="g"
+		tipo="vector"
+		mide="Lo deprisa que **cambia la dirección** de la velocidad. Apunta **siempre hacia el centro** de la circunferencia, perpendicular a la velocidad."
+		cambia="Crece mucho con la velocidad: al doble de velocidad, en la misma curva, la aceleración es **cuatro veces** mayor."
+		relacion="$\cg{a_n} = \dfrac{\clin{v}^2}{R} = \cang{\omega}^2\,R$. Su módulo es constante, pero su dirección gira con el objeto."
+	/>
+</VariableGrid>
+
+<Callout tipo="idea" titulo="Dos vectores siempre perpendiculares">
+	En cada instante, la **velocidad** es **tangente** (en la dirección del movimiento) y la **aceleración normal** es **radial**, hacia el centro. Forman siempre un ángulo recto. Por eso la aceleración no cambia el módulo de la velocidad, solo su dirección.
+</Callout>
+
+<Predict
+	pregunta="Tú, en Barcelona, y una persona en Quito (en el ecuador) giráis con la Tierra. ¿Qué tenéis igual?"
+	opciones={[
+		{ texto: 'La velocidad lineal: la Tierra os lleva a la misma velocidad.', explicacion: 'La persona de Quito está más lejos del eje de la Tierra y recorre una circunferencia más grande cada día, así que va más deprisa: unos 1670 km/h, frente a unos 1250 km/h en Barcelona.' },
+		{ texto: 'La velocidad angular y el periodo.', correcta: true, explicacion: 'Los dos dais una vuelta completa cada día, así que tenéis el mismo periodo y la misma velocidad angular, $\\omega = 2\\pi/T$. Lo que cambia es el radio de vuestra circunferencia y, con él, la velocidad lineal.' },
+		{ texto: 'Nada: cada punto de la Tierra gira a su manera.', explicacion: 'La Tierra es un sólido que gira entero a la vez: todos sus puntos dan una vuelta en el mismo tiempo.' },
+	]}
+/>
+
+## Qué es común y qué no
+
+Esta tabla resume una idea que resuelve muchos problemas: en un **mismo objeto que gira** (un disco, una rueda, la Tierra, un tiovivo), todos los puntos dan las mismas vueltas en el mismo tiempo, pero los alejados del centro recorren más camino.
+
+| Magnitud | ¿Igual para todos los puntos? | Depende del radio |
+| --- | --- | --- |
+| $\cang{\omega}$, $T$, $f$, $\cang{\varphi}$ | **Sí** | No |
+| $\clin{v} = \omega R$, $\clin{s} = \varphi R$ | No | Proporcional a $R$ |
+| $\cg{a_n} = \omega^2 R$ | No | Proporcional a $R$ |
+| Un punto **en el centro** | $v = 0$ y $a_n = 0$ | Gira, pero no se desplaza |
+
+<Callout tipo="ojo" titulo="Al revés con una correa o una cadena">
+	Cuando dos ruedas están unidas por una **correa** o una **cadena** (o engranan una con otra), lo que comparten no es $\omega$, sino la **velocidad lineal del borde**, porque la correa no se estira ni patina. Lo verás en las etapas 3 y 4.
+</Callout>
+
+## Qué influye en qué
+
+| Si aumentas… | $\omega$ | $T$ | $v$ | $a_n$ |
+| --- | --- | --- | --- | --- |
+| El ritmo de giro (más rpm), mismo $R$ | Aumenta | Disminuye | Aumenta (proporcional) | Aumenta (al cuadrado) |
+| El radio, misma $\omega$ | No cambia | No cambia | Aumenta (proporcional) | Aumenta (proporcional) |
+| El radio, misma $v$ (curva más abierta) | Disminuye | Aumenta | No cambia | Disminuye |
+| La masa | No influye | No influye | No influye | No influye |
+
+## Todo en unidades del SI
+
+Antes de sustituir, pásalo todo a **metros, segundos y radianes**:
+
+| Si te dan… | Pásalo a… | Cómo |
+| --- | --- | --- |
+| Radio en cm o km, o el **diámetro** | m (y el radio) | $25\ \text{cm} = 0,25$ m · $R = D/2$ |
+| Vueltas o grados | rad | $\cdot\,2\pi$ o $\cdot\,\pi/180$ |
+| rpm | rad/s | $\cdot\,2\pi/60$ |
+| Minutos, horas o días | s | $\cdot\,60$, $\cdot\,3600$, $\cdot\,86\,400$ |
+| km/h | m/s | $\div\,3,6$ |
+| Satélite «a una altura $h$» | radio de la órbita | $R = R_{\text{Tierra}} + h$ (se mide **desde el centro**) |

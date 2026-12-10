@@ -1,0 +1,100 @@
+titulo: La noria de la feria
+tema: movimiento-circular
+orden: 3
+procedencia: original
+inspirado_en: [fisiquimicamente-circular]
+dificultad: basico
+habilidades: [unidades, matematicas]
+resumen: Una noria de 20 m de radio da 3 vueltas en 6 minutos. Periodo, frecuencia, velocidad angular y velocidad de una cabina.
+enunciado: |
+  Una noria de **20 m de radio** gira con velocidad constante y da **3 vueltas completas en 6 minutos**.
+figura:
+  tipo: circular
+  estilo: rueda
+  radio: 'R = 20 m'
+  giro: '3 vueltas en 6 min'
+  puntos:
+    - { angulo: 0, etiqueta: 'cabina', v: 'v' }
+datos:
+  - { simbolo: 'R', valor: '20\un{m}', significado: 'radio: distancia del eje a las cabinas' }
+  - { simbolo: 'N', valor: '3\ \text{vueltas}', significado: 'vueltas completas' }
+  - { simbolo: 't', valor: '6\un{min} = 360\un{s}', significado: 'tiempo que tarda en darlas' }
+incognitas:
+  - El periodo y la frecuencia.
+  - La velocidad angular y la velocidad lineal de una cabina.
+conceptos:
+  - '$T = \dfrac{t}{N}$ y $f = \dfrac{N}{t} = \dfrac1T$'
+  - '$\cang{\omega} = \dfrac{2\pi}{T}$'
+  - '$\clin{v} = \cang{\omega}\,R$'
+apartados:
+  - id: a
+    enunciado: Calcula el periodo y la frecuencia del movimiento.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 'T'
+          etiqueta: Periodo
+          unidad: s
+          valor: 120
+          trampas:
+            - { valor: 2, explicacion: 'Son 2 minutos por vuelta, pero el periodo va en segundos en el SI: 120 s.' }
+            - { valor: 0.5, explicacion: 'Has dividido vueltas entre minutos: eso es una frecuencia (en vueltas/min), no el periodo.' }
+        - simbolo: 'f'
+          etiqueta: Frecuencia
+          unidad: Hz
+          valor: 0.008333
+          tolerancia_abs: 0.0001
+          trampas:
+            - { valor: 0.5, explicacion: 'Eso son vueltas por minuto. En hercios son vueltas por segundo: divide entre 60.' }
+    pistas:
+      - 'Pasa primero el tiempo a segundos: 6 min = 360 s.'
+      - 'El periodo es el tiempo de **una** vuelta. La frecuencia, las vueltas que da en **un** segundo.'
+    pasos:
+      - titulo: Periodo
+        desarrollo: |
+          $$T = \frac{t}{N} = \frac{360\un{s}}{3} = 120\un{s}$$
+        porque: Si tres vueltas duran 360 s, una dura la tercera parte.
+      - titulo: Frecuencia
+        desarrollo: |
+          $$f = \frac{1}{T} = \frac{1}{120} \approx 8,33\cdot 10^{-3}\un{Hz}$$
+        porque: 'Una frecuencia tan pequeña significa que gira muy despacio: menos de una centésima de vuelta por segundo.'
+    resultado: '$T =$ **120 s** y $f \approx$ **0,0083 Hz**.'
+  - id: b
+    enunciado: Calcula la velocidad angular de la noria y la velocidad lineal de una cabina.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega}'
+          etiqueta: Velocidad angular
+          unidad: rad/s
+          valor: 0.05236
+          tolerancia_abs: 0.0005
+          trampas:
+            - { valor: 0.008333, tolerancia: 0.05, explicacion: 'Esa es la frecuencia. Para pasar a rad/s multiplica por $2\pi$.' }
+            - { valor: 3.1416, explicacion: 'Has usado $T = 2$ (minutos). Con el periodo en segundos, $\omega = 2\pi/120$.' }
+        - simbolo: '\clin{v}'
+          etiqueta: Velocidad de una cabina
+          unidad: m/s
+          valor: 1.047
+          trampas:
+            - { valor: 0.1667, explicacion: 'Has multiplicado la frecuencia por el radio. Falta el $2\pi$: $v = 2\pi R f$.' }
+    pistas:
+      - '$\omega = 2\pi/T$, con $T$ en segundos.'
+      - '$v = \omega R$.'
+    pasos:
+      - titulo: Velocidad angular
+        desarrollo: |
+          $$\cang{\omega} = \frac{2\pi}{T} = \frac{2\pi}{120} = \frac{\pi}{60} \approx 0,0524\un{rad/s}$$
+      - titulo: Velocidad lineal
+        desarrollo: |
+          $$\clin{v} = \cang{\omega}\,R = \frac{\pi}{60}\cdot 20 = \frac{\pi}{3} \approx 1,05\un{m/s}$$
+        porque: 'También sale como $v = \dfrac{2\pi R}{T}$: la longitud de la circunferencia entre el tiempo de una vuelta.'
+    resultado: '$\omega = \pi/60 \approx$ **0,052 rad/s** y $v = \pi/3 \approx$ **1,05 m/s** (unos 3,8 km/h, a paso tranquilo).'
+errores:
+  - error: Dejar el periodo en minutos
+    explicacion: 'Con $T = 2$ min saldría $\omega = \pi$ rad/min. No está mal, pero no es SI y no se puede mezclar con metros por segundo.'
+  - error: Olvidar el $2\pi$ al pasar de frecuencia a velocidad angular
+    explicacion: '$f$ cuenta vueltas por segundo; $\omega$ cuenta radianes por segundo. Cada vuelta son $2\pi$ rad.'
+alternativas:
+  - titulo: Directamente con la longitud de la circunferencia
+    desarrollo: 'En una vuelta la cabina recorre $2\pi R = 40\pi \approx 125,7$ m en 120 s. Así que $v = 125,7/120 \approx 1,05$ m/s, sin pasar por $\omega$.'
