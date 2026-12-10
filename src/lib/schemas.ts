@@ -228,6 +228,25 @@ const circularFigureSchema = z.object({
 	arco: z.object({ desde: z.number(), hasta: z.number(), angulo: z.string().optional(), longitud: z.string().optional() }).optional(),
 });
 
+/** Encuentro de dos móviles en una circunferencia: salidas, ángulos barridos y punto de encuentro. */
+const moverSchema = z.object({
+	nombre: z.string(),
+	/** Velocidad angular con signo (antihorario +); solo importan las proporciones. */
+	omega: z.number(),
+	/** Posición inicial en grados (0° a la derecha, 90° arriba). */
+	phi0: z.number().default(0),
+});
+const encounterFigureSchema = z.object({
+	tipo: z.literal('encuentro'),
+	titulo: z.string().optional(),
+	a: moverSchema,
+	b: moverSchema,
+	/** Instante del encuentro, como texto (p. ej. «t = 7,5 s»). */
+	tiempo: z.string().optional(),
+	/** Condición de encuentro (Markdown/LaTeX). */
+	nota: z.string().optional(),
+});
+
 /** Transmisión del movimiento: ruedas unidas por correa o cadena, engranajes o un mismo eje. */
 const transmissionFigureSchema = z.object({
 	tipo: z.literal('transmision'),
@@ -255,6 +274,7 @@ export const figureSchema = z.discriminatedUnion('tipo', [
 	flowFigureSchema,
 	circularFigureSchema,
 	transmissionFigureSchema,
+	encounterFigureSchema,
 ]);
 
 export const exerciseBaseSchema = z

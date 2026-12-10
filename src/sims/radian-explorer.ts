@@ -5,9 +5,8 @@ import { fmt, fmtTrim } from '../lib/format';
 import { clear, el } from './core/svg';
 import { arcPath, polar, sectorPath } from './core/circle';
 
-const W = 460,
-	H = 400,
-	CX = 230,
+// Centro del viewBox de 460 × 400.
+const CX = 230,
 	CY = 200;
 const PX = 45; // px por unidad de longitud (cm)
 

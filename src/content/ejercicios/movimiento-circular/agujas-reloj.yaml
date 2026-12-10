@@ -43,6 +43,14 @@ visual:
         - { eje: w, titulo: 'Ecuaciones', texto: '$\varphi_{\text{min}} = \omega_{\text{min}}\,t$ · $\varphi_{\text{hor}} = \omega_{\text{hor}}\,t$' }
         - { eje: t, titulo: 'Condición', texto: '$\varphi_{\text{min}} = \varphi_{\text{hor}} + 2\pi$' }
         - { eje: c, titulo: 'Despeja', texto: '$t = 2\pi/(\omega_{\text{min}} - \omega_{\text{hor}})$' }
+  - titulo: El momento del encuentro
+    texto: 'Las dos salen del 12 y giran en sentido horario. La minutera da una vuelta entera y un poco más; la horaria solo avanza un trozo. Se juntan cuando la minutera le ha sacado exactamente una vuelta.'
+    figura:
+      tipo: encuentro
+      a: { nombre: 'Minutera', omega: -12, phi0: 90 }
+      b: { nombre: 'Horaria', omega: -1, phi0: 90 }
+      tiempo: 't ≈ 65,5 min'
+      nota: '$\Delta\varphi_{\text{min}} - \Delta\varphi_{\text{hor}} = 2\pi$'
 apartados:
   - id: a
     enunciado: Calcula la velocidad angular de cada aguja, en rad/s.

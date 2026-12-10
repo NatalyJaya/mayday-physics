@@ -17,7 +17,7 @@ figura:
   giro: '7200 rpm'
   puntos:
     - { angulo: 30, etiqueta: 'pista exterior', v: 'v_ext' }
-    - { angulo: 30, r: 0.333, etiqueta: 'interior', v: 'v_int' }
+    - { angulo: 210, r: 0.333, etiqueta: 'interior', v: 'v_int' }
 datos:
   - { simbolo: '\cang{\omega}', valor: '7200\un{rpm}', significado: 'velocidad de giro de los platos' }
   - { simbolo: 'R_{\text{ext}}', valor: '0,045\un{m}', significado: 'radio de la pista exterior' }

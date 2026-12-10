@@ -28,6 +28,23 @@ conceptos:
   - '$\cang{\varphi_A} = \cang{\omega_A}\,t$ y $\cang{\varphi_B} = \cang{\omega_B}\,t$ (salen de $\varphi_0 = 0$).'
   - 'Mismo sentido: A dobla a B cuando le saca una vuelta, $\cang{\varphi_A} - \cang{\varphi_B} = 2\pi$.'
   - 'Sentidos contrarios: se cruzan cuando entre los dos suman una vuelta, $\cang{\varphi_A} + \cang{\varphi_B} = 2\pi$.'
+visual:
+  - titulo: 'Mismo sentido: A dobla a B'
+    texto: 'A da 6 vueltas mientras B da 5. Se encuentran cuando A le ha sacado una vuelta entera.'
+    figura:
+      tipo: encuentro
+      a: { nombre: 'A', omega: 0.15708 }
+      b: { nombre: 'B', omega: 0.1309 }
+      tiempo: 't = 240 s'
+      nota: '$\Delta\varphi_A - \Delta\varphi_B = 2\pi$'
+  - titulo: 'Sentidos contrarios: se cruzan'
+    texto: 'Cada uno gira hacia el otro. Se cruzan cuando entre los dos han cubierto una vuelta, un poco más allá de la mitad porque A va más rápido.'
+    figura:
+      tipo: encuentro
+      a: { nombre: 'A', omega: 0.15708 }
+      b: { nombre: 'B', omega: -0.1309 }
+      tiempo: 't ≈ 21,8 s'
+      nota: '$|\Delta\varphi_A| + |\Delta\varphi_B| = 2\pi$'
 apartados:
   - id: a
     enunciado: Calcula el radio de la pista y la velocidad angular de cada ciclista.

@@ -1,0 +1,250 @@
+---
+// Diagrama de un encuentro en una circunferencia: de dónde sale cada móvil,
+// qué ángulo barre (en espiral, para que se vea si da más de una vuelta)
+// y dónde se encuentran. Se calcula con el modelo, así que nunca contradice
+// a las ecuaciones. Sirve en las lecciones y como figura «encuentro».
+import { meetingTime } from '../../lib/physics/circular';
+import { fmtTrim } from '../../lib/format';
+import { richInline } from '../../lib/rich-text';
+
+interface Movil {
+	nombre: string;
+	/** Velocidad angular con signo (antihorario +), en cualquier unidad: solo importan las proporciones. */
+	omega: number;
+	/** Posición inicial en grados (0° a la derecha, 90° arriba). */
+	phi0?: number;
+}
+interface Caso {
+	titulo?: string;
+	a: Movil;
+	b: Movil;
+	/** Texto del instante de encuentro, p. ej. «t = 7,5 s». */
+	tiempo?: string;
+	/** Condición de encuentro en Markdown/LaTeX. */
+	nota?: string;
+}
+interface Props {
+	casos: Caso[];
+}
+const { casos } = Astro.props;
+
+const S = 240,
+	C = 120,
+	R = 76;
+const rad = (d: number) => (d * Math.PI) / 180;
+const P = (deg: number, r: number) => ({ x: C + r * Math.cos(rad(deg)), y: C - r * Math.sin(rad(deg)) });
+const f1 = (n: number) => n.toFixed(1);
+
+/** Espiral desde el ángulo a0 barriendo `sweep` grados; el radio cambia `step` px por vuelta. */
+function spiral(a0: number, sweep: number, r0: number, step: number) {
+	const n = Math.max(2, Math.ceil(Math.abs(sweep) / 3));
+	const pts = Array.from({ length: n + 1 }, (_, i) => {
+		const s = (sweep * i) / n;
+		return P(a0 + s, r0 + (step * Math.abs(s)) / 360);
+	});
+	const d = pts.map((p, i) => `${i ? 'L' : 'M'}${f1(p.x)} ${f1(p.y)}`).join('');
+	// Punta de flecha en el extremo, orientada según el último tramo.
+	const [p, q] = [pts[pts.length - 2], pts[pts.length - 1]];
+	const ang = Math.atan2(q.y - p.y, q.x - p.x),
+		L = 8,
+		W = 4.5;
+	const head = `M${f1(q.x + Math.cos(ang) * 2)} ${f1(q.y + Math.sin(ang) * 2)}L${f1(q.x - L * Math.cos(ang) - W * Math.sin(ang))} ${f1(q.y - L * Math.sin(ang) + W * Math.cos(ang))}L${f1(q.x - L * Math.cos(ang) + W * Math.sin(ang))} ${f1(q.y - L * Math.sin(ang) - W * Math.cos(ang))}Z`;
+	return { d, head, end: q };
+}
+
+const giro = (deg: number) => {
+	const v = Math.abs(deg) / 360;
+	const sentido = deg < 0 ? ' (horario)' : '';
+	return `${fmtTrim(Math.abs(deg), 0)}°${sentido} = ${fmtTrim(v, 2)} vueltas`;
+};
+
+const panels = await Promise.all(
+	casos.map(async (c) => {
+		const a0 = c.a.phi0 ?? 0,
+			b0 = c.b.phi0 ?? 0;
+		const t = meetingTime(c.a.omega, rad(a0), c.b.omega, rad(b0));
+		const sweepA = (c.a.omega * t * 180) / Math.PI,
+			sweepB = (c.b.omega * t * 180) / Math.PI;
+		const meet = a0 + sweepA;
+		// Si los dos dan varias vueltas completas, se dibujan solo las últimas
+		// (el final y el punto de encuentro no cambian) y se avisa en la leyenda.
+		const common = Math.floor(Math.min(Math.abs(sweepA), Math.abs(sweepB)) / 360 + 1e-6);
+		const omit = Math.max(0, common - 1);
+		const drawA = sweepA - Math.sign(sweepA) * omit * 360,
+			drawB = sweepB - Math.sign(sweepB) * omit * 360;
+		// Separación entre vueltas de la espiral: menor cuantas más vueltas, para que quepa.
+		const turns = Math.max(1, Math.abs(drawA) / 360, Math.abs(drawB) / 360);
+		const step = Math.min(10, 34 / turns);
+		const sa = spiral(a0 + omit * 360 * Math.sign(sweepA), drawA, R + 9, step),
+			sb = spiral(b0 + omit * 360 * Math.sign(sweepB), drawB, R - 9, -step);
+		return {
+			...c,
+			sa,
+			sb,
+			startA: P(a0, R),
+			startB: P(b0, R),
+			meetP: P(meet, R),
+			giroA: giro(sweepA),
+			giroB: giro(sweepB),
+			omit,
+			nota: c.nota ? await richInline(c.nota) : '',
+		};
+	}),
+);
+---
+
+<div class="meet-grid">
+	{
+		panels.map((p) => (
+			<figure class="meet">
+				{p.titulo && <figcaption class="meet-title">{p.titulo}</figcaption>}
+				<svg viewBox={`0 0 ${S} ${S}`} role="img" aria-label={`${p.titulo ?? 'Encuentro'}: ${p.a.nombre} gira ${p.giroA} y ${p.b.nombre} gira ${p.giroB} hasta encontrarse.`}>
+					<circle cx={C} cy={C} r={R} class="m-track" />
+					<circle cx={C} cy={C} r="2.5" class="m-center" />
+					<path d={p.sb.d} class="m-arc m-b" />
+					<path d={p.sb.head} class="m-head m-b" />
+					<path d={p.sa.d} class="m-arc m-a" />
+					<path d={p.sa.head} class="m-head m-a" />
+					<circle cx={p.startB.x} cy={p.startB.y} r="5" class="m-start m-b" />
+					<circle cx={p.startA.x} cy={p.startA.y} r="5" class="m-start m-a" />
+					<circle cx={p.meetP.x} cy={p.meetP.y} r="10" class="m-ring" />
+					<circle cx={p.meetP.x} cy={p.meetP.y} r="5.5" class="m-meet" />
+				</svg>
+				<ul class="meet-legend">
+					<li>
+						<i class="dot dot-start" />
+						salida
+						<i class="dot dot-meet" />
+						encuentro{p.tiempo && <> ({p.tiempo})</>}
+					</li>
+					<li>
+						<i class="sw m-a-bg" />
+						<b>{p.a.nombre}</b> gira {p.giroA}
+					</li>
+					<li>
+						<i class="sw m-b-bg" />
+						<b>{p.b.nombre}</b> gira {p.giroB}
+					</li>
+				</ul>
+				{p.omit > 0 && <p class="meet-omit">En el dibujo se omiten {p.omit} vueltas completas de cada uno.</p>}
+				{p.nota && <p class="meet-note" set:html={p.nota} />}
+			</figure>
+		))
+	}
+</div>
+
+<style>
+	.meet-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+		gap: 1rem;
+		margin: 1.25rem 0;
+	}
+	.meet {
+		margin: 0;
+		padding: 0.75rem 0.85rem 0.85rem;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		background: var(--surface, transparent);
+	}
+	.meet-title {
+		font-weight: 700;
+		font-size: 0.92rem;
+		margin-bottom: 0.25rem;
+	}
+	.meet svg {
+		display: block;
+		width: 100%;
+		max-width: 260px;
+		margin: 0 auto;
+		overflow: visible;
+	}
+	.m-track {
+		fill: none;
+		stroke: var(--line-strong);
+		stroke-width: 2;
+		stroke-dasharray: 4 4;
+	}
+	.m-center {
+		fill: var(--ink-2);
+	}
+	.m-arc {
+		fill: none;
+		stroke-width: 3;
+		stroke-linecap: round;
+	}
+	.m-a {
+		stroke: var(--q-x);
+	}
+	.m-b {
+		stroke: var(--q-y);
+	}
+	.m-head.m-a {
+		fill: var(--q-x);
+		stroke: none;
+	}
+	.m-head.m-b {
+		fill: var(--q-y);
+		stroke: none;
+	}
+	.m-start {
+		fill: var(--surface);
+		stroke-width: 2.5;
+	}
+	.m-meet {
+		fill: var(--ink);
+	}
+	.m-ring {
+		fill: none;
+		stroke: var(--ink);
+		stroke-width: 1.5;
+		opacity: 0.45;
+	}
+	.meet-legend {
+		list-style: none;
+		padding: 0;
+		margin: 0.4rem 0 0;
+		font-size: 0.85rem;
+		color: var(--ink-2);
+		display: grid;
+		gap: 0.15rem;
+	}
+	.sw {
+		display: inline-block;
+		width: 0.9em;
+		height: 0.25em;
+		border-radius: 2px;
+		vertical-align: middle;
+		margin-right: 0.4em;
+	}
+	.m-a-bg {
+		background: var(--q-x);
+	}
+	.m-b-bg {
+		background: var(--q-y);
+	}
+	.dot {
+		display: inline-block;
+		width: 0.7em;
+		height: 0.7em;
+		border-radius: 50%;
+		vertical-align: -0.05em;
+		margin-right: 0.35em;
+	}
+	.dot-start {
+		border: 2px solid var(--ink-2);
+	}
+	.dot-meet {
+		background: var(--ink);
+		margin-left: 0.9em;
+	}
+	.meet-omit {
+		margin: 0.3rem 0 0;
+		font-size: 0.8rem;
+		color: var(--ink-3);
+	}
+	.meet-note {
+		margin: 0.45rem 0 0;
+		font-size: 0.9rem;
+	}
+</style>

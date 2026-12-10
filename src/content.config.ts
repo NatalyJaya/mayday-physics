@@ -1,4 +1,4 @@
-// Huella de los esquemas (la actualiza src/integrations/content-schema-guard.mjs): 1fffedc2fc69bccc
+// Huella de los esquemas (la actualiza src/integrations/content-schema-guard.mjs): e112601f256f2d9e
 // Colecciones de contenido. El contenido educativo (temario, lecciones,
 // ejercicios y fuentes) vive en src/content/ y está separado de la
 // presentación (src/components/). Ver docs/CONTENIDO.md.

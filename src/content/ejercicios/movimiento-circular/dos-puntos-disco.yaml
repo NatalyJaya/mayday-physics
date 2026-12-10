@@ -14,7 +14,7 @@ figura:
   radio: 'R_A = 30 cm'
   puntos:
     - { angulo: 20, etiqueta: 'A', v: 'v_A = 4,5 m/s', a: 'a_A' }
-    - { angulo: 20, r: 0.333, etiqueta: 'B', v: 'v_B' }
+    - { angulo: 200, r: 0.333, etiqueta: 'B', v: 'v_B' }
 datos:
   - { simbolo: 'R_A', valor: '0,30\un{m}', significado: 'radio del punto A' }
   - { simbolo: '\clin{v_A}', valor: '4,5\un{m/s}', significado: 'velocidad del punto A' }

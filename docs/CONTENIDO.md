@@ -34,12 +34,22 @@ Después de cualquier cambio, ejecuta `npm test` y `npm run build`. Si algo no c
 
 Las rutas, la barra de etapas, la portada del tema y el estado «Disponible» de las tarjetas se actualizan automáticamente.
 
+Campos opcionales de la portada del tema (en `temas.yaml`):
+
+| Campo | Para qué |
+| --- | --- |
+| `antes` | Texto de «Antes de empezar» (por defecto, «Para este tema te conviene repasar:») |
+| `repaso` | Ancla de la sección de repaso dentro de la lección de variables; si falta, no se muestra el enlace |
+| `esquema` | Dibujo de la cabecera: `descomposicion` (parabólico) o `circular` (MCU) |
+| `mapa` | «¿Qué fórmula uso?»: lista de `{ pregunta, condicion, da }`, con `condicion` en LaTeX |
+
 ## Escribir lecciones (MDX)
 
 MDX es Markdown con componentes. Las fórmulas se escriben en LaTeX entre `$…$` (en línea) o `$$…$$` (en bloque), y se convierten a HTML al compilar.
 
 - **Coma decimal**: escribe `$g = 9,8$` sin más; se compone correctamente. Para separar coordenadas, pon la coma seguida de espacio: `$(3,\ 4)$`.
 - **Colores físicos**: `\cx{…}` horizontal (azul), `\cy{…}` vertical (naranja), `\cg{…}` gravedad (verde). Úsalos con moderación, en las magnitudes clave.
+- **Colores del MCU**: `\cang{…}` magnitudes angulares φ, ω (azul), `\clin{…}` magnitudes lineales s, v (naranja) y `\cg{…}` aceleración normal (verde). Son los mismos colores que las flechas de las simulaciones.
 - `\un{m/s}` escribe una unidad en redonda con un pequeño espacio delante.
 
 Componentes disponibles sin importar nada (están registrados en `src/lib/mdx-components.ts`):
@@ -53,7 +63,9 @@ Componentes disponibles sin importar nada (están registrados en `src/lib/mdx-co
 | `<Formula titulo usala nousar>` | Fórmula clave con sus condiciones de uso |
 | `<Reveal titulo>` | Contenido plegable |
 | `<GuidedExample id="tema/archivo" n={1} />` | Muestra un ejercicio como ejemplo guiado |
-| `<ProjectileLab />`, `<IndependenceDemo />`, `<VectorDecomposition />`, `<AngleExplorer />`, `<DecompositionDiagram />` | Simulaciones |
+| `<ProjectileLab />`, `<IndependenceDemo />`, `<VectorDecomposition />`, `<AngleExplorer />`, `<DecompositionDiagram />` | Simulaciones del movimiento parabólico |
+| `<CircularLab id="laboratorio" leerUrl radio={3} omega={1} />` | Laboratorio del MCU (R, ω, vectores, arco, estroboscopio, segundo móvil, sentido) |
+| `<RadianExplorer />`, `<VelocityChange />`, `<BeltTransmission />`, `<ReleaseDemo />`, `<CircleDiagram />` | Radianes, cambio de velocidad (de dónde sale aₙ), transmisiones, soltar la cuerda y el diagrama de la cabecera |
 
 ## Escribir ejercicios (YAML)
 
@@ -81,8 +93,13 @@ Tipos de respuesta:
 
 - `lanzamiento`: escena a escala. Admite `soporte: rampa`, marcas `rampa`, `claves` (puntos de la trayectoria con etiqueta), `componentes` y `llegada` (altura donde termina la trayectoria).
 - `triangulo`: triángulo de velocidades (`vx`, `vy` y etiquetas; `?` marca una incógnita).
-- `flujo`: el método en pasos encadenados, cada uno con su eje (`x`, `y`, `t`, `v` o `c` para un cálculo).
+- `flujo`: el método en pasos encadenados, cada uno con su eje (`x`, `y`, `t`, `v` o `c` para un cálculo; en MCU, `w` angular, `l` lineal y `a` aceleración).
 - `grafica`: gráfica magnitud–tiempo.
+- `circular`: circunferencia con `estilo` (`disco`, `rueda`, `pista`, `orbita`, `reloj`), `sentido`, etiquetas de `radio`, `centro` y `giro`, `puntos` (ángulo en grados, `r` como fracción del radio, vectores `v` y `a`, `aguja`) y un `arco` recorrido con su ángulo y su longitud.
+- `encuentro`: dos móviles en una circunferencia (`a` y `b`, cada uno con `nombre`, `omega` con signo y `phi0` en grados), con `tiempo` y `nota` opcionales. Dibuja la salida, el ángulo que barre cada uno y el punto de encuentro, calculados con el modelo. En las lecciones: `<MeetingDiagram casos={[…]} />`.
+- `transmision`: de 2 a 3 ruedas (`r` en cualquier unidad, solo importan las proporciones) unidas a la anterior por `correa`, `engranaje` o `eje`, con una `nota` debajo de cada una.
+
+**Laboratorio** (`laboratorio`): abre el ejercicio en el simulador del tema. Lanzamientos: `{ v0, angulo, h0 }`. MCU: `{ radio, omega }`, en m y rad/s, dentro del rango del simulador (R de 0,5 a 5 m y ω de 0,2 a 3 rad/s). Si los datos reales quedan fuera, no lo pongas.
 
 **Colecciones y variantes**: `coleccion: <id>` (definida en `colecciones.yaml`) añade la etiqueta y lo incluye en la página de la colección. `variante_de: <archivo>` lo agrupa bajo su problema principal y crea los enlaces entre ambos. Ejemplo completo: `moto-rampas.yaml`.
 

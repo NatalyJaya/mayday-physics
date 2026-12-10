@@ -7,6 +7,7 @@ import { richInline } from '../../lib/rich-text';
 import { fmtTrim } from '../../lib/format';
 import type { Figure } from '../../lib/schemas';
 import { niceStep, ticks } from '../../sims/core/svg';
+import MeetingDiagram from '../sims/MeetingDiagram.astro';
 
 interface Props {
 	figura: Figure;
@@ -215,16 +216,47 @@ if (f.tipo === 'circular') {
 		};
 	});
 	const first = pts[0];
-	const giroA = sgn > 0 ? [118, 158] : [158, 118];
+	// Flecha del sentido de giro: en el hueco más alejado de los puntos, sus velocidades y el arco.
+	const angDist = (a: number, b: number) => Math.abs((((a - b) % 360) + 540) % 360 - 180);
+	const blocked = [
+		...f.puntos.filter((p) => p.r > 0.6).flatMap((p) => [p.angulo, ...(p.v ? [p.angulo + sgn * 30] : [])]),
+		...(f.arco ? [(f.arco.desde + f.arco.hasta) / 2] : []),
+	];
+	const giroMid = [138, 228, 318, 48]
+		.map((m) => ({ m, d: blocked.length ? Math.min(...blocked.map((b) => angDist(m, b))) : 180 }))
+		.reduce((best, c) => (c.d > best.d + 5 ? c : best)).m;
+	const giroA = sgn > 0 ? [giroMid - 20, giroMid + 20] : [giroMid + 20, giroMid - 20];
 	const giroEnd = P(giroA[1], R + 24),
 		giroPrev = P(giroA[1] - sgn * 6, R + 24);
+	// Etiqueta del giro, sin salirse del dibujo (≈ 6,7 px por carácter).
+	// Si cabe, va al lado de la flecha; si es largo, centrado encima o debajo de ella.
+	const giroLab = (() => {
+		const at = P(giroMid, R + 50),
+			left = Math.cos(rad(giroMid)) < 0,
+			w = (f.giro ?? '').length * 6.7;
+		if (left ? at.x - w >= 8 : at.x + w <= W - 8) return { x: at.x, y: at.y, anchor: left ? 'end' : 'start' };
+		const ys = [giroMid - 20, giroMid, giroMid + 20].map((a) => P(a, R + 24).y),
+			mid = P(giroMid, R + 24);
+		return {
+			x: Math.min(Math.max(mid.x, w / 2 + 8), W - w / 2 - 8),
+			y: Math.sin(rad(giroMid)) > 0 ? Math.min(...ys) - 12 : Math.max(...ys) + 22,
+			anchor: 'middle',
+		};
+	})();
+	// Etiqueta del radio: a mitad del radio, o más cerca del centro si ahí va la flecha de la aceleración.
+	// En una órbita con aceleración, el planeta y la flecha ocupan el radio del satélite:
+	// el radio (el mismo en cualquier dirección) se dibuja hacia el lado opuesto.
+	const orbitA = f.estilo === 'orbita' && !!first?.a;
+	const rAng = !first ? 0 : orbitA ? (angDist(first.angulo + 180, giroMid) < 35 ? first.angulo + 140 : first.angulo + 180) : first.angulo;
+	const rEnd = first ? P(rAng, R * (orbitA ? 1 : first.r)) : null;
+	const rf = orbitA ? 0.72 : first?.a ? 0.3 : 0.5;
 	circ = {
 		W, Ht, cx, cy, R, pts,
-		radio: f.radio && first ? { x2: first.x, y2: first.y, lx: (cx + first.x) / 2 - 14 * Math.sin(rad(first.angulo)), ly: (cy + first.y) / 2 - 14 * Math.cos(rad(first.angulo)) + 5 } : f.radio ? { x2: cx + R, y2: cy, lx: cx + R / 2, ly: cy - 10 } : null,
+		radio: f.radio && rEnd ? { x2: rEnd.x, y2: rEnd.y, lx: cx + (rEnd.x - cx) * rf - 14 * Math.sin(rad(rAng)), ly: cy + (rEnd.y - cy) * rf - 14 * Math.cos(rad(rAng)) + 5 } : f.radio ? { x2: cx + R, y2: cy, lx: cx + R / 2, ly: cy - 10 } : null,
 		spokes: f.estilo === 'rueda' ? Array.from({ length: 8 }, (_, i) => P(i * 45, R - 6)) : [],
 		hours: f.estilo === 'reloj' ? Array.from({ length: 12 }, (_, i) => ({ a: P(90 - i * 30, R - 4), b: P(90 - i * 30, R - (i % 3 === 0 ? 18 : 11)) })) : [],
 		hourNums: f.estilo === 'reloj' ? [12, 3, 6, 9].map((n, i) => ({ n, ...P(90 - i * 90, R - 34) })) : [],
-		giro: { d: arcPath(giroA[0], giroA[1], R + 24), head: headAt(giroPrev.x, giroPrev.y, giroEnd.x, giroEnd.y, 11), lab: P(138, R + 50) },
+		giro: { d: arcPath(giroA[0], giroA[1], R + 24), head: headAt(giroPrev.x, giroPrev.y, giroEnd.x, giroEnd.y, 11), lab: giroLab },
 		arco: f.arco
 			? (() => {
 					const mid = (f.arco.desde + f.arco.hasta) / 2;
@@ -243,6 +275,22 @@ if (f.tipo === 'circular') {
 	};
 }
 
+// Subíndices en las etiquetas de texto plano: «v_A», «R_ext», «R_{T}» → v con subíndice A…
+type LabelPart = { t: string; sub: boolean; reset: boolean };
+const subs = (txt: string): LabelPart[] => {
+	const out: LabelPart[] = [];
+	let last = 0,
+		prevSub = false;
+	for (const m of txt.matchAll(/_(\{[^}]*\}|[A-Za-zÀ-ÿ0-9]+)/g)) {
+		if (m.index! > last) out.push({ t: txt.slice(last, m.index), sub: false, reset: prevSub }), (prevSub = false);
+		out.push({ t: m[1].replace(/^\{|\}$/g, ''), sub: true, reset: false });
+		prevSub = true;
+		last = m.index! + m[0].length;
+	}
+	if (last < txt.length) out.push({ t: txt.slice(last), sub: false, reset: prevSub });
+	return out;
+};
+
 // ─── Transmisión ──────────────────────────────────────────────────────────
 let trans: any = null;
 if (f.tipo === 'transmision') {
@@ -255,16 +303,23 @@ if (f.tipo === 'transmision') {
 	f.ruedas.forEach((w, i) => group.push(i === 0 ? 0 : w.union === 'eje' ? group[i - 1] : group[i - 1] + 1));
 	const nG = group[group.length - 1] + 1;
 	const gR = Array.from({ length: nG }, (_, g) => Math.max(...px.filter((_, j) => group[j] === g)));
+	// Media anchura aproximada de los textos bajo cada eje (≈ 3,7 px por carácter a 13–14 px),
+	// para que no se corten en los bordes ni se pisen entre ejes vecinos.
+	const textHalf = (w: (typeof f.ruedas)[number]) => Math.max(w.etiqueta.length * 4.2, (w.nota ?? '').length * 3.7);
+	const gHalf = Array.from({ length: nG }, (_, g) => Math.max(...f.ruedas.filter((_, j) => group[j] === g).map(textHalf)));
 	const gC: number[] = [0];
 	for (let g = 1; g < nG; g++) {
 		const i = group.indexOf(g);
-		gC.push(gC[g - 1] + (f.ruedas[i].union === 'engranaje' ? px[i - 1] + px[i] + 4 : gR[g - 1] + gR[g] + 44));
+		gC.push(
+			gC[g - 1] +
+				(f.ruedas[i].union === 'engranaje' ? px[i - 1] + px[i] + 4 : Math.max(gR[g - 1] + gR[g] + 44, gHalf[g - 1] + gHalf[g] + 16)),
+		);
 	}
 	const centers = group.map((g) => gC[g]);
 	const groupR = (i: number) => gR[group[i]];
-	const left = 24 + Math.max(...px.filter((_, j) => centers[j] === 0));
+	const left = Math.max(24 + gR[0], gHalf[0] + 8);
 	const cxs = centers.map((c) => c + left);
-	const W = Math.round(Math.max(...cxs.map((c, i) => c + groupR(i))) + 24);
+	const W = Math.round(Math.max(...cxs.map((c, i) => c + Math.max(groupR(i) + 24, gHalf[group[i]] + 8))));
 	const cy = 24 + Math.max(...px);
 	const uniqueCenters = [...new Set(cxs)];
 	const notes = uniqueCenters.map((c) => ({
@@ -643,12 +698,12 @@ if (f.tipo === 'transmision') {
 						<path d={circ.arco.small} class="c-ang" />
 						{f.arco?.angulo && (
 							<text x={circ.arco.lab.x} y={circ.arco.lab.y + 5} text-anchor="middle" class:list={['lbl-w', { unk: f.arco.angulo.includes('?') }]}>
-								{f.arco.angulo}
+								{subs(f.arco.angulo).map((q) => (q.sub ? <tspan dy="4" font-size="75%">{q.t}</tspan> : q.reset ? <tspan dy="-4">{q.t}</tspan> : q.t))}
 							</text>
 						)}
 						{f.arco?.longitud && (
 							<text x={circ.arco.out.x} y={circ.arco.out.y + 5} text-anchor={circ.arco.out.anchor} class:list={['lbl-y', { unk: f.arco.longitud.includes('?') }]}>
-								{f.arco.longitud}
+								{subs(f.arco.longitud).map((q) => (q.sub ? <tspan dy="4" font-size="75%">{q.t}</tspan> : q.reset ? <tspan dy="-4">{q.t}</tspan> : q.t))}
 							</text>
 						)}
 					</g>
@@ -658,7 +713,7 @@ if (f.tipo === 'transmision') {
 					<g>
 						<line x1={circ.cx} y1={circ.cy} x2={circ.radio.x2} y2={circ.radio.y2} class="c-radius" />
 						<text x={circ.radio.lx} y={circ.radio.ly} text-anchor="middle" class:list={['lbl', { unk: f.radio.includes('?') }]}>
-							{f.radio}
+							{subs(f.radio).map((q) => (q.sub ? <tspan dy="4" font-size="75%">{q.t}</tspan> : q.reset ? <tspan dy="-4">{q.t}</tspan> : q.t))}
 						</text>
 					</g>
 				)}
@@ -666,15 +721,15 @@ if (f.tipo === 'transmision') {
 				{f.estilo !== 'orbita' && f.estilo !== 'pista' && <circle cx={circ.cx} cy={circ.cy} r="4" class="c-center" />}
 				{f.centro && (
 					<text x={circ.cx} y={circ.cy + (f.estilo === 'orbita' ? 5 : 22)} text-anchor="middle" class="lbl">
-						{f.centro}
+						{subs(f.centro).map((q) => (q.sub ? <tspan dy="4" font-size="75%">{q.t}</tspan> : q.reset ? <tspan dy="-4">{q.t}</tspan> : q.t))}
 					</text>
 				)}
 
 				<path d={circ.giro.d} class="c-giro" />
 				<path d={circ.giro.head} class="c-giro-h" />
 				{f.giro && (
-					<text x={circ.giro.lab.x} y={circ.giro.lab.y} text-anchor="end" class:list={['lbl-giro', { unk: f.giro.includes('?') }]}>
-						{f.giro}
+					<text x={circ.giro.lab.x} y={circ.giro.lab.y} text-anchor={circ.giro.lab.anchor} class:list={['lbl-giro', { unk: f.giro.includes('?') }]}>
+						{subs(f.giro).map((q) => (q.sub ? <tspan dy="4" font-size="75%">{q.t}</tspan> : q.reset ? <tspan dy="-4">{q.t}</tspan> : q.t))}
 					</text>
 				)}
 
@@ -696,17 +751,17 @@ if (f.tipo === 'transmision') {
 						{!p.aguja && <circle cx={p.x} cy={p.y} r="7" class="obj" />}
 						{p.v && (
 							<text x={p.v.lx} y={p.v.ly} text-anchor="middle" class:list={['lbl-y', { unk: p.vLab.includes('?') }]}>
-								{p.vLab}
+								{subs(p.vLab).map((q) => (q.sub ? <tspan dy="4" font-size="75%">{q.t}</tspan> : q.reset ? <tspan dy="-4">{q.t}</tspan> : q.t))}
 							</text>
 						)}
 						{p.a && (
 							<text x={(p.x + p.a.x2) / 2 + (p.x < circ.cx ? 12 : -12)} y={(p.y + p.a.y2) / 2 - 8} text-anchor={p.x < circ.cx ? 'start' : 'end'} class:list={['lbl-a', { unk: p.aLab.includes('?') }]}>
-								{p.aLab}
+								{subs(p.aLab).map((q) => (q.sub ? <tspan dy="4" font-size="75%">{q.t}</tspan> : q.reset ? <tspan dy="-4">{q.t}</tspan> : q.t))}
 							</text>
 						)}
 						{p.etiqueta && (
 							<text x={p.lab.x} y={p.lab.y + 5} text-anchor={p.lab.anchor} class="lbl">
-								{p.etiqueta}
+								{subs(p.etiqueta).map((q) => (q.sub ? <tspan dy="4" font-size="75%">{q.t}</tspan> : q.reset ? <tspan dy="-4">{q.t}</tspan> : q.t))}
 							</text>
 						)}
 					</g>
@@ -753,6 +808,8 @@ if (f.tipo === 'transmision') {
 		</figure>
 	)
 }
+
+{f.tipo === 'encuentro' && <MeetingDiagram casos={[f]} />}
 
 <style>
 	.ex-fig {
