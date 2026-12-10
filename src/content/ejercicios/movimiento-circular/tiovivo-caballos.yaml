@@ -15,7 +15,7 @@ figura:
   giro: 'T = 8 s'
   puntos:
     - { angulo: 30, etiqueta: 'Lucía', v: 'v₁' }
-    - { angulo: 30, r: 0.5, etiqueta: 'hermano', v: 'v₂' }
+    - { angulo: 160, r: 0.5, etiqueta: 'hermano', v: 'v₂' }
 datos:
   - { simbolo: 'T', valor: '8\un{s}', significado: 'periodo: lo mismo para todo el tiovivo' }
   - { simbolo: 'R_1', valor: '4\un{m}', significado: 'radio del caballito de Lucía' }

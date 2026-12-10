@@ -31,6 +31,23 @@ incognitas:
 conceptos:
   - '$\cang{\varphi}(t) = \cang{\varphi_0} + \cang{\omega}\,t$'
   - 'Alcance (mismo sentido): $\cang{\varphi_A}(t) = \cang{\varphi_B}(t)$ la primera vez.'
+visual:
+  - titulo: 'Mismo sentido: A alcanza a B'
+    texto: 'B sale un cuarto de vuelta por delante. A no tiene que sacarle una vuelta, solo recuperar esa ventaja.'
+    figura:
+      tipo: encuentro
+      a: { nombre: 'A', omega: 0.5236, phi0: 0 }
+      b: { nombre: 'B', omega: 0.31416, phi0: 90 }
+      tiempo: 't = 7,5 s'
+      nota: '$\Delta\varphi_A - \Delta\varphi_B = \tfrac{\pi}{2}$'
+  - titulo: 'Sentidos contrarios: se cruzan'
+    texto: 'Ahora se acercan por el cuarto de vuelta que los separa: entre los dos cubren solo $\pi/2$.'
+    figura:
+      tipo: encuentro
+      a: { nombre: 'A', omega: 0.5236, phi0: 0 }
+      b: { nombre: 'B', omega: -0.31416, phi0: 90 }
+      tiempo: 't = 1,875 s'
+      nota: '$|\Delta\varphi_A| + |\Delta\varphi_B| = \tfrac{\pi}{2}$'
 apartados:
   - id: a
     enunciado: Calcula la velocidad angular y la velocidad lineal de cada tren.

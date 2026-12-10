@@ -4,6 +4,7 @@
 // el alumno lo pide. Así piensa antes de leer.
 import { getEntry } from 'astro:content';
 import ExerciseFigure from './ExerciseFigure.astro';
+import Reveal from '../lesson/Reveal.astro';
 import ExerciseMeta from './ExerciseMeta.astro';
 import SourceNote from './SourceNote.astro';
 import Icon from '../ui/Icon.astro';
@@ -33,6 +34,21 @@ let k = 0;
 	<div class="g-body">
 		<div class="statement" set:html={R.enunciado} />
 		{ex.figura && <ExerciseFigure figura={ex.figura} titulo={ex.titulo} />}
+		{
+			R.visual.length > 0 && (
+				<Reveal titulo="El problema en dibujos">
+					<ol class="g-visual">
+						{R.visual.map((v) => (
+							<li>
+								<p class="g-vt" set:html={v.titulo} />
+								{v.figura && <ExerciseFigure figura={v.figura} titulo={ex.titulo} />}
+								{v.texto && <div class="g-vtext" set:html={v.texto} />}
+							</li>
+						))}
+					</ol>
+				</Reveal>
+			)
+		}
 
 		<div class="g-setup">
 			{
@@ -156,6 +172,21 @@ let k = 0;
 </script>
 
 <style>
+	.g-visual {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 1rem;
+	}
+	.g-vt {
+		font-weight: 700;
+		margin: 0 0 0.25rem;
+	}
+	.g-vtext {
+		color: var(--ink-2);
+		font-size: 0.95rem;
+	}
 	.guided {
 		display: block;
 		margin: 2rem 0 2.5rem;

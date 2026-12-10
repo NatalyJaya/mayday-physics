@@ -194,6 +194,31 @@ Dos móviles giran en la **misma circunferencia** (dos corredores en una pista, 
 	</Paso>
 </Derivation>
 
+Así se ve el momento del encuentro en los tres casos típicos. El círculo hueco es la salida, cada flecha es el ángulo que barre cada móvil y el punto relleno es donde coinciden:
+
+<MeetingDiagram
+	casos={[
+		{
+			titulo: '1. Mismo sentido, salen juntos',
+			a: { nombre: 'A (rápido)', omega: 3 },
+			b: { nombre: 'B (lento)', omega: 1 },
+			nota: '$\\Delta\\varphi_A - \\Delta\\varphi_B = 2\\pi$: A le saca **una vuelta**.',
+		},
+		{
+			titulo: '2. Sentidos contrarios',
+			a: { nombre: 'A', omega: 2 },
+			b: { nombre: 'B', omega: -1 },
+			nota: '$|\\Delta\\varphi_A| + |\\Delta\\varphi_B| = 2\\pi$: entre los dos, **una vuelta**.',
+		},
+		{
+			titulo: '3. B sale con ventaja',
+			a: { nombre: 'A', omega: 3, phi0: 0 },
+			b: { nombre: 'B', omega: 1, phi0: 90 },
+			nota: '$\\Delta\\varphi_A - \\Delta\\varphi_B = \\tfrac{\\pi}{2}$: A solo recupera **la ventaja**.',
+		},
+	]}
+/>
+
 <Callout tipo="idea" titulo="El truco de la velocidad relativa">
 	Fíjate en que las dos fórmulas son $t = \dfrac{\text{ángulo que hay que recuperar}}{\text{velocidad angular relativa}}$. En el mismo sentido, las velocidades se **restan**; en sentidos contrarios, se **suman**. Si uno sale con ventaja, en lugar de $2\pi$ pon el ángulo de ventaja.
 </Callout>

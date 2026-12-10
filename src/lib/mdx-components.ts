@@ -21,6 +21,7 @@ import VelocityChange from '../components/sims/VelocityChange.astro';
 import BeltTransmission from '../components/sims/BeltTransmission.astro';
 import ReleaseDemo from '../components/sims/ReleaseDemo.astro';
 import CircleDiagram from '../components/sims/CircleDiagram.astro';
+import MeetingDiagram from '../components/sims/MeetingDiagram.astro';
 import GuidedExample from '../components/exercises/GuidedExample.astro';
 
 export const lessonComponents = {
@@ -45,5 +46,6 @@ export const lessonComponents = {
 	BeltTransmission,
 	ReleaseDemo,
 	CircleDiagram,
+	MeetingDiagram,
 	GuidedExample,
 };

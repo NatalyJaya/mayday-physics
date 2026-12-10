@@ -8,9 +8,8 @@ import { fmt, fmtTrim, parseNumber } from '../lib/format';
 import { Clock, arrow, clear, el, set, updateArrow } from './core/svg';
 import { arcPath, polar, sectorPath, wrap } from './core/circle';
 
-const W = 560,
-	H = 560,
-	CX = 280,
+// Centro del viewBox de 560 × 560.
+const CX = 280,
 	CY = 280;
 // Escalas fijas: así, al cambiar R u ω, los dibujos cambian de verdad.
 const PX_M = 30; // px por metro
