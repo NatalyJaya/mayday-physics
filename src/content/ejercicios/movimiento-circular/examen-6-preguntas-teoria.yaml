@@ -1,0 +1,111 @@
+titulo: Cuestiones de teoría del MCU
+tema: movimiento-circular
+orden: 103
+procedencia: original
+inspirado_en: [fisiquimicamente-circular, artur-sjo-parcial-circular]
+nota_fuente: Ejercicio 3 del examen de práctica B de MCU. Las cuestiones conceptuales más frecuentes en los exámenes.
+coleccion: examen-circular-b
+dificultad: examen
+habilidades: [conceptual, vectores, graficas]
+resumen: Cinco preguntas razonadas sobre aceleración, magnitudes angulares y lineales, transmisiones y gráficas del MCU.
+enunciado: |
+  Contesta razonadamente. En un examen real, cada respuesta tendría que ir acompañada de una justificación de una o dos líneas.
+conceptos:
+  - 'En el MCU, $|\vec v|$ es constante pero su dirección cambia: $\cg{a_n} = v^2/R = \omega^2 R$ hacia el centro.'
+  - 'Sólido que gira: misma $\cang{\omega}$ en todos sus puntos. Correa, cadena o engranajes: misma $\clin{v}$ en el contacto.'
+  - '$\cang{\varphi}(t) = \cang{\varphi_0} + \cang{\omega}t$ es una recta.'
+apartados:
+  - id: a
+    enunciado: 'Un compañero afirma: «En un MCU la velocidad es constante, así que la aceleración es cero». ¿Qué le contestas?'
+    respuesta:
+      tipo: opciones
+      opciones:
+        - texto: Tiene razón; por eso se llama «uniforme».
+          explicacion: '«Uniforme» se refiere al módulo de la velocidad, no al vector.'
+        - texto: 'No: el módulo es constante, pero la dirección cambia, y eso requiere una aceleración hacia el centro.'
+          correcta: true
+          explicacion: 'La aceleración mide cualquier cambio del vector velocidad. En el MCU solo cambia la dirección: aceleración normal.'
+        - texto: 'No: la aceleración es tangente y hace que la rapidez aumente poco a poco.'
+          explicacion: 'Una aceleración tangente cambiaría la rapidez, y en el MCU la rapidez no cambia.'
+    pasos:
+      - titulo: Velocidad como vector
+        desarrollo: 'La velocidad es un vector. Si cambia su dirección, $\Delta\vec v \ne 0$ y hay aceleración, aunque el velocímetro marque siempre lo mismo.'
+    resultado: '**Hay aceleración normal, hacia el centro.**'
+  - id: b
+    enunciado: 'En un reloj de agujas, comparamos la punta del minutero (8 cm) con la del horario (5 cm). ¿Qué afirmación es correcta?'
+    respuesta:
+      tipo: opciones
+      opciones:
+        - texto: Las dos tienen la misma velocidad angular porque están en el mismo eje.
+          explicacion: 'Comparten eje, pero no van unidas: el minutero da 12 vueltas mientras el horario da una.'
+        - texto: El minutero tiene 12 veces más velocidad angular, y su punta va más de 19 veces más rápido.
+          correcta: true
+          explicacion: '$\omega_m/\omega_h = 12$ y $v_m/v_h = 12\cdot 8/5 = 19,2$.'
+        - texto: El minutero tiene 12 veces más velocidad angular y su punta va 12 veces más rápido.
+          explicacion: 'Eso sería si las dos agujas midieran lo mismo. Las velocidades lineales también dependen del radio.'
+    pistas:
+      - 'Periodos: 1 h y 12 h. Luego aplica $v = \omega R$ con cada longitud.'
+    pasos:
+      - titulo: Comparación
+        desarrollo: '$\dfrac{v_m}{v_h} = \dfrac{\omega_m}{\omega_h}\cdot\dfrac{R_m}{R_h} = 12\cdot\dfrac{8}{5} = 19,2$.'
+    resultado: '**12 veces más ω y 19,2 veces más v.**'
+  - id: c
+    enunciado: 'Dos engranajes están en contacto: el pequeño tiene 10 dientes y el grande, 30. ¿Qué tienen en común?'
+    respuesta:
+      tipo: opciones
+      opciones:
+        - texto: La velocidad angular.
+          explicacion: 'Eso pasa con ruedas en el mismo eje. Los engranajes en contacto tienen distinta $\omega$.'
+        - texto: La velocidad lineal de los puntos de contacto; el grande gira 3 veces más despacio y en sentido contrario.
+          correcta: true
+          explicacion: 'Los dientes encajan, así que pasan al mismo ritmo: misma $v$ en el contacto. Con el triple de dientes, un tercio de $\omega$. Y dos engranajes en contacto giran en sentidos opuestos.'
+        - texto: El periodo, porque los dientes encajan.
+          explicacion: 'Si tuvieran el mismo periodo, tendrían la misma $\omega$; y no es así.'
+    pistas:
+      - 'Piensa qué pasa justo donde se tocan los dientes.'
+    pasos:
+      - titulo: Contacto
+        desarrollo: '$\omega_1 z_1 = \omega_2 z_2$, así que $\omega_{\text{grande}} = \omega_{\text{pequeño}}\cdot 10/30$.'
+        porque: 'A diferencia de una correa, que mantiene el sentido de giro, los engranajes lo invierten.'
+    resultado: '**La velocidad lineal en el contacto.**'
+  - id: d
+    enunciado: 'Si se duplica la velocidad angular de una rueda, ¿qué pasa con la aceleración normal de un punto de su borde?'
+    respuesta:
+      tipo: opciones
+      opciones:
+        - texto: Se duplica.
+          explicacion: 'Eso le pasa a la velocidad lineal. La aceleración depende de $\omega^2$.'
+        - texto: Se multiplica por 4.
+          correcta: true
+          explicacion: '$a_n = \omega^2 R$: $(2\omega)^2 = 4\omega^2$.'
+        - texto: No cambia, porque el radio es el mismo.
+          explicacion: 'La aceleración depende del radio **y** de la velocidad angular.'
+    pasos:
+      - titulo: Dependencia cuadrática
+        desarrollo: '$a_n = \omega^2 R \propto \omega^2$.'
+    resultado: '**Se multiplica por 4.**'
+  - id: e
+    enunciado: '¿Cuál de estas gráficas corresponde a un MCU?'
+    respuesta:
+      tipo: opciones
+      opciones:
+        - texto: 'Una gráfica φ–t que es una parábola.'
+          explicacion: 'Una parábola en $\varphi(t)$ indica que $\omega$ cambia: es un MCUA.'
+        - texto: 'Una gráfica φ–t que es una recta inclinada.'
+          correcta: true
+          explicacion: 'En el MCU el ángulo crece lo mismo cada segundo: $\varphi = \varphi_0 + \omega t$, una recta de pendiente $\omega$.'
+        - texto: 'Una gráfica ω–t que es una recta inclinada.'
+          explicacion: 'Si $\omega$ crece linealmente, hay aceleración angular: es un MCUA.'
+        - texto: 'Una gráfica φ–t que es una recta horizontal.'
+          explicacion: 'Si el ángulo no cambia, el objeto está quieto.'
+    pistas:
+      - 'Es lo mismo que la gráfica $x$–$t$ del MRU, pero con ángulos.'
+    pasos:
+      - titulo: Analogía con el MRU
+        desarrollo: 'MRU: $x$–$t$ recta. MCU: $\varphi$–$t$ recta y $\omega$–$t$ horizontal.'
+    resultado: '**La recta inclinada en φ–t.**'
+errores:
+  - error: Confundir «velocidad constante» con «rapidez constante»
+    explicacion: 'En el MCU solo la rapidez es constante. La velocidad, como vector, cambia de dirección en cada instante.'
+  - error: Pensar que todo lo que comparte eje comparte velocidad angular
+    explicacion: 'Solo si las piezas van unidas. Las agujas del reloj comparten eje pero giran a ritmos distintos gracias a los engranajes del interior.'

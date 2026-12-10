@@ -1,0 +1,113 @@
+titulo: ¿A qué ritmo hay que pedalear?
+tema: movimiento-circular
+orden: 2
+procedencia: original
+inspirado_en: [artur-sjo-engranajes]
+dificultad: avanzado
+habilidades: [planteamiento, multipaso, unidades]
+resumen: 'El problema de la bicicleta al revés: conoces la velocidad y las marchas, y buscas la cadencia de pedaleo.'
+enunciado: |
+  Una ciclista quiere ir a **36 km/h**. Su bicicleta tiene ruedas de **70 cm de diámetro**, un plato de **48 dientes** y un piñón de **16 dientes**.
+figura:
+  tipo: transmision
+  ruedas:
+    - { r: 48, etiqueta: 'Plato', nota: '48 dientes · ω = ?' }
+    - { r: 16, etiqueta: 'Piñón', nota: '16 dientes', union: correa }
+    - { r: 70, etiqueta: 'Rueda', nota: 'D = 70 cm', union: eje }
+datos:
+  - { simbolo: '\clin{v}', valor: '36\un{km/h} = 10\un{m/s}', significado: 'velocidad de la bicicleta' }
+  - { simbolo: 'R', valor: '0,35\un{m}', significado: 'radio de la rueda' }
+  - { simbolo: 'z_{\text{plato}}', valor: '48', significado: 'dientes del plato' }
+  - { simbolo: 'z_{\text{piñón}}', valor: '16', significado: 'dientes del piñón (primero 16, luego 12)' }
+incognitas:
+  - La velocidad angular de la rueda.
+  - La velocidad angular del plato, en rad/s y en rpm (la cadencia).
+  - La cadencia con un piñón de 12 dientes.
+conceptos:
+  - 'Rueda sin deslizar: $\clin{v} = \cang{\omega_{\text{rueda}}}\,R$.'
+  - 'Mismo eje: $\cang{\omega_{\text{piñón}}} = \cang{\omega_{\text{rueda}}}$.'
+  - 'Cadena: los dientes pasan al mismo ritmo, $\cang{\omega_{\text{plato}}}\,z_{\text{plato}} = \cang{\omega_{\text{piñón}}}\,z_{\text{piñón}}$.'
+visual:
+  - titulo: Se recorre la transmisión hacia atrás
+    texto: 'Ahora el dato está en el suelo y la incógnita en los pedales: suelo → rueda → piñón → cadena → plato.'
+    figura:
+      tipo: flujo
+      pasos:
+        - { eje: l, titulo: 'Suelo', texto: '$\omega_{\text{rueda}} = v/R$' }
+        - { eje: w, titulo: 'Eje', texto: '$\omega_{\text{piñón}} = \omega_{\text{rueda}}$' }
+        - { eje: l, titulo: 'Cadena', texto: '$\omega_{\text{plato}} = \omega_{\text{piñón}}\,z_{\text{piñón}}/z_{\text{plato}}$' }
+        - { eje: w, titulo: 'Pedales', texto: 'rad/s → rpm' }
+apartados:
+  - id: a
+    enunciado: Calcula la velocidad angular de la rueda.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega_{\text{rueda}}}'
+          etiqueta: Velocidad angular de la rueda
+          unidad: rad/s
+          valor: 28.571
+          trampas:
+            - { valor: 14.29, explicacion: 'Has usado el diámetro como radio.' }
+            - { valor: 102.86, explicacion: 'Has usado 36 km/h sin pasar a m/s.' }
+    pistas:
+      - 'Rodar sin deslizar: $v = \omega R$, con $R = 0,35$ m.'
+    pasos:
+      - titulo: Rueda
+        desarrollo: |
+          $$\cang{\omega_{\text{rueda}}} = \frac{\clin{v}}{R} = \frac{10}{0,35} \approx 28,6\un{rad/s}$$
+    resultado: '$\omega_{\text{rueda}} \approx$ **28,6 rad/s**.'
+  - id: b
+    enunciado: ¿A qué velocidad angular tiene que girar el plato? Dala en rad/s y en rpm.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega_{\text{plato}}}'
+          etiqueta: Velocidad angular del plato
+          unidad: rad/s
+          valor: 9.524
+          trampas:
+            - { valor: 85.71, explicacion: 'Has multiplicado por $48/16$. El plato es más grande que el piñón, así que gira **más despacio**: × 16/48.' }
+            - { valor: 28.571, explicacion: 'Plato y piñón están unidos por cadena, no por el mismo eje: no comparten $\omega$.' }
+        - simbolo: '\cang{\omega_{\text{plato}}}'
+          etiqueta: Cadencia de pedaleo
+          unidad: rpm
+          valor: 90.95
+          trampas:
+            - { valor: 1.516, explicacion: 'Eso son vueltas por segundo. Multiplica por 60.' }
+    pistas:
+      - 'El piñón gira como la rueda (mismo eje).'
+      - 'Por la cadena: $\omega_{\text{plato}} = \omega_{\text{piñón}}\cdot z_{\text{piñón}}/z_{\text{plato}}$.'
+    pasos:
+      - titulo: Piñón
+        desarrollo: '$\cang{\omega_{\text{piñón}}} = \cang{\omega_{\text{rueda}}} \approx 28,57$ rad/s.'
+        porque: 'Están montados en el mismo eje: giran juntos.'
+      - titulo: Plato
+        desarrollo: |
+          $$\cang{\omega_{\text{plato}}} = 28,57\cdot\frac{16}{48} \approx 9,52\un{rad/s} = 9,52\cdot\frac{60}{2\pi} \approx 91\un{rpm}$$
+        porque: 'Cada vuelta del plato hace pasar 48 eslabones, que obligan al piñón a dar $48/16 = 3$ vueltas.'
+    resultado: 'El plato gira a **9,52 rad/s ≈ 91 rpm**: una cadencia normal de ciclista.'
+  - id: c
+    enunciado: Cambia a un piñón de 12 dientes y quiere mantener los 36 km/h. ¿Cuál es la nueva cadencia?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega_{\text{plato}}}'
+          etiqueta: Nueva cadencia
+          unidad: rpm
+          valor: 68.21
+          trampas:
+            - { valor: 121.3, explicacion: 'Has invertido la relación. Con un piñón más pequeño cada pedalada da más vueltas de rueda, así que hay que pedalear **más despacio**.' }
+    pistas:
+      - 'La rueda gira igual que antes (misma velocidad). Solo cambia la relación plato/piñón.'
+    pasos:
+      - titulo: Nueva relación
+        desarrollo: |
+          $$\cang{\omega_{\text{plato}}} = 28,57\cdot\frac{12}{48} \approx 7,14\un{rad/s} \approx 68\un{rpm}$$
+        porque: 'Una marcha «más dura»: menos pedaladas por minuto, pero cada una cuesta más fuerza.'
+    resultado: '**68 rpm**, unas 23 pedaladas por minuto menos.'
+errores:
+  - error: Pensar que plato y rueda giran igual
+    explicacion: 'Entre el plato y la rueda hay una cadena: lo que se conserva es la velocidad de la cadena, no la $\omega$.'
+  - error: Invertir la relación de dientes
+    explicacion: 'Rueda pequeña (piñón) gira rápido; rueda grande (plato) gira despacio. Compruébalo antes de dar el resultado.'

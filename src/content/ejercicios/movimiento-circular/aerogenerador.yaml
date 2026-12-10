@@ -1,0 +1,190 @@
+titulo: Las palas de un aerogenerador
+tema: movimiento-circular
+rol: ejemplo
+orden: 1
+procedencia: original
+inspirado_en: [uv-bosch-repaso-circular]
+dificultad: basico
+habilidades: [unidades, planteamiento, conceptual]
+resumen: Palas de 45 m que giran a 15 rpm. Velocidad angular, periodo, frecuencia, velocidad de la punta y aceleración normal.
+enunciado: |
+  Las palas de un aerogenerador miden **45 m** desde el eje hasta la punta y giran a un ritmo constante de **15 rpm** (vueltas por minuto).
+figura:
+  tipo: circular
+  estilo: rueda
+  radio: 'R = 45 m'
+  giro: '15 rpm'
+  sentido: horario
+  puntos:
+    - { angulo: 60, etiqueta: 'punta', v: 'v = ?', a: 'aₙ = ?' }
+datos:
+  - { simbolo: 'R', valor: '45\un{m}', significado: 'radio de la circunferencia que describe la punta (la longitud de la pala)' }
+  - { simbolo: '\cang{\omega}', valor: '15\un{rpm}', significado: '15 vueltas cada minuto; hay que pasarlo a rad/s' }
+incognitas:
+  - La velocidad angular en rad/s, el periodo y la frecuencia.
+  - La velocidad lineal de la punta de una pala, en m/s y en km/h.
+  - La aceleración normal de la punta.
+  - Qué cambia para un punto situado a 15 m del eje.
+interpretacion: |
+  Cada punto de la pala describe una circunferencia alrededor del eje, siempre al mismo ritmo: es un **MCU**. La punta describe la circunferencia más grande, de radio 45 m.
+
+  Todos los puntos de la pala giran **a la vez**: comparten la velocidad angular, el periodo y la frecuencia. Lo que depende de la distancia al eje es la velocidad lineal y la aceleración normal.
+conceptos:
+  - 'De rpm a rad/s: $\cang{\omega} = \text{rpm}\cdot\dfrac{2\pi}{60}$'
+  - '$T = \dfrac{2\pi}{\omega}$ y $f = \dfrac1T$'
+  - '$\clin{v} = \cang{\omega}\,R$ y $\cg{a_n} = \cang{\omega}^2 R = \dfrac{\clin{v}^2}{R}$'
+visual:
+  - titulo: Qué calcula cada paso
+    figura:
+      tipo: flujo
+      pasos:
+        - { eje: c, titulo: 'Unidades', texto: '15 rpm → rad/s' }
+        - { eje: w, titulo: 'Lo angular', texto: '$\omega$, $T$ y $f$: igual en toda la pala' }
+        - { eje: l, titulo: 'Lo lineal', texto: '$v = \omega R$ en la punta' }
+        - { eje: a, titulo: 'Aceleración', texto: '$a_n = \omega^2 R$, hacia el eje' }
+apartados:
+  - id: a
+    enunciado: Calcula la velocidad angular en rad/s, el periodo y la frecuencia.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\omega'
+          etiqueta: Velocidad angular
+          unidad: rad/s
+          valor: 1.5708
+          trampas:
+            - { valor: 15, explicacion: 'Eso son las rpm sin convertir. Una vuelta son $2\pi$ rad y un minuto, 60 s.' }
+            - { valor: 0.25, explicacion: 'Eso es la frecuencia (vueltas por segundo). Para la velocidad angular, multiplica por $2\pi$.' }
+            - { valor: 94.25, explicacion: 'Has multiplicado por $2\pi$ pero no has dividido entre 60: eso son radianes por **minuto**.' }
+        - simbolo: 'T'
+          etiqueta: Periodo
+          unidad: s
+          valor: 4
+          trampas:
+            - { valor: 0.25, explicacion: 'Eso es la frecuencia. El periodo es su inverso: el tiempo de una vuelta.' }
+        - simbolo: 'f'
+          etiqueta: Frecuencia
+          unidad: Hz
+          valor: 0.25
+          tolerancia_abs: 0.001
+          trampas:
+            - { valor: 15, explicacion: 'La frecuencia se da en vueltas por **segundo** (Hz), no por minuto.' }
+            - { valor: 4, explicacion: 'Eso es el periodo. La frecuencia es su inverso.' }
+    pistas:
+      - 'Una vuelta son $2\pi$ rad y un minuto son 60 s.'
+      - 'Con $\omega$ en rad/s, el periodo es $T = 2\pi/\omega$.'
+    pasos:
+      - titulo: Pasa las rpm a rad/s
+        piensa: Las fórmulas necesitan la velocidad angular en rad/s. ¿Qué dos factores de conversión necesitas?
+        desarrollo: |
+          $$\cang{\omega} = 15\ \frac{\text{vueltas}}{\text{min}}\cdot\frac{2\pi\ \text{rad}}{1\ \text{vuelta}}\cdot\frac{1\ \text{min}}{60\ \text{s}} = \frac{30\pi}{60} = \frac{\pi}{2} \approx 1,571\un{rad/s}$$
+        porque: Las fórmulas del MCU ($v = \omega R$, $a_n = \omega^2 R$) solo funcionan con la velocidad angular en rad/s. Conviene dejarla como $\pi/2$ para no arrastrar redondeos.
+      - titulo: El periodo
+        piensa: ¿Cuánto tarda en dar una vuelta si da 15 vueltas cada minuto?
+        desarrollo: |
+          $$T = \frac{2\pi}{\cang{\omega}} = \frac{2\pi}{\pi/2} = 4\un{s}$$
+        porque: 'Comprobación de sentido común: 15 vueltas en 60 s son una vuelta cada $60/15 = 4$ s.'
+      - titulo: La frecuencia
+        desarrollo: |
+          $$f = \frac{1}{T} = \frac{1}{4} = 0,25\un{Hz}$$
+        porque: Da un cuarto de vuelta cada segundo. También sale de $f = \omega/2\pi$ o de $15/60$.
+    resultado: '$\omega = \pi/2 \approx$ **1,57 rad/s**, $T =$ **4 s** y $f =$ **0,25 Hz**.'
+  - id: b
+    enunciado: ¿A qué velocidad va la punta de una pala? Dala en m/s y en km/h.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\clin{v}'
+          etiqueta: Velocidad de la punta
+          unidad: m/s
+          valor: 70.69
+          trampas:
+            - { valor: 675, explicacion: 'Has usado 15 rpm directamente en $v = \omega R$. Primero pasa a rad/s.' }
+            - { valor: 141.4, explicacion: 'Has usado el doble del radio. La pala mide 45 m: ese es el radio de la circunferencia.' }
+        - simbolo: '\clin{v}'
+          etiqueta: Velocidad de la punta
+          unidad: km/h
+          valor: 254.5
+          trampas:
+            - { valor: 19.64, explicacion: 'De m/s a km/h se **multiplica** por 3,6, no se divide.' }
+    pistas:
+      - 'Todos los puntos de la pala tienen la misma $\omega$. La punta está a $R = 45$ m del eje.'
+      - 'Para pasar de m/s a km/h, multiplica por 3,6.'
+    pasos:
+      - titulo: Velocidad lineal
+        piensa: Conoces la velocidad angular y el radio. ¿Qué fórmula los une con la velocidad lineal?
+        desarrollo: |
+          $$\clin{v} = \cang{\omega}\,R = \frac{\pi}{2}\cdot 45 = 22,5\,\pi \approx 70,7\un{m/s}$$
+        porque: 'En cada vuelta (4 s) la punta recorre $2\pi\cdot 45 = 283$ m, y $283/4 = 70,7$ m/s. Es lo mismo.'
+      - titulo: En km/h
+        desarrollo: |
+          $$70,7\un{m/s}\cdot 3,6 = 254\un{km/h}$$
+        porque: Así se ve mejor lo rápido que es. Aunque las palas parezcan girar despacio, sus puntas van más rápido que un coche de carreras.
+    resultado: 'La punta va a **70,7 m/s**, unos **254 km/h**.'
+  - id: c
+    enunciado: ¿Cuánto vale la aceleración normal de la punta? ¿Cuántas veces es mayor que la gravedad, 9,8 m/s²?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cg{a_n}'
+          etiqueta: Aceleración normal
+          unidad: m/s²
+          valor: 111.0
+          trampas:
+            - { valor: 0, explicacion: 'Aunque la rapidez sea constante, la dirección de la velocidad cambia: en un MCU siempre hay aceleración normal.' }
+            - { valor: 1.571, explicacion: 'Eso es $v/R$, que es la velocidad angular. La aceleración es $v^2/R$ (o $\omega^2 R$).' }
+            - { valor: 3181, explicacion: 'Has calculado $\omega R^2$. La fórmula es $\omega^2 R$: el cuadrado va en la velocidad angular.' }
+        - simbolo: 'a_n/g'
+          etiqueta: Veces la gravedad
+          unidad: ''
+          valor: 11.33
+    pistas:
+      - 'Puedes usar $a_n = \omega^2 R$ o $a_n = v^2/R$: deben dar lo mismo.'
+    pasos:
+      - titulo: Aceleración normal
+        piensa: ¿Qué fórmula usarías? ¿Tienes $\omega$, $v$, o las dos?
+        desarrollo: |
+          $$\cg{a_n} = \cang{\omega}^2\,R = \left(\frac{\pi}{2}\right)^2\cdot 45 \approx 111\un{m/s^2}$$
+
+          Comprobación: $\cg{a_n} = \dfrac{\clin{v}^2}{R} = \dfrac{70,7^2}{45} = 111$ m/s². ✓
+        porque: La aceleración normal apunta hacia el eje. Su módulo es constante, pero gira con la pala.
+      - titulo: Compárala con la gravedad
+        desarrollo: |
+          $$\frac{a_n}{g} = \frac{111}{9,8} \approx 11,3$$
+        porque: 'Es una forma habitual de dar aceleraciones grandes: «11,3 g». Por eso las palas tienen que ser tan resistentes.'
+    resultado: '$a_n \approx$ **111 m/s²**, unas **11,3 veces** la gravedad, dirigida hacia el eje.'
+  - id: d
+    enunciado: Comparado con la punta, ¿qué le pasa a un punto de la pala situado a 15 m del eje (a un tercio de la longitud)?
+    respuesta:
+      tipo: opciones
+      opciones:
+        - texto: Tiene la misma velocidad angular, un tercio de la velocidad lineal y un tercio de la aceleración normal.
+          correcta: true
+          explicacion: 'Gira a la vez que la punta: $\omega$ es la misma. Como $v = \omega R$ y $a_n = \omega^2 R$ son proporcionales al radio, las dos se dividen entre 3: $v = 23,6$ m/s y $a_n = 37,0$ m/s².'
+        - texto: Tiene un tercio de la velocidad angular y la misma velocidad lineal.
+          explicacion: 'Todos los puntos de la pala dan las vueltas a la vez, así que tienen la misma velocidad angular. Lo que cambia es la lineal.'
+        - texto: Tiene la misma velocidad lineal y el triple de aceleración, porque $a_n = v^2/R$ y el radio es menor.
+          explicacion: '$a_n = v^2/R$ solo sirve para comparar si $v$ es la misma, y aquí no lo es. Lo común es $\omega$, así que conviene usar $a_n = \omega^2 R$.'
+        - texto: Todo es igual que en la punta, porque es la misma pala.
+          explicacion: 'Lo angular sí es igual, pero el punto interior recorre una circunferencia tres veces más pequeña en el mismo tiempo.'
+    pistas:
+      - ¿Qué tienen en común todos los puntos de la pala?
+    pasos:
+      - titulo: Lo común
+        piensa: Si la punta da una vuelta, ¿cuántas da el punto a 15 m?
+        desarrollo: 'Los dos dan una vuelta cada 4 s: misma $\omega = \pi/2$ rad/s, mismo $T$ y misma $f$.'
+      - titulo: Lo que cambia
+        desarrollo: |
+          $$\clin{v} = \frac{\pi}{2}\cdot 15 = 23,6\un{m/s} \qquad \cg{a_n} = \left(\frac{\pi}{2}\right)^2\cdot 15 = 37,0\un{m/s^2}$$
+        porque: Con la misma $\omega$, la velocidad y la aceleración son proporcionales al radio. Un tercio del radio, un tercio de cada una.
+    resultado: 'Misma $\omega$; **un tercio** de $v$ (23,6 m/s) y de $a_n$ (37,0 m/s²).'
+errores:
+  - error: Usar las rpm directamente en las fórmulas
+    explicacion: '$v = 15\cdot 45 = 675$ m/s sería más del doble de la velocidad del sonido. Las fórmulas exigen rad/s.'
+  - error: Pensar que no hay aceleración porque gira «a ritmo constante»
+    explicacion: 'Constante es la rapidez. La velocidad cambia de dirección continuamente, y eso es una aceleración: la normal, hacia el eje.'
+  - error: 'Escribir $a_n = \omega R^2$'
+    explicacion: 'Comprueba las unidades: $\omega R^2$ da m²/s, que no es una aceleración. Es $\omega^2 R$, en m/s².'
+alternativas:
+  - titulo: 'Todo con el periodo, sin pasar por $\omega$'
+    desarrollo: '15 vueltas por minuto son $T = 60/15 = 4$ s por vuelta. Entonces $v = 2\pi R/T = 2\pi\cdot 45/4 = 70,7$ m/s y $a_n = v^2/R = 111$ m/s².'

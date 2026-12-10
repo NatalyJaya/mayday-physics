@@ -10,11 +10,17 @@
  *   \cy{...}  magnitud vertical (naranja)
  *   \cg{...}  gravedad / aceleración (verde)
  *   \un{m/s}  unidad en redonda con un pequeño espacio delante
+ * En el movimiento circular se reutilizan los mismos colores con otro papel:
+ *   \cang{...} magnitud angular: ángulo, ω (azul)
+ *   \clin{...} magnitud lineal sobre la trayectoria: arco, v (naranja)
+ *   \cg{...}   aceleración normal (verde, como toda aceleración)
  */
 export const katexMacros = {
 	'\\cx': '\\htmlClass{q-x}{#1}',
 	'\\cy': '\\htmlClass{q-y}{#1}',
 	'\\cg': '\\htmlClass{q-g}{#1}',
+	'\\cang': '\\htmlClass{q-x}{#1}',
+	'\\clin': '\\htmlClass{q-y}{#1}',
 	'\\un': '\\,\\mathrm{#1}',
 };
 

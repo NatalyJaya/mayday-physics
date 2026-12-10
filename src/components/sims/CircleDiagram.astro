@@ -1,0 +1,95 @@
+---
+// Esquema del MCU para la portada del tema: un punto que gira con su
+// velocidad (tangente) y su aceleración normal (hacia el centro).
+interface Props {
+	animate?: boolean;
+}
+const { animate = false } = Astro.props;
+---
+
+<circle-diagram class="cd" data-animate={animate ? '' : undefined}>
+	<svg class="sim-svg" viewBox="0 0 420 360" role="img" aria-label="Movimiento circular uniforme: el punto gira con velocidad angular constante. Su velocidad es tangente a la circunferencia y su aceleración normal apunta siempre al centro.">
+		<circle cx="210" cy="180" r="120" class="mc-disc"></circle>
+		<g class="dyn"></g>
+	</svg>
+	<ul class="legend" aria-label="Leyenda">
+		<li><i class="sw sw-x"></i> φ, ω (giro)</li>
+		<li><i class="sw sw-y"></i> s, v (sobre la trayectoria)</li>
+		<li><i class="sw sw-g"></i> aₙ (hacia el centro)</li>
+	</ul>
+</circle-diagram>
+
+<style>
+	.legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 1rem;
+		list-style: none;
+		padding: 0;
+		margin: 0.4rem 0 0;
+		font-size: 0.85rem;
+		color: var(--ink-2);
+	}
+</style>
+
+<script>
+	import { Clock, arrow, clear, el, prefersReducedMotion, updateArrow } from '../../sims/core/svg';
+	import { arcPath, polar, sectorPath } from '../../sims/core/circle';
+
+	const CX = 210,
+		CY = 180,
+		R = 120;
+
+	class CircleDiagramEl extends HTMLElement {
+		private phi = 0.9;
+		private clock = new Clock((dt) => {
+			this.phi = (this.phi + 0.7 * dt) % (Math.PI * 2);
+			this.render();
+		});
+		private dyn!: SVGGElement;
+		private v!: SVGGElement;
+		private a!: SVGGElement;
+
+		connectedCallback() {
+			if (this.dataset.ready) return;
+			this.dataset.ready = '1';
+			this.dyn = this.querySelector('.dyn')!;
+			const g = el('g', {}, this.querySelector('svg')!);
+			this.a = arrow(g, 'a-g');
+			this.v = arrow(g, 'a-vy');
+			this.render();
+			if (this.dataset.animate !== undefined && !prefersReducedMotion()) this.clock.play();
+		}
+
+		disconnectedCallback() {
+			this.clock.pause();
+		}
+
+		private render() {
+			const p = this.phi;
+			clear(this.dyn);
+			el('path', { d: sectorPath(CX, CY, R, 0, Math.max(p, 0.001)), class: 'mc-sector' }, this.dyn);
+			el('path', { d: arcPath(CX, CY, 36, 0, Math.max(p, 0.001)), class: 'mc-ang' }, this.dyn);
+			if (p > 0.03) el('path', { d: arcPath(CX, CY, R, 0, p), class: 'mc-arc' }, this.dyn);
+			el('line', { x1: CX, y1: CY, x2: CX + R, y2: CY, class: 'mc-radius' }, this.dyn);
+			const P = polar(CX, CY, R, p);
+			el('line', { x1: CX, y1: CY, x2: P.x, y2: P.y, class: 'mc-radius' }, this.dyn);
+			el('circle', { cx: CX, cy: CY, r: 4, class: 'mc-center' }, this.dyn);
+			const m = polar(CX, CY, 54, p / 2);
+			if (p > 0.4) el('text', { x: m.x, y: m.y + 5, class: 'lbl-w', 'text-anchor': 'middle' }, this.dyn).textContent = 'φ';
+			const mo = polar(CX, CY, R + 20, p / 2);
+			if (p > 0.4) el('text', { x: mo.x, y: mo.y + 5, class: 'lbl-s', 'text-anchor': 'middle' }, this.dyn).textContent = 's';
+			const rl = polar(CX, CY, R / 2, p);
+			el('text', { x: rl.x - 12 * Math.sin(p), y: rl.y - 12 * Math.cos(p) + 5, class: 'label', 'text-anchor': 'middle' }, this.dyn).textContent = 'R';
+			const tx = -Math.sin(p),
+				ty = -Math.cos(p);
+			updateArrow(this.v, P.x, P.y, P.x + tx * 78, P.y + ty * 78, 12);
+			updateArrow(this.a, P.x, P.y, P.x + (CX - P.x) * 0.5, P.y + (CY - P.y) * 0.5, 11);
+			el('circle', { cx: P.x, cy: P.y, r: 9, class: 'mc-ball' }, this.dyn);
+			el('text', { x: P.x + tx * 94, y: P.y + ty * 94 + 5, class: 'lbl-s', 'text-anchor': 'middle' }, this.dyn).textContent = 'v';
+			const am = { x: P.x + (CX - P.x) * 0.3, y: P.y + (CY - P.y) * 0.3 };
+			el('text', { x: am.x + 16 * Math.cos(p + Math.PI / 2), y: am.y - 16 * Math.sin(p + Math.PI / 2) + 5, class: 'lbl-a', 'text-anchor': 'middle' }, this.dyn).textContent = 'aₙ';
+		}
+	}
+	customElements.define('circle-diagram', CircleDiagramEl);
+</script>

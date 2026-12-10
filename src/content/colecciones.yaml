@@ -91,3 +91,38 @@
     - 'Menysprea el fregament amb l’aire.'
     - 'Fes servir el mètode de classe: escriu les equacions de cada eix i connecta els eixos amb el temps.'
     - 'Els exercicis sense dibuix al full tenen un desplegable amb la representació gràfica del moviment.'
+
+# ─── Exámenes de práctica: movimiento circular uniforme ───
+# Dos exámenes de 3 ejercicios con las tipologías más frecuentes de MCU:
+# conversiones y magnitudes, problemas «al revés», encuentros, órbitas,
+# diseño con un criterio (competencial) y cuestiones de teoría.
+
+- id: examen-circular-a
+  tipo: examen
+  titulo: 'Examen de práctica A: movimiento circular'
+  corto: Examen MCU A
+  tema: movimiento-circular
+  fecha: '2026-12-10'
+  minutos: 50
+  descripcion: Un disco duro con dos pistas, una centrifugadora que hay que programar a partir de la aceleración que exige un protocolo y dos trenes que se persiguen en una vía circular.
+  principales: [examen-1-disco-duro, examen-2-centrifugadora, examen-3-trenes-maqueta]
+  instrucciones:
+    - 'Toma g = 9,8 m/s² y π con al menos cuatro cifras.'
+    - 'Pasa todos los datos al SI antes de operar: rpm → rad/s, cm → m, km/h → m/s.'
+    - 'Usa radianes en φ = φ₀ + ωt y en s = φR.'
+    - Contesta todo lo que pide cada apartado, con unidades, y justifica las preguntas de razonar.
+
+- id: examen-circular-b
+  tipo: examen
+  titulo: 'Examen de práctica B: movimiento circular'
+  corto: Examen MCU B
+  tema: movimiento-circular
+  fecha: '2026-12-10'
+  minutos: 45
+  descripcion: Un satélite geoestacionario, el diseño de una rotonda y una curva con un criterio de seguridad, y cinco cuestiones de teoría de las que más se repiten en los exámenes.
+  principales: [examen-4-geoestacionario, examen-5-rotonda-diseno, examen-6-preguntas-teoria]
+  instrucciones:
+    - 'Toma g = 9,8 m/s² y π con al menos cuatro cifras.'
+    - 'El radio de una órbita se mide desde el centro de la Tierra.'
+    - Usa notación científica para los números muy grandes o muy pequeños.
+    - En las cuestiones de teoría, justifica cada respuesta en una o dos líneas.

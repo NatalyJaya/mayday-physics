@@ -1,0 +1,36 @@
+---
+// La velocidad cambia de dirección: de ahí sale la aceleración normal.
+---
+
+<velocity-change class="sim wide">
+	<div class="sim-head">
+		<h4>Misma rapidez, distinta velocidad</h4>
+		<p class="muted">R = 2 m y v = 4 m/s. Acerca los dos instantes y mira hacia dónde apunta Δv.</p>
+	</div>
+	<svg class="sim-svg" viewBox="0 0 640 380" role="img" aria-label="Dos posiciones en la circunferencia con sus velocidades. A la derecha, los dos vectores velocidad dibujados desde el mismo origen y su diferencia, que apunta hacia el centro de la circunferencia."></svg>
+	<div class="sim-controls">
+		<div class="param">
+			<label>Separación entre los dos instantes Δφ: <output class="num" data-out="dphi"></output></label>
+			<input type="range" min="4" max="180" step="1" aria-label="Ángulo entre los dos instantes (grados)" />
+		</div>
+	</div>
+	<div class="sim-readout num" aria-live="off">
+		<span data-out="dv"></span>
+		<span data-out="am" class="q-g"></span>
+		<span data-out="an" class="q-g"></span>
+	</div>
+</velocity-change>
+
+<style>
+	.param input {
+		width: 100%;
+	}
+	.param label {
+		font-weight: 700;
+		font-size: 0.93rem;
+	}
+</style>
+
+<script>
+	import '../../sims/velocity-change';
+</script>

@@ -1,0 +1,89 @@
+titulo: Las ruedas de un coche en la autovía
+tema: movimiento-circular
+orden: 3
+procedencia: original
+inspirado_en: [artur-sjo-parcial-circular]
+dificultad: intermedio
+habilidades: [unidades, planteamiento]
+resumen: Un coche a 90 km/h con ruedas de 64 cm. ¿A cuántas rpm giran? ¿Cuántas vueltas dan en un kilómetro?
+enunciado: |
+  Un coche circula por una autovía a **90 km/h**. Sus ruedas tienen **64 cm de diámetro** y ruedan sin deslizar.
+figura:
+  tipo: circular
+  estilo: rueda
+  radio: 'R = 32 cm'
+  centro: 'eje'
+  puntos:
+    - { angulo: 90, etiqueta: 'borde', v: 'v rel. al eje' }
+datos:
+  - { simbolo: '\clin{v}', valor: '90\un{km/h} = 25\un{m/s}', significado: 'velocidad del coche' }
+  - { simbolo: 'D', valor: '64\un{cm}', significado: 'diámetro de la rueda' }
+incognitas:
+  - La velocidad angular de las ruedas en rad/s y en rpm.
+  - Cuántas vueltas da cada rueda en 1 km.
+conceptos:
+  - 'Rodar sin deslizar: el coche avanza en cada vuelta lo que mide el perímetro de la rueda, así que $\clin{v_{\text{coche}}} = \cang{\omega}\,R$.'
+  - '$\text{rpm} = \cang{\omega}\cdot\dfrac{60}{2\pi}$'
+  - '$N = \dfrac{d}{2\pi R}$'
+apartados:
+  - id: a
+    enunciado: Calcula la velocidad angular de las ruedas en rad/s y en rpm.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega}'
+          etiqueta: Velocidad angular
+          unidad: rad/s
+          valor: 78.125
+          trampas:
+            - { valor: 39.06, explicacion: 'Has usado el diámetro como radio. $R = 0,32$ m.' }
+            - { valor: 281.25, explicacion: 'Has usado 90 (km/h) en lugar de 25 m/s.' }
+        - simbolo: '\cang{\omega}'
+          etiqueta: Velocidad angular
+          unidad: rpm
+          valor: 746.0
+          trampas:
+            - { valor: 12.43, explicacion: 'Esas son vueltas por segundo. Multiplica por 60 para tener rpm.' }
+            - { valor: 4687.5, explicacion: 'Has multiplicado los rad/s por 60, pero falta dividir entre $2\pi$ (rad por vuelta).' }
+    pistas:
+      - 'Si la rueda no desliza, el punto de contacto está quieto respecto al suelo y el eje avanza a $v = \omega R$.'
+      - 'Para pasar de rad/s a rpm: × 60 / 2π.'
+    pasos:
+      - titulo: Velocidad angular
+        desarrollo: |
+          $$\cang{\omega} = \frac{\clin{v}}{R} = \frac{25}{0,32} \approx 78,1\un{rad/s}$$
+        porque: 'Respecto al eje, el borde de la rueda gira a la misma velocidad a la que avanza el coche.'
+      - titulo: En rpm
+        desarrollo: |
+          $$78,125\un{rad/s}\cdot\frac{60\un{s/min}}{2\pi\un{rad/vuelta}} \approx 746\un{rpm}$$
+    resultado: '$\omega \approx$ **78,1 rad/s ≈ 746 rpm**.'
+  - id: b
+    enunciado: ¿Cuántas vueltas da cada rueda en un kilómetro?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 'N'
+          etiqueta: Vueltas en 1 km
+          unidad: vueltas
+          valor: 497.4
+          trampas:
+            - { valor: 994.7, explicacion: 'Has usado el radio en lugar del diámetro en el perímetro. El perímetro es $2\pi R = \pi D \approx 2,01$ m.' }
+            - { valor: 3125, explicacion: 'Has dividido 1000 m entre el radio: eso son radianes, no vueltas.' }
+    pistas:
+      - 'En cada vuelta el coche avanza un perímetro: $2\pi R$.'
+    pasos:
+      - titulo: Perímetro de la rueda
+        desarrollo: '$2\pi R = 2\pi\cdot 0,32 \approx 2,011$ m.'
+      - titulo: Vueltas
+        desarrollo: |
+          $$N = \frac{1000}{2,011} \approx 497\ \text{vueltas}$$
+        porque: 'Comprobación: a 90 km/h, 1 km se recorre en 40 s; a 12,43 vueltas/s son $12,43\cdot 40 \approx 497$ vueltas.'
+    resultado: 'Unas **497 vueltas** por kilómetro.'
+errores:
+  - error: Usar el diámetro como radio
+    explicacion: 'El fabricante da el diámetro de la rueda; las fórmulas usan el radio.'
+  - error: Confundir rad/s con rpm
+    explicacion: '1 rpm = $2\pi/60 \approx 0,105$ rad/s. Para pasar de rad/s a rpm, multiplica por $60/(2\pi) \approx 9,55$.'
+alternativas:
+  - titulo: Vueltas como ángulo total
+    desarrollo: 'El ángulo girado es $\varphi = s/R = 1000/0,32 = 3125$ rad, y $N = \varphi/2\pi \approx 497$ vueltas.'

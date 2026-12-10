@@ -28,6 +28,14 @@ export const topicBaseSchema = z.object({
 	esencia: z.string().optional(),
 	aprenderas: z.array(z.string()).min(1),
 	requisitos: z.array(z.string()).default([]),
+	/** Portada del tema: frase que introduce los requisitos («Este tema junta…»). */
+	antes: z.string().optional(),
+	/** Portada del tema: ancla del repaso exprés dentro de la etapa «variables». */
+	repaso: z.string().optional(),
+	/** Portada del tema: esquema animado que la acompaña. */
+	esquema: z.enum(['descomposicion', 'circular']).optional(),
+	/** Portada del tema: mapa rápido «si te preguntan… → condición → te da…». La condición va en LaTeX. */
+	mapa: z.array(z.object({ pregunta: z.string(), condicion: z.string(), da: z.string() })).default([]),
 });
 
 // ─── Lecciones ────────────────────────────────────────────────────────────
@@ -173,13 +181,71 @@ const triangleFigureSchema = z.object({
 	etiquetas: z.object({ vx: z.string(), vy: z.string(), v: z.string(), angulo: z.string().optional() }),
 });
 
-/** Esquema del método: pasos encadenados, cada uno asociado a un eje (o al tiempo, que los une). */
+/**
+ * Esquema del método: pasos encadenados, cada uno asociado a un eje (o al tiempo, que los une).
+ * En movimiento circular: w (magnitud angular), l (magnitud lineal) y a (aceleración).
+ */
 const flowFigureSchema = z.object({
 	tipo: z.literal('flujo'),
 	titulo: z.string().optional(),
 	pasos: z
-		.array(z.object({ eje: z.enum(['x', 'y', 't', 'v', 'c']), titulo: z.string(), texto: z.string() }))
+		.array(z.object({ eje: z.enum(['x', 'y', 't', 'v', 'c', 'w', 'l', 'a']), titulo: z.string(), texto: z.string() }))
 		.min(2),
+});
+
+/** Movimiento circular: una circunferencia con puntos, vectores y el arco recorrido. */
+const circularFigureSchema = z.object({
+	tipo: z.literal('circular'),
+	titulo: z.string().optional(),
+	/** Aspecto: disco (macizo), rueda (con radios), pista (anillo), orbita (cuerpo central), reloj (esfera con horas). */
+	estilo: z.enum(['disco', 'rueda', 'pista', 'orbita', 'reloj']).default('disco'),
+	/** Sentido de giro que se dibuja con una flecha curva. */
+	sentido: z.enum(['antihorario', 'horario']).default('antihorario'),
+	/** Etiqueta del radio (se dibuja hacia el primer punto); "" lo oculta. */
+	radio: z.string().default('R'),
+	/** Texto en el centro (p. ej., «Tierra» en una órbita). */
+	centro: z.string().optional(),
+	/** Texto junto a la flecha de giro (p. ej., «ω = 30 rpm»). */
+	giro: z.string().optional(),
+	puntos: z
+		.array(
+			z.object({
+				/** Posición angular en grados (0° a la derecha, 90° arriba). */
+				angulo: z.number(),
+				/** Distancia al centro como fracción del radio dibujado (1 = en el borde). */
+				r: z.number().min(0).max(1.2).default(1),
+				etiqueta: z.string().optional(),
+				/** Dibuja el vector velocidad (tangente) y su etiqueta. */
+				v: z.string().optional(),
+				/** Dibuja la aceleración normal (hacia el centro) y su etiqueta. */
+				a: z.string().optional(),
+				/** Dibuja el segmento desde el centro (una aguja de reloj, un radio). */
+				aguja: z.boolean().default(false),
+			}),
+		)
+		.default([]),
+	/** Arco recorrido entre dos ángulos (en grados), con el ángulo y el arco señalados. */
+	arco: z.object({ desde: z.number(), hasta: z.number(), angulo: z.string().optional(), longitud: z.string().optional() }).optional(),
+});
+
+/** Transmisión del movimiento: ruedas unidas por correa o cadena, engranajes o un mismo eje. */
+const transmissionFigureSchema = z.object({
+	tipo: z.literal('transmision'),
+	titulo: z.string().optional(),
+	ruedas: z
+		.array(
+			z.object({
+				/** Radio (en cualquier unidad, solo importan las proporciones). */
+				r: z.number().positive(),
+				etiqueta: z.string(),
+				/** Texto debajo (p. ej., «ω₂ = ?»). */
+				nota: z.string().optional(),
+				/** Cómo se une a la rueda anterior (la primera lo ignora). */
+				union: z.enum(['correa', 'engranaje', 'eje']).default('correa'),
+			}),
+		)
+		.min(2)
+		.max(3),
 });
 
 export const figureSchema = z.discriminatedUnion('tipo', [
@@ -187,6 +253,8 @@ export const figureSchema = z.discriminatedUnion('tipo', [
 	graphFigureSchema,
 	triangleFigureSchema,
 	flowFigureSchema,
+	circularFigureSchema,
+	transmissionFigureSchema,
 ]);
 
 export const exerciseBaseSchema = z
@@ -225,9 +293,15 @@ export const exerciseBaseSchema = z
 		representacion: z
 			.object({ titulo: z.string().default('Representación gráfica del movimiento'), texto: z.string().optional(), figura: figureSchema })
 			.optional(),
-		/** Parámetros para abrir la situación en el laboratorio. */
+		/**
+		 * Parámetros para abrir la situación en el laboratorio del tema:
+		 * lanzamientos (v0, angulo, h0, g) o movimiento circular (radio en m, omega en rad/s).
+		 */
 		laboratorio: z
-			.object({ v0: z.number(), angulo: z.number(), h0: z.number().default(0), g: z.number().default(9.8) })
+			.union([
+				z.object({ v0: z.number(), angulo: z.number(), h0: z.number().default(0), g: z.number().default(9.8) }),
+				z.object({ radio: z.number().positive(), omega: z.number() }),
+			])
 			.optional(),
 	})
 	.superRefine((ex, ctx) => {
@@ -249,6 +323,9 @@ export type LaunchFigure = Extract<Figure, { tipo: 'lanzamiento' }>;
 export type GraphFigure = Extract<Figure, { tipo: 'grafica' }>;
 export type TriangleFigure = Extract<Figure, { tipo: 'triangulo' }>;
 export type FlowFigure = Extract<Figure, { tipo: 'flujo' }>;
+export type CircularFigure = Extract<Figure, { tipo: 'circular' }>;
+export type TransmissionFigure = Extract<Figure, { tipo: 'transmision' }>;
+export type LabParams = NonNullable<Exercise['laboratorio']>;
 
 export const collectionSchema = z.object({
 	/** clase: hoja de clase con variantes · examen: examen de práctica · repaso: hoja de ejercicios «Review» (tal cual, con sus resultados). */

@@ -1,0 +1,110 @@
+titulo: La aceleración de la Luna
+tema: movimiento-circular
+orden: 5
+procedencia: original
+inspirado_en: [artur-sjo-parcial-circular]
+dificultad: avanzado
+habilidades: [planteamiento, unidades, multipaso]
+resumen: Con el periodo y el radio de la órbita lunar, calcula su aceleración y repite el razonamiento con el que Newton comprobó su ley de la gravitación.
+enunciado: |
+  La Luna gira alrededor de la Tierra en una órbita casi circular de **3,84·10⁵ km** de radio y tarda **27,3 días** en dar una vuelta. El radio de la Tierra es **6370 km** y $g = 9,8$ m/s².
+figura:
+  tipo: circular
+  estilo: orbita
+  radio: 'r = 3,84·10⁵ km'
+  centro: 'Tierra'
+  giro: 'T = 27,3 d'
+  puntos:
+    - { angulo: 35, etiqueta: 'Luna', v: 'v', a: 'aₙ' }
+datos:
+  - { simbolo: 'r', valor: '3,84\cdot 10^{8}\un{m}', significado: 'radio de la órbita (de centro a centro)' }
+  - { simbolo: 'T', valor: '27,3\ \text{días}', significado: 'periodo orbital' }
+  - { simbolo: 'R_T', valor: '6,37\cdot 10^{6}\un{m}', significado: 'radio de la Tierra' }
+incognitas:
+  - El periodo en segundos y la velocidad orbital de la Luna.
+  - Su aceleración normal.
+  - Cuántas veces es menor que $g$ y qué relación tiene con la distancia.
+conceptos:
+  - '$\clin{v} = \dfrac{2\pi r}{T}$ y $\cg{a_n} = \dfrac{\clin{v}^2}{r} = \dfrac{4\pi^2 r}{T^2}$'
+interpretacion: 'Newton supuso que la gravedad disminuye con el cuadrado de la distancia. La Luna está unas 60 veces más lejos del centro de la Tierra que nosotros, así que su aceleración debería ser unas $60^2 = 3600$ veces menor que $g$. Este ejercicio lo comprueba.'
+apartados:
+  - id: a
+    enunciado: Pasa el periodo a segundos y calcula la velocidad orbital de la Luna.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 'T'
+          etiqueta: Periodo
+          unidad: s
+          valor: 2358720
+          trampas:
+            - { valor: 98280, explicacion: 'Has multiplicado por 3600 (horas), pero son días: × 24 × 3600.' }
+        - simbolo: '\clin{v}'
+          etiqueta: Velocidad orbital
+          unidad: m/s
+          valor: 1022.9
+          trampas:
+            - { valor: 1.0229, explicacion: 'Has dejado el radio en kilómetros: eso son km/s.' }
+            - { valor: 162.8, explicacion: 'Has dividido $r$ entre $T$ sin el $2\pi$. En una vuelta se recorre $2\pi r$.' }
+    pistas:
+      - '27,3 días × 24 h × 3600 s.'
+      - '$v = 2\pi r/T$.'
+    pasos:
+      - titulo: Periodo en segundos
+        desarrollo: '$T = 27,3\cdot 24\cdot 3600 = 2\,358\,720$ s $\approx 2,36\cdot 10^6$ s.'
+      - titulo: Velocidad
+        desarrollo: |
+          $$\clin{v} = \frac{2\pi\cdot 3,84\cdot 10^{8}}{2,359\cdot 10^{6}} \approx 1023\un{m/s}$$
+        porque: 'Más de 1 km/s, unos 3700 km/h.'
+    resultado: '$T \approx$ **2,36·10⁶ s** y $v \approx$ **1023 m/s**.'
+  - id: b
+    enunciado: Calcula la aceleración normal de la Luna y cuántas veces es menor que $g$.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cg{a_n}'
+          etiqueta: Aceleración normal
+          unidad: m/s²
+          valor: 0.0027248
+          tolerancia_abs: 0.00002
+          trampas:
+            - { valor: 2.7248, explicacion: 'Has usado el radio en kilómetros en $v^2/r$, o $v$ en km/s. Revisa las unidades.' }
+        - simbolo: 'g/\cg{a_n}'
+          etiqueta: Veces menor que g
+          unidad: ''
+          valor: 3597
+          trampas:
+            - { valor: 60.28, explicacion: 'Esa es la relación de distancias $r/R_T$. La de aceleraciones es mucho mayor.' }
+    pistas:
+      - '$a_n = v^2/r$. Escríbelo en notación científica: 2.72e-3.'
+    pasos:
+      - titulo: Aceleración
+        desarrollo: |
+          $$\cg{a_n} = \frac{\clin{v}^2}{r} = \frac{1023^2}{3,84\cdot 10^{8}} \approx 2,72\cdot 10^{-3}\un{m/s^2}$$
+      - titulo: Comparación
+        desarrollo: '$g/a_n = 9,8/0,002725 \approx 3600$.'
+    resultado: '$a_n \approx$ **2,72·10⁻³ m/s²**, unas **3600 veces** menor que $g$.'
+  - id: c
+    enunciado: 'La Luna está a $r/R_T \approx 60$ radios terrestres del centro de la Tierra. ¿Qué conclusión sacas?'
+    respuesta:
+      tipo: opciones
+      opciones:
+        - texto: La aceleración es proporcional a la distancia, porque 60 × 60 = 3600.
+          explicacion: 'Si fuera proporcional a la distancia, la Luna, más lejos, tendría **más** aceleración, no menos.'
+        - texto: La aceleración disminuye con el cuadrado de la distancia, porque $60^2 \approx 3600$.
+          correcta: true
+          explicacion: 'Exacto: $(r/R_T)^2 \approx 60,3^2 \approx 3634$, muy cerca de 3600. Es la comprobación de Newton de que la gravedad va como $1/r^2$.'
+        - texto: No hay relación, porque la Luna no está en caída libre.
+          explicacion: 'La Luna sí está en caída libre: cae hacia la Tierra continuamente, pero su velocidad tangente hace que nunca llegue.'
+    pistas:
+      - 'Compara 3600 con 60 y con $60^2$.'
+    pasos:
+      - titulo: Ley del inverso del cuadrado
+        desarrollo: '$a_n/g \approx 1/3600 \approx (R_T/r)^2$: la aceleración cae con el cuadrado de la distancia.'
+        porque: 'La misma gravedad que hace caer una manzana mantiene a la Luna en su órbita, solo que debilitada por la distancia.'
+    resultado: '**Disminuye con el cuadrado de la distancia.**'
+errores:
+  - error: Olvidar pasar los días a segundos
+    explicacion: 'Con $T$ en días, $v$ saldría en m/día. Un día son 86 400 s.'
+  - error: Confundir el radio de la órbita con la distancia entre superficies
+    explicacion: 'En astronomía, las distancias orbitales se dan entre centros. Aquí $r$ ya es de centro a centro.'

@@ -1,0 +1,96 @@
+titulo: La Estación Espacial Internacional
+tema: movimiento-circular
+orden: 5
+procedencia: original
+inspirado_en: [artur-sjo-parcial-circular]
+nota_fuente: Inspirado en un problema de examen catalán de 1.º de Bachillerato sobre la ISS; datos y redacción propios.
+dificultad: intermedio
+habilidades: [planteamiento, unidades, matematicas]
+resumen: 'La ISS orbita a 420 km de altura y tarda 92,7 min por vuelta. Ojo: el radio de la órbita se mide desde el centro de la Tierra.'
+enunciado: |
+  La Estación Espacial Internacional (ISS) describe una órbita prácticamente circular a **420 km de altura** sobre la superficie terrestre, y da una vuelta a la Tierra cada **92,7 minutos**. El radio de la Tierra es **6370 km**.
+figura:
+  tipo: circular
+  estilo: orbita
+  radio: 'r = R_T + h'
+  centro: 'Tierra'
+  puntos:
+    - { angulo: 40, etiqueta: 'ISS', v: 'v', a: 'aₙ' }
+datos:
+  - { simbolo: 'h', valor: '420\un{km}', significado: 'altura sobre la superficie' }
+  - { simbolo: 'R_T', valor: '6370\un{km}', significado: 'radio de la Tierra' }
+  - { simbolo: 'T', valor: '92,7\un{min}', significado: 'periodo de la órbita' }
+  - { simbolo: 'g', valor: '9,8\un{m/s^2}', significado: 'gravedad en la superficie, para comparar' }
+incognitas:
+  - El radio de la órbita.
+  - La velocidad de la ISS.
+  - Su aceleración normal, comparada con $g$.
+conceptos:
+  - 'El radio de una órbita se mide desde el **centro** del planeta: $r = R_T + h$.'
+  - '$\clin{v} = \dfrac{2\pi r}{T}$'
+  - '$\cg{a_n} = \dfrac{\clin{v}^2}{r}$'
+interpretacion: 'Esa aceleración normal es la gravedad a esa altura. Los astronautas flotan no porque no haya gravedad, sino porque caen continuamente hacia la Tierra junto con la estación.'
+apartados:
+  - id: a
+    enunciado: Calcula el radio de la órbita (en metros) y la velocidad de la ISS.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 'r'
+          etiqueta: Radio de la órbita
+          unidad: m
+          valor: 6.79e6
+          trampas:
+            - { valor: 420000, explicacion: 'Eso es la altura. El radio de la órbita se mide desde el centro de la Tierra: $R_T + h$.' }
+            - { valor: 5.95e6, explicacion: 'Has restado la altura. La ISS está por **encima** de la superficie: $r = R_T + h$.' }
+        - simbolo: '\clin{v}'
+          etiqueta: Velocidad
+          unidad: m/s
+          valor: 7670
+          trampas:
+            - { valor: 474.5, explicacion: 'Has usado solo la altura (420 km) como radio. La ISS gira alrededor del **centro** de la Tierra.' }
+            - { valor: 460200, explicacion: 'Has dejado el periodo en minutos: eso son m/min.' }
+    pistas:
+      - '¿Alrededor de qué punto gira la ISS? Ese es el centro de la circunferencia.'
+      - 'Pasa el periodo a segundos: 92,7 · 60 = 5562 s.'
+    pasos:
+      - titulo: Radio de la órbita
+        desarrollo: '$r = R_T + h = 6370 + 420 = 6790$ km $= 6,79\cdot 10^6$ m.'
+        porque: 'El centro de la circunferencia es el centro de la Tierra, no el suelo que queda debajo.'
+      - titulo: Velocidad
+        desarrollo: |
+          $$\clin{v} = \frac{2\pi r}{T} = \frac{2\pi\cdot 6,79\cdot 10^{6}}{5562} \approx 7670\un{m/s}$$
+        porque: 'Unos 27 600 km/h. Da casi 16 vueltas a la Tierra cada día.'
+    resultado: '$r = 6,79\cdot 10^6$ m y $v \approx$ **7,67 km/s**.'
+  - id: b
+    enunciado: Calcula la aceleración normal de la ISS. ¿Qué fracción de $g$ es?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cg{a_n}'
+          etiqueta: Aceleración normal
+          unidad: m/s²
+          valor: 8.665
+          trampas:
+            - { valor: 140.1, explicacion: 'Has usado la altura como radio. Usa $r = 6,79\cdot 10^6$ m.' }
+            - { valor: 0, explicacion: 'En una órbita circular la rapidez es constante, pero la dirección cambia: hay aceleración normal.' }
+        - simbolo: '\cg{a_n}/g'
+          etiqueta: Fracción de g
+          unidad: ''
+          valor: 0.884
+          tolerancia_abs: 0.005
+    pistas:
+      - '$a_n = v^2/r$ con $r$ desde el centro de la Tierra.'
+    pasos:
+      - titulo: Aceleración normal
+        desarrollo: |
+          $$\cg{a_n} = \frac{\clin{v}^2}{r} = \frac{7670^2}{6,79\cdot 10^{6}} \approx 8,67\un{m/s^2}$$
+      - titulo: Comparación
+        desarrollo: '$8,67/9,8 \approx 0,88$: a 420 km de altura la gravedad todavía es el 88 % de la de la superficie.'
+        porque: 'Esa aceleración la produce la gravedad terrestre: es la que mantiene a la ISS en su órbita.'
+    resultado: '$a_n \approx$ **8,7 m/s²**, el **88 %** de $g$.'
+errores:
+  - error: Usar la altura como radio
+    explicacion: 'La ISS no gira alrededor del suelo que tiene debajo, sino del centro de la Tierra. Siempre $r = R_T + h$.'
+  - error: Creer que en la ISS no hay gravedad
+    explicacion: 'La gravedad allí es casi la de la superficie. Flotan porque están en caída libre continua: la gravedad actúa como aceleración centrípeta.'

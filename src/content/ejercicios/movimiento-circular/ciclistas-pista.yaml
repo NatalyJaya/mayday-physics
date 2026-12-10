@@ -1,0 +1,122 @@
+titulo: Dos ciclistas en el velódromo
+tema: movimiento-circular
+orden: 1
+procedencia: original
+inspirado_en: [yoquieroaprobar-encuentros]
+dificultad: avanzado
+habilidades: [planteamiento, multipaso, matematicas]
+resumen: Dos ciclistas salen juntos en una pista circular de 400 m. ¿Cuándo dobla uno al otro? ¿Y si van en sentidos contrarios?
+enunciado: |
+  Una pista circular mide **400 m** de longitud. Dos ciclistas, A y B, salen a la vez del mismo punto. A rueda a **36 km/h** y B a **30 km/h**, los dos con rapidez constante.
+figura:
+  tipo: circular
+  estilo: pista
+  radio: 'R = 400/2π m'
+  puntos:
+    - { angulo: 0, etiqueta: 'salida' }
+    - { angulo: 75, etiqueta: 'A', v: 'v_A = 36 km/h' }
+    - { angulo: 60, r: 0.86, etiqueta: 'B', v: 'v_B' }
+datos:
+  - { simbolo: 'L', valor: '400\un{m}', significado: 'longitud de la pista: $L = 2\pi R$' }
+  - { simbolo: '\clin{v_A}', valor: '36\un{km/h} = 10\un{m/s}', significado: 'ciclista rápido' }
+  - { simbolo: '\clin{v_B}', valor: '30\un{km/h} \approx 8,33\un{m/s}', significado: 'ciclista lento' }
+incognitas:
+  - El radio de la pista y la velocidad angular de cada ciclista.
+  - Cuándo dobla A a B si van en el mismo sentido, y cuántos metros ha recorrido A.
+  - Cuándo se cruzan si salen en sentidos contrarios.
+conceptos:
+  - '$\cang{\varphi_A} = \cang{\omega_A}\,t$ y $\cang{\varphi_B} = \cang{\omega_B}\,t$ (salen de $\varphi_0 = 0$).'
+  - 'Mismo sentido: A dobla a B cuando le saca una vuelta, $\cang{\varphi_A} - \cang{\varphi_B} = 2\pi$.'
+  - 'Sentidos contrarios: se cruzan cuando entre los dos suman una vuelta, $\cang{\varphi_A} + \cang{\varphi_B} = 2\pi$.'
+apartados:
+  - id: a
+    enunciado: Calcula el radio de la pista y la velocidad angular de cada ciclista.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 'R'
+          etiqueta: Radio de la pista
+          unidad: m
+          valor: 63.66
+          trampas:
+            - { valor: 127.3, explicacion: 'Has dividido entre $\pi$: eso es el diámetro. $R = L/(2\pi)$.' }
+        - simbolo: '\cang{\omega_A}'
+          etiqueta: Velocidad angular de A
+          unidad: rad/s
+          valor: 0.15708
+          tolerancia_abs: 0.001
+          trampas:
+            - { valor: 0.5655, explicacion: 'Has usado 36 km/h sin pasar a m/s.' }
+        - simbolo: '\cang{\omega_B}'
+          etiqueta: Velocidad angular de B
+          unidad: rad/s
+          valor: 0.1309
+          tolerancia_abs: 0.001
+    pistas:
+      - 'La longitud de la pista es el perímetro: $2\pi R = 400$ m.'
+      - '$\omega = v/R$, con $v$ en m/s.'
+    pasos:
+      - titulo: Radio
+        desarrollo: '$R = \dfrac{400}{2\pi} \approx 63,7$ m.'
+      - titulo: Velocidades angulares
+        desarrollo: |
+          $$\cang{\omega_A} = \frac{10}{63,66} \approx 0,157\un{rad/s} \qquad \cang{\omega_B} = \frac{8,333}{63,66} \approx 0,131\un{rad/s}$$
+        porque: 'Fíjate: $\omega_A = 2\pi/40$ y $\omega_B = 2\pi/48$. A tarda 40 s por vuelta y B, 48 s.'
+    resultado: '$R \approx$ **63,7 m**, $\omega_A \approx$ **0,157 rad/s** y $\omega_B \approx$ **0,131 rad/s**.'
+  - id: b
+    enunciado: Si ruedan en el mismo sentido, ¿cuánto tarda A en doblar a B? ¿Cuántos metros ha recorrido A hasta entonces?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 't'
+          etiqueta: Tiempo hasta doblarlo
+          unidad: s
+          valor: 240
+          trampas:
+            - { valor: 21.82, explicacion: 'Has sumado las velocidades angulares. En el mismo sentido A tiene que **sacarle** una vuelta: se restan.' }
+            - { valor: 40, explicacion: 'Eso es lo que tarda A en dar una vuelta, pero B también avanza: no lo alcanza todavía.' }
+        - simbolo: '\clin{s_A}'
+          etiqueta: Distancia recorrida por A
+          unidad: m
+          valor: 2400
+          trampas:
+            - { valor: 400, explicacion: 'Eso es una vuelta. A tiene que dar una vuelta **más** que B, no una sola.' }
+    pistas:
+      - 'Escribe las dos ecuaciones $\varphi(t)$ y plantea que A va una vuelta ($2\pi$ rad) por delante.'
+      - 'Comprueba con distancias: A tiene que recorrer 400 m más que B.'
+    pasos:
+      - titulo: Condición de encuentro
+        desarrollo: |
+          $$\cang{\omega_A}\,t - \cang{\omega_B}\,t = 2\pi \;\Rightarrow\; t = \frac{2\pi}{\cang{\omega_A} - \cang{\omega_B}} = \frac{2\pi}{0,15708 - 0,13090} \approx 240\un{s}$$
+        porque: 'Lo que importa es la velocidad angular **relativa**: cada segundo A le saca $\omega_A - \omega_B$ radianes a B.'
+      - titulo: Distancia de A
+        desarrollo: '$s_A = v_A\,t = 10\cdot 240 = 2400$ m, es decir, 6 vueltas. B ha dado 5.'
+    resultado: 'A dobla a B a los **240 s** (4 min), tras recorrer **2400 m**.'
+  - id: c
+    enunciado: Si salen del mismo punto en sentidos contrarios, ¿cuándo se cruzan por primera vez?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 't'
+          etiqueta: Primer cruce
+          unidad: s
+          valor: 21.82
+          trampas:
+            - { valor: 240, explicacion: 'Has restado las velocidades angulares. En sentidos contrarios se acercan: los ángulos girados se **suman**.' }
+            - { valor: 10.91, explicacion: 'Has igualado la suma de ángulos a $\pi$. Entre los dos tienen que cubrir una vuelta entera, $2\pi$.' }
+    pistas:
+      - 'Cada uno gira hacia el otro: entre los dos tienen que completar $2\pi$ rad.'
+    pasos:
+      - titulo: Condición de encuentro
+        desarrollo: |
+          $$\cang{\omega_A}\,t + \cang{\omega_B}\,t = 2\pi \;\Rightarrow\; t = \frac{2\pi}{0,15708 + 0,13090} \approx 21,8\un{s}$$
+        porque: 'Con ángulos con signo, $\omega_B$ sería negativa y la condición $\varphi_A - \varphi_B = 2\pi$ da lo mismo.'
+    resultado: 'Se cruzan a los **21,8 s**.'
+errores:
+  - error: Plantear que se encuentran cuando $\varphi_A = \varphi_B$
+    explicacion: 'Eso solo pasa en $t = 0$. Un ángulo de $2\pi$ es el mismo punto que 0: la condición es que la diferencia sea $2\pi$.'
+  - error: Sumar o restar velocidades sin pensar el sentido
+    explicacion: 'Mismo sentido: el rápido tiene que alcanzar al lento (se restan). Sentidos contrarios: se acercan los dos (se suman).'
+alternativas:
+  - titulo: Con distancias y velocidad relativa
+    desarrollo: 'A gana a B $10 - 8,33 = 1,67$ m cada segundo. Para sacarle 400 m (una vuelta) necesita $400/1,67 = 240$ s. En sentidos contrarios se acercan a $10 + 8,33 = 18,33$ m/s y tienen que cubrir 400 m entre los dos: $400/18,33 \approx 21,8$ s.'

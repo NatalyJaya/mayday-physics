@@ -1,0 +1,89 @@
+titulo: Girando con la Tierra
+tema: movimiento-circular
+orden: 5
+procedencia: original
+inspirado_en: [fisiquimicamente-circular]
+dificultad: basico
+habilidades: [unidades, matematicas]
+resumen: La Tierra da una vuelta al día. ¿A qué velocidad nos movemos en el ecuador sin darnos cuenta?
+enunciado: |
+  La Tierra gira sobre su eje y da una vuelta cada **24 horas**. Su radio en el ecuador es de unos **6370 km**. Considera el giro como un MCU.
+figura:
+  tipo: circular
+  estilo: orbita
+  radio: 'R = 6370 km'
+  centro: 'eje'
+  giro: '1 vuelta / 24 h'
+  puntos:
+    - { angulo: 0, etiqueta: 'punto del ecuador', v: 'v = ?' }
+datos:
+  - { simbolo: 'T', valor: '24\un{h} = 86\,400\un{s}', significado: 'periodo de rotación' }
+  - { simbolo: 'R', valor: '6370\un{km} = 6,37\cdot 10^{6}\un{m}', significado: 'radio ecuatorial' }
+incognitas:
+  - La velocidad angular de la Tierra.
+  - La velocidad lineal de un punto del ecuador, en m/s y en km/h.
+conceptos:
+  - '$\cang{\omega} = \dfrac{2\pi}{T}$'
+  - '$\clin{v} = \cang{\omega}\,R$'
+apartados:
+  - id: a
+    enunciado: Calcula la velocidad angular de rotación de la Tierra.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega}'
+          etiqueta: Velocidad angular
+          unidad: rad/s
+          valor: 7.2722e-5
+          tolerancia_abs: 0.0000001
+          trampas:
+            - { valor: 0.2618, explicacion: 'Has usado $T = 24$ (horas). Eso son rad/h. Pasa el periodo a segundos: 86 400 s.' }
+            - { valor: 1.1574e-5, explicacion: 'Eso es la frecuencia, $1/86\,400$ vueltas por segundo. Multiplica por $2\pi$.' }
+    pistas:
+      - '24 h = 24 · 3600 s = 86 400 s.'
+      - 'Puedes escribir el resultado como 7.27e-5.'
+    pasos:
+      - titulo: Periodo en segundos
+        desarrollo: '$T = 24\cdot 3600 = 86\,400$ s.'
+      - titulo: Velocidad angular
+        desarrollo: |
+          $$\cang{\omega} = \frac{2\pi}{86\,400} \approx 7,27\cdot 10^{-5}\un{rad/s}$$
+        porque: 'Es muy pequeña: la Tierra tarda unas 4 horas en girar 1 rad. Por eso no notamos el giro.'
+    resultado: '$\omega \approx$ **7,27·10⁻⁵ rad/s**.'
+  - id: b
+    enunciado: ¿A qué velocidad se mueve una persona que está en el ecuador? Dala en m/s y en km/h.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\clin{v}'
+          etiqueta: Velocidad en el ecuador
+          unidad: m/s
+          valor: 463.2
+          trampas:
+            - { valor: 0.4632, explicacion: 'Has dejado el radio en kilómetros: eso son km/s. Para m/s, $R = 6,37\cdot 10^6$ m.' }
+            - { valor: 1667729, explicacion: 'Has usado $\omega$ en rad/h con el radio en metros. Mezclas horas y segundos.' }
+        - simbolo: '\clin{v}'
+          etiqueta: Velocidad en el ecuador
+          unidad: km/h
+          valor: 1667.6
+          trampas:
+            - { valor: 128.7, explicacion: 'Para pasar de m/s a km/h se **multiplica** por 3,6.' }
+    pistas:
+      - '$v = \omega R$, con $R$ en metros.'
+      - 'De m/s a km/h: × 3,6.'
+    pasos:
+      - titulo: Velocidad lineal
+        desarrollo: |
+          $$\clin{v} = \cang{\omega}\,R = 7,27\cdot 10^{-5}\cdot 6,37\cdot 10^{6} \approx 463\un{m/s}$$
+      - titulo: En km/h
+        desarrollo: '$463,2\cdot 3,6 \approx 1668$ km/h.'
+        porque: 'Más rápido que un avión comercial. No lo notamos porque la velocidad es casi constante y todo lo que nos rodea se mueve con nosotros.'
+    resultado: '$v \approx$ **463 m/s**, unos **1670 km/h**.'
+errores:
+  - error: Mezclar horas y segundos
+    explicacion: 'Si $\omega$ va en rad/h y $R$ en metros, $v$ sale en m/h. Pasa todo al SI antes de operar.'
+  - error: Pensar que en el polo se va igual de rápido
+    explicacion: 'La velocidad angular es la misma en toda la Tierra, pero el radio de giro se reduce al acercarse a los polos. En el polo, $v = 0$.'
+alternativas:
+  - titulo: Con la longitud del ecuador
+    desarrollo: 'El ecuador mide $2\pi\cdot 6370 \approx 40\,024$ km y se recorre en 24 h: $v \approx 40\,024/24 \approx 1668$ km/h.'

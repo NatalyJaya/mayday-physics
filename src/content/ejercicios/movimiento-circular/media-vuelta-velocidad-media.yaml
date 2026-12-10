@@ -1,0 +1,126 @@
+titulo: Media vuelta y magnitudes medias
+tema: movimiento-circular
+orden: 6
+procedencia: original
+inspirado_en: [uv-bosch-repaso-circular]
+dificultad: avanzado
+habilidades: [vectores, conceptual, multipaso]
+resumen: En media vuelta, distancia y desplazamiento no coinciden, ni rapidez media y velocidad media. Y la aceleración media no es la normal.
+enunciado: |
+  Un punto recorre una circunferencia de **10 m de radio** con MCU y tarda **20 s** en dar una vuelta. Estudiamos el tramo de **media vuelta**, desde A hasta el punto diametralmente opuesto B.
+figura:
+  tipo: circular
+  estilo: disco
+  radio: 'R = 10 m'
+  arco: { desde: 0, hasta: 180, angulo: 'π rad', longitud: 's = ?' }
+  puntos:
+    - { angulo: 0, etiqueta: 'A', v: 'v_A' }
+    - { angulo: 180, etiqueta: 'B', v: 'v_B' }
+datos:
+  - { simbolo: 'R', valor: '10\un{m}', significado: 'radio' }
+  - { simbolo: 'T', valor: '20\un{s}', significado: 'periodo' }
+  - { simbolo: '\Delta t', valor: '10\un{s}', significado: 'tiempo de media vuelta: $T/2$' }
+incognitas:
+  - La distancia recorrida y la rapidez media.
+  - El desplazamiento y el módulo de la velocidad media.
+  - El cambio de velocidad, la aceleración media y la aceleración normal.
+conceptos:
+  - 'Distancia recorrida: lo que mide el arco, $\clin{s} = \cang{\varphi}R$. Desplazamiento: el segmento de A a B.'
+  - 'Rapidez media $= s/\Delta t$; velocidad media $= \Delta\vec r/\Delta t$.'
+  - 'Aceleración media $= \Delta\vec v/\Delta t$; en el MCU $|\Delta\vec v| = 2v\operatorname{sen}(\Delta\varphi/2)$.'
+apartados:
+  - id: a
+    enunciado: Calcula la distancia recorrida en media vuelta y la rapidez media.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\clin{s}'
+          etiqueta: Distancia recorrida
+          unidad: m
+          valor: 31.42
+          trampas:
+            - { valor: 20, explicacion: 'Eso es el desplazamiento (el diámetro). La distancia recorrida es el arco.' }
+            - { valor: 62.83, explicacion: 'Eso es una vuelta entera. Media vuelta es $\pi R$.' }
+        - simbolo: '\clin{v}'
+          etiqueta: Rapidez media
+          unidad: m/s
+          valor: 3.1416
+    pistas:
+      - 'Media vuelta son $\pi$ rad: $s = \pi R$.'
+    pasos:
+      - titulo: Arco
+        desarrollo: '$\clin{s} = \pi R = 10\pi \approx 31,4$ m.'
+      - titulo: Rapidez media
+        desarrollo: '$\dfrac{s}{\Delta t} = \dfrac{10\pi}{10} = \pi \approx 3,14$ m/s.'
+        porque: 'En un MCU la rapidez es constante, así que la media coincide con la instantánea: $v = \omega R = (2\pi/20)\cdot 10 = \pi$ m/s.'
+    resultado: '$s = 10\pi \approx$ **31,4 m** y rapidez media $= \pi \approx$ **3,14 m/s**.'
+  - id: b
+    enunciado: Calcula el módulo del desplazamiento y de la velocidad media.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '|\Delta\vec r|'
+          etiqueta: Desplazamiento
+          unidad: m
+          valor: 20
+          trampas:
+            - { valor: 31.42, explicacion: 'Eso es el arco recorrido. El desplazamiento es el segmento recto de A a B.' }
+            - { valor: 0, explicacion: 'El desplazamiento es nulo tras una vuelta entera, no tras media.' }
+        - simbolo: '|\vec v_m|'
+          etiqueta: Velocidad media
+          unidad: m/s
+          valor: 2
+          trampas:
+            - { valor: 3.1416, explicacion: 'Esa es la rapidez media. La velocidad media usa el desplazamiento, no la distancia.' }
+    pistas:
+      - 'A y B son diametralmente opuestos.'
+    pasos:
+      - titulo: Desplazamiento
+        desarrollo: '$|\Delta\vec r| = 2R = 20$ m, de A a B.'
+      - titulo: Velocidad media
+        desarrollo: '$|\vec v_m| = \dfrac{20}{10} = 2$ m/s.'
+        porque: 'Es menor que la rapidez media porque el camino recto es más corto que el arco.'
+    resultado: '$|\Delta\vec r| =$ **20 m** y $|\vec v_m| =$ **2 m/s**.'
+  - id: c
+    enunciado: Calcula el módulo del cambio de velocidad, la aceleración media en ese tramo y la aceleración normal.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '|\Delta\vec v|'
+          etiqueta: Cambio de velocidad
+          unidad: m/s
+          valor: 6.2832
+          trampas:
+            - { valor: 0, explicacion: 'El módulo no cambia, pero el vector sí: en B la velocidad apunta en sentido contrario a la de A.' }
+        - simbolo: '|\vec a_m|'
+          etiqueta: Aceleración media
+          unidad: m/s²
+          valor: 0.6283
+          trampas:
+            - { valor: 0, explicacion: 'Si el vector velocidad cambia, hay aceleración media.' }
+            - { valor: 0.987, explicacion: 'Esa es la aceleración normal (instantánea). La media en media vuelta es $|\Delta\vec v|/\Delta t$.' }
+        - simbolo: '\cg{a_n}'
+          etiqueta: Aceleración normal
+          unidad: m/s²
+          valor: 0.987
+          trampas:
+            - { valor: 0.6283, explicacion: 'Esa es la aceleración media. La normal es $v^2/R$.' }
+    pistas:
+      - 'En A y en B la velocidad tiene el mismo módulo y sentidos opuestos: $\Delta\vec v = \vec v_B - \vec v_A$.'
+      - '$a_n = v^2/R$.'
+    pasos:
+      - titulo: Cambio de velocidad
+        desarrollo: '$\vec v_B = -\vec v_A$, así que $|\Delta\vec v| = 2v = 2\pi \approx 6,28$ m/s.'
+        porque: 'Es la fórmula general $2v\operatorname{sen}(\Delta\varphi/2)$ con $\Delta\varphi = \pi$: $\operatorname{sen}(\pi/2) = 1$.'
+      - titulo: Aceleración media y normal
+        desarrollo: |
+          $$|\vec a_m| = \frac{2\pi}{10} \approx 0,628\un{m/s^2} \qquad \cg{a_n} = \frac{\clin{v}^2}{R} = \frac{\pi^2}{10} \approx 0,987\un{m/s^2}$$
+        porque: 'No coinciden porque la aceleración va girando durante el tramo y las contribuciones se compensan en parte. Cuanto más corto es el tramo, más se parece la media a $a_n$ (compruébalo en la simulación de la lección de ecuaciones).'
+    resultado: '$|\Delta\vec v| = 2\pi \approx$ **6,28 m/s**, $|\vec a_m| \approx$ **0,63 m/s²** y $a_n \approx$ **0,99 m/s²**.'
+errores:
+  - error: Confundir rapidez media con velocidad media
+    explicacion: 'La rapidez usa el camino recorrido (escalar); la velocidad, el desplazamiento (vector). En un camino curvo, la velocidad media es menor.'
+  - error: Decir que el cambio de velocidad es cero porque el módulo no cambia
+    explicacion: 'La velocidad es un vector. En media vuelta pasa de $+v$ a $-v$: cambia $2v$.'
+  - error: Identificar la aceleración media con la normal
+    explicacion: '$a_n = v^2/R$ es instantánea. La media sobre un tramo largo es menor; solo coinciden en el límite $\Delta t\to 0$.'

@@ -15,6 +15,12 @@ import TrainFrames from '../components/sims/TrainFrames.astro';
 import VelocityTriangle from '../components/sims/VelocityTriangle.astro';
 import VectorDecomposition from '../components/sims/VectorDecomposition.astro';
 import AngleExplorer from '../components/sims/AngleExplorer.astro';
+import CircularLab from '../components/sims/CircularLab.astro';
+import RadianExplorer from '../components/sims/RadianExplorer.astro';
+import VelocityChange from '../components/sims/VelocityChange.astro';
+import BeltTransmission from '../components/sims/BeltTransmission.astro';
+import ReleaseDemo from '../components/sims/ReleaseDemo.astro';
+import CircleDiagram from '../components/sims/CircleDiagram.astro';
 import GuidedExample from '../components/exercises/GuidedExample.astro';
 
 export const lessonComponents = {
@@ -33,5 +39,11 @@ export const lessonComponents = {
 	VelocityTriangle,
 	VectorDecomposition,
 	AngleExplorer,
+	CircularLab,
+	RadianExplorer,
+	VelocityChange,
+	BeltTransmission,
+	ReleaseDemo,
+	CircleDiagram,
 	GuidedExample,
 };

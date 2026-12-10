@@ -1,7 +1,7 @@
 // Comprueba el contenido educativo:
 //  1. Todos los archivos cumplen el esquema y sus referencias existen.
 //  2. Cada respuesta numérica coincide con lo que calcula el modelo físico
-//     (src/lib/physics/projectile.ts), de forma independiente al YAML.
+//     (src/lib/physics/projectile.ts y circular.ts), de forma independiente al YAML.
 //  3. Ninguna «trampa» coincide con la respuesta correcta.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 import { exerciseBaseSchema, sourceSchema, type Exercise } from '../src/lib/schemas';
 import * as P from '../src/lib/physics/projectile';
+import * as C from '../src/lib/physics/circular';
 
 const ROOT = join(import.meta.dirname, '..', 'src', 'content');
 const read = (p: string) => parse(readFileSync(join(ROOT, p), 'utf8'));
@@ -34,6 +35,7 @@ for (const topic of readdirSync(join(ROOT, 'ejercicios'))) {
 // (apartado por apartado). Si cambias un enunciado, actualiza su entrada.
 const deg = (r: number) => (r * 180) / Math.PI;
 const mp = 'movimiento-parabolico';
+const mc = 'movimiento-circular';
 const expected: Record<string, number[]> = {
 	[`${mp}/ventana-20m`]: (() => {
 		const l = { v0: 15, angleDeg: 0, h0: 20 };
@@ -268,6 +270,138 @@ const expected: Record<string, number[]> = {
 			R = P.range(l);
 		const v = (35 - R) / T;
 		return [T, R, v, v * 3.6, (35 - R) / (T - 0.5)];
+	})(),
+	// ─── Movimiento circular uniforme ───
+	[`${mc}/aerogenerador`]: (() => {
+		const w = C.rpmToRad(15);
+		return [w, C.periodFromOmega(w), C.freqFromOmega(w), C.linearSpeed(w, 45), C.linearSpeed(w, 45) * 3.6, C.normalAccel(w, 45), C.normalAccel(w, 45) / 9.8];
+	})(),
+	[`${mc}/bicicleta-marchas`]: (() => {
+		const wp = C.rpmToRad(60);
+		const wr = (z: number) => (wp * 44) / z; // cadena: ω·z se conserva; la rueda comparte eje con el piñón
+		return [wp, wr(11), C.linearSpeed(wr(11), 0.34), C.linearSpeed(wr(11), 0.34) * 3.6, C.linearSpeed(wr(22), 0.34) * 3.6];
+	})(),
+	[`${mc}/agujas-reloj`]: (() => {
+		const wm = C.omegaFromPeriod(3600),
+			wh = C.omegaFromPeriod(43200);
+		return [wm, wh, C.meetingTime(wm, 0, wh, 0) / 60];
+	})(),
+	// Práctica · básico
+	[`${mc}/ventilador`]: (() => {
+		const w = C.rpmToRad(1200);
+		return [w, C.freqFromOmega(w), C.periodFromOmega(w), C.linearSpeed(w, 0.25)];
+	})(),
+	[`${mc}/radianes-conversion`]: [C.degToRad(270), C.turnsToRad(5), C.radToDeg(2.5), C.arcLength(2.5, 0.4), C.arcLength(2.5, 0.8)],
+	[`${mc}/noria-periodo`]: (() => {
+		const T = 360 / 3,
+			w = C.omegaFromPeriod(T);
+		return [T, 1 / T, w, C.linearSpeed(w, 20)];
+	})(),
+	[`${mc}/tiovivo-caballos`]: (() => {
+		const w = C.omegaFromPeriod(8);
+		return [w, C.linearSpeed(w, 4), C.linearSpeed(w, 2)];
+	})(),
+	[`${mc}/tierra-rotacion`]: (() => {
+		const w = C.omegaFromPeriod(86400);
+		return [w, C.linearSpeed(w, 6.37e6), C.linearSpeed(w, 6.37e6) * 3.6];
+	})(),
+	[`${mc}/pista-atletismo`]: (() => {
+		const w = 5 / 50,
+			phi = C.angleAt(0, w, 20);
+		return [w, C.periodFromOmega(w), phi, C.radToDeg(phi), C.arcLength(phi, 50)];
+	})(),
+	// Práctica · intermedio
+	[`${mc}/lavadora-centrifugado`]: (() => {
+		const w = C.rpmToRad(1200);
+		return [w, C.linearSpeed(w, 0.25), C.normalAccel(w, 0.25), C.normalAccel(w, 0.25) / 9.8];
+	})(),
+	[`${mc}/coche-rotonda`]: (() => {
+		const v = C.kmhToMs(54),
+			w = v / 25;
+		return [v, w, C.periodFromOmega(w), C.normalAccelFromV(v, 25)];
+	})(),
+	[`${mc}/rueda-coche`]: (() => {
+		const w = C.kmhToMs(90) / 0.32;
+		return [w, C.radToRpm(w), C.radToTurns(1000 / 0.32)];
+	})(),
+	[`${mc}/dos-puntos-disco`]: (() => {
+		const w = 4.5 / 0.3;
+		return [w, C.radToRpm(w), C.linearSpeed(w, 0.1), C.normalAccel(w, 0.3), C.normalAccel(w, 0.1)];
+	})(),
+	[`${mc}/estacion-espacial`]: (() => {
+		const r = (6370 + 420) * 1e3,
+			w = C.omegaFromPeriod(92.7 * 60),
+			v = C.linearSpeed(w, r);
+		return [r, v, C.normalAccelFromV(v, r), C.normalAccelFromV(v, r) / 9.8];
+	})(),
+	[`${mc}/grafica-angulo`]: (() => {
+		const w = (6 - 1) / 10;
+		return [w, 1, C.periodFromOmega(w), C.linearSpeed(w, 0.8), C.normalAccel(w, 0.8)];
+	})(),
+	[`${mc}/polea-correa`]: (() => {
+		const w1 = C.rpmToRad(1500),
+			w2 = C.linkedOmega(w1, 0.04, 0.12);
+		return [w1, C.linearSpeed(w1, 0.04), w2, C.radToRpm(w2)];
+	})(),
+	// Práctica · avanzado
+	[`${mc}/ciclistas-pista`]: (() => {
+		const R = 400 / C.TAU,
+			wA = C.kmhToMs(36) / R,
+			wB = C.kmhToMs(30) / R,
+			t = C.meetingTime(wA, 0, wB, 0);
+		return [R, wA, wB, t, C.kmhToMs(36) * t, C.meetingTime(wA, 0, -wB, 0)];
+	})(),
+	[`${mc}/bicicleta-cadencia`]: (() => {
+		const wr = C.kmhToMs(36) / 0.35,
+			plato = (zp: number) => (wr * zp) / 48;
+		return [wr, plato(16), C.radToRpm(plato(16)), C.radToRpm(plato(12))];
+	})(),
+	[`${mc}/correa-tambor`]: (() => {
+		const w1 = C.rpmToRad(1440),
+			w2 = C.linkedOmega(w1, 0.05, 0.18);
+		return [w1, C.linearSpeed(w1, 0.05), w2, C.radToRpm(w2), C.linearSpeed(w2, 0.3)];
+	})(),
+	[`${mc}/tierra-latitud`]: (() => {
+		const w = C.omegaFromPeriod(86400),
+			r = 6.37e6 * Math.cos(C.degToRad(41.4));
+		return [r, C.linearSpeed(w, r), C.linearSpeed(w, r) * 3.6, C.normalAccel(w, r), C.normalAccel(w, 6.37e6)];
+	})(),
+	[`${mc}/luna-orbita`]: (() => {
+		const T = 27.3 * 86400,
+			r = 3.84e8,
+			v = C.linearSpeed(C.omegaFromPeriod(T), r);
+		return [T, v, C.normalAccelFromV(v, r), 9.8 / C.normalAccelFromV(v, r)];
+	})(),
+	[`${mc}/media-vuelta-velocidad-media`]: (() => {
+		const w = C.omegaFromPeriod(20),
+			v = C.linearSpeed(w, 10);
+		return [C.arcLength(Math.PI, 10), C.arcLength(Math.PI, 10) / 10, 20, 20 / 10, C.deltaVMagnitude(v, Math.PI), C.meanAccel(w, 10, 10), C.normalAccel(w, 10)];
+	})(),
+	// Exámenes de práctica de MCU
+	[`${mc}/examen-1-disco-duro`]: (() => {
+		const w = C.rpmToRad(7200),
+			ve = C.linearSpeed(w, 0.045);
+		return [w, C.periodFromOmega(w), ve, C.linearSpeed(w, 0.015), C.normalAccel(w, 0.045), C.normalAccel(w, 0.045) / 9.8, 1000 / ve];
+	})(),
+	[`${mc}/examen-2-centrifugadora`]: (() => {
+		const w = Math.sqrt((2000 * 9.8) / 0.1);
+		return [w, C.radToRpm(w), C.linearSpeed(w, 0.1), C.radToTurns(w * 300), C.normalAccel(w, 0.15) / 9.8];
+	})(),
+	[`${mc}/examen-3-trenes-maqueta`]: (() => {
+		const wA = C.omegaFromPeriod(12),
+			wB = C.omegaFromPeriod(20),
+			t = C.meetingTime(wA, 0, wB, Math.PI / 2),
+			phi = C.angleAt(0, wA, t);
+		return [wA, wB, C.linearSpeed(wA, 1.5), C.linearSpeed(wB, 1.5), t, phi, C.radToDeg(phi), C.arcLength(phi, 1.5), C.meetingTime(wA, 0, -wB, Math.PI / 2)];
+	})(),
+	[`${mc}/examen-4-geoestacionario`]: (() => {
+		const w = C.omegaFromPeriod(86164),
+			r = 42164e3;
+		return [w, 42164 - 6370, C.linearSpeed(w, r) / 1000, C.normalAccel(w, r)];
+	})(),
+	[`${mc}/examen-5-rotonda-diseno`]: (() => {
+		const v = Math.sqrt(4.9 * 30);
+		return [v, v * 3.6, C.periodFromOmega(v / 30), C.kmhToMs(72) ** 2 / 4.9];
 	})(),
 };
 

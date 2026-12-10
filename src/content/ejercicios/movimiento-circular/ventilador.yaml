@@ -1,0 +1,96 @@
+titulo: Un ventilador a 1200 rpm
+tema: movimiento-circular
+orden: 1
+procedencia: original
+inspirado_en: [superprof-mcu]
+dificultad: basico
+habilidades: [unidades, matematicas]
+resumen: Aspas de 25 cm a 1200 rpm. Pasar de rpm a rad/s, periodo, frecuencia y velocidad de la punta.
+enunciado: |
+  Las aspas de un ventilador miden **25 cm** desde el eje y giran a **1200 rpm** con movimiento circular uniforme.
+figura:
+  tipo: circular
+  estilo: rueda
+  radio: 'R = 25 cm'
+  giro: '1200 rpm'
+  puntos:
+    - { angulo: 40, etiqueta: 'punta del aspa', v: 'v = ?' }
+datos:
+  - { simbolo: 'R', valor: '0,25\un{m}', significado: '25 cm, en metros' }
+  - { simbolo: '\cang{\omega}', valor: '1200\un{rpm}', significado: 'vueltas por minuto: hay que pasarlo a rad/s' }
+incognitas:
+  - La velocidad angular en rad/s, la frecuencia y el periodo.
+  - La velocidad lineal de la punta de un aspa.
+conceptos:
+  - '$\cang{\omega} = \text{rpm}\cdot\dfrac{2\pi}{60}$'
+  - '$f = \dfrac{\text{vueltas}}{\text{tiempo}}$ y $T = \dfrac1f$'
+  - '$\clin{v} = \cang{\omega}\,R$'
+apartados:
+  - id: a
+    enunciado: Calcula la velocidad angular (en rad/s), la frecuencia y el periodo.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega}'
+          etiqueta: Velocidad angular
+          unidad: rad/s
+          valor: 125.66
+          trampas:
+            - { valor: 1200, explicacion: 'Son las rpm sin convertir. Multiplica por $2\pi$ (rad por vuelta) y divide entre 60 (s por minuto).' }
+            - { valor: 7539.8, explicacion: 'Has multiplicado por $2\pi$ pero te falta dividir entre 60: eso son rad/min.' }
+            - { valor: 20, explicacion: 'Eso es la frecuencia, en vueltas por segundo. Para $\omega$ multiplica por $2\pi$.' }
+        - simbolo: 'f'
+          etiqueta: Frecuencia
+          unidad: Hz
+          valor: 20
+          trampas:
+            - { valor: 1200, explicacion: 'La frecuencia va en vueltas por **segundo**: divide entre 60.' }
+        - simbolo: 'T'
+          etiqueta: Periodo
+          unidad: s
+          valor: 0.05
+          tolerancia_abs: 0.0005
+          trampas:
+            - { valor: 20, explicacion: 'Esa es la frecuencia. El periodo es el tiempo de una vuelta: su inverso.' }
+    pistas:
+      - '1200 vueltas en un minuto son $1200/60$ vueltas en un segundo.'
+      - '$\omega = 2\pi f$ y $T = 1/f$.'
+    pasos:
+      - titulo: Frecuencia
+        desarrollo: |
+          $$f = \frac{1200\ \text{vueltas}}{60\ \text{s}} = 20\un{Hz}$$
+        porque: La frecuencia son vueltas por segundo.
+      - titulo: Velocidad angular
+        desarrollo: |
+          $$\cang{\omega} = 2\pi f = 2\pi\cdot 20 = 40\pi \approx 125,7\un{rad/s}$$
+        porque: 'Cada vuelta son $2\pi$ rad. Es lo mismo que $1200\cdot 2\pi/60$.'
+      - titulo: Periodo
+        desarrollo: |
+          $$T = \frac{1}{f} = \frac{1}{20} = 0,05\un{s}$$
+        porque: Da una vuelta cada 5 centésimas de segundo; por eso las aspas se ven borrosas.
+    resultado: '$\omega = 40\pi \approx$ **125,7 rad/s**, $f =$ **20 Hz** y $T =$ **0,05 s**.'
+  - id: b
+    enunciado: ¿A qué velocidad se mueve la punta de un aspa?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\clin{v}'
+          etiqueta: Velocidad de la punta
+          unidad: m/s
+          valor: 31.42
+          trampas:
+            - { valor: 300, explicacion: 'Has usado las rpm en $v = \omega R$. Usa $\omega$ en rad/s.' }
+            - { valor: 3141.6, explicacion: 'Has usado el radio en centímetros. Pásalo a metros: 0,25 m.' }
+    pistas:
+      - '$v = \omega R$, con $\omega$ en rad/s y $R$ en metros.'
+    pasos:
+      - titulo: Velocidad lineal
+        desarrollo: |
+          $$\clin{v} = \cang{\omega}\,R = 40\pi\cdot 0,25 = 10\pi \approx 31,4\un{m/s}$$
+        porque: 'Son unos 113 km/h. Por eso los ventiladores llevan rejilla.'
+    resultado: 'La punta va a $10\pi \approx$ **31,4 m/s**.'
+errores:
+  - error: Confundir rpm con hercios
+    explicacion: '1200 rpm son 20 vueltas por segundo, es decir, 20 Hz. Las rpm son vueltas por minuto.'
+  - error: Usar el radio en centímetros
+    explicacion: 'Con $R = 25$ la velocidad saldría en cm/s. Para m/s, el radio va en metros.'

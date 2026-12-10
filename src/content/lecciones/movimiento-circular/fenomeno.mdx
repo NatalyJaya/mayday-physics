@@ -1,0 +1,126 @@
+---
+tema: movimiento-circular
+etapa: fenomeno
+titulo: Girar siempre al mismo ritmo
+descripcion: Antes de ninguna fórmula, qué tienen en común una noria, un ventilador y la Luna, y por qué algo que gira «a velocidad constante» está acelerando.
+minutos: 12
+---
+
+## Cosas que giran
+
+Una noria, las aspas de un ventilador, la rueda de una bicicleta, el tambor de la lavadora, las agujas de un reloj, un satélite alrededor de la Tierra o tú mismo, que das una vuelta completa cada día porque la Tierra gira. Parecen situaciones muy distintas, pero todas comparten tres rasgos:
+
+1. La **trayectoria es una circunferencia**: el objeto está siempre a la misma distancia de un punto fijo, el **centro**.
+2. Gira **siempre al mismo ritmo**: tarda lo mismo en dar cada vuelta y, dentro de una vuelta, recorre **ángulos iguales en tiempos iguales**.
+3. El movimiento **se repite**: después de una vuelta, todo vuelve a estar igual que al principio.
+
+A este movimiento lo llamamos **movimiento circular uniforme (MCU)**. «Circular» por la trayectoria y «uniforme» porque el ritmo de giro no cambia.
+
+<Callout tipo="repaso" titulo="Lo que ya sabes del MRU">
+	En un **MRU** el objeto recorre **distancias iguales en tiempos iguales**, en línea recta. El MCU es la misma idea sobre una circunferencia: recorre **arcos iguales** (y, por tanto, **ángulos iguales**) en tiempos iguales. Por eso muchas ecuaciones del MCU se parecen tanto a las del MRU.
+</Callout>
+
+<CircleDiagram animate />
+
+## Dos formas de contar el mismo movimiento
+
+Mira el esquema de arriba. Hay dos maneras de decir cuánto se ha movido el punto:
+
+- **Cuánto ha girado**: el **ángulo** que ha barrido su radio, $\cang{\varphi}$ (en azul). Es lo que dices cuando cuentas vueltas o grados.
+- **Cuánto ha recorrido**: la **longitud del arco**, $\clin{s}$ (en naranja). Es la distancia que marcaría un cuentakilómetros que viajara con el punto.
+
+Y por eso hay dos formas de decir **lo rápido** que se mueve:
+
+- **Lo rápido que gira**: la **velocidad angular**, $\cang{\omega}$. Cuántos grados (o vueltas) gira cada segundo.
+- **Lo rápido que avanza**: la **velocidad lineal**, $\clin{v}$. Cuántos metros recorre cada segundo sobre la circunferencia.
+
+<Callout tipo="idea" titulo="El código de colores de este tema">
+	**Azul** para lo **angular** (cuánto gira: $\cang{\varphi}$, $\cang{\omega}$), **naranja** para lo **lineal** (cuánto avanza sobre la trayectoria: $\clin{s}$, $\clin{v}$) y **verde** para la **aceleración**, igual que la gravedad en los lanzamientos.
+</Callout>
+
+¿Por qué hacen falta las dos? Porque no siempre van juntas. Haz este experimento mental.
+
+<Predict
+	pregunta="En un tiovivo, Ana va en un caballo del **borde exterior** y Bruno en uno **pegado al eje**. ¿Quién va más rápido?"
+	opciones={[
+		{ texto: 'Van igual de rápido, porque el tiovivo es el mismo.', explicacion: 'Dan las mismas vueltas en el mismo tiempo, eso sí. Pero en cada vuelta Ana recorre una circunferencia mucho más larga que Bruno, así que avanza más metros por segundo.' },
+		{ texto: 'Ana, porque recorre más metros en el mismo tiempo.', correcta: true, explicacion: 'Los dos **giran** igual de rápido (misma velocidad angular), pero Ana **avanza** más rápido (más velocidad lineal) porque su circunferencia es más grande. Por eso al borde de un tiovivo el aire te da más fuerte en la cara.' },
+		{ texto: 'Bruno, porque está más cerca del centro y gira más rápido.', explicacion: 'Todos los puntos del tiovivo giran a la vez: cuando el tiovivo da una vuelta, Ana y Bruno también. Ninguno gira más rápido que el otro.' },
+	]}
+	despues="Los puntos de un mismo objeto que gira comparten la velocidad angular, pero su velocidad lineal crece con la distancia al centro."
+/>
+
+## La pregunta que lo cambia todo
+
+Si el MCU es «uniforme», ¿tiene aceleración? Antes de contestar, otro experimento mental.
+
+<Predict
+	pregunta="Haces girar una piedra atada a una cuerda, en un plano horizontal y siempre al mismo ritmo. De repente, **la cuerda se rompe**. ¿Qué camino sigue la piedra (vista desde arriba)?"
+	opciones={[
+		{ texto: 'Sigue curvándose un rato y luego se va.', explicacion: 'La piedra no «recuerda» que estaba girando. Lo único que la curvaba era la cuerda: sin ella, nada la desvía de su camino.' },
+		{ texto: 'Sale disparada hacia fuera, alejándose del centro en línea recta.', explicacion: 'Es la intuición más común, pero no es lo que pasa. No hay nada que la empuje hacia fuera: sale en la dirección hacia la que **ya iba** en ese instante.' },
+		{ texto: 'Sale en línea recta, en la dirección tangente a la circunferencia.', correcta: true, explicacion: 'Justo en ese instante su velocidad era tangente a la circunferencia, y sin cuerda nada la cambia: sigue un **MRU** en esa dirección. Es lo que ves cuando el agua sale despedida de una rueda que gira o las chispas de una radial.' },
+	]}
+	despues="Compruébalo: pulsa «Soltar la cuerda» en distintos momentos."
+/>
+
+<ReleaseDemo />
+
+De aquí salen dos ideas que vas a usar en todo el tema:
+
+- **La velocidad siempre es tangente a la trayectoria.** En cada instante, el objeto «quiere» seguir recto en esa dirección.
+- Si sigue en la circunferencia es porque **algo lo desvía continuamente hacia el centro**: la cuerda, el radio de la rueda, el rozamiento de las ruedas de un coche en una rotonda o la gravedad en el caso de la Luna.
+
+## Uniforme no quiere decir sin aceleración
+
+La velocidad es un **vector**: tiene un módulo (la rapidez, el número que marca un velocímetro) y una **dirección**. En un MCU:
+
+- El **módulo** de la velocidad **no cambia**: el objeto va siempre igual de rápido.
+- La **dirección** de la velocidad **cambia continuamente**: siempre es tangente, y la tangente gira con el objeto.
+
+Y como la aceleración mide **cualquier cambio** de la velocidad, también el de dirección, un objeto en MCU **está acelerando todo el tiempo**. Esa aceleración apunta **siempre hacia el centro** de la circunferencia y se llama **aceleración normal** o **centrípeta** («que busca el centro»). En la etapa 3 veremos de dónde sale y cuánto vale.
+
+<Callout tipo="idea">
+	En un MCU la rapidez es constante, pero la velocidad no, porque cambia de dirección. Por eso **hay aceleración**, aunque el objeto no vaya ni más rápido ni más lento. Apunta **siempre al centro**.
+</Callout>
+
+<Callout tipo="porque" titulo="Entonces, ¿por qué en una curva me siento empujado hacia fuera?">
+	Cuando el coche gira, tu cuerpo tiende a **seguir recto** (como la piedra al romperse la cuerda). El coche, en cambio, se curva hacia dentro. Lo que notas es que el coche «se va» hacia el centro de la curva mientras tú intentas seguir recto, hasta que la puerta o el cinturón **te empujan hacia dentro** y te obligan a girar con él. Nada te empuja hacia fuera: es tu tendencia a seguir en línea recta.
+</Callout>
+
+<Reveal titulo="Para pensar: ¿la Luna está cayendo?">
+	La Luna da una vuelta a la Tierra cada 27,3 días, en una órbita casi circular. Si la gravedad de la Tierra desapareciera, la Luna saldría en línea recta, tangente a su órbita. Como no desaparece, la Luna se va desviando hacia la Tierra continuamente: está **cayendo** hacia ella todo el tiempo, pero avanza tan deprisa de lado que nunca llega a acercarse.
+
+	Newton tuvo esta idea: la fuerza que hace caer una manzana es la misma que curva la órbita de la Luna. En un ejercicio de la etapa 6 calcularás la aceleración de la Luna y verás que es justo la gravedad terrestre debilitada por la distancia.
+</Reveal>
+
+## Un movimiento que se repite
+
+Como el MCU se repite vuelta tras vuelta, tiene sentido preguntar:
+
+- **Cuánto tarda en dar una vuelta**: el **periodo**, $T$. Las agujas de un reloj, la Tierra o un satélite tienen periodos muy concretos.
+- **Cuántas vueltas da cada segundo**: la **frecuencia**, $f$. Un ventilador o un motor se describen así, a menudo en **vueltas por minuto** (rpm).
+
+Son dos caras de lo mismo: si tarda medio segundo en dar una vuelta, da dos vueltas cada segundo.
+
+## Lo que simplificamos: el modelo
+
+Para describir el movimiento con un MCU suponemos:
+
+1. **El objeto es un punto** que está siempre a la misma distancia $R$ del centro.
+2. **Gira siempre al mismo ritmo**: ni acelera ni frena su giro.
+3. **El centro está quieto** y la trayectoria es una circunferencia perfecta.
+
+<Callout tipo="limite">
+	El modelo no sirve mientras un ventilador **arranca o se para** (su giro se acelera o se frena: es un movimiento circular **uniformemente acelerado**, MCUA). Tampoco para órbitas muy **elípticas**, como la de un cometa, ni para una curva de carretera que no sea un arco de circunferencia. Las órbitas de la Luna y de muchos satélites, en cambio, son casi circulares y el MCU las describe muy bien.
+</Callout>
+
+## Lo que te llevas de esta etapa
+
+- El **MCU** es un movimiento en circunferencia con **ángulos iguales en tiempos iguales**.
+- Se describe con magnitudes **angulares** (cuánto gira) y **lineales** (cuánto avanza). Los puntos de un mismo objeto **giran igual**, pero los más alejados del centro **avanzan más rápido**.
+- La **velocidad** es **tangente** a la circunferencia: si se suelta, el objeto sale en línea recta en esa dirección.
+- Aunque la rapidez sea constante, la velocidad cambia de dirección: hay una **aceleración normal**, siempre **hacia el centro**.
+- Es **periódico**: se repite cada **periodo** $T$.
+
+En la siguiente etapa ponemos nombre, símbolo y unidades a cada magnitud, empezando por la forma correcta de medir ángulos en física: el **radián**.

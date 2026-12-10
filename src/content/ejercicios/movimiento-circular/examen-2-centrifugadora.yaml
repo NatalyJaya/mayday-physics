@@ -1,0 +1,113 @@
+titulo: La centrifugadora del laboratorio
+tema: movimiento-circular
+orden: 102
+procedencia: original
+inspirado_en: [superprof-mcu]
+nota_fuente: Ejercicio 2 del examen de práctica A de MCU.
+coleccion: examen-circular-a
+dificultad: examen
+habilidades: [planteamiento, matematicas, unidades, multipaso]
+resumen: 'El problema al revés: un protocolo exige 2000 g. ¿A cuántas rpm hay que programar la centrifugadora?'
+enunciado: |
+  En un laboratorio de análisis clínicos, un protocolo exige centrifugar unas muestras de sangre a **2000 g** durante **5 minutos**. En la centrifugadora, el fondo de los tubos queda a **10 cm** del eje. Toma $g = 9,8$ m/s².
+figura:
+  tipo: circular
+  estilo: rueda
+  radio: 'r = 10 cm'
+  giro: 'ω = ?'
+  puntos:
+    - { angulo: 0, etiqueta: 'tubo', a: 'aₙ = 2000 g' }
+    - { angulo: 180, etiqueta: 'tubo' }
+datos:
+  - { simbolo: '\cg{a_n}', valor: '2000\,g = 19\,600\un{m/s^2}', significado: 'aceleración que exige el protocolo' }
+  - { simbolo: 'r', valor: '0,10\un{m}', significado: 'distancia del fondo del tubo al eje' }
+  - { simbolo: 't', valor: '5\un{min}', significado: 'duración del centrifugado' }
+incognitas:
+  - La velocidad angular necesaria, en rad/s y en rpm.
+  - La velocidad del fondo de los tubos.
+  - Las vueltas que da en todo el centrifugado.
+  - La aceleración si se usa un rotor con los tubos a 15 cm.
+conceptos:
+  - '$\cg{a_n} = \cang{\omega}^2 r \;\Rightarrow\; \cang{\omega} = \sqrt{\cg{a_n}/r}$'
+  - '$N = f\,t$'
+apartados:
+  - id: a
+    enunciado: ¿A qué velocidad angular hay que programarla? Dala en rad/s y en rpm.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega}'
+          etiqueta: Velocidad angular
+          unidad: rad/s
+          valor: 442.72
+          trampas:
+            - { valor: 141.42, explicacion: 'Has usado $a_n = 2000$ m/s². El protocolo dice 2000 **g**: multiplica por 9,8.' }
+            - { valor: 196000, explicacion: 'Has despejado $\omega^2$ pero falta la raíz cuadrada.' }
+            - { valor: 44.27, explicacion: 'Esa es la velocidad lineal. Despeja $\omega$ de $a_n = \omega^2 r$.' }
+        - simbolo: '\cang{\omega}'
+          etiqueta: Velocidad angular
+          unidad: rpm
+          valor: 4228
+          trampas:
+            - { valor: 26563, explicacion: 'Has multiplicado los rad/s por 60 sin dividir entre $2\pi$.' }
+    pistas:
+      - '2000 g = 2000 · 9,8 m/s².'
+      - 'Despeja $\omega$ de $a_n = \omega^2 r$.'
+    pasos:
+      - titulo: Aceleración en el SI
+        desarrollo: '$\cg{a_n} = 2000\cdot 9,8 = 19\,600$ m/s².'
+      - titulo: Despejar ω
+        desarrollo: |
+          $$\cang{\omega} = \sqrt{\frac{\cg{a_n}}{r}} = \sqrt{\frac{19\,600}{0,10}} \approx 442,7\un{rad/s} = 442,7\cdot\frac{60}{2\pi} \approx 4228\un{rpm}$$
+        porque: 'Es la fórmula del MCU que relaciona directamente lo que pide el protocolo (aceleración) con lo que se programa (velocidad de giro).'
+    resultado: '$\omega \approx$ **443 rad/s ≈ 4230 rpm**.'
+  - id: b
+    enunciado: ¿A qué velocidad se mueve el fondo de los tubos? ¿Cuántas vueltas da el rotor durante los 5 minutos?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\clin{v}'
+          etiqueta: Velocidad del fondo del tubo
+          unidad: m/s
+          valor: 44.27
+        - simbolo: 'N'
+          etiqueta: Vueltas en 5 min
+          unidad: vueltas
+          valor: 21138
+          trampas:
+            - { valor: 132813, explicacion: 'Has multiplicado los rad/s por 300 s: eso son radianes. Divide entre $2\pi$.' }
+            - { valor: 1268296, explicacion: 'Has multiplicado las rpm por 300: las rpm van con minutos, no con segundos.' }
+    pistas:
+      - '$v = \omega r$.'
+      - 'A 4228 rpm, en 5 minutos da 4228 · 5 vueltas.'
+    pasos:
+      - titulo: Velocidad
+        desarrollo: '$\clin{v} = 442,7\cdot 0,10 \approx 44,3$ m/s.'
+      - titulo: Vueltas
+        desarrollo: '$N = 4228\ \text{rpm}\cdot 5\ \text{min} \approx 21\,140$ vueltas.'
+        porque: 'Con radianes: $\varphi = \omega t = 442,7\cdot 300 \approx 1,33\cdot 10^5$ rad, y $N = \varphi/2\pi$ da lo mismo.'
+    resultado: '$v \approx$ **44,3 m/s** y unas **21 100 vueltas**.'
+  - id: c
+    enunciado: 'Si a la misma velocidad angular se usa un rotor con los tubos a 15 cm del eje, ¿a cuántas «g» se someten las muestras?'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cg{a_n}/g'
+          etiqueta: Aceleración en «g»
+          unidad: ''
+          valor: 3000
+          trampas:
+            - { valor: 4500, explicacion: 'Has escalado con $r^2$. Con la misma $\omega$, $a_n = \omega^2 r$ es proporcional a $r$.' }
+            - { valor: 1333, explicacion: 'Has razonado con $a_n = v^2/r$ como si $v$ fuera la misma. Lo que se mantiene es $\omega$.' }
+    pistas:
+      - 'Con la misma $\omega$, ¿cómo depende $a_n$ de $r$?'
+    pasos:
+      - titulo: Proporcionalidad
+        desarrollo: '$a_n = \omega^2 r$ es proporcional a $r$: $2000\cdot\dfrac{15}{10} = 3000$ g.'
+        porque: 'Por eso los protocolos de laboratorio indican la aceleración (en g) y no las rpm: las rpm necesarias dependen del rotor.'
+    resultado: '**3000 g**: hay que reducir las rpm si se cambia de rotor.'
+errores:
+  - error: Confundir 2000 g con 2000 m/s²
+    explicacion: '«g» aquí es una unidad: 1 g = 9,8 m/s². 2000 g son 19 600 m/s².'
+  - error: Olvidar la raíz al despejar
+    explicacion: 'De $a_n = \omega^2 r$ sale $\omega^2 = a_n/r$. Comprueba siempre que el resultado tenga sentido: 196 000 rad/s serían casi 2 millones de rpm.'

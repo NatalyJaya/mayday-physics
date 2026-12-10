@@ -1,0 +1,136 @@
+---
+tema: movimiento-circular
+etapa: visualiza
+titulo: Laboratorio de giros
+descripcion: Cambia el radio y la velocidad angular, compara dos puntos del mismo disco y transmite el giro con una correa. Comprueba en directo lo que predicen las ecuaciones.
+minutos: 25
+---
+
+## Cómo usar el laboratorio
+
+- Fija el **radio** $R$ y la **velocidad angular** $\omega$ con los deslizadores (o escribe el número).
+- Pulsa **Girar**. Con **Δt** avanzas a saltos de una doceava parte del periodo.
+- Activa o desactiva lo que se dibuja: la velocidad (naranja), la aceleración normal (verde), el ángulo y el arco recorridos, las posiciones cada Δt o un **segundo punto a la mitad del radio**.
+- A la derecha tienes los valores y **las fórmulas con tus números**.
+
+Todo está dibujado **a la misma escala**: los círculos grises están cada metro, y las flechas crecen de verdad cuando aumentan $v$ o $a_n$.
+
+<CircularLab id="laboratorio" leerUrl radio={3} omega={1} />
+
+## Experimentos guiados
+
+Antes de tocar nada en cada experimento, **escribe tu predicción**. Después, compruébala.
+
+### 1. Más radio, mismo ritmo de giro
+
+<Predict
+	pregunta="Con $\omega = 1$ rad/s, pasas de $R = 2$ m a $R = 4$ m. ¿Qué le pasa al periodo?"
+	opciones={[
+		{ texto: 'Se duplica, porque la circunferencia es el doble de larga.', explicacion: 'La circunferencia es más larga, pero el punto también va más deprisa. El periodo solo depende de lo rápido que **gira**: $T = 2\\pi/\\omega$, y $\\omega$ no ha cambiado.' },
+		{ texto: 'No cambia.', correcta: true, explicacion: '$T = 2\\pi/\\omega = 6,28$ s en los dos casos. Lo que se duplica es la velocidad lineal ($v = \\omega R$) y la aceleración normal ($a_n = \\omega^2 R$).' },
+		{ texto: 'Se reduce a la mitad.', explicacion: 'Eso pasaría si se duplicara $\\omega$, no $R$.' },
+	]}
+/>
+
+**Haz esto.** Pon $\omega = 1$ rad/s y $R = 2$ m. Activa *Segundo punto a R/2*, gira y fíjate en los dos puntos. Después sube el radio a 4 m.
+
+**Observa.** Los dos puntos van **siempre alineados con el centro**: dan las vueltas a la vez. Pero la flecha naranja del punto exterior mide el **doble**, y la verde también.
+
+**Por qué.** Todos los puntos de un mismo disco comparten $\omega$, $T$ y $f$. La velocidad lineal y la aceleración normal son proporcionales al radio: $v = \omega R$ y $a_n = \omega^2 R$.
+
+### 2. Mismo radio, el doble de rápido
+
+<Predict
+	pregunta="Con $R = 3$ m, duplicas la velocidad angular de 1 a 2 rad/s. ¿Por cuánto se multiplica la aceleración normal?"
+	opciones={[
+		{ texto: 'Por 2.', explicacion: 'Eso le pasa a la velocidad lineal. La aceleración depende de $\\omega$ **al cuadrado**.' },
+		{ texto: 'Por 4.', correcta: true, explicacion: '$a_n = \\omega^2 R$: pasa de $1^2\\cdot 3 = 3$ m/s² a $2^2\\cdot 3 = 12$ m/s². Al girar el doble de rápido, la velocidad es el doble y además cambia de dirección el doble de deprisa.' },
+		{ texto: 'No cambia, porque el radio es el mismo.', explicacion: 'Con el mismo radio, girar más rápido obliga a cambiar la dirección de la velocidad más deprisa: la aceleración aumenta.' },
+	]}
+/>
+
+**Haz esto.** $R = 3$ m y $\omega = 1$ rad/s. Anota $v$ y $a_n$. Sube a $\omega = 2$ rad/s.
+
+**Observa.** La flecha naranja se duplica y la verde se hace **cuatro veces** más larga. El periodo pasa de 6,28 s a 3,14 s.
+
+**Por qué.** $v = \omega R$ es proporcional a $\omega$; $a_n = \omega^2 R$ lo es a su cuadrado. Por eso en una lavadora el centrifugado (más rpm) «aprieta» tanto la ropa contra el tambor.
+
+### 3. Ángulos iguales en tiempos iguales
+
+**Haz esto.** Activa *Posición cada Δt* y avanza con el botón **Δt** varias veces.
+
+**Observa.** Las marcas quedan **igual de separadas** a lo largo de la circunferencia. Después de 12 saltos, el punto vuelve a la salida: has avanzado justo **un periodo**.
+
+**Por qué.** Es la definición de MCU: $\Delta\varphi = \omega\,\Delta t$ es el mismo en cada intervalo. Es el equivalente de las marcas del MRU, pero sobre una circunferencia.
+
+### 4. Dos flechas siempre perpendiculares
+
+**Haz esto.** Con las dos flechas activadas, gira y para en distintos momentos.
+
+**Observa.** La velocidad es **tangente** a la circunferencia y la aceleración apunta **al centro**: forman siempre un ángulo recto. Las dos miden siempre lo mismo, pero **giran** con el punto.
+
+**Por qué.** La aceleración normal no cambia la rapidez (por eso es perpendicular a la velocidad); solo la hace girar. Y como su dirección cambia, el vector aceleración no es constante, aunque su módulo sí.
+
+### 5. Contar ángulos y arcos
+
+<Predict
+	pregunta="Con $R = 2$ m y $\omega = 0,5$ rad/s, ¿cuántos metros de arco recorre el punto en 4 s?"
+	opciones={[
+		{ texto: '2 m', explicacion: 'Eso es el ángulo en radianes ($0,5\\cdot 4 = 2$ rad). Para el arco hay que multiplicar por el radio.' },
+		{ texto: '4 m', correcta: true, explicacion: 'El ángulo es $\\varphi = \\omega t = 2$ rad y el arco, $s = \\varphi R = 2\\cdot 2 = 4$ m. También: $v = \\omega R = 1$ m/s durante 4 s.' },
+		{ texto: '12,6 m', explicacion: 'Eso sería una vuelta entera ($2\\pi R$). En 4 s el punto todavía no ha completado una vuelta: le faltan 8,6 s ($T = 12,6$ s).' },
+	]}
+/>
+
+**Haz esto.** Pon esos valores, vuelve a $t = 0$ y gira hasta que el tiempo marque unos 4 s.
+
+**Observa.** El sector azul (el ángulo, en rad) y el arco naranja (en m) crecen a la vez. Sus valores siempre cumplen $s = \varphi\,R$.
+
+### 6. El sentido de giro
+
+**Haz esto.** Activa *Sentido horario*.
+
+**Observa.** La velocidad cambia de sentido (sigue siendo tangente), pero la aceleración **sigue apuntando al centro**. Ninguna de las magnitudes cambia de valor.
+
+**Por qué.** La aceleración normal solo depende de que la trayectoria se curve, y se curva hacia el centro gires hacia donde gires. El sentido solo importa cuando hay **dos móviles** que pueden ir uno contra otro.
+
+## La aceleración, más de cerca
+
+En la etapa 3 dedujimos que la aceleración media entre dos instantes se acerca a $v^2/R$ cuando los instantes están muy cerca. Compruébalo:
+
+<VelocityChange />
+
+**Haz esto.** Empieza con Δφ = 180° (media vuelta) y ve bajando.
+
+**Observa.** Con media vuelta, $|\Delta v| = 2v$: la velocidad se ha dado la vuelta. La aceleración media sale un 64 % de $v^2/R$. Al acercar los dos instantes, el porcentaje sube hacia el **100 %**, y la flecha verde $\Delta v$ apunta cada vez más exactamente **al centro**.
+
+## Transmitir un giro
+
+<BeltTransmission />
+
+### 7. Correa: la pequeña gira más
+
+<Predict
+	pregunta="Una correa une una rueda de 12 cm de radio con otra de 4 cm. Si la grande gira a 2 rad/s, ¿a cuánto gira la pequeña?"
+	opciones={[
+		{ texto: 'También a 2 rad/s, porque las une la correa.', explicacion: 'Eso pasa si están en el **mismo eje**. Con correa, lo que comparten es la velocidad del borde: la pequeña tiene que dar más vueltas para «soltar» la misma correa.' },
+		{ texto: 'A 6 rad/s.', correcta: true, explicacion: '$\\omega_2 = \\omega_1 R_1/R_2 = 2\\cdot 12/4 = 6$ rad/s. El radio es la tercera parte, así que gira el triple de rápido.' },
+		{ texto: 'A 0,67 rad/s.', explicacion: 'Al revés: la rueda **pequeña** gira **más** deprisa. Fíjate en los ventiladores de los motores, que suelen llevar una polea pequeña.' },
+	]}
+/>
+
+**Haz esto.** Con *Correa o cadena*, pon $R_1 = 12$ cm, $R_2 = 4$ cm y cuenta las vueltas del punto naranja de cada rueda.
+
+**Observa.** Mientras la grande da una vuelta, la pequeña da tres. Las velocidades del borde, $v_1$ y $v_2$, coinciden.
+
+### 8. Mismo eje: la grande corre más
+
+**Haz esto.** Cambia a *Mismo eje* sin tocar los radios.
+
+**Observa.** Ahora las dos ruedas dan las vueltas **a la vez** (misma $\omega$), pero el borde de la grande va tres veces más rápido.
+
+**Por qué.** En el mismo eje, comparten $\omega$ y $v = \omega R$ crece con el radio. Así funciona la rueda trasera de una bici: el piñón, pequeño, gira a la vez que una rueda mucho mayor, cuyo borde va muy deprisa.
+
+<Callout tipo="idea">
+	Cuando resuelvas un problema, puedes abrir el laboratorio con sus datos para **ver** si tu resultado tiene sentido. Los ejercicios de la etapa 6 que caben en el laboratorio tienen un enlace que lo carga directamente.
+</Callout>

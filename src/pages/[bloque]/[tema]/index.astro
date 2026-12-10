@@ -4,6 +4,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/layout/Breadcrumbs.astro';
 import MethodStrip from '../../../components/syllabus/MethodStrip.astro';
 import DecompositionDiagram from '../../../components/sims/DecompositionDiagram.astro';
+import CircleDiagram from '../../../components/sims/CircleDiagram.astro';
 import Icon from '../../../components/ui/Icon.astro';
 import { blockUrl, collectionUrl, getCollections, getExercises, getLessons, getTopics, isAvailable, stageUrl } from '../../../lib/content';
 import { DIFFICULTIES, DIFFICULTY_IDS } from '../../../lib/taxonomy';
@@ -34,15 +35,8 @@ const byDifficulty = DIFFICULTY_IDS.map((d) => ({
 	n: practice.filter((e) => e.data.dificultad === d).length,
 }));
 
-// Mapa rápido: cada pregunta típica se traduce en una condición física.
-const map = [
-	{ q: '¿Cuándo llega al suelo?', c: await tex('\\cy{y} = 0'), d: 'el tiempo de vuelo (descarta t = 0 o la raíz negativa)' },
-	{ q: '¿Dónde cae? (alcance)', c: await tex('\\cx{x}(t_{\\text{vuelo}})'), d: 'sustituye el tiempo de vuelo en el eje X' },
-	{ q: '¿Qué altura máxima alcanza?', c: await tex('\\cy{v_y} = 0'), d: 'el tiempo de subida; luego sustitúyelo en y' },
-	{ q: '¿Con qué velocidad llega?', c: await tex('v = \\sqrt{\\cx{v_x}^2 + \\cy{v_y}^2}'), d: 'cada componente en el instante del impacto' },
-	{ q: '¿Supera un obstáculo a distancia d?', c: await tex('\\cx{x} = d'), d: 'el instante en que llega allí; luego su altura y' },
-	{ q: '¿Está subiendo o bajando?', c: await tex('\\text{signo de } \\cy{v_y}'), d: 'positivo: sube · negativo: baja' },
-];
+// Mapa rápido: cada pregunta típica se traduce en una condición física (temas.yaml).
+const map = await Promise.all(topic.data.mapa.map(async (m) => ({ q: m.pregunta, c: await tex(m.condicion), d: m.da })));
 ---
 
 <BaseLayout title={topic.data.titulo} description={topic.data.resumen}>
@@ -60,7 +54,7 @@ const map = [
 				</div>
 			</div>
 			<div class="card figure">
-				<DecompositionDiagram animate />
+				{topic.data.esquema === 'circular' ? <CircleDiagram animate /> : <DecompositionDiagram animate />}
 			</div>
 		</div>
 	</section>
@@ -101,7 +95,7 @@ const map = [
 	<section class="container section-tight two">
 		<div class="card box">
 			<h2 class="h3">Antes de empezar</h2>
-			<p>Este tema junta dos movimientos que ya conoces:</p>
+			<p>{topic.data.antes ?? 'Para este tema te conviene repasar:'}</p>
 			<ul class="reqs">
 				{
 					reqs.map((r) => (
@@ -112,9 +106,13 @@ const map = [
 					))
 				}
 			</ul>
-			<p class="muted">
-				No hace falta que los domines: en la etapa 2 tienes un <a href={`${stageUrl(topic, 'variables')}#repaso-exprés-mru-y-mrua`}>repaso exprés</a> con lo imprescindible.
-			</p>
+			{
+				topic.data.repaso && (
+					<p class="muted">
+						No hace falta que los domines: en la etapa 2 tienes un <a href={`${stageUrl(topic, 'variables')}#${topic.data.repaso}`}>repaso exprés</a> con lo imprescindible.
+					</p>
+				)
+			}
 			<h3 class="h4">Qué ejercicios encontrarás</h3>
 			<ul class="levels">
 				{
@@ -127,7 +125,7 @@ const map = [
 				}
 			</ul>
 		</div>
-		<div class="card box">
+		{map.length > 0 && <div class="card box">
 			<h2 class="h3">Mapa rápido: cada pregunta, una condición</h2>
 			<p class="muted">El truco de casi todos los problemas: traducir lo que te preguntan a una condición física.</p>
 			<table class="map">
@@ -144,7 +142,7 @@ const map = [
 					}
 				</tbody>
 			</table>
-		</div>
+		</div>}
 	</section>
 </BaseLayout>
 

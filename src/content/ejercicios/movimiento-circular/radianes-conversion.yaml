@@ -1,0 +1,97 @@
+titulo: Grados, vueltas y radianes
+tema: movimiento-circular
+orden: 2
+procedencia: original
+dificultad: basico
+habilidades: [unidades, conceptual]
+resumen: Pasar ángulos de grados y vueltas a radianes y al revés, y calcular el arco que abarca un ángulo.
+enunciado: |
+  En física los ángulos se miden en **radianes**, porque así el arco es simplemente $s = \varphi\,R$. Practica las conversiones con la equivalencia **1 vuelta = 360° = 2π rad**.
+figura:
+  tipo: circular
+  estilo: disco
+  radio: 'R = 40 cm'
+  arco: { desde: 0, hasta: 143.24, angulo: 'φ = 2,5 rad', longitud: 's = ?' }
+  puntos:
+    - { angulo: 143.24 }
+datos:
+  - { simbolo: '1\ \text{vuelta}', valor: '360° = 2\pi\un{rad}', significado: 'la equivalencia que sirve para todas las conversiones' }
+incognitas:
+  - 270° y 5 vueltas, en radianes.
+  - 2,5 rad, en grados.
+  - El arco que abarcan 2,5 rad en una circunferencia de 40 cm de radio.
+conceptos:
+  - '$\varphi\ (\text{rad}) = \varphi\ (°)\cdot\dfrac{\pi}{180°}$'
+  - '$\varphi\ (\text{rad}) = N\ (\text{vueltas})\cdot 2\pi$'
+  - '$\clin{s} = \cang{\varphi}\,R$, con $\varphi$ en radianes'
+apartados:
+  - id: a
+    enunciado: 'Pasa a radianes: 270° y 5 vueltas. Pasa a grados: 2,5 rad.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '270°'
+          etiqueta: 270° en radianes
+          unidad: rad
+          valor: 4.7124
+          trampas:
+            - { valor: 15469, explicacion: 'Has multiplicado por $180/\pi$. Para pasar de grados a radianes se multiplica por $\pi/180$.' }
+        - simbolo: '5\ \text{vueltas}'
+          etiqueta: 5 vueltas en radianes
+          unidad: rad
+          valor: 31.416
+          trampas:
+            - { valor: 15.708, explicacion: 'Una vuelta son $2\pi$ rad, no $\pi$. $\pi$ rad es media vuelta.' }
+        - simbolo: '2,5\ \text{rad}'
+          etiqueta: 2,5 rad en grados
+          unidad: '°'
+          valor: 143.24
+          trampas:
+            - { valor: 0.0436, explicacion: 'Has multiplicado por $\pi/180$. De radianes a grados se multiplica por $180/\pi$.' }
+    pistas:
+      - '$180° = \pi$ rad. Monta la regla de tres con esa equivalencia.'
+      - 'Comprueba el orden de magnitud: 1 rad son unos 57°, así que 2,5 rad tienen que ser unos 140°.'
+    pasos:
+      - titulo: 270° a radianes
+        desarrollo: |
+          $$270°\cdot\frac{\pi\ \text{rad}}{180°} = \frac{3\pi}{2}\un{rad} \approx 4,712\un{rad}$$
+        porque: 270° son tres cuartos de vuelta, y tres cuartos de $2\pi$ es $3\pi/2$.
+      - titulo: 5 vueltas a radianes
+        desarrollo: |
+          $$5\ \text{vueltas}\cdot\frac{2\pi\ \text{rad}}{1\ \text{vuelta}} = 10\pi\un{rad} \approx 31,42\un{rad}$$
+      - titulo: 2,5 rad a grados
+        desarrollo: |
+          $$2,5\un{rad}\cdot\frac{180°}{\pi\ \text{rad}} \approx 143,2°$$
+        porque: El factor se elige para que se simplifique la unidad que tienes y quede la que quieres.
+    resultado: '$270° = 3\pi/2 \approx$ **4,71 rad**; 5 vueltas $= 10\pi \approx$ **31,4 rad**; 2,5 rad $\approx$ **143,2°**.'
+  - id: b
+    enunciado: ¿Qué arco abarca un ángulo de 2,5 rad en una circunferencia de 40 cm de radio? ¿Y si el radio fuera el doble?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\clin{s}'
+          etiqueta: Arco con R = 40 cm
+          unidad: m
+          valor: 1.0
+          trampas:
+            - { valor: 57.3, explicacion: 'Has usado el ángulo en grados (143,2°) en $s = \varphi R$. La fórmula solo funciona con radianes.' }
+            - { valor: 100, explicacion: 'Has dejado el radio en centímetros: el arco saldría en cm. Pásalo a metros.' }
+        - simbolo: '\clin{s}'
+          etiqueta: Arco con R = 80 cm
+          unidad: m
+          valor: 2.0
+    pistas:
+      - '$s = \varphi\,R$, con $\varphi$ en radianes y $R$ en metros.'
+    pasos:
+      - titulo: Arco
+        desarrollo: |
+          $$\clin{s} = \cang{\varphi}\,R = 2,5\cdot 0,40 = 1,0\un{m}$$
+        porque: Es la propia definición de radián. 2,5 rad significa que el arco mide 2,5 radios.
+      - titulo: Con el doble de radio
+        desarrollo: '$s = 2,5\cdot 0,80 = 2,0$ m: el mismo ángulo abarca el doble de arco.'
+    resultado: 'Abarca **1,0 m** de arco; con el doble de radio, **2,0 m**.'
+errores:
+  - error: Usar grados en $s = \varphi R$
+    explicacion: 'Con 143,2° saldría un arco de 57 m en una circunferencia que mide 2,5 m entera. Si un resultado es absurdo, mira las unidades del ángulo.'
+  - error: Pensar que una vuelta son $\pi$ rad
+    explicacion: '$\pi$ rad son 180°, media vuelta. Una vuelta completa son $2\pi$ rad.'
