@@ -4,24 +4,24 @@
 
 <angle-explorer class="sim wide">
 	<div class="sim-head">
-		<h4>Un ángulo y su complementario</h4>
-		<p class="muted">Desde el suelo y volviendo al suelo. En gris claro: 15°, 30°, 45°, 60° y 75°.</p>
+		<h4>Un angle i el seu complementari</h4>
+		<p class="muted">Des de terra i tornant a terra. En gris clar: 15°, 30°, 45°, 60° i 75°.</p>
 	</div>
 	<div class="layout">
 		<figure>
-			<svg class="sim-svg" viewBox="0 0 520 300" role="img" aria-label="Trayectorias con el ángulo elegido (línea continua) y su complementario (discontinua)."></svg>
+			<svg class="sim-svg" viewBox="0 0 520 300" role="img" aria-label="Trajectòries amb l’angle triat (línia contínua) i el seu complementari (discontínua)."></svg>
 			<figcaption class="key">
 				<span><i class="line main"></i> α = <output data-out="a"></output></span>
 				<span><i class="line comp"></i> 90° − α = <output data-out="b"></output></span>
 			</figcaption>
 		</figure>
 		<figure>
-			<svg class="sim-svg" viewBox="0 0 320 300" role="img" aria-label="Alcance en función del ángulo: una curva simétrica con el máximo en 45 grados."></svg>
-			<figcaption class="muted">Alcance según el ángulo, con la misma v₀</figcaption>
+			<svg class="sim-svg" viewBox="0 0 320 300" role="img" aria-label="Abast en funció de l’angle: una corba simètrica amb el màxim a 45 graus."></svg>
+			<figcaption class="muted">Abast segons l’angle, amb la mateixa v₀</figcaption>
 		</figure>
 	</div>
 	<table class="cmp num">
-		<thead><tr><th></th><th>Alcance</th><th>Tiempo de vuelo</th><th>Altura máxima</th></tr></thead>
+		<thead><tr><th></th><th>Abast</th><th>Temps de vol</th><th>Altura màxima</th></tr></thead>
 		<tbody>
 			<tr><th>α</th><td data-out="Ra"></td><td data-out="Ta"></td><td data-out="Ha"></td></tr>
 			<tr><th>90° − α</th><td data-out="Rb"></td><td data-out="Tb"></td><td data-out="Hb"></td></tr>
@@ -29,12 +29,12 @@
 	</table>
 	<div class="sim-controls">
 		<div class="param">
-			<label>Ángulo <i>α</i></label>
-			<input type="range" data-k="a" min="5" max="85" step="1" value="30" aria-label="Ángulo de lanzamiento (grados)" />
+			<label>Angle <i>α</i></label>
+			<input type="range" data-k="a" min="5" max="85" step="1" value="30" aria-label="Angle de llançament (graus)" />
 		</div>
 		<div class="param">
-			<label>Velocidad inicial <i>v₀</i>: <output class="num" data-out="v"></output></label>
-			<input type="range" data-k="v" min="5" max="30" step="0.5" value="20" aria-label="Velocidad inicial (m/s)" />
+			<label>Velocitat inicial <i>v₀</i>: <output class="num" data-out="v"></output></label>
+			<input type="range" data-k="v" min="5" max="30" step="0.5" value="20" aria-label="Velocitat inicial (m/s)" />
 		</div>
 	</div>
 </angle-explorer>

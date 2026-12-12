@@ -1,103 +1,103 @@
 ---
 tema: movimiento-parabolico
 etapa: fenomeno
-titulo: Un movimiento, dos movimientos
-descripcion: Antes de ver ninguna fórmula, vamos a entender qué le pasa a cualquier objeto que lanzas al aire y por qué siempre dibuja la misma curva.
+titulo: Un moviment, dos moviments
+descripcion: Abans de veure cap fórmula, entendrem què li passa a qualsevol objecte que llances a l’aire i per què sempre dibuixa la mateixa corba.
 minutos: 12
 ---
 
-## Lanzar cosas es más habitual de lo que parece
+## Llançar coses és més habitual del que sembla
 
-Un tiro a canasta, el chorro de una fuente, un saltador de longitud, una piedra que lanzas al mar o un paquete que se suelta desde un avión. Parecen situaciones muy distintas, pero en todas pasa lo mismo:
+Un tir a cistella, el raig d’una font, un saltador de longitud, una pedra que llances al mar o un paquet que es deixa anar des d’un avió. Semblen situacions molt diferents, però en totes passa el mateix:
 
-1. El objeto **sale con una velocidad**, que puede ser horizontal o inclinada.
-2. A partir de ese momento **nada lo empuja**. Solo actúa la gravedad, que tira de él hacia abajo.
-3. Su camino es una curva muy concreta, una **parábola**: sube cada vez más despacio, alcanza un punto más alto y baja cada vez más deprisa.
+1. L’objecte **surt amb una velocitat**, que pot ser horitzontal o inclinada.
+2. A partir d’aquest moment **res no l’empeny**. Només hi actua la gravetat, que l’estira cap avall.
+3. El seu camí és una corba molt concreta, una **paràbola**: puja cada vegada més a poc a poc, arriba a un punt més alt i baixa cada vegada més de pressa.
 
-A este tipo de movimiento lo llamamos **movimiento parabólico**. Si sale en horizontal, como el paquete del avión, se llama **lanzamiento horizontal**. Si sale con un ángulo, como el balón, se llama **lanzamiento oblicuo**.
+Aquest tipus de moviment l’anomenem **moviment parabòlic**. Si surt en horitzontal, com el paquet de l’avió, s’anomena **llançament horitzontal**. Si surt amb un angle, com la pilota, s’anomena **llançament oblic**.
 
-## La pregunta que lo explica todo
+## La pregunta que ho explica tot
 
-Haz este experimento mental antes de seguir leyendo.
+Fes aquest experiment mental abans de continuar llegint.
 
 <Predict
-	pregunta="Desde la misma altura y en el mismo instante, **dejas caer** una pelota A y **lanzas horizontalmente** otra pelota B. ¿Cuál llega antes al suelo?"
+	pregunta="Des de la mateixa altura i en el mateix instant, **deixes caure** una pilota A i **llances horitzontalment** una altra pilota B. Quina arriba abans a terra?"
 	opciones={[
-		{ texto: 'A, la que se deja caer, porque recorre un camino más corto.', explicacion: 'El camino de B es más largo, sí, pero B también recorre ese camino más deprisa. Lo que decide cuándo toca el suelo no es la longitud del camino, sino lo rápido que **baja**.' },
-		{ texto: 'B, la lanzada, porque va más rápido.', explicacion: 'B va más rápido, pero **en horizontal**. Para llegar al suelo lo que cuenta es la velocidad **vertical**, y las dos empiezan con velocidad vertical cero.' },
-		{ texto: 'Llegan a la vez.', correcta: true, explicacion: 'Las dos empiezan sin velocidad vertical y la gravedad les cambia esa velocidad exactamente igual. En vertical hacen el mismo movimiento, así que en cada instante están a la misma altura.' },
-		{ texto: 'Depende de cuál pese más.', explicacion: 'Sin rozamiento con el aire, todos los objetos caen con la misma aceleración, sea cual sea su masa. Galileo ya lo comprobó hace cuatro siglos.' },
+		{ texto: 'A, la que es deixa caure, perquè recorre un camí més curt.', explicacion: 'El camí de B és més llarg, sí, però B també recorre aquest camí més de pressa. El que decideix quan toca a terra no és la longitud del camí, sinó com de ràpid **baixa**.' },
+		{ texto: 'B, la llançada, perquè va més ràpid.', explicacion: 'B va més ràpid, però **en horitzontal**. Per arribar a terra el que compta és la velocitat **vertical**, i totes dues comencen amb velocitat vertical zero.' },
+		{ texto: 'Arriben alhora.', correcta: true, explicacion: 'Totes dues comencen sense velocitat vertical i la gravetat els canvia aquesta velocitat exactament igual. En vertical fan el mateix moviment, així que a cada instant són a la mateixa altura.' },
+		{ texto: 'Depèn de quina pesi més.', explicacion: 'Sense fregament amb l’aire, tots els objectes cauen amb la mateixa acceleració, sigui quina sigui la seva massa. Galileu ja ho va comprovar fa quatre segles.' },
 	]}
-	despues="Compruébalo en la simulación de abajo. Las líneas discontinuas unen las dos pelotas en cada instante."
+	despues="Comprova-ho a la simulació de sota. Les línies discontínues uneixen les dues pilotes a cada instant."
 />
 
 <IndependenceDemo />
 
-Fíjate en tres cosas:
+Fixa’t en tres coses:
 
-- Las **líneas discontinuas** son horizontales: en cada instante, A y B están **a la misma altura**.
-- Si cambias la velocidad horizontal de B, B cae más lejos, pero **tarda lo mismo**.
-- La bola B avanza en horizontal **lo mismo en cada intervalo**, mientras cae cada vez más deprisa.
+- Les **línies discontínues** són horitzontals: a cada instant, A i B són **a la mateixa altura**.
+- Si canvies la velocitat horitzontal de B, B cau més lluny, però **triga el mateix**.
+- La bola B avança en horitzontal **el mateix a cada interval**, mentre cau cada vegada més de pressa.
 
-## Dos movimientos que no se molestan
+## Dos moviments que no es molesten
 
-¿Por qué ocurre esto? Porque la gravedad **solo tira hacia abajo**. Puede cambiar la velocidad vertical del objeto, pero no tiene ningún efecto sobre la horizontal. Y como no hay nada más (despreciamos el aire), nadie cambia la velocidad horizontal.
+Per què passa això? Perquè la gravetat **només estira cap avall**. Pot canviar la velocitat vertical de l’objecte, però no té cap efecte sobre l’horitzontal. I com que no hi ha res més (menyspreem l’aire), ningú no canvia la velocitat horitzontal.
 
-Así que un lanzamiento son, en realidad, **dos movimientos a la vez**:
+Així que un llançament són, en realitat, **dos moviments alhora**:
 
-- En **horizontal** (eje X), la velocidad no cambia. Es un **movimiento rectilíneo uniforme (MRU)**.
-- En **vertical** (eje Y), la gravedad cambia la velocidad siempre al mismo ritmo, 9,8 m/s cada segundo. Es un **movimiento rectilíneo uniformemente acelerado (MRUA)**, la misma caída libre que ya conoces.
+- En **horitzontal** (eix X), la velocitat no canvia. És un **moviment rectilini uniforme (MRU)**.
+- En **vertical** (eix Y), la gravetat canvia la velocitat sempre al mateix ritme, 9,8 m/s cada segon. És un **moviment rectilini uniformement accelerat (MRUA)**, la mateixa caiguda lliure que ja coneixes.
 
 <DecompositionDiagram />
 
 <Callout tipo="idea">
-	Un lanzamiento es un MRU en horizontal y una caída libre en vertical que ocurren **a la vez** y **no se influyen entre sí**. Lo único que tienen en común es el **tiempo**: los dos relojes marcan lo mismo.
+	Un llançament és un MRU en horitzontal i una caiguda lliure en vertical que passen **alhora** i **no s’influeixen entre si**. L’única cosa que tenen en comú és el **temps**: els dos rellotges marquen el mateix.
 </Callout>
 
 <Callout tipo="analogia">
-	Imagina el sol justo encima de la pelota: su **sombra en el suelo** se mueve en línea recta y siempre igual de rápido. Ahora ilumínala de lado: su **sombra en una pared** sube frenando y baja acelerando, como una pelota lanzada hacia arriba. Estudiar un lanzamiento es estudiar esas dos sombras por separado.
+	Imagina el sol just a sobre de la pilota: la seva **ombra a terra** es mou en línia recta i sempre igual de ràpid. Ara il·lumina-la de costat: la seva **ombra en una paret** puja frenant i baixa accelerant, com una pilota llançada cap amunt. Estudiar un llançament és estudiar aquestes dues ombres per separat.
 </Callout>
 
-<Reveal titulo="Para pensar: una pelota que cae dentro de un tren">
-	Vas en un tren que circula en línea recta a velocidad constante y sueltas una pelota. Para ti, cae recta hacia abajo, justo a tus pies. Pero alguien que mira desde el andén ve que la pelota avanza a la vez que el tren mientras cae: para esa persona, la pelota describe **una parábola**.
+<Reveal titulo="Per pensar: una pilota que cau dins d’un tren">
+	Vas en un tren que circula en línia recta a velocitat constant i deixes anar una pilota. Per a tu, cau recta cap avall, just als teus peus. Però algú que mira des de l’andana veu que la pilota avança alhora que el tren mentre cau: per a aquesta persona, la pilota descriu **una paràbola**.
 
 	<TrainFrames />
 
-	Las dos vistas muestran **la misma pelota en los mismos instantes**. Fíjate en tres cosas:
+	Les dues vistes mostren **la mateixa pilota en els mateixos instants**. Fixa’t en tres coses:
 
-	- Arriba, la estela es una **línea vertical**: para ti, la pelota solo baja.
-	- Abajo, la estela es una **parábola**, pero la pelota sigue **siempre justo debajo de tu mano** (línea discontinua): avanza a la vez que el tren porque ya llevaba su velocidad al soltarla.
-	- La flecha naranja (velocidad vertical) crece igual en las dos vistas. La azul (horizontal) solo aparece desde el andén. Si pones la velocidad del tren a 0, las dos vistas coinciden.
+	- A dalt, l’estela és una **línia vertical**: per a tu, la pilota només baixa.
+	- A baix, l’estela és una **paràbola**, però la pilota és **sempre just a sota de la teva mà** (línia discontínua): avança alhora que el tren perquè ja portava la seva velocitat en deixar-la anar.
+	- La fletxa taronja (velocitat vertical) creix igual a les dues vistes. La blava (horitzontal) només apareix des de l’andana. Si poses la velocitat del tren a 0, les dues vistes coincideixen.
 
-	Es el mismo movimiento visto desde dos sitios. La velocidad horizontal «viaja» con la pelota y la caída ocurre igual que si no la tuviera. Galileo usó este mismo razonamiento con un barco para defender que la Tierra se mueve.
+	És el mateix moviment vist des de dos llocs. La velocitat horitzontal «viatja» amb la pilota i la caiguda passa igual que si no la tingués. Galileu va fer servir aquest mateix raonament amb un vaixell per defensar que la Terra es mou.
 </Reveal>
 
-## ¿Por qué precisamente una parábola?
+## Per què precisament una paràbola?
 
-Mira otra vez las posiciones marcadas a intervalos iguales de tiempo:
+Mira una altra vegada les posicions marcades a intervals iguals de temps:
 
-- En horizontal, entre punto y punto el objeto avanza **siempre la misma distancia**.
-- En vertical, lo que cae en cada intervalo **crece de forma regular**. Partiendo del reposo, en intervalos iguales cae distancias proporcionales a 1, 3, 5, 7…
+- En horitzontal, entre punt i punt l’objecte avança **sempre la mateixa distància**.
+- En vertical, el que cau a cada interval **creix de manera regular**. Partint del repòs, en intervals iguals cau distàncies proporcionals a 1, 3, 5, 7…
 
-Avanzar a ritmo fijo hacia un lado mientras caes cada vez más deprisa produce una curva que se dobla cada vez más. Esa curva es una parábola. En la etapa 3 lo demostraremos con las ecuaciones, pero la idea ya la tienes.
+Avançar a ritme fix cap a un costat mentre caus cada vegada més de pressa produeix una corba que es doblega cada vegada més. Aquesta corba és una paràbola. A l’etapa 3 ho demostrarem amb les equacions, però la idea ja la tens.
 
-## Lo que simplificamos: el modelo
+## El que simplifiquem: el model
 
-Para que todo esto funcione hacemos tres suposiciones. Son las del modelo que usarás en clase:
+Perquè tot això funcioni fem tres suposicions. Són les del model que faràs servir a classe:
 
-1. **No hay rozamiento con el aire.** Es una buena aproximación para objetos compactos y no muy rápidos: una piedra, una pelota de tenis o una canica.
-2. **La gravedad es constante**: siempre 9,8 m/s², hacia abajo. Vale cerca de la superficie de la Tierra y para alturas pequeñas comparadas con su radio.
-3. **El objeto es un punto.** No gira ni tiene tamaño; solo nos interesa dónde está.
+1. **No hi ha fregament amb l’aire.** És una bona aproximació per a objectes compactes i no gaire ràpids: una pedra, una pilota de tennis o una bala de vidre.
+2. **La gravetat és constant**: sempre 9,8 m/s², cap avall. Val a prop de la superfície de la Terra i per a altures petites comparades amb el seu radi.
+3. **L’objecte és un punt.** No gira ni té mida; només ens interessa on és.
 
 <Callout tipo="limite">
-	Este modelo falla con una pluma, un globo o un volante de bádminton, porque el aire los frena mucho y su trayectoria deja de ser simétrica. También falla con un balón con mucho efecto, que se curva por el giro, y con un cohete o un pájaro, que se impulsan a sí mismos. Tampoco sirve para proyectiles que recorren cientos de kilómetros, porque la Tierra ya no es plana para ellos.
+	Aquest model falla amb una ploma, un globus o un volant de bàdminton, perquè l’aire els frena molt i la seva trajectòria deixa de ser simètrica. També falla amb una pilota amb molt d’efecte, que es corba pel gir, i amb un coet o un ocell, que s’impulsen ells mateixos. Tampoc no serveix per a projectils que recorren centenars de quilòmetres, perquè per a ells la Terra ja no és plana.
 </Callout>
 
-## Lo que te llevas de esta etapa
+## El que t’emportes d’aquesta etapa
 
-- Todo objeto lanzado sin propulsión y sin rozamiento describe una **parábola**.
-- Se estudia como **dos movimientos independientes**: un **MRU en horizontal** y un **MRUA (caída libre) en vertical**.
-- El **tiempo** es lo que conecta los dos movimientos.
-- El tiempo que tarda en caer depende **solo** del movimiento vertical.
+- Tot objecte llançat sense propulsió i sense fregament descriu una **paràbola**.
+- S’estudia com **dos moviments independents**: un **MRU en horitzontal** i un **MRUA (caiguda lliure) en vertical**.
+- El **temps** és el que connecta els dos moviments.
+- El temps que triga a caure depèn **només** del moviment vertical.
 
-En la siguiente etapa ponemos nombre y unidades a cada una de las magnitudes que intervienen.
+A la següent etapa posem nom i unitats a cadascuna de les magnituds que hi intervenen.

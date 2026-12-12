@@ -1,136 +1,136 @@
 ---
 tema: movimiento-circular
 etapa: visualiza
-titulo: Laboratorio de giros
-descripcion: Cambia el radio y la velocidad angular, compara dos puntos del mismo disco y transmite el giro con una correa. Comprueba en directo lo que predicen las ecuaciones.
+titulo: Laboratori de girs
+descripcion: Canvia el radi i la velocitat angular, compara dos punts del mateix disc i transmet el gir amb una corretja. Comprova en directe el que prediuen les equacions.
 minutos: 25
 ---
 
-## Cómo usar el laboratorio
+## Com fer servir el laboratori
 
-- Fija el **radio** $R$ y la **velocidad angular** $\omega$ con los deslizadores (o escribe el número).
-- Pulsa **Girar**. Con **Δt** avanzas a saltos de una doceava parte del periodo.
-- Activa o desactiva lo que se dibuja: la velocidad (naranja), la aceleración normal (verde), el ángulo y el arco recorridos, las posiciones cada Δt o un **segundo punto a la mitad del radio**.
-- A la derecha tienes los valores y **las fórmulas con tus números**.
+- Fixa el **radi** $R$ i la **velocitat angular** $\omega$ amb els controls lliscants (o escriu el número).
+- Prem **Gira**. Amb **Δt** avances a salts d’una dotzena part del període.
+- Activa o desactiva el que es dibuixa: la velocitat (taronja), l’acceleració normal (verd), l’angle i l’arc recorreguts, les posicions cada Δt o un **segon punt a la meitat del radi**.
+- A la dreta tens els valors i **les fórmules amb els teus números**.
 
-Todo está dibujado **a la misma escala**: los círculos grises están cada metro, y las flechas crecen de verdad cuando aumentan $v$ o $a_n$.
+Tot està dibuixat **a la mateixa escala**: els cercles grisos són cada metre, i les fletxes creixen de debò quan augmenten $v$ o $a_n$.
 
 <CircularLab id="laboratorio" leerUrl radio={3} omega={1} />
 
-## Experimentos guiados
+## Experiments guiats
 
-Antes de tocar nada en cada experimento, **escribe tu predicción**. Después, compruébala.
+Abans de tocar res en cada experiment, **escriu la teva predicció**. Després, comprova-la.
 
-### 1. Más radio, mismo ritmo de giro
+### 1. Més radi, mateix ritme de gir
 
 <Predict
-	pregunta="Con $\omega = 1$ rad/s, pasas de $R = 2$ m a $R = 4$ m. ¿Qué le pasa al periodo?"
+	pregunta="Amb $\omega = 1$ rad/s, passes de $R = 2$ m a $R = 4$ m. Què li passa al període?"
 	opciones={[
-		{ texto: 'Se duplica, porque la circunferencia es el doble de larga.', explicacion: 'La circunferencia es más larga, pero el punto también va más deprisa. El periodo solo depende de lo rápido que **gira**: $T = 2\\pi/\\omega$, y $\\omega$ no ha cambiado.' },
-		{ texto: 'No cambia.', correcta: true, explicacion: '$T = 2\\pi/\\omega = 6,28$ s en los dos casos. Lo que se duplica es la velocidad lineal ($v = \\omega R$) y la aceleración normal ($a_n = \\omega^2 R$).' },
-		{ texto: 'Se reduce a la mitad.', explicacion: 'Eso pasaría si se duplicara $\\omega$, no $R$.' },
+		{ texto: 'Es duplica, perquè la circumferència és el doble de llarga.', explicacion: 'La circumferència és més llarga, però el punt també va més de pressa. El període només depèn de com de ràpid **gira**: $T = 2\\pi/\\omega$, i $\\omega$ no ha canviat.' },
+		{ texto: 'No canvia.', correcta: true, explicacion: '$T = 2\\pi/\\omega = 6,28$ s en tots dos casos. El que es duplica és la velocitat lineal ($v = \\omega R$) i l’acceleració normal ($a_n = \\omega^2 R$).' },
+		{ texto: 'Es redueix a la meitat.', explicacion: 'Això passaria si es duplicava $\\omega$, no $R$.' },
 	]}
 />
 
-**Haz esto.** Pon $\omega = 1$ rad/s y $R = 2$ m. Activa *Segundo punto a R/2*, gira y fíjate en los dos puntos. Después sube el radio a 4 m.
+**Fes això.** Posa $\omega = 1$ rad/s i $R = 2$ m. Activa *Segon punt a R/2*, gira i fixa’t en els dos punts. Després puja el radi a 4 m.
 
-**Observa.** Los dos puntos van **siempre alineados con el centro**: dan las vueltas a la vez. Pero la flecha naranja del punto exterior mide el **doble**, y la verde también.
+**Observa.** Els dos punts van **sempre alineats amb el centre**: fan les voltes alhora. Però la fletxa taronja del punt exterior mesura el **doble**, i la verda també.
 
-**Por qué.** Todos los puntos de un mismo disco comparten $\omega$, $T$ y $f$. La velocidad lineal y la aceleración normal son proporcionales al radio: $v = \omega R$ y $a_n = \omega^2 R$.
+**Per què.** Tots els punts d’un mateix disc comparteixen $\omega$, $T$ i $f$. La velocitat lineal i l’acceleració normal són proporcionals al radi: $v = \omega R$ i $a_n = \omega^2 R$.
 
-### 2. Mismo radio, el doble de rápido
+### 2. Mateix radi, el doble de ràpid
 
 <Predict
-	pregunta="Con $R = 3$ m, duplicas la velocidad angular de 1 a 2 rad/s. ¿Por cuánto se multiplica la aceleración normal?"
+	pregunta="Amb $R = 3$ m, duplices la velocitat angular d’1 a 2 rad/s. Per quant es multiplica l’acceleració normal?"
 	opciones={[
-		{ texto: 'Por 2.', explicacion: 'Eso le pasa a la velocidad lineal. La aceleración depende de $\\omega$ **al cuadrado**.' },
-		{ texto: 'Por 4.', correcta: true, explicacion: '$a_n = \\omega^2 R$: pasa de $1^2\\cdot 3 = 3$ m/s² a $2^2\\cdot 3 = 12$ m/s². Al girar el doble de rápido, la velocidad es el doble y además cambia de dirección el doble de deprisa.' },
-		{ texto: 'No cambia, porque el radio es el mismo.', explicacion: 'Con el mismo radio, girar más rápido obliga a cambiar la dirección de la velocidad más deprisa: la aceleración aumenta.' },
+		{ texto: 'Per 2.', explicacion: 'Això li passa a la velocitat lineal. L’acceleració depèn de $\\omega$ **al quadrat**.' },
+		{ texto: 'Per 4.', correcta: true, explicacion: '$a_n = \\omega^2 R$: passa d’$1^2\\cdot 3 = 3$ m/s² a $2^2\\cdot 3 = 12$ m/s². En girar el doble de ràpid, la velocitat és el doble i a més canvia de direcció el doble de pressa.' },
+		{ texto: 'No canvia, perquè el radi és el mateix.', explicacion: 'Amb el mateix radi, girar més ràpid obliga a canviar la direcció de la velocitat més de pressa: l’acceleració augmenta.' },
 	]}
 />
 
-**Haz esto.** $R = 3$ m y $\omega = 1$ rad/s. Anota $v$ y $a_n$. Sube a $\omega = 2$ rad/s.
+**Fes això.** $R = 3$ m i $\omega = 1$ rad/s. Anota $v$ i $a_n$. Puja a $\omega = 2$ rad/s.
 
-**Observa.** La flecha naranja se duplica y la verde se hace **cuatro veces** más larga. El periodo pasa de 6,28 s a 3,14 s.
+**Observa.** La fletxa taronja es duplica i la verda es fa **quatre vegades** més llarga. El període passa de 6,28 s a 3,14 s.
 
-**Por qué.** $v = \omega R$ es proporcional a $\omega$; $a_n = \omega^2 R$ lo es a su cuadrado. Por eso en una lavadora el centrifugado (más rpm) «aprieta» tanto la ropa contra el tambor.
+**Per què.** $v = \omega R$ és proporcional a $\omega$; $a_n = \omega^2 R$ ho és al seu quadrat. Per això en una rentadora el centrifugat (més rpm) «estreny» tant la roba contra el tambor.
 
-### 3. Ángulos iguales en tiempos iguales
+### 3. Angles iguals en temps iguals
 
-**Haz esto.** Activa *Posición cada Δt* y avanza con el botón **Δt** varias veces.
+**Fes això.** Activa *Posició cada Δt* i avança amb el botó **Δt** diverses vegades.
 
-**Observa.** Las marcas quedan **igual de separadas** a lo largo de la circunferencia. Después de 12 saltos, el punto vuelve a la salida: has avanzado justo **un periodo**.
+**Observa.** Les marques queden **igual de separades** al llarg de la circumferència. Després de 12 salts, el punt torna a la sortida: has avançat just **un període**.
 
-**Por qué.** Es la definición de MCU: $\Delta\varphi = \omega\,\Delta t$ es el mismo en cada intervalo. Es el equivalente de las marcas del MRU, pero sobre una circunferencia.
+**Per què.** És la definició de MCU: $\Delta\varphi = \omega\,\Delta t$ és el mateix a cada interval. És l’equivalent de les marques del MRU, però sobre una circumferència.
 
-### 4. Dos flechas siempre perpendiculares
+### 4. Dues fletxes sempre perpendiculars
 
-**Haz esto.** Con las dos flechas activadas, gira y para en distintos momentos.
+**Fes això.** Amb les dues fletxes activades, gira i atura en moments diferents.
 
-**Observa.** La velocidad es **tangente** a la circunferencia y la aceleración apunta **al centro**: forman siempre un ángulo recto. Las dos miden siempre lo mismo, pero **giran** con el punto.
+**Observa.** La velocitat és **tangent** a la circumferència i l’acceleració apunta **al centre**: formen sempre un angle recte. Totes dues mesuren sempre el mateix, però **giren** amb el punt.
 
-**Por qué.** La aceleración normal no cambia la rapidez (por eso es perpendicular a la velocidad); solo la hace girar. Y como su dirección cambia, el vector aceleración no es constante, aunque su módulo sí.
+**Per què.** L’acceleració normal no canvia la rapidesa (per això és perpendicular a la velocitat); només la fa girar. I com que la seva direcció canvia, el vector acceleració no és constant, encara que el seu mòdul sí.
 
-### 5. Contar ángulos y arcos
+### 5. Comptar angles i arcs
 
 <Predict
-	pregunta="Con $R = 2$ m y $\omega = 0,5$ rad/s, ¿cuántos metros de arco recorre el punto en 4 s?"
+	pregunta="Amb $R = 2$ m i $\omega = 0,5$ rad/s, quants metres d’arc recorre el punt en 4 s?"
 	opciones={[
-		{ texto: '2 m', explicacion: 'Eso es el ángulo en radianes ($0,5\\cdot 4 = 2$ rad). Para el arco hay que multiplicar por el radio.' },
-		{ texto: '4 m', correcta: true, explicacion: 'El ángulo es $\\varphi = \\omega t = 2$ rad y el arco, $s = \\varphi R = 2\\cdot 2 = 4$ m. También: $v = \\omega R = 1$ m/s durante 4 s.' },
-		{ texto: '12,6 m', explicacion: 'Eso sería una vuelta entera ($2\\pi R$). En 4 s el punto todavía no ha completado una vuelta: le faltan 8,6 s ($T = 12,6$ s).' },
+		{ texto: '2 m', explicacion: 'Això és l’angle en radiants ($0,5\\cdot 4 = 2$ rad). Per a l’arc cal multiplicar pel radi.' },
+		{ texto: '4 m', correcta: true, explicacion: 'L’angle és $\\varphi = \\omega t = 2$ rad i l’arc, $s = \\varphi R = 2\\cdot 2 = 4$ m. També: $v = \\omega R = 1$ m/s durant 4 s.' },
+		{ texto: '12,6 m', explicacion: 'Això seria una volta sencera ($2\\pi R$). En 4 s el punt encara no ha completat una volta: li falten 8,6 s ($T = 12,6$ s).' },
 	]}
 />
 
-**Haz esto.** Pon esos valores, vuelve a $t = 0$ y gira hasta que el tiempo marque unos 4 s.
+**Fes això.** Posa aquests valors, torna a $t = 0$ i gira fins que el temps marqui uns 4 s.
 
-**Observa.** El sector azul (el ángulo, en rad) y el arco naranja (en m) crecen a la vez. Sus valores siempre cumplen $s = \varphi\,R$.
+**Observa.** El sector blau (l’angle, en rad) i l’arc taronja (en m) creixen alhora. Els seus valors sempre compleixen $s = \varphi\,R$.
 
-### 6. El sentido de giro
+### 6. El sentit de gir
 
-**Haz esto.** Activa *Sentido horario*.
+**Fes això.** Activa *Sentit horari*.
 
-**Observa.** La velocidad cambia de sentido (sigue siendo tangente), pero la aceleración **sigue apuntando al centro**. Ninguna de las magnitudes cambia de valor.
+**Observa.** La velocitat canvia de sentit (continua sent tangent), però l’acceleració **continua apuntant al centre**. Cap de les magnituds no canvia de valor.
 
-**Por qué.** La aceleración normal solo depende de que la trayectoria se curve, y se curva hacia el centro gires hacia donde gires. El sentido solo importa cuando hay **dos móviles** que pueden ir uno contra otro.
+**Per què.** L’acceleració normal només depèn que la trajectòria es corbi, i es corba cap al centre giris cap on giris. El sentit només importa quan hi ha **dos mòbils** que poden anar l’un contra l’altre.
 
-## La aceleración, más de cerca
+## L’acceleració, més de prop
 
-En la etapa 3 dedujimos que la aceleración media entre dos instantes se acerca a $v^2/R$ cuando los instantes están muy cerca. Compruébalo:
+A l’etapa 3 vam deduir que l’acceleració mitjana entre dos instants s’acosta a $v^2/R$ quan els instants són molt a prop. Comprova-ho:
 
 <VelocityChange />
 
-**Haz esto.** Empieza con Δφ = 180° (media vuelta) y ve bajando.
+**Fes això.** Comença amb Δφ = 180° (mitja volta) i ves baixant.
 
-**Observa.** Con media vuelta, $|\Delta v| = 2v$: la velocidad se ha dado la vuelta. La aceleración media sale un 64 % de $v^2/R$. Al acercar los dos instantes, el porcentaje sube hacia el **100 %**, y la flecha verde $\Delta v$ apunta cada vez más exactamente **al centro**.
+**Observa.** Amb mitja volta, $|\Delta v| = 2v$: la velocitat s’ha girat del tot. L’acceleració mitjana surt un 64 % de $v^2/R$. En acostar els dos instants, el percentatge puja cap al **100 %**, i la fletxa verda $\Delta v$ apunta cada vegada més exactament **al centre**.
 
-## Transmitir un giro
+## Transmetre un gir
 
 <BeltTransmission />
 
-### 7. Correa: la pequeña gira más
+### 7. Corretja: la petita gira més
 
 <Predict
-	pregunta="Una correa une una rueda de 12 cm de radio con otra de 4 cm. Si la grande gira a 2 rad/s, ¿a cuánto gira la pequeña?"
+	pregunta="Una corretja uneix una roda de 12 cm de radi amb una altra de 4 cm. Si la gran gira a 2 rad/s, a quant gira la petita?"
 	opciones={[
-		{ texto: 'También a 2 rad/s, porque las une la correa.', explicacion: 'Eso pasa si están en el **mismo eje**. Con correa, lo que comparten es la velocidad del borde: la pequeña tiene que dar más vueltas para «soltar» la misma correa.' },
-		{ texto: 'A 6 rad/s.', correcta: true, explicacion: '$\\omega_2 = \\omega_1 R_1/R_2 = 2\\cdot 12/4 = 6$ rad/s. El radio es la tercera parte, así que gira el triple de rápido.' },
-		{ texto: 'A 0,67 rad/s.', explicacion: 'Al revés: la rueda **pequeña** gira **más** deprisa. Fíjate en los ventiladores de los motores, que suelen llevar una polea pequeña.' },
+		{ texto: 'També a 2 rad/s, perquè les uneix la corretja.', explicacion: 'Això passa si són al **mateix eix**. Amb corretja, el que comparteixen és la velocitat de la vora: la petita ha de fer més voltes per «deixar anar» la mateixa corretja.' },
+		{ texto: 'A 6 rad/s.', correcta: true, explicacion: '$\\omega_2 = \\omega_1 R_1/R_2 = 2\\cdot 12/4 = 6$ rad/s. El radi és la tercera part, així que gira el triple de ràpid.' },
+		{ texto: 'A 0,67 rad/s.', explicacion: 'Al revés: la roda **petita** gira **més** de pressa. Fixa’t en els ventiladors dels motors, que solen portar una politja petita.' },
 	]}
 />
 
-**Haz esto.** Con *Correa o cadena*, pon $R_1 = 12$ cm, $R_2 = 4$ cm y cuenta las vueltas del punto naranja de cada rueda.
+**Fes això.** Amb *Corretja o cadena*, posa $R_1 = 12$ cm, $R_2 = 4$ cm i compta les voltes del punt taronja de cada roda.
 
-**Observa.** Mientras la grande da una vuelta, la pequeña da tres. Las velocidades del borde, $v_1$ y $v_2$, coinciden.
+**Observa.** Mentre la gran fa una volta, la petita en fa tres. Les velocitats de la vora, $v_1$ i $v_2$, coincideixen.
 
-### 8. Mismo eje: la grande corre más
+### 8. Mateix eix: la gran corre més
 
-**Haz esto.** Cambia a *Mismo eje* sin tocar los radios.
+**Fes això.** Canvia a *Mateix eix* sense tocar els radis.
 
-**Observa.** Ahora las dos ruedas dan las vueltas **a la vez** (misma $\omega$), pero el borde de la grande va tres veces más rápido.
+**Observa.** Ara les dues rodes fan les voltes **alhora** (mateixa $\omega$), però la vora de la gran va tres vegades més ràpid.
 
-**Por qué.** En el mismo eje, comparten $\omega$ y $v = \omega R$ crece con el radio. Así funciona la rueda trasera de una bici: el piñón, pequeño, gira a la vez que una rueda mucho mayor, cuyo borde va muy deprisa.
+**Per què.** Al mateix eix, comparteixen $\omega$ i $v = \omega R$ creix amb el radi. Així funciona la roda del darrere d’una bici: el pinyó, petit, gira alhora que una roda molt més gran, la vora de la qual va molt de pressa.
 
 <Callout tipo="idea">
-	Cuando resuelvas un problema, puedes abrir el laboratorio con sus datos para **ver** si tu resultado tiene sentido. Los ejercicios de la etapa 6 que caben en el laboratorio tienen un enlace que lo carga directamente.
+	Quan resolguis un problema, pots obrir el laboratori amb les seves dades per **veure** si el teu resultat té sentit. Els exercicis de l’etapa 6 que caben al laboratori tenen un enllaç que el carrega directament.
 </Callout>

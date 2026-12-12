@@ -8,14 +8,14 @@ const { animate = false } = Astro.props;
 ---
 
 <circle-diagram class="cd" data-animate={animate ? '' : undefined}>
-	<svg class="sim-svg" viewBox="0 0 420 360" role="img" aria-label="Movimiento circular uniforme: el punto gira con velocidad angular constante. Su velocidad es tangente a la circunferencia y su aceleración normal apunta siempre al centro.">
+	<svg class="sim-svg" viewBox="0 0 420 360" role="img" aria-label="Moviment circular uniforme: el punt gira amb velocitat angular constant. La seva velocitat és tangent a la circumferència i la seva acceleració normal apunta sempre al centre.">
 		<circle cx="210" cy="180" r="120" class="mc-disc"></circle>
 		<g class="dyn"></g>
 	</svg>
 	<ul class="legend" aria-label="Leyenda">
 		<li><i class="sw sw-x"></i> φ, ω (giro)</li>
-		<li><i class="sw sw-y"></i> s, v (sobre la trayectoria)</li>
-		<li><i class="sw sw-g"></i> aₙ (hacia el centro)</li>
+		<li><i class="sw sw-y"></i> s, v (sobre la trajectòria)</li>
+		<li><i class="sw sw-g"></i> aₙ (cap al centre)</li>
 	</ul>
 </circle-diagram>
 

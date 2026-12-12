@@ -1,47 +1,47 @@
-titulo: Dos trenes en una maqueta circular
+titulo: Dos trens en una maqueta circular
 tema: movimiento-circular
 orden: 103
 procedencia: original
 inspirado_en: [yoquieroaprobar-encuentros, artur-sjo-parcial-circular]
-nota_fuente: Ejercicio 3 del examen de práctica A de MCU.
+nota_fuente: Exercici 3 de l’examen de pràctica A de MCU.
 coleccion: examen-circular-a
 dificultad: examen
 habilidades: [planteamiento, multipaso, matematicas]
-resumen: Dos trenes en la misma vía circular, uno con ventaja de un cuarto de vuelta. Ecuaciones del movimiento, alcance y cruce.
+resumen: Dos trens a la mateixa via circular, un amb avantatge d’un quart de volta. Equacions del moviment, atrapada i creuament.
 enunciado: |
-  En una maqueta, dos trenes recorren la misma vía circular de **1,5 m de radio**, en sentido antihorario. El tren A tarda **12 s** en dar una vuelta y el tren B, **20 s**. En $t = 0$, A pasa por la estación ($\varphi = 0$) y B está **un cuarto de vuelta por delante**.
+  En una maqueta, dos trens recorren la mateixa via circular d’**1,5 m de radi**, en sentit antihorari. El tren A triga **12 s** a fer una volta i el tren B, **20 s**. A $t = 0$, A passa per l’estació ($\varphi = 0$) i B és **un quart de volta per davant**.
 figura:
   tipo: circular
   estilo: pista
   radio: 'R = 1,5 m'
   arco: { desde: 0, hasta: 90, angulo: 'π/2' }
   puntos:
-    - { angulo: 0, etiqueta: 'A (estación)', v: 'v_A' }
+    - { angulo: 0, etiqueta: 'A (estació)', v: 'v_A' }
     - { angulo: 90, etiqueta: 'B', v: 'v_B' }
 datos:
-  - { simbolo: 'R', valor: '1,5\un{m}', significado: 'radio de la vía' }
-  - { simbolo: 'T_A', valor: '12\un{s}', significado: 'periodo del tren A' }
-  - { simbolo: 'T_B', valor: '20\un{s}', significado: 'periodo del tren B' }
-  - { simbolo: '\cang{\varphi_{0B}}', valor: '\pi/2\un{rad}', significado: 'B empieza un cuarto de vuelta por delante' }
+  - { simbolo: 'R', valor: '1,5\un{m}', significado: 'radi de la via' }
+  - { simbolo: 'T_A', valor: '12\un{s}', significado: 'període del tren A' }
+  - { simbolo: 'T_B', valor: '20\un{s}', significado: 'període del tren B' }
+  - { simbolo: '\cang{\varphi_{0B}}', valor: '\pi/2\un{rad}', significado: 'B comença un quart de volta per davant' }
 incognitas:
-  - Velocidades angulares y lineales.
-  - Ecuaciones del movimiento.
-  - Cuándo y dónde alcanza A a B.
-  - Cuándo se cruzarían si B fuera en sentido contrario.
+  - Velocitats angulars i lineals.
+  - Equacions del moviment.
+  - Quan i on atrapa A a B.
+  - Quan es creuarien si B anés en sentit contrari.
 conceptos:
   - '$\cang{\varphi}(t) = \cang{\varphi_0} + \cang{\omega}\,t$'
-  - 'Alcance (mismo sentido): $\cang{\varphi_A}(t) = \cang{\varphi_B}(t)$ la primera vez.'
+  - 'Atrapada (mateix sentit): $\cang{\varphi_A}(t) = \cang{\varphi_B}(t)$ la primera vegada.'
 visual:
-  - titulo: 'Mismo sentido: A alcanza a B'
-    texto: 'B sale un cuarto de vuelta por delante. A no tiene que sacarle una vuelta, solo recuperar esa ventaja.'
+  - titulo: 'Mateix sentit: A atrapa B'
+    texto: 'B surt un quart de volta per davant. A no li ha de treure una volta, només recuperar aquest avantatge.'
     figura:
       tipo: encuentro
       a: { nombre: 'A', omega: 0.5236, phi0: 0 }
       b: { nombre: 'B', omega: 0.31416, phi0: 90 }
       tiempo: 't = 7,5 s'
       nota: '$\Delta\varphi_A - \Delta\varphi_B = \tfrac{\pi}{2}$'
-  - titulo: 'Sentidos contrarios: se cruzan'
-    texto: 'Ahora se acercan por el cuarto de vuelta que los separa: entre los dos cubren solo $\pi/2$.'
+  - titulo: 'Sentits contraris: es creuen'
+    texto: 'Ara s’acosten pel quart de volta que els separa: entre tots dos cobreixen només $\pi/2$.'
     figura:
       tipo: encuentro
       a: { nombre: 'A', omega: 0.5236, phi0: 0 }
@@ -50,97 +50,97 @@ visual:
       nota: '$|\Delta\varphi_A| + |\Delta\varphi_B| = \tfrac{\pi}{2}$'
 apartados:
   - id: a
-    enunciado: Calcula la velocidad angular y la velocidad lineal de cada tren.
+    enunciado: Calcula la velocitat angular i la velocitat lineal de cada tren.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cang{\omega_A}'
-          etiqueta: Velocidad angular de A
+          etiqueta: Velocitat angular d’A
           unidad: rad/s
           valor: 0.5236
           trampas:
-            - { valor: 0.0833, explicacion: 'Esa es la frecuencia. Multiplica por $2\pi$.' }
+            - { valor: 0.0833, explicacion: 'Aquesta és la freqüència. Multiplica per $2\pi$.' }
         - simbolo: '\cang{\omega_B}'
-          etiqueta: Velocidad angular de B
+          etiqueta: Velocitat angular de B
           unidad: rad/s
           valor: 0.31416
         - simbolo: '\clin{v_A}'
-          etiqueta: Velocidad de A
+          etiqueta: Velocitat d’A
           unidad: m/s
           valor: 0.7854
         - simbolo: '\clin{v_B}'
-          etiqueta: Velocidad de B
+          etiqueta: Velocitat de B
           unidad: m/s
           valor: 0.4712
     pistas:
-      - '$\omega = 2\pi/T$ y $v = \omega R$.'
+      - '$\omega = 2\pi/T$ i $v = \omega R$.'
     pasos:
-      - titulo: Velocidades angulares
+      - titulo: Velocitats angulars
         desarrollo: '$\cang{\omega_A} = \dfrac{2\pi}{12} = \dfrac{\pi}{6} \approx 0,524$ rad/s; $\cang{\omega_B} = \dfrac{2\pi}{20} = \dfrac{\pi}{10} \approx 0,314$ rad/s.'
-      - titulo: Velocidades lineales
+      - titulo: Velocitats lineals
         desarrollo: '$\clin{v_A} = \dfrac{\pi}{6}\cdot 1,5 \approx 0,785$ m/s; $\clin{v_B} = \dfrac{\pi}{10}\cdot 1,5 \approx 0,471$ m/s.'
     resultado: '$\omega_A = \pi/6$, $\omega_B = \pi/10$ rad/s; $v_A \approx$ **0,785 m/s**, $v_B \approx$ **0,471 m/s**.'
   - id: b
-    enunciado: Escribe las ecuaciones del movimiento de los dos trenes y calcula cuándo alcanza A a B, en qué posición angular (en rad y en grados) y cuántos metros ha recorrido A.
+    enunciado: Escriu les equacions del moviment dels dos trens i calcula quan atrapa A a B, en quina posició angular (en rad i en graus) i quants metres ha recorregut A.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 't'
-          etiqueta: Instante del alcance
+          etiqueta: Instant de l’atrapada
           unidad: s
           valor: 7.5
           trampas:
-            - { valor: 30, explicacion: 'Has igualado la diferencia a $2\pi$. B empieza solo $\pi/2$ por delante: A tiene que recuperar un cuarto de vuelta, no una entera.' }
-            - { valor: 1.875, explicacion: 'Has sumado las velocidades angulares. Van en el mismo sentido: se restan.' }
+            - { valor: 30, explicacion: 'Has igualat la diferència a $2\pi$. B comença només $\pi/2$ per davant: A ha de recuperar un quart de volta, no una de sencera.' }
+            - { valor: 1.875, explicacion: 'Has sumat les velocitats angulars. Van en el mateix sentit: es resten.' }
         - simbolo: '\cang{\varphi}'
-          etiqueta: Posición angular del alcance
+          etiqueta: Posició angular de l’atrapada
           unidad: rad
           valor: 3.927
         - simbolo: '\cang{\varphi}'
-          etiqueta: Posición angular del alcance
+          etiqueta: Posició angular de l’atrapada
           unidad: '°'
           valor: 225
         - simbolo: '\clin{s_A}'
-          etiqueta: Distancia recorrida por A
+          etiqueta: Distància recorreguda per A
           unidad: m
           valor: 5.890
     pistas:
-      - '$\varphi_A = \frac{\pi}{6}t$ y $\varphi_B = \frac{\pi}{2} + \frac{\pi}{10}t$.'
-      - 'Iguala las dos posiciones.'
+      - '$\varphi_A = \frac{\pi}{6}t$ i $\varphi_B = \frac{\pi}{2} + \frac{\pi}{10}t$.'
+      - 'Iguala les dues posicions.'
     pasos:
-      - titulo: Ecuaciones
+      - titulo: Equacions
         desarrollo: '$\cang{\varphi_A}(t) = \dfrac{\pi}{6}t \qquad \cang{\varphi_B}(t) = \dfrac{\pi}{2} + \dfrac{\pi}{10}t$'
       - titulo: Igualar
         desarrollo: |
           $$\frac{\pi}{6}t = \frac{\pi}{2} + \frac{\pi}{10}t \;\Rightarrow\; \left(\frac{1}{6} - \frac{1}{10}\right)t = \frac12 \;\Rightarrow\; \frac{t}{15} = \frac12 \;\Rightarrow\; t = 7,5\un{s}$$
-        porque: 'Dividir todo entre $\pi$ simplifica mucho los cálculos.'
-      - titulo: Posición y distancia
+        porque: 'Dividir-ho tot entre $\pi$ simplifica molt els càlculs.'
+      - titulo: Posició i distància
         desarrollo: '$\cang{\varphi} = \dfrac{\pi}{6}\cdot 7,5 = \dfrac{5\pi}{4} \approx 3,93$ rad $= 225°$; $\clin{s_A} = \dfrac{5\pi}{4}\cdot 1,5 \approx 5,89$ m.'
-        porque: 'Comprobación con B: $\pi/2 + 7,5\pi/10 = 5\pi/4$. Coinciden.'
-    resultado: 'A alcanza a B a los **7,5 s**, en $\varphi = 5\pi/4$ rad (**225°**), tras recorrer **5,89 m**.'
+        porque: 'Comprovació amb B: $\pi/2 + 7,5\pi/10 = 5\pi/4$. Coincideixen.'
+    resultado: 'A atrapa B als **7,5 s**, a $\varphi = 5\pi/4$ rad (**225°**), després de recórrer **5,89 m**.'
   - id: c
-    enunciado: Si B circulara en sentido horario (partiendo del mismo sitio), ¿cuándo se cruzarían por primera vez?
+    enunciado: Si B circulés en sentit horari (sortint del mateix lloc), quan es creuarien per primera vegada?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 't'
-          etiqueta: Primer cruce
+          etiqueta: Primer creuament
           unidad: s
           valor: 1.875
           trampas:
-            - { valor: 7.5, explicacion: 'Ese es el alcance en el mismo sentido. En sentidos contrarios se acercan: los ángulos girados se suman.' }
-            - { valor: 5.625, explicacion: 'Has hecho que cubran los $3\pi/2$ del otro lado. A va hacia B por el lado corto: el hueco es $\pi/2$.' }
+            - { valor: 7.5, explicacion: 'Aquesta és l’atrapada en el mateix sentit. En sentits contraris s’acosten: els angles girats se sumen.' }
+            - { valor: 5.625, explicacion: 'Has fet que cobreixin els $3\pi/2$ de l’altre costat. A va cap a B pel costat curt: el buit és $\pi/2$.' }
     pistas:
-      - 'Con signo: $\varphi_B = \frac{\pi}{2} - \frac{\pi}{10}t$.'
+      - 'Amb signe: $\varphi_B = \frac{\pi}{2} - \frac{\pi}{10}t$.'
     pasos:
-      - titulo: Igualar con ω de signo contrario
+      - titulo: Igualar amb ω de signe contrari
         desarrollo: |
           $$\frac{\pi}{6}t = \frac{\pi}{2} - \frac{\pi}{10}t \;\Rightarrow\; \left(\frac16 + \frac1{10}\right)t = \frac12 \;\Rightarrow\; t = 1,875\un{s}$$
-        porque: 'A sube desde 0 y B baja desde $\pi/2$: se encuentran en el cuarto de vuelta que los separa.'
-    resultado: 'Se cruzan a los **1,875 s**.'
+        porque: 'A puja des de 0 i B baixa des de $\pi/2$: es troben al quart de volta que els separa.'
+    resultado: 'Es creuen a l’**1,875 s**.'
 errores:
-  - error: Olvidar la posición inicial de B
-    explicacion: 'Si B empieza adelantado, su ecuación tiene $\varphi_0 = \pi/2$. Sin ella, saldría $t = 0$.'
-  - error: Mezclar grados y radianes en la misma ecuación
-    explicacion: 'Si $\omega$ va en rad/s, $\varphi_0$ también tiene que ir en radianes: $\pi/2$, no 90.'
+  - error: Oblidar la posició inicial de B
+    explicacion: 'Si B comença avançat, la seva equació té $\varphi_0 = \pi/2$. Sense ella, sortiria $t = 0$.'
+  - error: Barrejar graus i radiants en la mateixa equació
+    explicacion: 'Si $\omega$ va en rad/s, $\varphi_0$ també ha d’anar en radiants: $\pi/2$, no 90.'
 laboratorio: { radio: 1.5, omega: 0.5236 }

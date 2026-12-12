@@ -19,14 +19,14 @@ const inspired = (await Promise.all(ex.inspirado_en.map((id) => getEntry('fuente
 		{
 			ex.procedencia === 'alumno' && (
 				<p>
-					<strong>Del cuaderno de clase.</strong> {ex.nota_fuente ?? 'Ejercicio del material del alumno.'}
+					<strong>Del quadern de classe.</strong> {ex.nota_fuente ?? 'Exercici del material de l’alumne.'}
 				</p>
 			)
 		}
 		{
 			ex.procedencia === 'externo' && src && (
 				<p>
-					<strong>Adaptado de:</strong>{' '}
+					<strong>Adaptat de:</strong>{' '}
 					{src.data.url ? <a href={src.data.url} rel="noopener">{src.data.titulo}</a> : src.data.titulo}, de {src.data.autor}.
 					Licencia{' '}
 					{src.data.licencia_url ? <a href={src.data.licencia_url} rel="license noopener">{src.data.licencia}</a> : src.data.licencia}.
@@ -37,18 +37,18 @@ const inspired = (await Promise.all(ex.inspirado_en.map((id) => getEntry('fuente
 		{
 			ex.procedencia === 'original' && (
 				<p>
-					<strong>Ejercicio original</strong>{ex.nota_fuente ? <>. {ex.nota_fuente}</> : ' creado para esta plataforma.'}
+					<strong>Exercici original</strong>{ex.nota_fuente ? <>. {ex.nota_fuente}</> : ' creat per a aquesta plataforma.'}
 					{inspired.length > 0 && (
 						<>
 							{' '}
-							Sigue un tipo de problema habitual en 1.º de Bachillerato (ver{' '}
+							Segueix un tipus de problema habitual a 1r de Batxillerat (vegeu{' '}
 							{inspired.map((s, i) => (
 								<>
 									{i > 0 && ', '}
 									<a href={withBase('/fuentes/#referencias')}>{s!.data.autor}</a>
 								</>
 							))}
-							); el enunciado y los datos son nuevos.
+							); l’enunciat i les dades són nous.
 						</>
 					)}
 				</p>

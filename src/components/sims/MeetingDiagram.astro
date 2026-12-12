@@ -55,7 +55,7 @@ function spiral(a0: number, sweep: number, r0: number, step: number) {
 const giro = (deg: number) => {
 	const v = Math.abs(deg) / 360;
 	const sentido = deg < 0 ? ' (horario)' : '';
-	return `${fmtTrim(Math.abs(deg), 0)}°${sentido} = ${fmtTrim(v, 2)} vueltas`;
+	return `${fmtTrim(Math.abs(deg), 0)}°${sentido} = ${fmtTrim(v, 2)} voltes`;
 };
 
 const panels = await Promise.all(
@@ -98,7 +98,7 @@ const panels = await Promise.all(
 		panels.map((p) => (
 			<figure class="meet">
 				{p.titulo && <figcaption class="meet-title">{p.titulo}</figcaption>}
-				<svg viewBox={`0 0 ${S} ${S}`} role="img" aria-label={`${p.titulo ?? 'Encuentro'}: ${p.a.nombre} gira ${p.giroA} y ${p.b.nombre} gira ${p.giroB} hasta encontrarse.`}>
+				<svg viewBox={`0 0 ${S} ${S}`} role="img" aria-label={`${p.titulo ?? 'Trobada'}: ${p.a.nombre} gira ${p.giroA} i ${p.b.nombre} gira ${p.giroB} fins a trobar-se.`}>
 					<circle cx={C} cy={C} r={R} class="m-track" />
 					<circle cx={C} cy={C} r="2.5" class="m-center" />
 					<path d={p.sb.d} class="m-arc m-b" />
@@ -126,7 +126,7 @@ const panels = await Promise.all(
 						<b>{p.b.nombre}</b> gira {p.giroB}
 					</li>
 				</ul>
-				{p.omit > 0 && <p class="meet-omit">En el dibujo se omiten {p.omit} vueltas completas de cada uno.</p>}
+				{p.omit > 0 && <p class="meet-omit">Al dibuix s’ometen {p.omit} voltes completes de cadascun.</p>}
 				{p.nota && <p class="meet-note" set:html={p.nota} />}
 			</figure>
 		))

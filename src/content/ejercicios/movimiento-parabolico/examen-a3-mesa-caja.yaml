@@ -1,17 +1,17 @@
-titulo: Encestar la bola en la caja
+titulo: Encistellar la bola a la caixa
 tema: movimiento-parabolico
 orden: 103
 procedencia: original
 inspirado_en: [hoja-cooperativa-2026-10-28]
-nota_fuente: Ejercicio 3 del examen de práctica A. Amplía el problema 2 de la hoja cooperativa del 28/10 (la bola que cae de la mesa).
+nota_fuente: Exercici 3 de l’examen de pràctica A. Amplia el problema 2 del full cooperatiu del 28/10 (la bola que cau de la taula).
 coleccion: examen-parabolico-a
 dificultad: examen
 habilidades: [planteamiento, conceptual, multipaso]
-resumen: No basta con un valor de v₀. Hay un intervalo de velocidades válidas y hay que razonar dónde choca la bola si sale demasiado lenta.
+resumen: No n’hi ha prou amb un valor de v₀. Hi ha un interval de velocitats vàlides i cal raonar on xoca la bola si surt massa lenta.
 enunciado: |
-  Una bola sale rodando horizontalmente del borde de una mesa de **1,00 m** de altura. En el suelo hay una caja abierta por arriba de **0,35 m** de altura cuya pared más cercana está a **0,60 m** de la base de la mesa y la más lejana, a **1,00 m**. Desprecia el tamaño de la bola y el rozamiento con el aire.
+  Una bola surt rodolant horitzontalment de la vora d’una taula d’**1,00 m** d’altura. A terra hi ha una caixa oberta per dalt de **0,35 m** d’altura, la paret més propera de la qual és a **0,60 m** de la base de la taula i la més llunyana, a **1,00 m**. Menysprea la mida de la bola i el fregament amb l’aire.
 
-  a) ¿Cuánto tarda la bola en bajar hasta la altura del borde de la caja? b) ¿Entre qué velocidades debe salir de la mesa para entrar en la caja? c) Si sale a **1,5 m/s**, ¿a qué altura choca con la pared exterior de la caja?
+  a) Quant triga la bola a baixar fins a l’altura de la vora de la caixa? b) Entre quines velocitats ha de sortir de la taula per entrar a la caixa? c) Si surt a **1,5 m/s**, a quina altura xoca amb la paret exterior de la caixa?
 figura:
   tipo: lanzamiento
   v0: 2.2
@@ -24,97 +24,97 @@ figura:
     - { tipo: muro, x: 1.0, altura: 0.35, etiqueta: '1,00 m' }
   ancho: 1.3
 datos:
-  - { simbolo: 'h', valor: '1,00\un{m}', significado: 'altura de la mesa' }
-  - { simbolo: '\cy{v_{0y}}', valor: '0', significado: 'sale rodando en horizontal' }
-  - { simbolo: 'y_{\text{caja}}', valor: '0,35\un{m}', significado: 'altura del borde de la caja' }
-  - { simbolo: '\cx{x}', valor: '0,60 \text{ a } 1,00\un{m}', significado: 'posición de las paredes de la caja' }
-  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'hacia abajo' }
+  - { simbolo: 'h', valor: '1,00\un{m}', significado: 'altura de la taula' }
+  - { simbolo: '\cy{v_{0y}}', valor: '0', significado: 'surt rodolant en horitzontal' }
+  - { simbolo: 'y_{\text{caixa}}', valor: '0,35\un{m}', significado: 'altura de la vora de la caixa' }
+  - { simbolo: '\cx{x}', valor: '0,60 \text{ a } 1,00\un{m}', significado: 'posició de les parets de la caixa' }
+  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'cap avall' }
 incognitas:
-  - 'El tiempo hasta $y = 0,35$ m.'
-  - 'La velocidad mínima y la máxima para entrar en la caja.'
-  - 'La altura del choque si sale a 1,5 m/s.'
+  - 'El temps fins a $y = 0,35$ m.'
+  - 'La velocitat mínima i la màxima per entrar a la caixa.'
+  - 'L’altura del xoc si surt a 1,5 m/s.'
 interpretacion: |
-  Para entrar en la caja, la bola tiene que pasar por la **abertura de arriba**: cuando baja a 0,35 m de altura, su posición horizontal debe estar entre 0,60 m y 1,00 m. Si sale muy despacio, choca con la pared cercana por fuera; si sale muy deprisa, pasa por encima de la caja.
+  Per entrar a la caixa, la bola ha de passar per l’**obertura de dalt**: quan baixa a 0,35 m d’altura, la seva posició horitzontal ha d’estar entre 0,60 m i 1,00 m. Si surt molt a poc a poc, xoca amb la paret propera per fora; si surt molt de pressa, passa per sobre de la caixa.
 conceptos:
-  - '$\cy{y} = h - 4,9\,t^2$: en un lanzamiento horizontal el tiempo de caída no depende de $v_0$.'
-  - '$\cx{x} = v_0\,t$: con el mismo tiempo, cada $v_0$ da una posición distinta.'
-  - 'La condición física decide la ecuación: aquí la condición es $y = 0,35$ m, no $y = 0$.'
+  - '$\cy{y} = h - 4,9\,t^2$: en un llançament horitzontal el temps de caiguda no depèn de $v_0$.'
+  - '$\cx{x} = v_0\,t$: amb el mateix temps, cada $v_0$ dona una posició diferent.'
+  - 'La condició física decideix l’equació: aquí la condició és $y = 0,35$ m, no $y = 0$.'
 apartados:
   - id: a
-    enunciado: ¿Cuánto tarda la bola en bajar hasta la altura del borde de la caja?
+    enunciado: Quant triga la bola a baixar fins a l’altura de la vora de la caixa?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 't'
-          etiqueta: Tiempo hasta y = 0,35 m
+          etiqueta: Temps fins a y = 0,35 m
           unidad: s
           valor: 0.3642
           trampas:
-            - { valor: 0.4518, explicacion: 'Ese es el tiempo hasta el **suelo**. La bola entra en la caja cuando está a 0,35 m de altura: la condición es $y = 0,35$.' }
+            - { valor: 0.4518, explicacion: 'Aquest és el temps fins a **terra**. La bola entra a la caixa quan és a 0,35 m d’altura: la condició és $y = 0,35$.' }
     pistas:
-      - '¿En qué instante está la bola a la altura del borde de la caja? Escribe $y = 0,35$.'
+      - 'En quin instant és la bola a l’altura de la vora de la caixa? Escriu $y = 0,35$.'
     pasos:
-      - titulo: 'Condición: y = 0,35 m'
+      - titulo: 'Condició: y = 0,35 m'
         desarrollo: |
           $$0,35 = 1,00 - 4,9\,t^2 \;\Rightarrow\; t^2 = \frac{0,65}{4,9} = 0,1327 \;\Rightarrow\; t = 0,364\un{s}$$
-        porque: 'Como sale horizontal, $v_{0y} = 0$ y este tiempo es el mismo sea cual sea $v_0$.'
-    resultado: 'Tarda **0,364 s** en bajar hasta el borde de la caja.'
+        porque: 'Com que surt horitzontal, $v_{0y} = 0$ i aquest temps és el mateix sigui quina sigui $v_0$.'
+    resultado: 'Triga **0,364 s** a baixar fins a la vora de la caixa.'
   - id: b
-    enunciado: ¿Entre qué velocidades debe salir de la mesa para entrar en la caja?
+    enunciado: Entre quines velocitats ha de sortir de la taula per entrar a la caixa?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 'v_{\text{mín}}'
-          etiqueta: Velocidad mínima
+          etiqueta: Velocitat mínima
           unidad: m/s
           valor: 1.647
           trampas:
-            - { valor: 1.328, explicacion: 'Has usado el tiempo hasta el suelo. Con esa velocidad la bola llegaría a $x = 0,60$ m a nivel del suelo, es decir, chocaría antes con la pared de la caja.' }
-        - simbolo: 'v_{\text{máx}}'
-          etiqueta: Velocidad máxima
+            - { valor: 1.328, explicacion: 'Has fet servir el temps fins a terra. Amb aquesta velocitat la bola arribaria a $x = 0,60$ m a nivell de terra, és a dir, xocaria abans amb la paret de la caixa.' }
+        - simbolo: 'v_{\text{màx}}'
+          etiqueta: Velocitat màxima
           unidad: m/s
           valor: 2.746
           trampas:
-            - { valor: 2.213, explicacion: 'Has usado el tiempo hasta el suelo. Hay que imponer que pase por el borde lejano **a 0,35 m de altura**.' }
+            - { valor: 2.213, explicacion: 'Has fet servir el temps fins a terra. Cal imposar que passi per la vora llunyana **a 0,35 m d’altura**.' }
     pistas:
-      - 'Con el tiempo del apartado a: $0,60 = v_{\text{mín}}\,t$ y $1,00 = v_{\text{máx}}\,t$.'
+      - 'Amb el temps de l’apartat a: $0,60 = v_{\text{mín}}\,t$ i $1,00 = v_{\text{màx}}\,t$.'
     pasos:
-      - titulo: Los dos casos límite
+      - titulo: Els dos casos límit
         desarrollo: |
-          Rozando la pared cercana: $$0,60 = v_{\text{mín}}\cdot 0,364 \;\Rightarrow\; v_{\text{mín}} = 1,65\un{m/s}$$
+          Fregant la paret propera: $$0,60 = v_{\text{mín}}\cdot 0,364 \;\Rightarrow\; v_{\text{mín}} = 1,65\un{m/s}$$
 
-          Rozando la pared lejana: $$1,00 = v_{\text{máx}}\cdot 0,364 \;\Rightarrow\; v_{\text{máx}} = 2,75\un{m/s}$$
-        porque: 'Todas las velocidades intermedias hacen que la bola pase entre las dos paredes cuando está a la altura del borde.'
-    resultado: 'Entra en la caja si sale **entre 1,65 m/s y 2,75 m/s**.'
+          Fregant la paret llunyana: $$1,00 = v_{\text{màx}}\cdot 0,364 \;\Rightarrow\; v_{\text{màx}} = 2,75\un{m/s}$$
+        porque: 'Totes les velocitats intermèdies fan que la bola passi entre les dues parets quan és a l’altura de la vora.'
+    resultado: 'Entra a la caixa si surt **entre 1,65 m/s i 2,75 m/s**.'
   - id: c
-    enunciado: 'Si sale a 1,5 m/s, ¿a qué altura sobre el suelo choca con la pared exterior de la caja?'
+    enunciado: 'Si surt a 1,5 m/s, a quina altura sobre terra xoca amb la paret exterior de la caixa?'
     respuesta:
       tipo: numerica
       campos:
-        - { simbolo: 't', etiqueta: 'Tiempo hasta llegar a x = 0,60 m', unidad: s, valor: 0.4 }
+        - { simbolo: 't', etiqueta: 'Temps fins a arribar a x = 0,60 m', unidad: s, valor: 0.4 }
         - simbolo: 'y'
-          etiqueta: Altura del choque
+          etiqueta: Altura del xoc
           unidad: m
           valor: 0.216
           trampas:
-            - { valor: 0.784, explicacion: 'Eso es lo que **ha bajado** la bola ($4,9\,t^2$). La altura sobre el suelo es $1,00 - 0,784$.' }
+            - { valor: 0.784, explicacion: 'Això és el que **ha baixat** la bola ($4,9\,t^2$). L’altura sobre terra és $1,00 - 0,784$.' }
     pistas:
-      - 'Ahora sabes $x$ (la pared está en 0,60 m) y $v_0$: saca el tiempo del eje X.'
-      - 'Con ese tiempo, el eje Y te da la altura.'
+      - 'Ara saps $x$ (la paret és a 0,60 m) i $v_0$: treu el temps de l’eix X.'
+      - 'Amb aquest temps, l’eix Y et dona l’altura.'
     pasos:
-      - titulo: El tiempo sale del eje X
+      - titulo: El temps surt de l’eix X
         desarrollo: |
           $$0,60 = 1,5\,t \;\Rightarrow\; t = 0,40\un{s}$$
-      - titulo: Altura en ese instante
+      - titulo: Altura en aquell instant
         desarrollo: |
           $$\cy{y} = 1,00 - 4,9\cdot 0,40^2 = 1,00 - 0,784 = 0,216\un{m}$$
-        porque: '0,216 m < 0,35 m: la bola ya está por debajo del borde cuando llega a la pared, así que choca con ella por fuera. Era de esperar, porque 1,5 m/s < 1,65 m/s.'
-    resultado: 'Choca con la pared exterior a **0,22 m** del suelo.'
+        porque: '0,216 m < 0,35 m: la bola ja és per sota de la vora quan arriba a la paret, així que hi xoca per fora. Era d’esperar, perquè 1,5 m/s < 1,65 m/s.'
+    resultado: 'Xoca amb la paret exterior a **0,22 m** de terra.'
 errores:
-  - error: 'Imponer y = 0 (el suelo)'
-    explicacion: 'La bola tiene que entrar por la abertura, que está a 0,35 m. Cada problema tiene su condición: decide primero **dónde** tiene que estar la bola.'
-  - error: 'Dar un solo valor de v₀'
-    explicacion: 'La caja tiene anchura: cualquier velocidad entre la mínima y la máxima sirve. Hay que dar el intervalo.'
-  - error: 'Pensar que una bola más rápida tarda menos en caer'
-    explicacion: 'En un lanzamiento horizontal el tiempo de caída solo depende de la altura. La velocidad horizontal solo cambia **dónde** cae.'
+  - error: 'Imposar y = 0 (terra)'
+    explicacion: 'La bola ha d’entrar per l’obertura, que és a 0,35 m. Cada problema té la seva condició: decideix primer **on** ha de ser la bola.'
+  - error: 'Donar un sol valor de v₀'
+    explicacion: 'La caixa té amplada: qualsevol velocitat entre la mínima i la màxima serveix. Cal donar l’interval.'
+  - error: 'Pensar que una bola més ràpida triga menys a caure'
+    explicacion: 'En un llançament horitzontal el temps de caiguda només depèn de l’altura. La velocitat horitzontal només canvia **on** cau.'
 laboratorio: { v0: 2.2, angulo: 0, h0: 1 }

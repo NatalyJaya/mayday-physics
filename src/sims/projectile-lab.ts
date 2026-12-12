@@ -26,7 +26,7 @@ function makeDims(W: number, H: number) {
 }
 const DASHES = ['7 5', '2 5', '12 4 2 4'];
 const LETTERS = ['A', 'B', 'C'];
-const PLANETS: Record<string, string> = { '9.8': 'Tierra', '1.62': 'Luna', '3.71': 'Marte', '24.79': 'Júpiter' };
+const PLANETS: Record<string, string> = { '9.8': 'Terra', '1.62': 'Lluna', '3.71': 'Mart', '24.79': 'Júpiter' };
 
 interface Params {
 	v0: number;
@@ -151,10 +151,10 @@ class ProjectileLab extends HTMLElement {
 	private buildPlots() {
 		const host = (k: string) => this.q(`[data-plot="${k}"]`);
 		this.plots = {
-			x: new MiniPlot(host('x'), { symbol: 'x', unit: 'm', tone: 'x', title: 'Posición horizontal frente al tiempo' }),
-			vx: new MiniPlot(host('vx'), { symbol: 'vₓ', unit: 'm/s', tone: 'x', title: 'Velocidad horizontal frente al tiempo' }),
-			y: new MiniPlot(host('y'), { symbol: 'y', unit: 'm', tone: 'y', title: 'Altura frente al tiempo' }),
-			vy: new MiniPlot(host('vy'), { symbol: 'vᵧ', unit: 'm/s', tone: 'y', title: 'Velocidad vertical frente al tiempo' }),
+			x: new MiniPlot(host('x'), { symbol: 'x', unit: 'm', tone: 'x', title: 'Posició horitzontal en funció del temps' }),
+			vx: new MiniPlot(host('vx'), { symbol: 'vₓ', unit: 'm/s', tone: 'x', title: 'Velocitat horitzontal en funció del temps' }),
+			y: new MiniPlot(host('y'), { symbol: 'y', unit: 'm', tone: 'y', title: 'Altura en funció del temps' }),
+			vy: new MiniPlot(host('vy'), { symbol: 'vᵧ', unit: 'm/s', tone: 'y', title: 'Velocitat vertical en funció del temps' }),
 		};
 	}
 
@@ -321,7 +321,7 @@ class ProjectileLab extends HTMLElement {
 		el('text', { x: W - PAD.r, y: OY + 18, class: 'axis-name', 'text-anchor': 'end', dx: 0, dy: 16 }, g).textContent = 'x (m)';
 		el('text', { x: PAD.l - 8, y: PAD.t - 8, class: 'axis-name', 'text-anchor': 'end' }, g).textContent = 'y (m)';
 		el('text', { x: W - PAD.r - 4, y: PAD.t + 4, class: 'scale-note', 'text-anchor': 'end' }, g).textContent =
-			'Misma escala en los dos ejes';
+			'Mateixa escala als dos eixos';
 
 		// plataforma de lanzamiento
 		const plat = this.q<SVGRectElement>('.platform');
@@ -358,14 +358,14 @@ class ProjectileLab extends HTMLElement {
 				el('line', { x1: OX, y1: Y(a.y), x2: X(a.x), y2: Y(a.y), class: 'key-line' }, this.L.keys);
 				const right = X(a.x) < W - 170;
 				el('text', { x: X(a.x) + (right ? 12 : -12), y: Y(a.y) - 10, class: 'key-label', 'text-anchor': right ? 'start' : 'end' }, this.L.keys).textContent =
-					`h máx = ${fmt(a.y)} m  (t = ${fmt(a.t)} s)`;
+					`h màx = ${fmt(a.y)} m  (t = ${fmt(a.t)} s)`;
 			}
 			el('line', { x1: OX, y1: OY + 34, x2: X(R), y2: OY + 34, class: 'dim' }, this.L.keys);
 			el('line', { x1: X(R), y1: OY + 28, x2: X(R), y2: OY + 40, class: 'dim' }, this.L.keys);
 			el('line', { x1: OX, y1: OY + 28, x2: OX, y2: OY + 40, class: 'dim' }, this.L.keys);
 			const mid = (OX + X(R)) / 2;
 			const lbl = el('text', { x: Math.max(OX + 60, Math.min(W - 80, mid)), y: OY + 50, class: 'key-label', 'text-anchor': 'middle' }, this.L.keys);
-			lbl.textContent = `alcance = ${fmt(R)} m · cae en t = ${fmt(this.T)} s`;
+			lbl.textContent = `abast = ${fmt(R)} m · cau en t = ${fmt(this.T)} s`;
 			el('circle', { cx: X(R), cy: OY, r: 5, class: 'land' }, this.L.keys);
 		}
 	}
@@ -416,7 +416,7 @@ class ProjectileLab extends HTMLElement {
 			el('circle', { cx: bx, cy: OY, r: 6, class: 'shadow-x' }, this.L.shadows);
 			el('circle', { cx: OX, cy: by, r: 6, class: 'shadow-y' }, this.L.shadows);
 		}
-		this.q('.strobe-note').textContent = this.show.strobe ? `Puntos: posición cada ${fmtTrim(dt, 2)} s` : '';
+		this.q('.strobe-note').textContent = this.show.strobe ? `Punts: posició cada ${fmtTrim(dt, 2)} s` : '';
 
 		// vectores
 		const k = this.vScale;
@@ -456,7 +456,7 @@ class ProjectileLab extends HTMLElement {
 		out('[data-out="v"]', `${fmt(v.speed)} m/s`);
 		this.renderAngle(v.speed, v.angleDeg);
 		const state = this.q('[data-out="state"]');
-		state.textContent = this.T <= 0 ? '' : t >= this.T - 1e-9 ? 'en el suelo' : v.vy > 1e-6 ? 'subiendo' : v.vy < -1e-6 ? 'bajando' : 'en el punto más alto';
+		state.textContent = this.T <= 0 ? '' : t >= this.T - 1e-9 ? 'a terra' : v.vy > 1e-6 ? 'pujant' : v.vy < -1e-6 ? 'baixant' : 'al punt més alt';
 		out('[data-eval="x"]', `\u00a0= ${fmt(pos.x)} m`);
 		out('[data-eval="y"]', `\u00a0= ${fmt(Math.max(0, pos.y))} m`);
 		out('[data-eval="vy"]', `\u00a0= ${fmt(v.vy)} m/s`);
@@ -476,16 +476,16 @@ class ProjectileLab extends HTMLElement {
 		const a = (angleDeg * Math.PI) / 180;
 		const thetaTxt = still ? '—' : `${fmt(Math.abs(angleDeg) < 0.05 ? 0 : angleDeg, 1)}°`;
 		const desc = still
-			? 'en reposo: no hay dirección'
+			? 'en repòs: no hi ha direcció'
 			: Math.abs(angleDeg) < 0.05
 				? 'horizontal'
 				: Math.abs(angleDeg) > 89.95
 					? angleDeg > 0
-						? 'vertical, hacia arriba'
-						: 'vertical, hacia abajo'
+						? 'vertical, cap amunt'
+						: 'vertical, cap avall'
 					: angleDeg > 0
-						? 'sobre la horizontal'
-						: 'bajo la horizontal';
+						? 'sobre l’horitzontal'
+						: 'sota l’horitzontal';
 		this.q('[data-out="theta"]').textContent = thetaTxt;
 		this.q('[data-out="theta-desc"]').textContent = desc;
 		// Esfera: la flecha apunta como la velocidad; el arco marca θ desde la horizontal
@@ -514,7 +514,7 @@ class ProjectileLab extends HTMLElement {
 		set$('[data-res="T"]', `${fmt(this.T)} s`);
 		set$('[data-res="H"]', `${fmt(a.y)} m`);
 		set$('[data-res="R"]', `${fmt(R)} m`);
-		set$('[data-res="vimp"]', `${fmt(imp.speed)} m/s, ${fmt(imp.angleBelowDeg, 1)}° bajo la horizontal`);
+		set$('[data-res="vimp"]', `${fmt(imp.speed)} m/s, ${fmt(imp.angleBelowDeg, 1)}° sota l’horitzontal`);
 		set$('[data-eq="v0x"]', fmt(v0x));
 		set$('[data-eq="v0y"]', fmt(v0y));
 		set$('[data-eq="h0"]', fmtTrim(this.p.h0, 2));
@@ -524,8 +524,8 @@ class ProjectileLab extends HTMLElement {
 		set$('[data-eq="angle"]', fmtTrim(this.p.angle, 1));
 		this.q('.scene').setAttribute(
 			'aria-label',
-			`Lanzamiento a ${fmtTrim(this.p.v0, 2)} m/s con ${fmtTrim(this.p.angle, 1)}° desde ${fmtTrim(this.p.h0, 2)} m de altura. ` +
-				`Tiempo de vuelo ${fmt(this.T)} s, altura máxima ${fmt(a.y)} m, alcance ${fmt(R)} m.`,
+			`Llançament a ${fmtTrim(this.p.v0, 2)} m/s amb ${fmtTrim(this.p.angle, 1)}° des de ${fmtTrim(this.p.h0, 2)} m d’altura. ` +
+				`Temps de vol ${fmt(this.T)} s, altura màxima ${fmt(a.y)} m, abast ${fmt(R)} m.`,
 		);
 	}
 
@@ -559,7 +559,7 @@ class ProjectileLab extends HTMLElement {
 	private syncPlayButton() {
 		const b = this.q<HTMLButtonElement>('.play');
 		b.dataset.state = this.clock.playing ? 'playing' : 'paused';
-		b.querySelector('.lbl')!.textContent = this.clock.playing ? 'Pausa' : this.t > 0 && this.t < this.T ? 'Seguir' : 'Lanzar';
+		b.querySelector('.lbl')!.textContent = this.clock.playing ? 'Pausa' : this.t > 0 && this.t < this.T ? 'Continua' : 'Llança';
 	}
 
 	private tick(dt: number) {
@@ -599,11 +599,11 @@ class ProjectileLab extends HTMLElement {
 			li.innerHTML = `<svg width="28" height="10" aria-hidden="true"><line x1="0" y1="5" x2="28" y2="5" class="ghost" stroke-dasharray="${DASHES[i]}"/></svg>
 				<strong>${g.letter}</strong>
 				<span>${fmtTrim(g.v0, 2)} m/s · ${fmtTrim(g.angle, 1)}° · h₀ ${fmtTrim(g.h0, 2)} m · ${planet}</span>
-				<span class="muted">alcance ${fmt(range(lg))} m · h máx ${fmt(apex(lg).y)} m · vuelo ${fmt(g.T)} s</span>`;
+				<span class="muted">abast ${fmt(range(lg))} m · h màx ${fmt(apex(lg).y)} m · vol ${fmt(g.T)} s</span>`;
 			const rm = document.createElement('button');
 			rm.type = 'button';
 			rm.className = 'btn btn-ghost btn-sm';
-			rm.setAttribute('aria-label', `Quitar la trayectoria ${g.letter}`);
+			rm.setAttribute('aria-label', `Treu la trajectòria ${g.letter}`);
 			rm.textContent = '×';
 			rm.addEventListener('click', () => {
 				this.ghosts = this.ghosts.filter((x) => x !== g);

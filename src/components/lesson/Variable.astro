@@ -17,11 +17,11 @@ interface Props {
 const { simbolo, nombre, unidad, eje = 'v', tipo = 'escalar', mide, cambia, relacion } = Astro.props;
 const symbolHtml = await tex(eje === 'v' ? simbolo : `\\c${eje}{${simbolo}}`);
 const rows = [
-	{ k: 'Qué mide', v: await richInline(mide) },
-	cambia && { k: 'Si la cambias', v: await richInline(cambia) },
-	relacion && { k: 'Se relaciona con', v: await richInline(relacion) },
+	{ k: 'Què mesura', v: await richInline(mide) },
+	cambia && { k: 'Si la canvies', v: await richInline(cambia) },
+	relacion && { k: 'Es relaciona amb', v: await richInline(relacion) },
 ].filter(Boolean) as { k: string; v: string }[];
-const tipoLabel = { escalar: 'Escalar', vector: 'Vector', componente: 'Componente de un vector' }[tipo];
+const tipoLabel = { escalar: 'Escalar', vector: 'Vector', componente: 'Component d’un vector' }[tipo];
 ---
 
 <article class:list={['var', `e-${eje}`]}>
@@ -30,7 +30,7 @@ const tipoLabel = { escalar: 'Escalar', vector: 'Vector', componente: 'Component
 		<div>
 			<h4>{nombre}</h4>
 			<p class="meta">
-				<span>{tipoLabel}</span> · <span>se mide en <strong>{unidad}</strong></span>
+				<span>{tipoLabel}</span> · <span>es mesura en <strong>{unidad}</strong></span>
 			</p>
 		</div>
 	</header>

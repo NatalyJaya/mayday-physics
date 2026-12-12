@@ -1,13 +1,13 @@
-titulo: Una piedra desde el acantilado
+titulo: Una pedra des del penya-segat
 tema: movimiento-parabolico
 orden: 1
 procedencia: original
 inspirado_en: [ermengol-estiu-2026]
 dificultad: avanzado
 habilidades: [planteamiento, matematicas, vectores, multipaso]
-resumen: Lanzamiento hacia arriba desde 45 m. Altura máxima sobre el mar, tiempo de vuelo, alcance y velocidad de impacto.
+resumen: Llançament cap amunt des de 45 m. Altura màxima sobre el mar, temps de vol, abast i velocitat d’impacte.
 enunciado: |
-  Desde lo alto de un acantilado de **45 m** sobre el nivel del mar se lanza una piedra a **20 m/s** formando **30°** por encima de la horizontal. Desprecia el rozamiento con el aire.
+  Des de dalt d’un penya-segat de **45 m** sobre el nivell del mar es llança una pedra a **20 m/s** formant **30°** per sobre de l’horitzontal. Menysprea el fregament amb l’aire.
 figura:
   tipo: lanzamiento
   v0: 20
@@ -16,109 +16,109 @@ figura:
   soporte: acantilado
   etiquetas: { alcance: '?' }
 datos:
-  - { simbolo: 'y_0', valor: '45\un{m}', significado: 'origen al nivel del mar, bajo el borde del acantilado' }
-  - { simbolo: 'v_0', valor: '20\un{m/s}', significado: 'velocidad inicial' }
-  - { simbolo: '\alpha', valor: '30^\circ', significado: 'hacia arriba, así que $v_{0y} > 0$' }
-  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'hacia abajo' }
+  - { simbolo: 'y_0', valor: '45\un{m}', significado: 'origen al nivell del mar, sota la vora del penya-segat' }
+  - { simbolo: 'v_0', valor: '20\un{m/s}', significado: 'velocitat inicial' }
+  - { simbolo: '\alpha', valor: '30^\circ', significado: 'cap amunt, així que $v_{0y} > 0$' }
+  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'cap avall' }
 incognitas:
-  - La altura máxima sobre el mar.
-  - El tiempo que tarda en llegar al agua y a qué distancia de la base del acantilado cae.
-  - Con qué velocidad y con qué ángulo llega al agua.
+  - L’altura màxima sobre el mar.
+  - El temps que triga a arribar a l’aigua i a quina distància de la base del penya-segat cau.
+  - Amb quina velocitat i amb quin angle arriba a l’aigua.
 interpretacion: |
-  La piedra sube un poco por encima del acantilado, se para en vertical y cae hasta el mar, 45 m por debajo del punto de lanzamiento. El movimiento no es simétrico: baja mucho más de lo que sube.
+  La pedra puja una mica per sobre del penya-segat, s’atura en vertical i cau fins al mar, 45 m per sota del punt de llançament. El moviment no és simètric: baixa molt més del que puja.
 conceptos:
-  - '$\cy{y} = 45 + \cy{v_{0y}}\,t - 4,9\,t^2$ y $\cy{v_y} = \cy{v_{0y}} - 9,8\,t$.'
-  - 'Altura máxima: $\cy{v_y} = 0$. Llegada al agua: $\cy{y} = 0$.'
+  - '$\cy{y} = 45 + \cy{v_{0y}}\,t - 4,9\,t^2$ i $\cy{v_y} = \cy{v_{0y}} - 9,8\,t$.'
+  - 'Altura màxima: $\cy{v_y} = 0$. Arribada a l’aigua: $\cy{y} = 0$.'
 apartados:
   - id: a
-    enunciado: ¿Qué altura máxima sobre el nivel del mar alcanza la piedra?
+    enunciado: Quina altura màxima sobre el nivell del mar assoleix la pedra?
     respuesta:
       tipo: numerica
       campos:
-        - simbolo: 'h_{\text{máx}}'
-          etiqueta: Altura máxima sobre el mar
+        - simbolo: 'h_{\text{màx}}'
+          etiqueta: Altura màxima sobre el mar
           unidad: m
           valor: 50.10
           trampas:
-            - { valor: 5.10, explicacion: 'Eso es lo que sube **por encima del acantilado**. Te preguntan la altura sobre el mar: súmale los 45 m.' }
+            - { valor: 5.10, explicacion: 'Això és el que puja **per sobre del penya-segat**. Et pregunten l’altura sobre el mar: suma-hi els 45 m.' }
     pistas:
-      - 'Primero descompón: $v_{0y} = 20\operatorname{sen}30° = 10$ m/s.'
-      - En el punto más alto $v_y = 0$. Saca el tiempo y sustitúyelo en $y(t)$, sin olvidar el 45.
+      - 'Primer descompon: $v_{0y} = 20\sin 30° = 10$ m/s.'
+      - Al punt més alt $v_y = 0$. Treu el temps i substitueix-lo a $y(t)$, sense oblidar el 45.
     pasos:
-      - titulo: Componentes iniciales
+      - titulo: Components inicials
         desarrollo: |
-          $$\cx{v_{0x}} = 20\cos 30^\circ = 17,32\un{m/s} \qquad \cy{v_{0y}} = 20\operatorname{sen}30^\circ = 10\un{m/s}$$
-      - titulo: Tiempo de subida
+          $$\cx{v_{0x}} = 20\cos 30^\circ = 17,32\un{m/s} \qquad \cy{v_{0y}} = 20\sin 30^\circ = 10\un{m/s}$$
+      - titulo: Temps de pujada
         desarrollo: |
           $$0 = 10 - 9,8\,t \;\Rightarrow\; t_s = 1,02\un{s}$$
-      - titulo: Altura en ese instante
+      - titulo: Altura en aquest instant
         desarrollo: |
           $$\cy{y} = 45 + 10\cdot 1,02 - 4,9\cdot 1,02^2 = 45 + 5,10 = 50,1\un{m}$$
-        porque: 'Con el origen en el mar, la ecuación ya mide la altura sobre el agua.'
-    resultado: 'Llega a **50,1 m** sobre el mar (5,1 m por encima del borde del acantilado).'
+        porque: 'Amb l’origen al mar, l’equació ja mesura l’altura sobre l’aigua.'
+    resultado: 'Arriba a **50,1 m** sobre el mar (5,1 m per sobre de la vora del penya-segat).'
   - id: b
-    enunciado: ¿Cuánto tarda en llegar al agua? ¿A qué distancia de la base del acantilado cae?
+    enunciado: Quant triga a arribar a l’aigua? A quina distància de la base del penya-segat cau?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 't_v'
-          etiqueta: Tiempo hasta el agua
+          etiqueta: Temps fins a l’aigua
           unidad: s
           valor: 4.218
           trampas:
-            - { valor: -2.177, explicacion: 'Es la solución negativa: un instante anterior al lanzamiento. Descártala.' }
-            - { valor: 2.04, explicacion: 'Así tardaría en volver a la altura del acantilado, no al mar. Pon $y = 0$ con $y_0 = 45$ m.' }
+            - { valor: -2.177, explicacion: 'És la solució negativa: un instant anterior al llançament. Descarta-la.' }
+            - { valor: 2.04, explicacion: 'Això és el que trigaria a tornar a l’altura del penya-segat, no al mar. Posa $y = 0$ amb $y_0 = 45$ m.' }
         - simbolo: '\cx{x}'
-          etiqueta: Distancia a la base
+          etiqueta: Distància a la base
           unidad: m
           valor: 73.06
     pistas:
-      - 'Al poner $y = 0$ queda $4,9\,t^2 - 10\,t - 45 = 0$.'
-      - Resuelve con la fórmula de la ecuación de segundo grado y quédate con la solución positiva.
+      - 'En posar $y = 0$ queda $4,9\,t^2 - 10\,t - 45 = 0$.'
+      - Resol amb la fórmula de l’equació de segon grau i queda’t amb la solució positiva.
     pasos:
-      - titulo: Condición de llegada al agua
+      - titulo: Condició d’arribada a l’aigua
         desarrollo: |
           $$0 = 45 + 10\,t - 4,9\,t^2 \;\Rightarrow\; 4,9\,t^2 - 10\,t - 45 = 0$$
-      - titulo: Resuelve la ecuación de segundo grado
+      - titulo: Resol l’equació de segon grau
         desarrollo: |
-          $$t = \frac{10 \pm \sqrt{10^2 + 4\cdot 4,9\cdot 45}}{2\cdot 4,9} = \frac{10 \pm 31,34}{9,8} \;\Rightarrow\; t = 4,22\un{s} \quad (\text{la otra, } -2,18\un{s}, \text{ se descarta})$$
-        porque: Un tiempo negativo correspondería a un instante anterior al lanzamiento.
-      - titulo: Distancia horizontal
+          $$t = \frac{10 \pm \sqrt{10^2 + 4\cdot 4,9\cdot 45}}{2\cdot 4,9} = \frac{10 \pm 31,34}{9,8} \;\Rightarrow\; t = 4,22\un{s} \quad (\text{l’altra, } -2,18\un{s}, \text{ es descarta})$$
+        porque: Un temps negatiu correspondria a un instant anterior al llançament.
+      - titulo: Distància horitzontal
         desarrollo: |
           $$\cx{x} = 17,32\cdot 4,22 = 73,1\un{m}$$
-    resultado: 'Llega al agua a los **4,22 s**, a **73,1 m** de la base del acantilado.'
+    resultado: 'Arriba a l’aigua als **4,22 s**, a **73,1 m** de la base del penya-segat.'
   - id: c
-    enunciado: ¿Con qué velocidad llega al agua y con qué ángulo respecto a la horizontal?
+    enunciado: Amb quina velocitat arriba a l’aigua i amb quin angle respecte a l’horitzontal?
     respuesta:
       tipo: numerica
       campos:
-        - { simbolo: '\cy{v_y}', etiqueta: 'Componente vertical', unidad: m/s, valor: -31.34 }
-        - { simbolo: 'v', etiqueta: 'Módulo', unidad: m/s, valor: 35.81 }
-        - { simbolo: '\theta', etiqueta: 'Ángulo bajo la horizontal', unidad: '°', valor: 61.07 }
+        - { simbolo: '\cy{v_y}', etiqueta: 'Component vertical', unidad: m/s, valor: -31.34 }
+        - { simbolo: 'v', etiqueta: 'Mòdul', unidad: m/s, valor: 35.81 }
+        - { simbolo: '\theta', etiqueta: 'Angle sota l’horitzontal', unidad: '°', valor: 61.07 }
     pistas:
-      - '$v_x = 17,32$ m/s no cambia. Calcula $v_y$ en $t = 4,22$ s.'
+      - '$v_x = 17,32$ m/s no canvia. Calcula $v_y$ a $t = 4,22$ s.'
     pasos:
-      - titulo: Componentes al llegar
+      - titulo: Components en arribar
         desarrollo: |
           $$\cx{v_x} = 17,32\un{m/s} \qquad \cy{v_y} = 10 - 9,8\cdot 4,218 = -31,34\un{m/s}$$
-      - titulo: Módulo y ángulo
+      - titulo: Mòdul i angle
         desarrollo: |
           $$v = \sqrt{17,32^2 + 31,34^2} = 35,8\un{m/s} \qquad \tan\theta = \frac{31,34}{17,32} \;\Rightarrow\; \theta = 61,1^\circ$$
-    resultado: 'Llega a **35,8 m/s** formando **61,1°** por debajo de la horizontal.'
+    resultado: 'Arriba a **35,8 m/s** formant **61,1°** per sota de l’horitzontal.'
 errores:
-  - error: Medir la altura máxima desde el acantilado
-    explicacion: 'Si el origen está en el mar, $y$ ya es la altura sobre el mar. Si lo pones en el acantilado, tendrás que sumar 45 m al final y llegar al agua será $y = -45$.'
-  - error: Usar las fórmulas de terreno llano
-    explicacion: 'La piedra cae 45 m más abajo de donde sale: el tiempo de vuelo no es $2\,v_{0y}/g$ y el alcance no es $v_0^2\operatorname{sen}2\alpha/g$.'
+  - error: Mesurar l’altura màxima des del penya-segat
+    explicacion: 'Si l’origen és al mar, $y$ ja és l’altura sobre el mar. Si el poses al penya-segat, hauràs de sumar 45 m al final i arribar a l’aigua serà $y = -45$.'
+  - error: Fer servir les fórmules de terreny pla
+    explicacion: 'La pedra cau 45 m més avall d’on surt: el temps de vol no és $2\,v_{0y}/g$ i l’abast no és $v_0^2\sin 2\alpha/g$.'
 alternativas:
-  - titulo: Otra elección del origen
+  - titulo: Una altra elecció de l’origen
     desarrollo: |
-      Con el origen en el borde del acantilado, $y_0 = 0$ y el mar está en $y = -45$ m:
+      Amb l’origen a la vora del penya-segat, $y_0 = 0$ i el mar és a $y = -45$ m:
 
       $$-45 = 10\,t - 4,9\,t^2$$
 
-      Es la misma ecuación y da el mismo tiempo. El origen se elige por comodidad; la física no cambia.
-  - titulo: 'Para comprobar: la velocidad de llegada sin el tiempo (no visto en clase)'
+      És la mateixa equació i dona el mateix temps. L’origen es tria per comoditat; la física no canvia.
+  - titulo: 'Per comprovar: la velocitat d’arribada sense el temps (no vist a classe)'
     desarrollo: |
       $$v_y^2 = v_{0y}^2 + 2\,g\,\Delta y = 10^2 + 2\cdot(-9,8)\cdot(-45) = 982 \;\Rightarrow\; |v_y| = 31,3\un{m/s}$$
 laboratorio: { v0: 20, angulo: 30, h0: 45 }

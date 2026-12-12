@@ -1,44 +1,44 @@
-titulo: Dos ciclistas en el velódromo
+titulo: Dos ciclistes al velòdrom
 tema: movimiento-circular
 orden: 1
 procedencia: original
 inspirado_en: [yoquieroaprobar-encuentros]
 dificultad: avanzado
 habilidades: [planteamiento, multipaso, matematicas]
-resumen: Dos ciclistas salen juntos en una pista circular de 400 m. ¿Cuándo dobla uno al otro? ¿Y si van en sentidos contrarios?
+resumen: Dos ciclistes surten junts en una pista circular de 400 m. Quan dobla l’un l’altre? I si van en sentits contraris?
 enunciado: |
-  Una pista circular mide **400 m** de longitud. Dos ciclistas, A y B, salen a la vez del mismo punto. A rueda a **36 km/h** y B a **30 km/h**, los dos con rapidez constante.
+  Una pista circular fa **400 m** de longitud. Dos ciclistes, A i B, surten alhora del mateix punt. A roda a **36 km/h** i B a **30 km/h**, tots dos amb rapidesa constant.
 figura:
   tipo: circular
   estilo: pista
   radio: 'R = 400/2π m'
   puntos:
-    - { angulo: 0, etiqueta: 'salida' }
+    - { angulo: 0, etiqueta: 'sortida' }
     - { angulo: 75, etiqueta: 'A', v: 'v_A = 36 km/h' }
     - { angulo: 60, r: 0.86, etiqueta: 'B', v: 'v_B' }
 datos:
   - { simbolo: 'L', valor: '400\un{m}', significado: 'longitud de la pista: $L = 2\pi R$' }
-  - { simbolo: '\clin{v_A}', valor: '36\un{km/h} = 10\un{m/s}', significado: 'ciclista rápido' }
-  - { simbolo: '\clin{v_B}', valor: '30\un{km/h} \approx 8,33\un{m/s}', significado: 'ciclista lento' }
+  - { simbolo: '\clin{v_A}', valor: '36\un{km/h} = 10\un{m/s}', significado: 'ciclista ràpid' }
+  - { simbolo: '\clin{v_B}', valor: '30\un{km/h} \approx 8,33\un{m/s}', significado: 'ciclista lent' }
 incognitas:
-  - El radio de la pista y la velocidad angular de cada ciclista.
-  - Cuándo dobla A a B si van en el mismo sentido, y cuántos metros ha recorrido A.
-  - Cuándo se cruzan si salen en sentidos contrarios.
+  - El radi de la pista i la velocitat angular de cada ciclista.
+  - Quan dobla A a B si van en el mateix sentit, i quants metres ha recorregut A.
+  - Quan es creuen si surten en sentits contraris.
 conceptos:
-  - '$\cang{\varphi_A} = \cang{\omega_A}\,t$ y $\cang{\varphi_B} = \cang{\omega_B}\,t$ (salen de $\varphi_0 = 0$).'
-  - 'Mismo sentido: A dobla a B cuando le saca una vuelta, $\cang{\varphi_A} - \cang{\varphi_B} = 2\pi$.'
-  - 'Sentidos contrarios: se cruzan cuando entre los dos suman una vuelta, $\cang{\varphi_A} + \cang{\varphi_B} = 2\pi$.'
+  - '$\cang{\varphi_A} = \cang{\omega_A}\,t$ i $\cang{\varphi_B} = \cang{\omega_B}\,t$ (surten de $\varphi_0 = 0$).'
+  - 'Mateix sentit: A dobla B quan li treu una volta, $\cang{\varphi_A} - \cang{\varphi_B} = 2\pi$.'
+  - 'Sentits contraris: es creuen quan entre tots dos sumen una volta, $\cang{\varphi_A} + \cang{\varphi_B} = 2\pi$.'
 visual:
-  - titulo: 'Mismo sentido: A dobla a B'
-    texto: 'A da 6 vueltas mientras B da 5. Se encuentran cuando A le ha sacado una vuelta entera.'
+  - titulo: 'Mateix sentit: A dobla B'
+    texto: 'A fa 6 voltes mentre B en fa 5. Es troben quan A li ha tret una volta sencera.'
     figura:
       tipo: encuentro
       a: { nombre: 'A', omega: 0.15708 }
       b: { nombre: 'B', omega: 0.1309 }
       tiempo: 't = 240 s'
       nota: '$\Delta\varphi_A - \Delta\varphi_B = 2\pi$'
-  - titulo: 'Sentidos contrarios: se cruzan'
-    texto: 'Cada uno gira hacia el otro. Se cruzan cuando entre los dos han cubierto una vuelta, un poco más allá de la mitad porque A va más rápido.'
+  - titulo: 'Sentits contraris: es creuen'
+    texto: 'Cadascun gira cap a l’altre. Es creuen quan entre tots dos han cobert una volta, una mica més enllà de la meitat perquè A va més ràpid.'
     figura:
       tipo: encuentro
       a: { nombre: 'A', omega: 0.15708 }
@@ -47,93 +47,93 @@ visual:
       nota: '$|\Delta\varphi_A| + |\Delta\varphi_B| = 2\pi$'
 apartados:
   - id: a
-    enunciado: Calcula el radio de la pista y la velocidad angular de cada ciclista.
+    enunciado: Calcula el radi de la pista i la velocitat angular de cada ciclista.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 'R'
-          etiqueta: Radio de la pista
+          etiqueta: Radi de la pista
           unidad: m
           valor: 63.66
           trampas:
-            - { valor: 127.3, explicacion: 'Has dividido entre $\pi$: eso es el diámetro. $R = L/(2\pi)$.' }
+            - { valor: 127.3, explicacion: 'Has dividit entre $\pi$: això és el diàmetre. $R = L/(2\pi)$.' }
         - simbolo: '\cang{\omega_A}'
-          etiqueta: Velocidad angular de A
+          etiqueta: Velocitat angular d’A
           unidad: rad/s
           valor: 0.15708
           tolerancia_abs: 0.001
           trampas:
-            - { valor: 0.5655, explicacion: 'Has usado 36 km/h sin pasar a m/s.' }
+            - { valor: 0.5655, explicacion: 'Has fet servir 36 km/h sense passar a m/s.' }
         - simbolo: '\cang{\omega_B}'
-          etiqueta: Velocidad angular de B
+          etiqueta: Velocitat angular de B
           unidad: rad/s
           valor: 0.1309
           tolerancia_abs: 0.001
     pistas:
-      - 'La longitud de la pista es el perímetro: $2\pi R = 400$ m.'
-      - '$\omega = v/R$, con $v$ en m/s.'
+      - 'La longitud de la pista és el perímetre: $2\pi R = 400$ m.'
+      - '$\omega = v/R$, amb $v$ en m/s.'
     pasos:
-      - titulo: Radio
+      - titulo: Radi
         desarrollo: '$R = \dfrac{400}{2\pi} \approx 63,7$ m.'
-      - titulo: Velocidades angulares
+      - titulo: Velocitats angulars
         desarrollo: |
           $$\cang{\omega_A} = \frac{10}{63,66} \approx 0,157\un{rad/s} \qquad \cang{\omega_B} = \frac{8,333}{63,66} \approx 0,131\un{rad/s}$$
-        porque: 'Fíjate: $\omega_A = 2\pi/40$ y $\omega_B = 2\pi/48$. A tarda 40 s por vuelta y B, 48 s.'
-    resultado: '$R \approx$ **63,7 m**, $\omega_A \approx$ **0,157 rad/s** y $\omega_B \approx$ **0,131 rad/s**.'
+        porque: 'Fixa’t: $\omega_A = 2\pi/40$ i $\omega_B = 2\pi/48$. A triga 40 s per volta i B, 48 s.'
+    resultado: '$R \approx$ **63,7 m**, $\omega_A \approx$ **0,157 rad/s** i $\omega_B \approx$ **0,131 rad/s**.'
   - id: b
-    enunciado: Si ruedan en el mismo sentido, ¿cuánto tarda A en doblar a B? ¿Cuántos metros ha recorrido A hasta entonces?
+    enunciado: Si roden en el mateix sentit, quant triga A a doblar B? Quants metres ha recorregut A fins llavors?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 't'
-          etiqueta: Tiempo hasta doblarlo
+          etiqueta: Temps fins a doblar-lo
           unidad: s
           valor: 240
           trampas:
-            - { valor: 21.82, explicacion: 'Has sumado las velocidades angulares. En el mismo sentido A tiene que **sacarle** una vuelta: se restan.' }
-            - { valor: 40, explicacion: 'Eso es lo que tarda A en dar una vuelta, pero B también avanza: no lo alcanza todavía.' }
+            - { valor: 21.82, explicacion: 'Has sumat les velocitats angulars. En el mateix sentit A li ha de **treure** una volta: es resten.' }
+            - { valor: 40, explicacion: 'Això és el que triga A a fer una volta, però B també avança: encara no l’atrapa.' }
         - simbolo: '\clin{s_A}'
-          etiqueta: Distancia recorrida por A
+          etiqueta: Distància recorreguda per A
           unidad: m
           valor: 2400
           trampas:
-            - { valor: 400, explicacion: 'Eso es una vuelta. A tiene que dar una vuelta **más** que B, no una sola.' }
+            - { valor: 400, explicacion: 'Això és una volta. A ha de fer una volta **més** que B, no una de sola.' }
     pistas:
-      - 'Escribe las dos ecuaciones $\varphi(t)$ y plantea que A va una vuelta ($2\pi$ rad) por delante.'
-      - 'Comprueba con distancias: A tiene que recorrer 400 m más que B.'
+      - 'Escriu les dues equacions $\varphi(t)$ i planteja que A va una volta ($2\pi$ rad) per davant.'
+      - 'Comprova amb distàncies: A ha de recórrer 400 m més que B.'
     pasos:
-      - titulo: Condición de encuentro
+      - titulo: Condició de trobada
         desarrollo: |
           $$\cang{\omega_A}\,t - \cang{\omega_B}\,t = 2\pi \;\Rightarrow\; t = \frac{2\pi}{\cang{\omega_A} - \cang{\omega_B}} = \frac{2\pi}{0,15708 - 0,13090} \approx 240\un{s}$$
-        porque: 'Lo que importa es la velocidad angular **relativa**: cada segundo A le saca $\omega_A - \omega_B$ radianes a B.'
-      - titulo: Distancia de A
-        desarrollo: '$s_A = v_A\,t = 10\cdot 240 = 2400$ m, es decir, 6 vueltas. B ha dado 5.'
-    resultado: 'A dobla a B a los **240 s** (4 min), tras recorrer **2400 m**.'
+        porque: 'El que importa és la velocitat angular **relativa**: cada segon A li treu $\omega_A - \omega_B$ radiants a B.'
+      - titulo: Distància d’A
+        desarrollo: '$s_A = v_A\,t = 10\cdot 240 = 2400$ m, és a dir, 6 voltes. B n’ha fet 5.'
+    resultado: 'A dobla B als **240 s** (4 min), després de recórrer **2400 m**.'
   - id: c
-    enunciado: Si salen del mismo punto en sentidos contrarios, ¿cuándo se cruzan por primera vez?
+    enunciado: Si surten del mateix punt en sentits contraris, quan es creuen per primera vegada?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 't'
-          etiqueta: Primer cruce
+          etiqueta: Primer creuament
           unidad: s
           valor: 21.82
           trampas:
-            - { valor: 240, explicacion: 'Has restado las velocidades angulares. En sentidos contrarios se acercan: los ángulos girados se **suman**.' }
-            - { valor: 10.91, explicacion: 'Has igualado la suma de ángulos a $\pi$. Entre los dos tienen que cubrir una vuelta entera, $2\pi$.' }
+            - { valor: 240, explicacion: 'Has restat les velocitats angulars. En sentits contraris s’acosten: els angles girats se **sumen**.' }
+            - { valor: 10.91, explicacion: 'Has igualat la suma d’angles a $\pi$. Entre tots dos han de cobrir una volta sencera, $2\pi$.' }
     pistas:
-      - 'Cada uno gira hacia el otro: entre los dos tienen que completar $2\pi$ rad.'
+      - 'Cadascun gira cap a l’altre: entre tots dos han de completar $2\pi$ rad.'
     pasos:
-      - titulo: Condición de encuentro
+      - titulo: Condició de trobada
         desarrollo: |
           $$\cang{\omega_A}\,t + \cang{\omega_B}\,t = 2\pi \;\Rightarrow\; t = \frac{2\pi}{0,15708 + 0,13090} \approx 21,8\un{s}$$
-        porque: 'Con ángulos con signo, $\omega_B$ sería negativa y la condición $\varphi_A - \varphi_B = 2\pi$ da lo mismo.'
-    resultado: 'Se cruzan a los **21,8 s**.'
+        porque: 'Amb angles amb signe, $\omega_B$ seria negativa i la condició $\varphi_A - \varphi_B = 2\pi$ dona el mateix.'
+    resultado: 'Es creuen als **21,8 s**.'
 errores:
-  - error: Plantear que se encuentran cuando $\varphi_A = \varphi_B$
-    explicacion: 'Eso solo pasa en $t = 0$. Un ángulo de $2\pi$ es el mismo punto que 0: la condición es que la diferencia sea $2\pi$.'
-  - error: Sumar o restar velocidades sin pensar el sentido
-    explicacion: 'Mismo sentido: el rápido tiene que alcanzar al lento (se restan). Sentidos contrarios: se acercan los dos (se suman).'
+  - error: Plantejar que es troben quan $\varphi_A = \varphi_B$
+    explicacion: 'Això només passa a $t = 0$. Un angle de $2\pi$ és el mateix punt que 0: la condició és que la diferència sigui $2\pi$.'
+  - error: Sumar o restar velocitats sense pensar el sentit
+    explicacion: 'Mateix sentit: el ràpid ha d’atrapar el lent (es resten). Sentits contraris: s’acosten tots dos (se sumen).'
 alternativas:
-  - titulo: Con distancias y velocidad relativa
-    desarrollo: 'A gana a B $10 - 8,33 = 1,67$ m cada segundo. Para sacarle 400 m (una vuelta) necesita $400/1,67 = 240$ s. En sentidos contrarios se acercan a $10 + 8,33 = 18,33$ m/s y tienen que cubrir 400 m entre los dos: $400/18,33 \approx 21,8$ s.'
+  - titulo: Amb distàncies i velocitat relativa
+    desarrollo: 'A guanya a B $10 - 8,33 = 1,67$ m cada segon. Per treure-li 400 m (una volta) necessita $400/1,67 = 240$ s. En sentits contraris s’acosten a $10 + 8,33 = 18,33$ m/s i han de cobrir 400 m entre tots dos: $400/18,33 \approx 21,8$ s.'

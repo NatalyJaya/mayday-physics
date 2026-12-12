@@ -556,7 +556,7 @@ if (f.tipo === 'transmision') {
 		<figure class="ex-fig tri-fig">
 			{f.titulo && <figcaption>{f.titulo}</figcaption>}
 			<svg viewBox={`0 0 ${tri.W} ${tri.Ht}`} role="img" aria-labelledby={`${uid}-tr`} style={`max-width:${tri.W + 40}px`}>
-				<title id={`${uid}-tr`}>Triángulo de velocidades: la velocidad es la hipotenusa y sus componentes, los catetos</title>
+				<title id={`${uid}-tr`}>Triangle de velocitats: la velocitat és la hipotenusa i les seves components, els catets</title>
 				<line x1={tri.x0} y1={tri.y0} x2={tri.x1 - 8} y2={tri.y0} class="tx" />
 				<path d={tri.headX} class="txh" />
 				<line x1={tri.x1} y1={tri.y0} x2={tri.x1} y2={tri.y1 + (tri.down ? -8 : 8)} class="ty" />
@@ -596,7 +596,7 @@ if (f.tipo === 'transmision') {
 			<ol class="flow">
 				{flow.map((p) => (
 					<li class={`fl fl-${p.eje}`}>
-						<span class="fl-axis">{{ x: 'Eje X', y: 'Eje Y', t: 'Tiempo', v: 'Velocidad', c: 'Cálculo', w: 'Angular', l: 'Lineal', a: 'Aceleración' }[p.eje]}</span>
+						<span class="fl-axis">{{ x: 'Eix X', y: 'Eix Y', t: 'Temps', v: 'Velocitat', c: 'Càlcul', w: 'Angular', l: 'Lineal', a: 'Acceleració' }[p.eje]}</span>
 						<strong set:html={p.tit} />
 						<span class="fl-text" set:html={p.html} />
 					</li>
@@ -658,7 +658,7 @@ if (f.tipo === 'transmision') {
 		<figure class="ex-fig circ-fig">
 			{f.titulo && <figcaption>{f.titulo}</figcaption>}
 			<svg viewBox={`0 0 ${circ.W} ${circ.Ht}`} role="img" aria-labelledby={`${uid}-c`} style="max-width:480px">
-				<title id={`${uid}-c`}>Esquema del movimiento circular: {titulo}</title>
+				<title id={`${uid}-c`}>Esquema del moviment circular: {titulo}</title>
 				{f.estilo === 'pista' && (
 					<g>
 						<circle cx={circ.cx} cy={circ.cy} r={circ.R} class="c-track" />
@@ -776,7 +776,7 @@ if (f.tipo === 'transmision') {
 		<figure class="ex-fig">
 			{f.titulo && <figcaption>{f.titulo}</figcaption>}
 			<svg viewBox={`0 0 ${trans.W} ${trans.Ht}`} role="img" aria-labelledby={`${uid}-tr2`} style={`max-width:${Math.min(640, trans.W + 40)}px;margin-inline:auto`}>
-				<title id={`${uid}-tr2`}>Transmisión del movimiento entre ruedas: {titulo}</title>
+				<title id={`${uid}-tr2`}>Transmissió del moviment entre rodes: {titulo}</title>
 				{trans.order.map((i: number) =>
 					f.ruedas[i].union === 'engranaje' || (f.ruedas[i + 1]?.union === 'engranaje') ? (
 						<path d={trans.teeth(trans.cxs[i], trans.px[i])} class="t-gear" />

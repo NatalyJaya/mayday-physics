@@ -4,31 +4,31 @@
 
 <radian-explorer class="sim wide">
 	<div class="sim-head">
-		<h4>¿Cuánto mide un ángulo en radianes?</h4>
-		<p class="muted">Cambia el ángulo y el radio. Las marcas naranjas están cada «un radio» de arco.</p>
+		<h4>Quant mesura un angle en radians?</h4>
+		<p class="muted">Canvia l’angle i el radi. Les marques taronja són cada «un radi» d’arc.</p>
 	</div>
 	<div class="mc-layout">
-		<svg class="sim-svg" viewBox="0 0 460 400" role="img" aria-label="Circunferencia con un ángulo marcado en azul y el arco que abarca en naranja. Cada marca del arco mide lo mismo que el radio: un radián."></svg>
+		<svg class="sim-svg" viewBox="0 0 460 400" role="img" aria-label="Circumferència amb un angle marcat en blau i l’arc que abasta en taronja. Cada marca de l’arc mesura el mateix que el radi: un radiant."></svg>
 		<div class="mc-panel">
 			<div class="mc-param">
-				<label>Ángulo: <output class="num" data-out="deg"></output></label>
-				<input type="range" data-k="deg" min="0" max="360" step="1" aria-label="Ángulo (grados)" />
+				<label>Angle: <output class="num" data-out="deg"></output></label>
+				<input type="range" data-k="deg" min="0" max="360" step="1" aria-label="Angle (graus)" />
 			</div>
-			<div class="quick" role="group" aria-label="Ángulos frecuentes">
+			<div class="quick" role="group" aria-label="Angles freqüents">
 				<button type="button" class="btn btn-sm" data-deg="57">≈ 1 rad</button>
 				<button type="button" class="btn btn-sm" data-deg="90">90°</button>
 				<button type="button" class="btn btn-sm" data-deg="180">180°</button>
-				<button type="button" class="btn btn-sm" data-deg="360">1 vuelta</button>
+				<button type="button" class="btn btn-sm" data-deg="360">1 volta</button>
 			</div>
 			<div class="mc-param">
-				<label>Radio: <output class="num" data-out="R"></output></label>
-				<input type="range" data-k="R" min="1.5" max="3.4" step="0.1" value="3" aria-label="Radio (cm)" />
+				<label>Radi: <output class="num" data-out="R"></output></label>
+				<input type="range" data-k="R" min="1.5" max="3.4" step="0.1" value="3" aria-label="Radi (cm)" />
 			</div>
-			<label class="mc-toggles"><span><input type="checkbox" /> Marcas cada radián</span></label>
+			<label class="mc-toggles"><span><input type="checkbox" /> Marques cada radiant</span></label>
 			<dl>
-				<div class="l"><dt>Arco que abarca, s</dt><dd data-out="s"></dd></div>
-				<div class="w"><dt>Ángulo en radianes</dt><dd data-out="phi"></dd></div>
-				<div class="w"><dt>De grados a radianes y a vueltas</dt><dd data-out="conv"></dd></div>
+				<div class="l"><dt>Arc que abasta, s</dt><dd data-out="s"></dd></div>
+				<div class="w"><dt>Angle en radians</dt><dd data-out="phi"></dd></div>
+				<div class="w"><dt>De graus a radians i a voltes</dt><dd data-out="conv"></dd></div>
 			</dl>
 		</div>
 	</div>

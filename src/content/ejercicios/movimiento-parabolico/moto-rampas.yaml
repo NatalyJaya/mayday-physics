@@ -1,15 +1,15 @@
-titulo: La moto que salta entre dos rampas
+titulo: La moto que salta entre dues rampes
 tema: movimiento-parabolico
 orden: 80
 procedencia: alumno
 fuente: hoja-cooperativa-2026-10-28
-nota_fuente: Problema 3 de la hoja cooperativa del 28/10 (traducido del catalán). El grupo sacó un 5 por un error matemático, que se explica abajo.
+nota_fuente: Problema 3 del full cooperatiu del 28/10. El grup va treure un 5 per un error matemàtic, que s’explica a sota.
 coleccion: cooperativa-2026-10-28
 dificultad: examen
 habilidades: [planteamiento, matematicas, multipaso, unidades]
-resumen: La incógnita es v₀. Sistema de dos ecuaciones con dos incógnitas, paso a km/h y altura máxima.
+resumen: La incògnita és v₀. Sistema de dues equacions amb dues incògnites, pas a km/h i altura màxima.
 enunciado: |
-  Un especialista salta en moto entre dos rampas. Las alturas de salida y de llegada son iguales, **3,75 m**. La longitud del salto es **36 m** y las rampas están inclinadas **21°**. Determina el módulo de la **velocidad inicial** necesaria, en km/h, y la **altura máxima** desde el suelo. Trata la moto como un punto y desprecia el rozamiento con el aire.
+  Un especialista salta en moto entre dues rampes. Les altures de sortida i d’arribada són iguals, **3,75 m**. La longitud del salt és **36 m** i les rampes estan inclinades **21°**. Determina el mòdul de la **velocitat inicial** necessària, en km/h, i l’**altura màxima** des de terra. Tracta la moto com un punt i menysprea el fregament amb l’aire.
 figura:
   tipo: lanzamiento
   v0: 22.962
@@ -21,126 +21,126 @@ figura:
   marcas:
     - { tipo: rampa, x: 36, altura: 3.75 }
   claves:
-    - { t: 0.8397, etiqueta: 'altura máx. = ?' }
+    - { t: 0.8397, etiqueta: 'altura màx. = ?' }
   ancho: 42
 visual:
-  - titulo: Sabemos dónde llega, no con qué velocidad sale
+  - titulo: Sabem on arriba, no amb quina velocitat surt
     texto: |
-      En los problemas anteriores conocíamos $v_0$ y buscábamos dónde caía. Aquí es **al revés** (mira el dibujo del enunciado): conocemos el punto de llegada, $(36;\ 3,75)$ m, y buscamos $v_0$. Hay **dos incógnitas**, $v_0$ y $t$, así que hacen falta **dos ecuaciones**: la del eje X y la del eje Y.
-  - titulo: Un sistema de dos ecuaciones
+      Als problemes anteriors coneixíem $v_0$ i buscàvem on queia. Aquí és **a l’inrevés** (mira el dibuix de l’enunciat): coneixem el punt d’arribada, $(36;\ 3,75)$ m, i busquem $v_0$. Hi ha **dues incògnites**, $v_0$ i $t$, així que calen **dues equacions**: la de l’eix X i la de l’eix Y.
+  - titulo: Un sistema de dues equacions
     figura:
       tipo: flujo
       pasos:
-        - { eje: x, titulo: '(1) Eje X en la llegada', texto: '$36 = 0,934\,v_0\,t$' }
-        - { eje: y, titulo: '(2) Eje Y en la llegada', texto: '$3,75 = 3,75 + 0,358\,v_0\,t - 4,9\,t^2$' }
-        - { eje: c, titulo: 'Despeja en (1)', texto: '$v_0 = \dfrac{36}{0,934\,t}$' }
-        - { eje: c, titulo: 'Sustituye en (2)', texto: 'solo donde aparece $v_0$; la $t$ se simplifica' }
+        - { eje: x, titulo: '(1) Eix X a l’arribada', texto: '$36 = 0,934\,v_0\,t$' }
+        - { eje: y, titulo: '(2) Eix Y a l’arribada', texto: '$3,75 = 3,75 + 0,358\,v_0\,t - 4,9\,t^2$' }
+        - { eje: c, titulo: 'Aïlla a (1)', texto: '$v_0 = \dfrac{36}{0,934\,t}$' }
+        - { eje: c, titulo: 'Substitueix a (2)', texto: 'només on apareix $v_0$; la $t$ se simplifica' }
     texto: |
-      En (2), los 3,75 de los dos lados se cancelan: como sale y llega a la misma altura, es como un salto desde el suelo.
-  - titulo: 'El error del grupo: sustituir solo donde está v₀'
+      A (2), els 3,75 dels dos costats es cancel·len: com que surt i arriba a la mateixa altura, és com un salt des de terra.
+  - titulo: 'L’error del grup: substituir només on hi ha v₀'
     texto: |
-      ✗ **Mal** (lo que hizo el grupo): dividir **toda** la expresión entre $0,93\,t$:
+      ✗ **Malament** (el que va fer el grup): dividir **tota** l’expressió entre $0,93\,t$:
 
       $$\frac{36\cdot 0,35\,t - 4,9\,t^2}{0,93\,t}$$
 
-      ✓ **Bien**: cambiar $v_0$ por $\dfrac{36}{0,934\,t}$ **solo** en el término que lo lleva. El $-4,9\,t^2$ no se toca:
+      ✓ **Bé**: canviar $v_0$ per $\dfrac{36}{0,934\,t}$ **només** al terme que el porta. El $-4,9\,t^2$ no es toca:
 
       $$0 = 0,358\cdot\frac{36}{0,934\,t}\cdot t - 4,9\,t^2$$
 datos:
-  - { simbolo: 'y_0', valor: '3,75\un{m}', significado: 'altura de la rampa de salida' }
-  - { simbolo: '(x,\ y)_{\text{llegada}}', valor: '(36;\ 3,75)\un{m}', significado: 'punto donde aterriza' }
-  - { simbolo: '\alpha', valor: '21^\circ', significado: 'inclinación de las rampas' }
-  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'hacia abajo' }
+  - { simbolo: 'y_0', valor: '3,75\un{m}', significado: 'altura de la rampa de sortida' }
+  - { simbolo: '(x,\ y)_{\text{arribada}}', valor: '(36;\ 3,75)\un{m}', significado: 'punt on aterra' }
+  - { simbolo: '\alpha', valor: '21^\circ', significado: 'inclinació de les rampes' }
+  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'cap avall' }
 incognitas:
-  - 'La velocidad inicial $v_0$ (en km/h).'
-  - La altura máxima desde el suelo.
+  - 'La velocitat inicial $v_0$ (en km/h).'
+  - L’altura màxima des de terra.
 interpretacion: |
-  La moto sale de lo alto de una rampa con la inclinación de la rampa, describe una parábola y aterriza en otra rampa igual de alta. Como salida y llegada están a la misma altura, el vuelo es simétrico.
+  La moto surt de dalt d’una rampa amb la inclinació de la rampa, descriu una paràbola i aterra en una altra rampa igual d’alta. Com que sortida i arribada són a la mateixa altura, el vol és simètric.
 conceptos:
-  - '$\cx{x} = v_0\cos\alpha\cdot t$ e $\cy{y} = y_0 + v_0\operatorname{sen}\alpha\cdot t - 4,9\,t^2$.'
-  - 'Sistema: despeja una incógnita en una ecuación y sustitúyela en la otra.'
-  - 'De m/s a km/h se multiplica por 3,6.'
+  - '$\cx{x} = v_0\cos\alpha\cdot t$ i $\cy{y} = y_0 + v_0\sin\alpha\cdot t - 4,9\,t^2$.'
+  - 'Sistema: aïlla una incògnita en una equació i substitueix-la a l’altra.'
+  - 'De m/s a km/h es multiplica per 3,6.'
 apartados:
   - id: a
-    enunciado: ¿Con qué velocidad debe salir la moto? Dala también en km/h.
+    enunciado: Amb quina velocitat ha de sortir la moto? Dona-la també en km/h.
     respuesta:
       tipo: numerica
       campos:
-        - { simbolo: 't', etiqueta: 'Tiempo de vuelo', unidad: s, valor: 1.679 }
+        - { simbolo: 't', etiqueta: 'Temps de vol', unidad: s, valor: 1.679 }
         - simbolo: 'v_0'
-          etiqueta: Velocidad inicial
+          etiqueta: Velocitat inicial
           unidad: m/s
           valor: 22.96
           tolerancia: 0.008
           trampas:
-            - { valor: 23.23, tolerancia: 0.005, explicacion: 'Casi: has usado $\operatorname{sen}21° = 0,35$. Vale 0,358. Usa al menos tres decimales o deja el valor en la calculadora.' }
+            - { valor: 23.23, tolerancia: 0.005, explicacion: 'Gairebé: has fet servir $\sin 21° = 0,35$. Val 0,358. Fes servir com a mínim tres decimals o deixa el valor a la calculadora.' }
         - simbolo: 'v_0'
-          etiqueta: La misma velocidad
+          etiqueta: La mateixa velocitat
           unidad: km/h
           valor: 82.66
           tolerancia: 0.008
           trampas:
-            - { valor: 6.378, explicacion: 'De m/s a km/h se **multiplica** por 3,6.' }
+            - { valor: 6.378, explicacion: 'De m/s a km/h es **multiplica** per 3,6.' }
     pistas:
-      - 'Escribe las dos ecuaciones en el punto de llegada: $x = 36$ m e $y = 3,75$ m.'
-      - 'De la (1): $v_0 = 36/(0,934\,t)$. Sustitúyelo en la (2) solo donde aparece $v_0$.'
-      - 'Debe quedarte $0 = 13,80 - 4,9\,t^2$.'
+      - 'Escriu les dues equacions al punt d’arribada: $x = 36$ m i $y = 3,75$ m.'
+      - 'De la (1): $v_0 = 36/(0,934\,t)$. Substitueix-lo a la (2) només on apareix $v_0$.'
+      - 'T’ha de quedar $0 = 13,80 - 4,9\,t^2$.'
     pasos:
-      - titulo: Ecuaciones con v₀ como incógnita
+      - titulo: Equacions amb v₀ com a incògnita
         desarrollo: |
-          $$\cos 21^\circ = 0,934 \qquad \operatorname{sen}21^\circ = 0,358$$
+          $$\cos 21^\circ = 0,934 \qquad \sin 21^\circ = 0,358$$
 
           $$\cx{x = 0,934\,v_0\,t} \qquad \cy{y = 3,75 + 0,358\,v_0\,t - 4,9\,t^2}$$
-      - titulo: Impón el punto de llegada
+      - titulo: Imposa el punt d’arribada
         desarrollo: |
           $$(1)\quad 36 = 0,934\,v_0\,t \qquad\qquad (2)\quad 3,75 = 3,75 + 0,358\,v_0\,t - 4,9\,t^2$$
-        porque: 'En el instante en que aterriza, la moto está en $(36;\ 3,75)$. Los 3,75 de (2) se cancelan.'
-      - titulo: Sustitución
-        piensa: 'Si despejas $v_0$ en (1), ¿dónde lo sustituyes en (2)?'
+        porque: 'En l’instant en què aterra, la moto és a $(36;\ 3,75)$. Els 3,75 de (2) es cancel·len.'
+      - titulo: Substitució
+        piensa: 'Si aïlles $v_0$ a (1), on el substitueixes a (2)?'
         desarrollo: |
-          De (1), $v_0 = \dfrac{36}{0,934\,t}$. Solo donde aparece $v_0$:
+          De (1), $v_0 = \dfrac{36}{0,934\,t}$. Només on apareix $v_0$:
 
           $$0 = 0,358\cdot\frac{36}{0,934\,t}\cdot t - 4,9\,t^2 = 13,80 - 4,9\,t^2 \;\Rightarrow\; t^2 = \frac{13,80}{4,9} = 2,82 \;\Rightarrow\; t = 1,68\un{s}$$
-        porque: 'La $t$ del numerador y la del denominador se cancelan. El término $-4,9\,t^2$ no lleva $v_0$, así que no se toca.'
-      - titulo: v₀ y paso a km/h
+        porque: 'La $t$ del numerador i la del denominador es cancel·len. El terme $-4,9\,t^2$ no porta $v_0$, així que no es toca.'
+      - titulo: v₀ i pas a km/h
         desarrollo: |
           $$v_0 = \frac{36}{0,934\cdot 1,68} = 22,96\un{m/s} \qquad 22,96\cdot 3,6 = 82,7\un{km/h}$$
-    resultado: 'Tiene que salir a **22,96 m/s = 82,7 km/h**. El vuelo dura 1,68 s.'
+    resultado: 'Ha de sortir a **22,96 m/s = 82,7 km/h**. El vol dura 1,68 s.'
   - id: b
-    enunciado: ¿Qué altura máxima alcanza, medida desde el suelo?
+    enunciado: Quina altura màxima assoleix, mesurada des de terra?
     respuesta:
       tipo: numerica
       campos:
-        - simbolo: 'y_{\text{máx}}'
-          etiqueta: Altura máxima desde el suelo
+        - simbolo: 'y_{\text{màx}}'
+          etiqueta: Altura màxima des de terra
           unidad: m
           valor: 7.205
           trampas:
-            - { valor: 3.455, explicacion: 'Eso es lo que sube **por encima de la rampa**. Desde el suelo hay que sumar los 3,75 m.' }
+            - { valor: 3.455, explicacion: 'Això és el que puja **per sobre de la rampa**. Des de terra cal sumar-hi els 3,75 m.' }
     pistas:
-      - 'Calcula $v_{0y} = 22,96\cdot\operatorname{sen}21°$ y usa $v_y = 0$.'
+      - 'Calcula $v_{0y} = 22,96\cdot\sin 21°$ i fes servir $v_y = 0$.'
     pasos:
-      - titulo: 'Altura máxima: vᵧ = 0'
+      - titulo: 'Altura màxima: vᵧ = 0'
         desarrollo: |
           $$\cy{v_{0y}} = 22,96\cdot 0,358 = 8,23\un{m/s} \qquad 0 = 8,23 - 9,8\,t \;\Rightarrow\; t = 0,84\un{s}$$
-      - titulo: Sustituye en y
+      - titulo: Substitueix a y
         desarrollo: |
           $$\cy{y} = 3,75 + 8,23\cdot 0,84 - 4,9\cdot 0,84^2 = 7,20\un{m}$$
-        porque: 'La ecuación ya incluye los 3,75 m de la rampa, así que da la altura desde el suelo. Comprobación: 0,84 s es la mitad de 1,68 s.'
-    resultado: 'Llega a **7,20 m** desde el suelo.'
+        porque: 'L’equació ja inclou els 3,75 m de la rampa, així que dona l’altura des de terra. Comprovació: 0,84 s és la meitat d’1,68 s.'
+    resultado: 'Arriba a **7,20 m** des de terra.'
 errores:
-  - error: 'Dividir toda la expresión al sustituir (corrección del profesor: «error matemàtic», un 5)'
-    explicacion: 'El grupo escribió $(36\cdot 0,35\,t - 4,9\,t^2)/(0,93\,t)$. Solo se cambia $v_0$ en el término que lo contiene; el $-4,9\,t^2$ se queda igual. Por eso se atascaron.'
-  - error: 'Redondear $\operatorname{sen}21°$ a 0,35'
-    explicacion: 'Vale 0,358. Con 0,35 sale $v_0 = 23,3$ m/s en lugar de 22,96. Usa al menos tres decimales.'
-  - error: No terminar el problema
-    explicacion: 'Faltaba pasar a km/h y la altura máxima. Revisa al final que has contestado todo lo que pide el enunciado.'
+  - error: 'Dividir tota l’expressió en substituir (correcció del professor: «error matemàtic», un 5)'
+    explicacion: 'El grup va escriure $(36\cdot 0,35\,t - 4,9\,t^2)/(0,93\,t)$. Només es canvia $v_0$ al terme que el conté; el $-4,9\,t^2$ es queda igual. Per això s’hi van encallar.'
+  - error: 'Arrodonir $\sin 21°$ a 0,35'
+    explicacion: 'Val 0,358. Amb 0,35 surt $v_0 = 23,3$ m/s en lloc de 22,96. Fes servir com a mínim tres decimals.'
+  - error: No acabar el problema
+    explicacion: 'Faltava passar a km/h i l’altura màxima. Revisa al final que has contestat tot el que demana l’enunciat.'
 alternativas:
-  - titulo: Atajo para comprobar (no visto en clase)
+  - titulo: Drecera per comprovar (no vista a classe)
     desarrollo: |
-      Si sale y llega a la misma altura, el alcance es $R = \dfrac{v_0^2\operatorname{sen}2\alpha}{g}$. Despejando:
+      Si surt i arriba a la mateixa altura, l’abast és $R = \dfrac{v_0^2\sin 2\alpha}{g}$. Aïllant:
 
-      $$v_0^2 = \frac{36\cdot 9,8}{\operatorname{sen}42^\circ} = 527 \;\Rightarrow\; v_0 = 22,96\un{m/s}$$
+      $$v_0^2 = \frac{36\cdot 9,8}{\sin 42^\circ} = 527 \;\Rightarrow\; v_0 = 22,96\un{m/s}$$
 
-      Úsalo solo para comprobar: en el examen, el profesor quiere el sistema.
+      Fes-la servir només per comprovar: a l’examen, el professor vol el sistema.
 laboratorio: { v0: 22.96, angulo: 21, h0: 3.75 }

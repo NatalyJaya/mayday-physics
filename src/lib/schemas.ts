@@ -311,7 +311,7 @@ export const exerciseBaseSchema = z
 			.default([]),
 		/** Representación gráfica en un desplegable (para ejercicios cuyo enunciado original no trae dibujo). */
 		representacion: z
-			.object({ titulo: z.string().default('Representación gráfica del movimiento'), texto: z.string().optional(), figura: figureSchema })
+			.object({ titulo: z.string().default('Representació gràfica del moviment'), texto: z.string().optional(), figura: figureSchema })
 			.optional(),
 		/**
 		 * Parámetros para abrir la situación en el laboratorio del tema:

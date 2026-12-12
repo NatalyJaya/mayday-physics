@@ -7,45 +7,45 @@
 export const STAGES = [
 	{
 		id: 'fenomeno',
-		titulo: 'Entiende el fenómeno',
-		corto: 'Fenómeno',
-		pregunta: '¿Qué está pasando?',
-		descripcion: 'Antes de cualquier fórmula: qué ocurre físicamente, con situaciones reales y animaciones.',
+		titulo: 'Entén el fenomen',
+		corto: 'Fenomen',
+		pregunta: 'Què està passant?',
+		descripcion: 'Abans de qualsevol fórmula: què passa físicament, amb situacions reals i animacions.',
 	},
 	{
 		id: 'variables',
-		titulo: 'Conoce las variables',
+		titulo: 'Coneix les variables',
 		corto: 'Variables',
-		pregunta: '¿Qué medimos?',
-		descripcion: 'Qué representa cada magnitud, en qué unidades se mide y qué cambia si la modificas.',
+		pregunta: 'Què mesurem?',
+		descripcion: 'Què representa cada magnitud, en quines unitats es mesura i què canvia si la modifiques.',
 	},
 	{
 		id: 'ecuaciones',
-		titulo: 'Comprende las ecuaciones',
-		corto: 'Ecuaciones',
-		pregunta: '¿De dónde salen?',
-		descripcion: 'Cómo se deducen, qué suponen, cuándo usarlas y, sobre todo, cuándo no.',
+		titulo: 'Comprèn les equacions',
+		corto: 'Equacions',
+		pregunta: 'D’on surten?',
+		descripcion: 'Com es dedueixen, què suposen, quan fer-les servir i, sobretot, quan no.',
 	},
 	{
 		id: 'visualiza',
-		titulo: 'Visualiza y experimenta',
-		corto: 'Laboratorio',
-		pregunta: '¿Qué pasa si…?',
-		descripcion: 'Cambia las variables en la simulación y comprueba lo que predicen las ecuaciones.',
+		titulo: 'Visualitza i experimenta',
+		corto: 'Laboratori',
+		pregunta: 'Què passa si…?',
+		descripcion: 'Canvia les variables a la simulació i comprova el que prediuen les equacions.',
 	},
 	{
 		id: 'aplica',
-		titulo: 'Aplica: ejemplos guiados',
-		corto: 'Ejemplos',
-		pregunta: '¿Cómo se plantea?',
-		descripcion: 'Problemas típicos resueltos paso a paso, explicando el porqué de cada paso.',
+		titulo: 'Aplica: exemples guiats',
+		corto: 'Exemples',
+		pregunta: 'Com es planteja?',
+		descripcion: 'Problemes típics resolts pas a pas, explicant el perquè de cada pas.',
 	},
 	{
 		id: 'practica',
-		titulo: 'Practica por tu cuenta',
-		corto: 'Práctica',
-		pregunta: '¿Sé hacerlo solo?',
-		descripcion: 'Ejercicios de dificultad creciente con pistas, corrección y solución explicada.',
+		titulo: 'Practica pel teu compte',
+		corto: 'Pràctica',
+		pregunta: 'En sé fer-ho sol?',
+		descripcion: 'Exercicis de dificultat creixent amb pistes, correcció i solució explicada.',
 	},
 ] as const;
 
@@ -54,36 +54,36 @@ export const STAGE_IDS = STAGES.map((s) => s.id) as [StageId, ...StageId[]];
 export const LESSON_STAGE_IDS = STAGE_IDS.filter((s) => s !== 'practica') as [StageId, ...StageId[]];
 
 export const DIFFICULTIES = {
-	basico: { label: 'Básico', nivel: 1, descripcion: 'Entender los conceptos y aplicar una ecuación de forma directa.' },
-	intermedio: { label: 'Intermedio', nivel: 2, descripcion: 'Combinar conceptos e interpretar la situación física.' },
-	avanzado: { label: 'Avanzado', nivel: 3, descripcion: 'Problemas de varios pasos que exigen razonar el planteamiento.' },
-	examen: { label: 'Tipo examen', nivel: 4, descripcion: 'Problemas completos como los de los exámenes de 1.º de Bachillerato.' },
+	basico: { label: 'Bàsic', nivel: 1, descripcion: 'Entendre els conceptes i aplicar una equació de manera directa.' },
+	intermedio: { label: 'Intermedi', nivel: 2, descripcion: 'Combinar conceptes i interpretar la situació física.' },
+	avanzado: { label: 'Avançat', nivel: 3, descripcion: 'Problemes de diversos passos que exigeixen raonar el plantejament.' },
+	examen: { label: 'Tipus examen', nivel: 4, descripcion: 'Problemes complets com els dels exàmens de 1r de Batxillerat.' },
 } as const;
 export type DifficultyId = keyof typeof DIFFICULTIES;
 export const DIFFICULTY_IDS = Object.keys(DIFFICULTIES) as [DifficultyId, ...DifficultyId[]];
 
 export const SKILLS = {
-	conceptual: { label: 'Comprensión conceptual', corto: 'Conceptos' },
-	matematicas: { label: 'Manipulación matemática', corto: 'Matemáticas' },
-	unidades: { label: 'Cambio de unidades', corto: 'Unidades' },
-	vectores: { label: 'Descomposición vectorial', corto: 'Vectores' },
-	graficas: { label: 'Interpretación de gráficas', corto: 'Gráficas' },
-	planteamiento: { label: 'Planteamiento del problema', corto: 'Planteamiento' },
-	multipaso: { label: 'Razonamiento en varios pasos', corto: 'Varios pasos' },
+	conceptual: { label: 'Comprensió conceptual', corto: 'Conceptes' },
+	matematicas: { label: 'Manipulació matemàtica', corto: 'Matemàtiques' },
+	unidades: { label: 'Canvi d’unitats', corto: 'Unitats' },
+	vectores: { label: 'Descomposició vectorial', corto: 'Vectors' },
+	graficas: { label: 'Interpretació de gràfiques', corto: 'Gràfiques' },
+	planteamiento: { label: 'Plantejament del problema', corto: 'Plantejament' },
+	multipaso: { label: 'Raonament en diversos passos', corto: 'Diversos passos' },
 } as const;
 export type SkillId = keyof typeof SKILLS;
 export const SKILL_IDS = Object.keys(SKILLS) as [SkillId, ...SkillId[]];
 
 export const ORIGINS = {
-	alumno: { label: 'Del cuaderno de clase', descripcion: 'Ejercicio del material del alumno.' },
-	original: { label: 'Original', descripcion: 'Creado para esta plataforma.' },
-	externo: { label: 'Fuente externa', descripcion: 'Adaptado de un recurso con licencia abierta.' },
+	alumno: { label: 'Del quadern de classe', descripcion: 'Exercici del material de l’alumne.' },
+	original: { label: 'Original', descripcion: 'Creat per a aquesta plataforma.' },
+	externo: { label: 'Font externa', descripcion: 'Adaptat d’un recurs amb llicència oberta.' },
 } as const;
 export type OriginId = keyof typeof ORIGINS;
 export const ORIGIN_IDS = Object.keys(ORIGINS) as [OriginId, ...OriginId[]];
 
 export const TOPIC_STATUS = {
 	disponible: { label: 'Disponible' },
-	proximamente: { label: 'Próximamente' },
+	proximamente: { label: 'Properament' },
 } as const;
 export type TopicStatus = keyof typeof TOPIC_STATUS;

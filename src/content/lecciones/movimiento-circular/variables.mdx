@@ -1,49 +1,49 @@
 ---
 tema: movimiento-circular
 etapa: variables
-titulo: Las magnitudes del movimiento circular
-descripcion: Radianes, ángulo, arco, velocidad angular, periodo, frecuencia, velocidad lineal y aceleración normal. Qué mide cada una, en qué unidades y cómo se pasa de una a otra.
+titulo: Les magnituds del moviment circular
+descripcion: Radiants, angle, arc, velocitat angular, període, freqüència, velocitat lineal i acceleració normal. Què mesura cadascuna, en quines unitats i com es passa d’una a l’altra.
 minutos: 20
 ---
 
-## Repaso exprés: del MRU a los ángulos
+## Repàs exprés: del MRU als angles
 
-El MCU es un MRU «enrollado» en una circunferencia. Esto es todo lo que necesitas recordar:
+El MCU és un MRU «enrotllat» en una circumferència. Això és tot el que has de recordar:
 
-| | MRU (en línea recta) | MCU (en la circunferencia) |
+| | MRU (en línia recta) | MCU (a la circumferència) |
 | --- | --- | --- |
-| Qué se repite | Distancias iguales en tiempos iguales | Ángulos (y arcos) iguales en tiempos iguales |
-| Posición | $x = x_0 + v\,t$ | $\cang{\varphi} = \cang{\varphi_0} + \cang{\omega}\,t$ |
-| Velocidad | $v = \dfrac{\Delta x}{\Delta t}$, constante | $\cang{\omega} = \dfrac{\Delta\varphi}{\Delta t}$, constante |
-| Gráfica posición–tiempo | Recta de pendiente $v$ | Recta de pendiente $\cang{\omega}$ |
-| Aceleración | $0$ | Hay aceleración normal, hacia el centro |
+| Què es repeteix | Distàncies iguals en temps iguals | Angles (i arcs) iguals en temps iguals |
+| Posició | $x = x_0 + v\,t$ | $\cang{\varphi} = \cang{\varphi_0} + \cang{\omega}\,t$ |
+| Velocitat | $v = \dfrac{\Delta x}{\Delta t}$, constant | $\cang{\omega} = \dfrac{\Delta\varphi}{\Delta t}$, constant |
+| Gràfica posició–temps | Recta de pendent $v$ | Recta de pendent $\cang{\omega}$ |
+| Acceleració | $0$ | Hi ha acceleració normal, cap al centre |
 
-<Callout tipo="repaso" titulo="Lo que hay que recordar de geometría">
-	- La **longitud de una circunferencia** de radio $R$ es $L = 2\pi R$. Es lo que recorre un punto en **una vuelta**.
-	- $\pi \approx 3,1416$ es un número fijo: el cociente entre la longitud de cualquier circunferencia y su diámetro.
-	- El **diámetro** es el doble del radio: $D = 2R$. Muchos enunciados dan el diámetro de una rueda, ¡y las fórmulas usan el radio!
-	- Una **vuelta** completa son **360°**.
+<Callout tipo="repaso" titulo="El que cal recordar de geometria">
+	- La **longitud d’una circumferència** de radi $R$ és $L = 2\pi R$. És el que recorre un punt en **una volta**.
+	- $\pi \approx 3,1416$ és un número fix: el quocient entre la longitud de qualsevol circumferència i el seu diàmetre.
+	- El **diàmetre** és el doble del radi: $D = 2R$. Molts enunciats donen el diàmetre d’una roda, i les fórmules fan servir el radi!
+	- Una **volta** completa són **360°**.
 </Callout>
 
-## Primero: medir ángulos en radianes
+## Primer: mesurar angles en radiants
 
-En la vida diaria medimos los ángulos en grados, pero en física se usan los **radianes**. La idea es muy sencilla: un ángulo se mide por **cuánto arco abarca, comparado con el radio**.
+A la vida diària mesurem els angles en graus, però en física es fan servir els **radiants**. La idea és molt senzilla: un angle es mesura per **quant arc abasta, comparat amb el radi**.
 
 $$
-\cang{\varphi}\ (\text{en rad}) = \frac{\text{arco que abarca}}{\text{radio}} = \frac{\clin{s}}{R}
+\cang{\varphi}\ (\text{en rad}) = \frac{\text{arc que abasta}}{\text{radi}} = \frac{\clin{s}}{R}
 $$
 
-Un ángulo de **1 radián** es el que abarca un arco **igual de largo que el radio**. Como en una vuelta el arco es $2\pi R$, una vuelta mide $\dfrac{2\pi R}{R} = 2\pi$ rad, es decir, un poco más de 6 radios de arco.
+Un angle d’**1 radiant** és el que abasta un arc **igual de llarg que el radi**. Com que en una volta l’arc és $2\pi R$, una volta mesura $\dfrac{2\pi R}{R} = 2\pi$ rad, és a dir, una mica més de 6 radis d’arc.
 
 <RadianExplorer />
 
-Prueba esto en el simulador:
+Prova això al simulador:
 
-- Pon el ángulo a 57° y comprueba que el arco mide lo mismo que el radio: **1 rad ≈ 57,3°**.
-- Cambia el radio sin tocar el ángulo. El arco cambia, pero el **ángulo en radianes no**: el cociente $s/R$ se mantiene. Por eso es una buena medida del ángulo.
-- Pon 180°: el arco es media circunferencia, $\pi R$, y el ángulo vale $\pi$ rad.
+- Posa l’angle a 57° i comprova que l’arc mesura el mateix que el radi: **1 rad ≈ 57,3°**.
+- Canvia el radi sense tocar l’angle. L’arc canvia, però l’**angle en radiants no**: el quocient $s/R$ es manté. Per això és una bona mesura de l’angle.
+- Posa 180°: l’arc és mitja circumferència, $\pi R$, i l’angle val $\pi$ rad.
 
-| Vueltas | Grados | Radianes |
+| Voltes | Graus | Radiants |
 | --- | --- | --- |
 | 1 | 360° | $2\pi \approx 6,28$ |
 | 1/2 | 180° | $\pi \approx 3,14$ |
@@ -52,172 +52,172 @@ Prueba esto en el simulador:
 | 1/12 | 30° | $\pi/6 \approx 0,52$ |
 | ≈ 0,159 | ≈ 57,3° | 1 |
 
-Para pasar de una unidad a otra basta una regla de tres con la equivalencia **$2\pi$ rad = 360° = 1 vuelta**:
+Per passar d’una unitat a una altra n’hi ha prou amb una regla de tres amb l’equivalència **$2\pi$ rad = 360° = 1 volta**:
 
 $$
-135° \cdot \frac{2\pi\ \text{rad}}{360°} = \frac{3\pi}{4}\ \text{rad} \approx 2,36\ \text{rad} \qquad\qquad 5\ \text{vueltas}\cdot \frac{2\pi\ \text{rad}}{1\ \text{vuelta}} = 10\pi\ \text{rad} \approx 31,4\ \text{rad}
+135° \cdot \frac{2\pi\ \text{rad}}{360°} = \frac{3\pi}{4}\ \text{rad} \approx 2,36\ \text{rad} \qquad\qquad 5\ \text{voltes}\cdot \frac{2\pi\ \text{rad}}{1\ \text{volta}} = 10\pi\ \text{rad} \approx 31,4\ \text{rad}
 $$
 
-<Callout tipo="porque" titulo="¿Por qué radianes y no grados?">
-	Porque con radianes la relación entre el ángulo y el arco es directa, $s = \varphi\,R$, **sin factores raros**. Con grados habría que escribir $s = \dfrac{2\pi R}{360°}\cdot\varphi$. Todas las fórmulas del tema (las de $v$ y de $a_n$ también) **solo funcionan con el ángulo en radianes**.
+<Callout tipo="porque" titulo="Per què radiants i no graus?">
+	Perquè amb radiants la relació entre l’angle i l’arc és directa, $s = \varphi\,R$, **sense factors estranys**. Amb graus caldria escriure $s = \dfrac{2\pi R}{360°}\cdot\varphi$. Totes les fórmules del tema (les de $v$ i de $a_n$ també) **només funcionen amb l’angle en radiants**.
 </Callout>
 
-<Callout tipo="ojo" titulo="El radián «no se ve» en las unidades">
-	Como es un cociente de dos longitudes (m/m), el radián es una unidad **adimensional**. Por eso, al multiplicar $\omega$ (rad/s) por $R$ (m) sale $v$ en **m/s**, sin «rad». No es un error: el radián desaparece porque nunca fue una unidad «de verdad» como el metro.
+<Callout tipo="ojo" titulo="El radiant «no es veu» a les unitats">
+	Com que és un quocient de dues longituds (m/m), el radiant és una unitat **adimensional**. Per això, en multiplicar $\omega$ (rad/s) per $R$ (m) surt $v$ en **m/s**, sense «rad». No és un error: el radiant desapareix perquè mai no va ser una unitat «de debò» com el metre.
 </Callout>
 
-## Dónde está y cuánto ha recorrido
+## On és i quant ha recorregut
 
 <VariableGrid>
 	<Variable
 		simbolo="R"
-		nombre="Radio"
+		nombre="Radi"
 		unidad="m"
-		mide="La distancia del objeto al centro de giro. En un MCU no cambia."
-		cambia="Con el mismo ritmo de giro, más radio significa más metros por vuelta: más velocidad lineal y más aceleración normal."
-		relacion="Una vuelta mide $2\pi R$. Si te dan el **diámetro**, divídelo entre 2."
+		mide="La distància de l’objecte al centre de gir. En un MCU no canvia."
+		cambia="Amb el mateix ritme de gir, més radi vol dir més metres per volta: més velocitat lineal i més acceleració normal."
+		relacion="Una volta mesura $2\pi R$. Si et donen el **diàmetre**, divideix-lo entre 2."
 	/>
 	<Variable
 		simbolo="\varphi"
-		nombre="Posición angular"
+		nombre="Posició angular"
 		unidad="rad"
 		eje="x"
-		mide="El ángulo que forma el radio del objeto con una dirección de referencia (normalmente, la horizontal hacia la derecha). Dice **dónde está** el objeto en la circunferencia."
-		cambia="Crece lo mismo cada segundo (es el equivalente de $x$ en el MRU). Se suele tomar $\varphi_0 = 0$ en el instante inicial."
-		relacion="$\cang{\varphi} = \cang{\varphi_0} + \cang{\omega}\,t$. El ángulo **recorrido** es $\Delta\varphi = \varphi - \varphi_0$."
+		mide="L’angle que forma el radi de l’objecte amb una direcció de referència (normalment, l’horitzontal cap a la dreta). Diu **on és** l’objecte a la circumferència."
+		cambia="Creix el mateix cada segon (és l’equivalent de $x$ al MRU). Se sol prendre $\varphi_0 = 0$ a l’instant inicial."
+		relacion="$\cang{\varphi} = \cang{\varphi_0} + \cang{\omega}\,t$. L’angle **recorregut** és $\Delta\varphi = \varphi - \varphi_0$."
 	/>
 	<Variable
 		simbolo="s"
-		nombre="Arco recorrido"
+		nombre="Arc recorregut"
 		unidad="m"
 		eje="y"
-		mide="La distancia que ha recorrido el objeto **sobre la circunferencia**, la que marcaría un cuentakilómetros."
-		cambia="Para el mismo ángulo, crece con el radio."
-		relacion="$\clin{s} = \cang{\Delta\varphi}\cdot R$, con el ángulo en radianes."
+		mide="La distància que ha recorregut l’objecte **sobre la circumferència**, la que marcaria un comptaquilòmetres."
+		cambia="Per al mateix angle, creix amb el radi."
+		relacion="$\clin{s} = \cang{\Delta\varphi}\cdot R$, amb l’angle en radiants."
 	/>
 </VariableGrid>
 
-## Lo rápido que gira: velocidad angular, periodo y frecuencia
+## Com de ràpid gira: velocitat angular, període i freqüència
 
-Estas tres magnitudes dicen **lo mismo de tres maneras distintas**. Si conoces una, conoces las otras dos. Además, son **iguales para todos los puntos** de un objeto que gira.
+Aquestes tres magnituds diuen **el mateix de tres maneres diferents**. Si en coneixes una, coneixes les altres dues. A més, són **iguals per a tots els punts** d’un objecte que gira.
 
 <VariableGrid>
 	<Variable
 		simbolo="\omega"
-		nombre="Velocidad angular"
+		nombre="Velocitat angular"
 		unidad="rad/s"
 		eje="x"
-		mide="El ángulo que barre el radio **cada segundo**: $\omega = \dfrac{\Delta\varphi}{\Delta t}$. En un MCU es constante (de ahí lo de «uniforme»)."
-		cambia="Si se duplica, el objeto da el doble de vueltas por segundo, tarda la mitad en cada vuelta y va al doble de velocidad lineal."
-		relacion="$\cang{\omega} = \dfrac{2\pi}{T} = 2\pi f$. A menudo viene en **rpm** (vueltas por minuto) y hay que pasarla a rad/s."
+		mide="L’angle que escombra el radi **cada segon**: $\omega = \dfrac{\Delta\varphi}{\Delta t}$. En un MCU és constant (d’aquí ve el nom d’«uniforme»)."
+		cambia="Si es duplica, l’objecte fa el doble de voltes per segon, triga la meitat a cada volta i va al doble de velocitat lineal."
+		relacion="$\cang{\omega} = \dfrac{2\pi}{T} = 2\pi f$. Sovint ve en **rpm** (voltes per minut) i cal passar-la a rad/s."
 	/>
 	<Variable
 		simbolo="T"
-		nombre="Periodo"
+		nombre="Període"
 		unidad="s"
-		mide="El tiempo que tarda en dar **una vuelta completa**."
-		cambia="Cuanto más rápido gira, menor es el periodo."
+		mide="El temps que triga a fer **una volta completa**."
+		cambia="Com més ràpid gira, més petit és el període."
 		relacion="$T = \dfrac{2\pi}{\omega} = \dfrac{1}{f}$"
 	/>
 	<Variable
 		simbolo="f"
-		nombre="Frecuencia"
+		nombre="Freqüència"
 		unidad="Hz = s⁻¹"
-		mide="El número de **vueltas que da cada segundo**. Un hercio (Hz) es una vuelta por segundo."
-		cambia="Cuanto más rápido gira, mayor es la frecuencia."
-		relacion="$f = \dfrac{1}{T} = \dfrac{\omega}{2\pi}$. También: $f = \dfrac{\text{vueltas}}{\text{tiempo}}$."
+		mide="El nombre de **voltes que fa cada segon**. Un hertz (Hz) és una volta per segon."
+		cambia="Com més ràpid gira, més gran és la freqüència."
+		relacion="$f = \dfrac{1}{T} = \dfrac{\omega}{2\pi}$. També: $f = \dfrac{\text{voltes}}{\text{temps}}$."
 	/>
 </VariableGrid>
 
-<Callout tipo="analogia" titulo="Periodo y frecuencia, dos caras de la misma moneda">
-	Si un tiovivo tarda **4 segundos** en dar una vuelta ($T = 4$ s), en cada segundo da **un cuarto de vuelta** ($f = 0,25$ Hz). Uno es el inverso del otro: $T\cdot f = 1$. Cuando una sube, la otra baja.
+<Callout tipo="analogia" titulo="Període i freqüència, dues cares de la mateixa moneda">
+	Si uns cavallets triguen **4 segons** a fer una volta ($T = 4$ s), cada segon fan **un quart de volta** ($f = 0,25$ Hz). L’un és l’invers de l’altre: $T\cdot f = 1$. Quan l’un puja, l’altre baixa.
 </Callout>
 
 ### De rpm a rad/s
 
-Los motores, ventiladores, lavadoras y tocadiscos se describen en **rpm**: revoluciones (vueltas) por minuto. Para usarlas en las fórmulas hay que pasarlas a rad/s, con dos factores de conversión: **1 vuelta = 2π rad** y **1 min = 60 s**.
+Els motors, ventiladors, rentadores i tocadiscos es descriuen en **rpm**: revolucions (voltes) per minut. Per fer-les servir a les fórmules cal passar-les a rad/s, amb dos factors de conversió: **1 volta = 2π rad** i **1 min = 60 s**.
 
 $$
-1200\ \frac{\text{vueltas}}{\text{min}} \cdot \frac{2\pi\ \text{rad}}{1\ \text{vuelta}} \cdot \frac{1\ \text{min}}{60\ \text{s}} = 40\pi\ \frac{\text{rad}}{\text{s}} \approx 125,7\ \frac{\text{rad}}{\text{s}}
+1200\ \frac{\text{voltes}}{\text{min}} \cdot \frac{2\pi\ \text{rad}}{1\ \text{volta}} \cdot \frac{1\ \text{min}}{60\ \text{s}} = 40\pi\ \frac{\text{rad}}{\text{s}} \approx 125,7\ \frac{\text{rad}}{\text{s}}
 $$
 
-Truco: de rpm a rad/s se **multiplica por $2\pi/60 = \pi/30 \approx 0,105$**. Y para comprobar: **60 rpm es una vuelta por segundo**, es decir, $2\pi \approx 6,28$ rad/s.
+Truc: de rpm a rad/s es **multiplica per $2\pi/60 = \pi/30 \approx 0,105$**. I per comprovar-ho: **60 rpm és una volta per segon**, és a dir, $2\pi \approx 6,28$ rad/s.
 
-<Callout tipo="ojo" titulo="rpm no es lo mismo que frecuencia">
-	La frecuencia va en vueltas **por segundo** (Hz). Si te dan 1200 rpm, la frecuencia es $1200/60 = 20$ Hz, no 1200 Hz.
+<Callout tipo="ojo" titulo="rpm no és el mateix que freqüència">
+	La freqüència va en voltes **per segon** (Hz). Si et donen 1200 rpm, la freqüència és $1200/60 = 20$ Hz, no 1200 Hz.
 </Callout>
 
-## Lo rápido que avanza y hacia dónde: los vectores
+## Com de ràpid avança i cap a on: els vectors
 
 <VariableGrid>
 	<Variable
 		simbolo="v"
-		nombre="Velocidad lineal"
+		nombre="Velocitat lineal"
 		unidad="m/s"
 		eje="y"
 		tipo="vector"
-		mide="Lo rápido que avanza el objeto **sobre la circunferencia**: los metros de arco que recorre cada segundo. Como vector, es **tangente** a la circunferencia y apunta en el sentido de giro."
-		cambia="Su módulo es constante en un MCU, pero su **dirección cambia** en cada instante."
-		relacion="$\clin{v} = \cang{\omega}\,R = \dfrac{2\pi R}{T}$ (una vuelta de longitud $2\pi R$ cada periodo)."
+		mide="Com de ràpid avança l’objecte **sobre la circumferència**: els metres d’arc que recorre cada segon. Com a vector, és **tangent** a la circumferència i apunta en el sentit de gir."
+		cambia="El seu mòdul és constant en un MCU, però la seva **direcció canvia** a cada instant."
+		relacion="$\clin{v} = \cang{\omega}\,R = \dfrac{2\pi R}{T}$ (una volta de longitud $2\pi R$ cada període)."
 	/>
 	<Variable
 		simbolo="a_n"
-		nombre="Aceleración normal (o centrípeta)"
+		nombre="Acceleració normal (o centrípeta)"
 		unidad="m/s²"
 		eje="g"
 		tipo="vector"
-		mide="Lo deprisa que **cambia la dirección** de la velocidad. Apunta **siempre hacia el centro** de la circunferencia, perpendicular a la velocidad."
-		cambia="Crece mucho con la velocidad: al doble de velocidad, en la misma curva, la aceleración es **cuatro veces** mayor."
-		relacion="$\cg{a_n} = \dfrac{\clin{v}^2}{R} = \cang{\omega}^2\,R$. Su módulo es constante, pero su dirección gira con el objeto."
+		mide="Com de pressa **canvia la direcció** de la velocitat. Apunta **sempre cap al centre** de la circumferència, perpendicular a la velocitat."
+		cambia="Creix molt amb la velocitat: al doble de velocitat, en la mateixa corba, l’acceleració és **quatre vegades** més gran."
+		relacion="$\cg{a_n} = \dfrac{\clin{v}^2}{R} = \cang{\omega}^2\,R$. El seu mòdul és constant, però la seva direcció gira amb l’objecte."
 	/>
 </VariableGrid>
 
-<Callout tipo="idea" titulo="Dos vectores siempre perpendiculares">
-	En cada instante, la **velocidad** es **tangente** (en la dirección del movimiento) y la **aceleración normal** es **radial**, hacia el centro. Forman siempre un ángulo recto. Por eso la aceleración no cambia el módulo de la velocidad, solo su dirección.
+<Callout tipo="idea" titulo="Dos vectors sempre perpendiculars">
+	A cada instant, la **velocitat** és **tangent** (en la direcció del moviment) i l’**acceleració normal** és **radial**, cap al centre. Formen sempre un angle recte. Per això l’acceleració no canvia el mòdul de la velocitat, només la seva direcció.
 </Callout>
 
 <Predict
-	pregunta="Tú, en Barcelona, y una persona en Quito (en el ecuador) giráis con la Tierra. ¿Qué tenéis igual?"
+	pregunta="Tu, a Barcelona, i una persona a Quito (a l’equador) gireu amb la Terra. Què teniu igual?"
 	opciones={[
-		{ texto: 'La velocidad lineal: la Tierra os lleva a la misma velocidad.', explicacion: 'La persona de Quito está más lejos del eje de la Tierra y recorre una circunferencia más grande cada día, así que va más deprisa: unos 1670 km/h, frente a unos 1250 km/h en Barcelona.' },
-		{ texto: 'La velocidad angular y el periodo.', correcta: true, explicacion: 'Los dos dais una vuelta completa cada día, así que tenéis el mismo periodo y la misma velocidad angular, $\\omega = 2\\pi/T$. Lo que cambia es el radio de vuestra circunferencia y, con él, la velocidad lineal.' },
-		{ texto: 'Nada: cada punto de la Tierra gira a su manera.', explicacion: 'La Tierra es un sólido que gira entero a la vez: todos sus puntos dan una vuelta en el mismo tiempo.' },
+		{ texto: 'La velocitat lineal: la Terra us porta a la mateixa velocitat.', explicacion: 'La persona de Quito és més lluny de l’eix de la Terra i recorre una circumferència més gran cada dia, així que va més de pressa: uns 1670 km/h, davant d’uns 1250 km/h a Barcelona.' },
+		{ texto: 'La velocitat angular i el període.', correcta: true, explicacion: 'Tots dos feu una volta completa cada dia, així que teniu el mateix període i la mateixa velocitat angular, $\\omega = 2\\pi/T$. El que canvia és el radi de la vostra circumferència i, amb ell, la velocitat lineal.' },
+		{ texto: 'Res: cada punt de la Terra gira a la seva manera.', explicacion: 'La Terra és un sòlid que gira sencer alhora: tots els seus punts fan una volta en el mateix temps.' },
 	]}
 />
 
-## Qué es común y qué no
+## Què és comú i què no
 
-Esta tabla resume una idea que resuelve muchos problemas: en un **mismo objeto que gira** (un disco, una rueda, la Tierra, un tiovivo), todos los puntos dan las mismas vueltas en el mismo tiempo, pero los alejados del centro recorren más camino.
+Aquesta taula resumeix una idea que resol molts problemes: en un **mateix objecte que gira** (un disc, una roda, la Terra, uns cavallets), tots els punts fan les mateixes voltes en el mateix temps, però els allunyats del centre recorren més camí.
 
-| Magnitud | ¿Igual para todos los puntos? | Depende del radio |
+| Magnitud | Igual per a tots els punts? | Depèn del radi |
 | --- | --- | --- |
 | $\cang{\omega}$, $T$, $f$, $\cang{\varphi}$ | **Sí** | No |
 | $\clin{v} = \omega R$, $\clin{s} = \varphi R$ | No | Proporcional a $R$ |
 | $\cg{a_n} = \omega^2 R$ | No | Proporcional a $R$ |
-| Un punto **en el centro** | $v = 0$ y $a_n = 0$ | Gira, pero no se desplaza |
+| Un punt **al centre** | $v = 0$ i $a_n = 0$ | Gira, però no es desplaça |
 
-<Callout tipo="ojo" titulo="Al revés con una correa o una cadena">
-	Cuando dos ruedas están unidas por una **correa** o una **cadena** (o engranan una con otra), lo que comparten no es $\omega$, sino la **velocidad lineal del borde**, porque la correa no se estira ni patina. Lo verás en las etapas 3 y 4.
+<Callout tipo="ojo" titulo="Al revés amb una corretja o una cadena">
+	Quan dues rodes estan unides per una **corretja** o una **cadena** (o engranen l’una amb l’altra), el que comparteixen no és $\omega$, sinó la **velocitat lineal de la vora**, perquè la corretja no s’estira ni rellisca. Ho veuràs a les etapes 3 i 4.
 </Callout>
 
-## Qué influye en qué
+## Què influeix en què
 
-| Si aumentas… | $\omega$ | $T$ | $v$ | $a_n$ |
+| Si augmentes… | $\omega$ | $T$ | $v$ | $a_n$ |
 | --- | --- | --- | --- | --- |
-| El ritmo de giro (más rpm), mismo $R$ | Aumenta | Disminuye | Aumenta (proporcional) | Aumenta (al cuadrado) |
-| El radio, misma $\omega$ | No cambia | No cambia | Aumenta (proporcional) | Aumenta (proporcional) |
-| El radio, misma $v$ (curva más abierta) | Disminuye | Aumenta | No cambia | Disminuye |
-| La masa | No influye | No influye | No influye | No influye |
+| El ritme de gir (més rpm), mateix $R$ | Augmenta | Disminueix | Augmenta (proporcional) | Augmenta (al quadrat) |
+| El radi, mateixa $\omega$ | No canvia | No canvia | Augmenta (proporcional) | Augmenta (proporcional) |
+| El radi, mateixa $v$ (corba més oberta) | Disminueix | Augmenta | No canvia | Disminueix |
+| La massa | No hi influeix | No hi influeix | No hi influeix | No hi influeix |
 
-## Todo en unidades del SI
+## Tot en unitats del SI
 
-Antes de sustituir, pásalo todo a **metros, segundos y radianes**:
+Abans de substituir, passa-ho tot a **metres, segons i radiants**:
 
-| Si te dan… | Pásalo a… | Cómo |
+| Si et donen… | Passa-ho a… | Com |
 | --- | --- | --- |
-| Radio en cm o km, o el **diámetro** | m (y el radio) | $25\ \text{cm} = 0,25$ m · $R = D/2$ |
-| Vueltas o grados | rad | $\cdot\,2\pi$ o $\cdot\,\pi/180$ |
+| Radi en cm o km, o el **diàmetre** | m (i el radi) | $25\ \text{cm} = 0,25$ m · $R = D/2$ |
+| Voltes o graus | rad | $\cdot\,2\pi$ o $\cdot\,\pi/180$ |
 | rpm | rad/s | $\cdot\,2\pi/60$ |
-| Minutos, horas o días | s | $\cdot\,60$, $\cdot\,3600$, $\cdot\,86\,400$ |
+| Minuts, hores o dies | s | $\cdot\,60$, $\cdot\,3600$, $\cdot\,86\,400$ |
 | km/h | m/s | $\div\,3,6$ |
-| Satélite «a una altura $h$» | radio de la órbita | $R = R_{\text{Tierra}} + h$ (se mide **desde el centro**) |
+| Satèl·lit «a una altura $h$» | radi de l’òrbita | $R = R_{\text{Terra}} + h$ (es mesura **des del centre**) |

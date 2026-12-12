@@ -1,13 +1,13 @@
-titulo: Dos caballitos en el tiovivo
+titulo: La Lucía i el seu germà als cavallets
 tema: movimiento-circular
 orden: 4
 procedencia: original
 inspirado_en: [superprof-mcu]
 dificultad: basico
 habilidades: [conceptual, matematicas]
-resumen: Un caballito en el borde y otro a mitad de radio. ¿Quién gira más deprisa? Comparar magnitudes angulares y lineales.
+resumen: Un cavallet a la vora i un altre a mig radi. Qui gira més de pressa? Comparar magnituds angulars i lineals.
 enunciado: |
-  Un tiovivo da una vuelta cada **8 s**. Lucía va en un caballito del borde, a **4 m** del eje, y su hermano en uno interior, a **2 m** del eje.
+  Uns cavallets fan una volta cada **8 s**. La Lucía va en un cavallet de la vora, a **4 m** de l’eix, i el seu germà en un d’interior, a **2 m** de l’eix.
 figura:
   tipo: circular
   estilo: disco
@@ -15,78 +15,78 @@ figura:
   giro: 'T = 8 s'
   puntos:
     - { angulo: 30, etiqueta: 'Lucía', v: 'v₁' }
-    - { angulo: 160, r: 0.5, etiqueta: 'hermano', v: 'v₂' }
+    - { angulo: 160, r: 0.5, etiqueta: 'germà', v: 'v₂' }
 datos:
-  - { simbolo: 'T', valor: '8\un{s}', significado: 'periodo: lo mismo para todo el tiovivo' }
-  - { simbolo: 'R_1', valor: '4\un{m}', significado: 'radio del caballito de Lucía' }
-  - { simbolo: 'R_2', valor: '2\un{m}', significado: 'radio del caballito de su hermano' }
+  - { simbolo: 'T', valor: '8\un{s}', significado: 'període: el mateix per a tots els cavallets' }
+  - { simbolo: 'R_1', valor: '4\un{m}', significado: 'radi del cavallet de la Lucía' }
+  - { simbolo: 'R_2', valor: '2\un{m}', significado: 'radi del cavallet del seu germà' }
 incognitas:
-  - La velocidad angular de cada uno.
-  - La velocidad lineal de cada uno.
-  - Quién tiene más aceleración.
+  - La velocitat angular de cadascun.
+  - La velocitat lineal de cadascun.
+  - Qui té més acceleració.
 conceptos:
-  - 'En un sólido que gira, todos los puntos tienen el mismo $T$, $f$ y $\cang{\omega}$.'
-  - '$\clin{v} = \cang{\omega}\,R$: la velocidad lineal crece con el radio.'
+  - 'En un sòlid que gira, tots els punts tenen el mateix $T$, $f$ i $\cang{\omega}$.'
+  - '$\clin{v} = \cang{\omega}\,R$: la velocitat lineal creix amb el radi.'
 apartados:
   - id: a
-    enunciado: Calcula la velocidad angular del tiovivo y la velocidad lineal de cada niño.
+    enunciado: Calcula la velocitat angular dels cavallets i la velocitat lineal de cada infant.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cang{\omega}'
-          etiqueta: Velocidad angular (la misma para los dos)
+          etiqueta: Velocitat angular (la mateixa per a tots dos)
           unidad: rad/s
           valor: 0.7854
           trampas:
-            - { valor: 0.125, explicacion: 'Eso es la frecuencia, $1/8$ vueltas por segundo. Multiplica por $2\pi$.' }
+            - { valor: 0.125, explicacion: 'Això és la freqüència, $1/8$ voltes per segon. Multiplica per $2\pi$.' }
         - simbolo: '\clin{v_1}'
-          etiqueta: Velocidad de Lucía
+          etiqueta: Velocitat de la Lucía
           unidad: m/s
           valor: 3.1416
           trampas:
-            - { valor: 0.5, explicacion: 'Has dividido el radio entre el periodo. En una vuelta recorre $2\pi R$, no $R$.' }
+            - { valor: 0.5, explicacion: 'Has dividit el radi entre el període. En una volta recorre $2\pi R$, no $R$.' }
         - simbolo: '\clin{v_2}'
-          etiqueta: Velocidad de su hermano
+          etiqueta: Velocitat del seu germà
           unidad: m/s
           valor: 1.5708
     pistas:
-      - 'Los dos dan una vuelta en el mismo tiempo, así que comparten $\omega = 2\pi/T$.'
-      - 'Lo que cambia es el radio: $v = \omega R$.'
+      - 'Tots dos fan una volta en el mateix temps, així que comparteixen $\omega = 2\pi/T$.'
+      - 'El que canvia és el radi: $v = \omega R$.'
     pasos:
-      - titulo: Velocidad angular común
+      - titulo: Velocitat angular comuna
         desarrollo: |
           $$\cang{\omega} = \frac{2\pi}{T} = \frac{2\pi}{8} = \frac{\pi}{4} \approx 0,785\un{rad/s}$$
-        porque: Los dos barren el mismo ángulo en el mismo tiempo, porque van unidos a la misma plataforma.
-      - titulo: Velocidades lineales
+        porque: Tots dos escombren el mateix angle en el mateix temps, perquè van units a la mateixa plataforma.
+      - titulo: Velocitats lineals
         desarrollo: |
           $$\clin{v_1} = \frac{\pi}{4}\cdot 4 = \pi \approx 3,14\un{m/s} \qquad \clin{v_2} = \frac{\pi}{4}\cdot 2 = \frac{\pi}{2} \approx 1,57\un{m/s}$$
-        porque: Lucía recorre una circunferencia el doble de larga en el mismo tiempo, así que va el doble de rápido.
-    resultado: '$\omega = \pi/4 \approx$ **0,785 rad/s** para los dos; Lucía va a **3,14 m/s** y su hermano a **1,57 m/s**.'
+        porque: La Lucía recorre una circumferència el doble de llarga en el mateix temps, així que va el doble de ràpid.
+    resultado: '$\omega = \pi/4 \approx$ **0,785 rad/s** per a tots dos; la Lucía va a **3,14 m/s** i el seu germà a **1,57 m/s**.'
   - id: b
-    enunciado: ¿Cuál de los dos tiene más aceleración normal?
+    enunciado: Quin dels dos té més acceleració normal?
     respuesta:
       tipo: opciones
       opciones:
-        - texto: Ninguno, porque el tiovivo gira con velocidad constante.
-          explicacion: 'El **módulo** de la velocidad es constante, pero su dirección cambia: hay aceleración normal, $a_n = \omega^2 R$.'
-        - texto: Los dos la misma, porque tienen la misma velocidad angular.
-          explicacion: 'Comparten $\omega$, pero $a_n = \omega^2 R$ también depende del radio.'
-        - texto: Lucía, el doble que su hermano.
+        - texto: Cap, perquè els cavallets giren amb velocitat constant.
+          explicacion: 'El **mòdul** de la velocitat és constant, però la seva direcció canvia: hi ha acceleració normal, $a_n = \omega^2 R$.'
+        - texto: Tots dos la mateixa, perquè tenen la mateixa velocitat angular.
+          explicacion: 'Comparteixen $\omega$, però $a_n = \omega^2 R$ també depèn del radi.'
+        - texto: La Lucía, el doble que el seu germà.
           correcta: true
-          explicacion: 'Con la misma $\omega$, $a_n = \omega^2 R$ es proporcional al radio: $2,47$ m/s² frente a $1,23$ m/s².'
-        - texto: Su hermano, porque está más cerca del eje.
-          explicacion: 'Pasa al revés cuando se fija la velocidad lineal ($a_n = v^2/R$). Aquí lo que comparten es $\omega$.'
+          explicacion: 'Amb la mateixa $\omega$, $a_n = \omega^2 R$ és proporcional al radi: $2,47$ m/s² enfront de $1,23$ m/s².'
+        - texto: El seu germà, perquè és més a prop de l’eix.
+          explicacion: 'Passa a l’inrevés quan es fixa la velocitat lineal ($a_n = v^2/R$). Aquí el que comparteixen és $\omega$.'
     pistas:
-      - 'Escoge la fórmula de $a_n$ que use lo que tienen en común: $a_n = \omega^2 R$.'
+      - 'Tria la fórmula de $a_n$ que faci servir el que tenen en comú: $a_n = \omega^2 R$.'
     pasos:
-      - titulo: Comparar con la misma ω
+      - titulo: Comparar amb la mateixa ω
         desarrollo: |
           $$a_{n1} = \cang{\omega}^2 R_1 = \left(\tfrac{\pi}{4}\right)^2\cdot 4 \approx 2,47\un{m/s^2} \qquad a_{n2} = \left(\tfrac{\pi}{4}\right)^2\cdot 2 \approx 1,23\un{m/s^2}$$
-        porque: Por eso en el borde del tiovivo «tira» más hacia fuera.
-    resultado: '**Lucía**, con el doble de aceleración normal que su hermano.'
+        porque: Per això a la vora dels cavallets «estira» més cap enfora.
+    resultado: '**La Lucía**, amb el doble d’acceleració normal que el seu germà.'
 errores:
-  - error: Pensar que el niño del borde gira «más deprisa» en todos los sentidos
-    explicacion: 'Va más rápido en m/s, pero da las mismas vueltas por minuto. Distingue siempre magnitudes angulares (iguales) y lineales (proporcionales a $R$).'
-  - error: Usar $a_n = v^2/R$ y concluir que el interior acelera más
-    explicacion: 'Esa fórmula sugiere que menos radio da más aceleración, pero solo si $v$ fuera la misma. Aquí $v$ también cambia con $R$.'
+  - error: Pensar que l’infant de la vora gira «més de pressa» en tots els sentits
+    explicacion: 'Va més ràpid en m/s, però fa les mateixes voltes per minut. Distingeix sempre magnituds angulars (iguals) i lineals (proporcionals a $R$).'
+  - error: Fer servir $a_n = v^2/R$ i concloure que l’interior accelera més
+    explicacion: 'Aquesta fórmula suggereix que menys radi dona més acceleració, però només si $v$ fos la mateixa. Aquí $v$ també canvia amb $R$.'
 laboratorio: { radio: 4, omega: 0.785 }

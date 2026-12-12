@@ -1,115 +1,115 @@
-titulo: La rotación de la Tierra en Barcelona
+titulo: La rotació de la Terra a Barcelona
 tema: movimiento-circular
 orden: 4
 procedencia: original
 inspirado_en: [fisiquimicamente-circular]
 dificultad: avanzado
 habilidades: [planteamiento, vectores, conceptual]
-resumen: A 41,4° de latitud no se gira alrededor del centro de la Tierra, sino del eje. Radio de giro, velocidad y aceleración.
+resumen: A 41,4° de latitud no es gira al voltant del centre de la Terra, sinó de l’eix. Radi de gir, velocitat i acceleració.
 enunciado: |
-  Barcelona está a **41,4° de latitud norte**. Con la rotación de la Tierra (una vuelta cada **24 h**, radio **6370 km**), la ciudad describe una circunferencia alrededor del eje terrestre.
+  Barcelona és a **41,4° de latitud nord**. Amb la rotació de la Terra (una volta cada **24 h**, radi **6370 km**), la ciutat descriu una circumferència al voltant de l’eix terrestre.
 figura:
   tipo: circular
   estilo: orbita
   radio: 'r = R_T cos λ'
-  centro: 'eje'
-  giro: '1 vuelta / 24 h'
+  centro: 'eix'
+  giro: '1 volta / 24 h'
   puntos:
     - { angulo: 20, etiqueta: 'Barcelona', v: 'v', a: 'aₙ' }
 datos:
-  - { simbolo: '\lambda', valor: '41,4°', significado: 'latitud: ángulo desde el ecuador' }
-  - { simbolo: 'R_T', valor: '6,37\cdot 10^{6}\un{m}', significado: 'radio de la Tierra' }
-  - { simbolo: 'T', valor: '86\,400\un{s}', significado: 'periodo de rotación' }
+  - { simbolo: '\lambda', valor: '41,4°', significado: 'latitud: angle des de l’equador' }
+  - { simbolo: 'R_T', valor: '6,37\cdot 10^{6}\un{m}', significado: 'radi de la Terra' }
+  - { simbolo: 'T', valor: '86\,400\un{s}', significado: 'període de rotació' }
 incognitas:
-  - El radio de la circunferencia que describe Barcelona.
-  - Su velocidad lineal.
-  - Su aceleración normal, comparada con la del ecuador.
+  - El radi de la circumferència que descriu Barcelona.
+  - La seva velocitat lineal.
+  - La seva acceleració normal, comparada amb la de l’equador.
 conceptos:
-  - 'Cada punto gira alrededor del **eje**, en un paralelo de radio $r = R_T\cos\lambda$.'
-  - '$\cang{\omega}$ es la misma en toda la Tierra.'
-  - '$\clin{v} = \cang{\omega}\,r$ y $\cg{a_n} = \cang{\omega}^2 r$, dirigida hacia el eje.'
+  - 'Cada punt gira al voltant de l’**eix**, en un paral·lel de radi $r = R_T\cos\lambda$.'
+  - '$\cang{\omega}$ és la mateixa a tota la Terra.'
+  - '$\clin{v} = \cang{\omega}\,r$ i $\cg{a_n} = \cang{\omega}^2 r$, dirigida cap a l’eix.'
 visual:
-  - titulo: El paralelo de Barcelona
-    texto: 'Corta la Tierra por el plano que contiene el eje. Barcelona está sobre la superficie, a $R_T$ del centro, pero gira en una circunferencia horizontal (su paralelo) cuyo centro está en el eje. El radio de esa circunferencia es el cateto contiguo a la latitud: $R_T\cos\lambda$.'
+  - titulo: El paral·lel de Barcelona
+    texto: 'Talla la Terra pel pla que conté l’eix. Barcelona és sobre la superfície, a $R_T$ del centre, però gira en una circumferència horitzontal (el seu paral·lel) amb el centre a l’eix. El radi d’aquesta circumferència és el catet contigu a la latitud: $R_T\cos\lambda$.'
 apartados:
   - id: a
-    enunciado: Calcula el radio de la circunferencia que describe Barcelona y su velocidad lineal (en m/s y en km/h).
+    enunciado: Calcula el radi de la circumferència que descriu Barcelona i la seva velocitat lineal (en m/s i en km/h).
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 'r'
-          etiqueta: Radio del paralelo
+          etiqueta: Radi del paral·lel
           unidad: m
           valor: 4.778e6
           trampas:
-            - { valor: 6.37e6, explicacion: 'Ese es el radio de la Tierra. Barcelona gira alrededor del eje, no del centro: $r = R_T\cos\lambda$.' }
-            - { valor: 4.212e6, explicacion: 'Has usado el seno. El radio del paralelo es el cateto **contiguo** a la latitud: coseno.' }
+            - { valor: 6.37e6, explicacion: 'Aquest és el radi de la Terra. Barcelona gira al voltant de l’eix, no del centre: $r = R_T\cos\lambda$.' }
+            - { valor: 4.212e6, explicacion: 'Has fet servir el sinus. El radi del paral·lel és el catet **contigu** a la latitud: cosinus.' }
         - simbolo: '\clin{v}'
-          etiqueta: Velocidad
+          etiqueta: Velocitat
           unidad: m/s
           valor: 347.5
           trampas:
-            - { valor: 463.2, explicacion: 'Esa es la velocidad en el ecuador. En Barcelona el radio de giro es menor.' }
+            - { valor: 463.2, explicacion: 'Aquesta és la velocitat a l’equador. A Barcelona el radi de gir és menor.' }
         - simbolo: '\clin{v}'
-          etiqueta: Velocidad
+          etiqueta: Velocitat
           unidad: km/h
           valor: 1251
     pistas:
-      - 'Dibuja la Tierra de perfil: el radio del paralelo es horizontal, perpendicular al eje.'
-      - '$\omega = 2\pi/86\,400$ rad/s es la misma en todas partes.'
+      - 'Dibuixa la Terra de perfil: el radi del paral·lel és horitzontal, perpendicular a l’eix.'
+      - '$\omega = 2\pi/86\,400$ rad/s és la mateixa a tot arreu.'
     pasos:
-      - titulo: Radio del paralelo
+      - titulo: Radi del paral·lel
         desarrollo: '$r = R_T\cos\lambda = 6,37\cdot 10^6\cdot\cos 41,4° \approx 4,78\cdot 10^6$ m.'
-        porque: 'La latitud es el ángulo entre el radio terrestre que llega a Barcelona y el plano del ecuador.'
-      - titulo: Velocidad
+        porque: 'La latitud és l’angle entre el radi terrestre que arriba a Barcelona i el pla de l’equador.'
+      - titulo: Velocitat
         desarrollo: |
           $$\clin{v} = \cang{\omega}\,r = \frac{2\pi}{86\,400}\cdot 4,78\cdot 10^{6} \approx 347\un{m/s} \approx 1250\un{km/h}$$
-    resultado: '$r \approx$ **4,78·10⁶ m** y $v \approx$ **347 m/s ≈ 1250 km/h**.'
+    resultado: '$r \approx$ **4,78·10⁶ m** i $v \approx$ **347 m/s ≈ 1250 km/h**.'
   - id: b
-    enunciado: Calcula la aceleración normal en Barcelona y en el ecuador.
+    enunciado: Calcula l’acceleració normal a Barcelona i a l’equador.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cg{a_n}'
-          etiqueta: Aceleración en Barcelona
+          etiqueta: Acceleració a Barcelona
           unidad: m/s²
           valor: 0.02527
           tolerancia_abs: 0.0002
           trampas:
-            - { valor: 0.03369, tolerancia: 0.01, explicacion: 'Esa es la del ecuador. En Barcelona el radio de giro es $R_T\cos\lambda$.' }
+            - { valor: 0.03369, tolerancia: 0.01, explicacion: 'Aquesta és la de l’equador. A Barcelona el radi de gir és $R_T\cos\lambda$.' }
         - simbolo: '\cg{a_n}'
-          etiqueta: Aceleración en el ecuador
+          etiqueta: Acceleració a l’equador
           unidad: m/s²
           valor: 0.03369
           tolerancia_abs: 0.0002
     pistas:
-      - '$a_n = \omega^2 r$, con el radio de giro de cada lugar.'
+      - '$a_n = \omega^2 r$, amb el radi de gir de cada lloc.'
     pasos:
-      - titulo: Barcelona y ecuador
+      - titulo: Barcelona i equador
         desarrollo: |
-          $$\cg{a_n} = \cang{\omega}^2 r \approx (7,27\cdot 10^{-5})^2\cdot 4,78\cdot 10^{6} \approx 0,025\un{m/s^2} \qquad \cg{a_{\text{ecuador}}} \approx 0,034\un{m/s^2}$$
-        porque: 'Las dos son muy pequeñas comparadas con $g$ (menos del 0,4 %): por eso el giro terrestre apenas se nota.'
-    resultado: '$a_n \approx$ **0,025 m/s²** en Barcelona y **0,034 m/s²** en el ecuador.'
+          $$\cg{a_n} = \cang{\omega}^2 r \approx (7,27\cdot 10^{-5})^2\cdot 4,78\cdot 10^{6} \approx 0,025\un{m/s^2} \qquad \cg{a_{\text{equador}}} \approx 0,034\un{m/s^2}$$
+        porque: 'Totes dues són molt petites comparades amb $g$ (menys del 0,4 %): per això el gir terrestre gairebé no es nota.'
+    resultado: '$a_n \approx$ **0,025 m/s²** a Barcelona i **0,034 m/s²** a l’equador.'
   - id: c
-    enunciado: ¿Hacia dónde apunta la aceleración normal de Barcelona?
+    enunciado: Cap a on apunta l’acceleració normal de Barcelona?
     respuesta:
       tipo: opciones
       opciones:
-        - texto: Hacia el centro de la Tierra.
-          explicacion: 'Barcelona no gira alrededor del centro de la Tierra. El centro de su circunferencia está en el eje, a la altura de su paralelo.'
-        - texto: Hacia el eje de rotación, perpendicular a él.
+        - texto: Cap al centre de la Terra.
+          explicacion: 'Barcelona no gira al voltant del centre de la Terra. El centre de la seva circumferència és a l’eix, a l’altura del seu paral·lel.'
+        - texto: Cap a l’eix de rotació, perpendicular a ell.
           correcta: true
-          explicacion: 'La aceleración normal apunta al centro de **su** circunferencia, que es un punto del eje. Solo en el ecuador coincide con el centro de la Tierra.'
-        - texto: Hacia el polo norte.
-          explicacion: 'Es horizontal respecto al eje, no paralela a él.'
+          explicacion: 'L’acceleració normal apunta al centre de la **seva** circumferència, que és un punt de l’eix. Només a l’equador coincideix amb el centre de la Terra.'
+        - texto: Cap al pol nord.
+          explicacion: 'És perpendicular a l’eix, no paral·lela a ell.'
     pistas:
-      - '¿Cuál es el centro de la circunferencia que describe Barcelona?'
+      - 'Quin és el centre de la circumferència que descriu Barcelona?'
     pasos:
-      - titulo: Centro de la circunferencia
-        desarrollo: 'La aceleración normal siempre apunta al centro de la trayectoria. Para Barcelona, ese centro está en el eje terrestre.'
-    resultado: '**Hacia el eje**, perpendicular a él.'
+      - titulo: Centre de la circumferència
+        desarrollo: 'L’acceleració normal sempre apunta al centre de la trajectòria. Per a Barcelona, aquest centre és a l’eix terrestre.'
+    resultado: '**Cap a l’eix**, perpendicular a ell.'
 errores:
-  - error: Usar el radio de la Tierra para cualquier latitud
-    explicacion: 'Solo en el ecuador el radio de giro es $R_T$. En los polos es 0.'
-  - error: Pensar que la velocidad angular depende de la latitud
-    explicacion: 'Toda la Tierra da una vuelta en 24 h: misma $\omega$. Lo que cambia con la latitud es el radio de giro, y con él $v$ y $a_n$.'
+  - error: Fer servir el radi de la Terra per a qualsevol latitud
+    explicacion: 'Només a l’equador el radi de gir és $R_T$. Als pols és 0.'
+  - error: Pensar que la velocitat angular depèn de la latitud
+    explicacion: 'Tota la Terra fa una volta en 24 h: la mateixa $\omega$. El que canvia amb la latitud és el radi de gir, i amb ell $v$ i $a_n$.'

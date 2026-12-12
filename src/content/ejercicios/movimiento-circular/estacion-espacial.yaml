@@ -1,96 +1,96 @@
-titulo: La Estación Espacial Internacional
+titulo: L’Estació Espacial Internacional
 tema: movimiento-circular
 orden: 5
 procedencia: original
 inspirado_en: [artur-sjo-parcial-circular]
-nota_fuente: Inspirado en un problema de examen catalán de 1.º de Bachillerato sobre la ISS; datos y redacción propios.
+nota_fuente: Inspirat en un problema d’examen de 1r de Batxillerat de Catalunya sobre l’ISS; dades i redacció pròpies.
 dificultad: intermedio
 habilidades: [planteamiento, unidades, matematicas]
-resumen: 'La ISS orbita a 420 km de altura y tarda 92,7 min por vuelta. Ojo: el radio de la órbita se mide desde el centro de la Tierra.'
+resumen: 'L’ISS orbita a 420 km d’altura i triga 92,7 min per volta. Compte: el radi de l’òrbita es mesura des del centre de la Terra.'
 enunciado: |
-  La Estación Espacial Internacional (ISS) describe una órbita prácticamente circular a **420 km de altura** sobre la superficie terrestre, y da una vuelta a la Tierra cada **92,7 minutos**. El radio de la Tierra es **6370 km**.
+  L’Estació Espacial Internacional (ISS) descriu una òrbita pràcticament circular a **420 km d’altura** sobre la superfície terrestre, i fa una volta a la Terra cada **92,7 minuts**. El radi de la Terra és **6370 km**.
 figura:
   tipo: circular
   estilo: orbita
   radio: 'r = R_T + h'
-  centro: 'Tierra'
+  centro: 'Terra'
   puntos:
     - { angulo: 40, etiqueta: 'ISS', v: 'v', a: 'aₙ' }
 datos:
-  - { simbolo: 'h', valor: '420\un{km}', significado: 'altura sobre la superficie' }
-  - { simbolo: 'R_T', valor: '6370\un{km}', significado: 'radio de la Tierra' }
-  - { simbolo: 'T', valor: '92,7\un{min}', significado: 'periodo de la órbita' }
-  - { simbolo: 'g', valor: '9,8\un{m/s^2}', significado: 'gravedad en la superficie, para comparar' }
+  - { simbolo: 'h', valor: '420\un{km}', significado: 'altura sobre la superfície' }
+  - { simbolo: 'R_T', valor: '6370\un{km}', significado: 'radi de la Terra' }
+  - { simbolo: 'T', valor: '92,7\un{min}', significado: 'període de l’òrbita' }
+  - { simbolo: 'g', valor: '9,8\un{m/s^2}', significado: 'gravetat a la superfície, per comparar' }
 incognitas:
-  - El radio de la órbita.
-  - La velocidad de la ISS.
-  - Su aceleración normal, comparada con $g$.
+  - El radi de l’òrbita.
+  - La velocitat de l’ISS.
+  - La seva acceleració normal, comparada amb $g$.
 conceptos:
-  - 'El radio de una órbita se mide desde el **centro** del planeta: $r = R_T + h$.'
+  - 'El radi d’una òrbita es mesura des del **centre** del planeta: $r = R_T + h$.'
   - '$\clin{v} = \dfrac{2\pi r}{T}$'
   - '$\cg{a_n} = \dfrac{\clin{v}^2}{r}$'
-interpretacion: 'Esa aceleración normal es la gravedad a esa altura. Los astronautas flotan no porque no haya gravedad, sino porque caen continuamente hacia la Tierra junto con la estación.'
+interpretacion: 'Aquesta acceleració normal és la gravetat a aquesta altura. Els astronautes suren no perquè no hi hagi gravetat, sinó perquè cauen contínuament cap a la Terra juntament amb l’estació.'
 apartados:
   - id: a
-    enunciado: Calcula el radio de la órbita (en metros) y la velocidad de la ISS.
+    enunciado: Calcula el radi de l’òrbita (en metres) i la velocitat de l’ISS.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 'r'
-          etiqueta: Radio de la órbita
+          etiqueta: Radi de l’òrbita
           unidad: m
           valor: 6.79e6
           trampas:
-            - { valor: 420000, explicacion: 'Eso es la altura. El radio de la órbita se mide desde el centro de la Tierra: $R_T + h$.' }
-            - { valor: 5.95e6, explicacion: 'Has restado la altura. La ISS está por **encima** de la superficie: $r = R_T + h$.' }
+            - { valor: 420000, explicacion: 'Això és l’altura. El radi de l’òrbita es mesura des del centre de la Terra: $R_T + h$.' }
+            - { valor: 5.95e6, explicacion: 'Has restat l’altura. L’ISS és per **sobre** de la superfície: $r = R_T + h$.' }
         - simbolo: '\clin{v}'
-          etiqueta: Velocidad
+          etiqueta: Velocitat
           unidad: m/s
           valor: 7670
           trampas:
-            - { valor: 474.5, explicacion: 'Has usado solo la altura (420 km) como radio. La ISS gira alrededor del **centro** de la Tierra.' }
-            - { valor: 460200, explicacion: 'Has dejado el periodo en minutos: eso son m/min.' }
+            - { valor: 474.5, explicacion: 'Has fet servir només l’altura (420 km) com a radi. L’ISS gira al voltant del **centre** de la Terra.' }
+            - { valor: 460200, explicacion: 'Has deixat el període en minuts: això són m/min.' }
     pistas:
-      - '¿Alrededor de qué punto gira la ISS? Ese es el centro de la circunferencia.'
-      - 'Pasa el periodo a segundos: 92,7 · 60 = 5562 s.'
+      - 'Al voltant de quin punt gira l’ISS? Aquest és el centre de la circumferència.'
+      - 'Passa el període a segons: 92,7 · 60 = 5562 s.'
     pasos:
-      - titulo: Radio de la órbita
+      - titulo: Radi de l’òrbita
         desarrollo: '$r = R_T + h = 6370 + 420 = 6790$ km $= 6,79\cdot 10^6$ m.'
-        porque: 'El centro de la circunferencia es el centro de la Tierra, no el suelo que queda debajo.'
-      - titulo: Velocidad
+        porque: 'El centre de la circumferència és el centre de la Terra, no el terra que queda a sota.'
+      - titulo: Velocitat
         desarrollo: |
           $$\clin{v} = \frac{2\pi r}{T} = \frac{2\pi\cdot 6,79\cdot 10^{6}}{5562} \approx 7670\un{m/s}$$
-        porque: 'Unos 27 600 km/h. Da casi 16 vueltas a la Tierra cada día.'
-    resultado: '$r = 6,79\cdot 10^6$ m y $v \approx$ **7,67 km/s**.'
+        porque: 'Uns 27 600 km/h. Fa gairebé 16 voltes a la Terra cada dia.'
+    resultado: '$r = 6,79\cdot 10^6$ m i $v \approx$ **7,67 km/s**.'
   - id: b
-    enunciado: Calcula la aceleración normal de la ISS. ¿Qué fracción de $g$ es?
+    enunciado: Calcula l’acceleració normal de l’ISS. Quina fracció de $g$ és?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cg{a_n}'
-          etiqueta: Aceleración normal
+          etiqueta: Acceleració normal
           unidad: m/s²
           valor: 8.665
           trampas:
-            - { valor: 140.1, explicacion: 'Has usado la altura como radio. Usa $r = 6,79\cdot 10^6$ m.' }
-            - { valor: 0, explicacion: 'En una órbita circular la rapidez es constante, pero la dirección cambia: hay aceleración normal.' }
+            - { valor: 140.1, explicacion: 'Has fet servir l’altura com a radi. Fes servir $r = 6,79\cdot 10^6$ m.' }
+            - { valor: 0, explicacion: 'En una òrbita circular la rapidesa és constant, però la direcció canvia: hi ha acceleració normal.' }
         - simbolo: '\cg{a_n}/g'
-          etiqueta: Fracción de g
+          etiqueta: Fracció de g
           unidad: ''
           valor: 0.884
           tolerancia_abs: 0.005
     pistas:
-      - '$a_n = v^2/r$ con $r$ desde el centro de la Tierra.'
+      - '$a_n = v^2/r$ amb $r$ des del centre de la Terra.'
     pasos:
-      - titulo: Aceleración normal
+      - titulo: Acceleració normal
         desarrollo: |
           $$\cg{a_n} = \frac{\clin{v}^2}{r} = \frac{7670^2}{6,79\cdot 10^{6}} \approx 8,67\un{m/s^2}$$
-      - titulo: Comparación
-        desarrollo: '$8,67/9,8 \approx 0,88$: a 420 km de altura la gravedad todavía es el 88 % de la de la superficie.'
-        porque: 'Esa aceleración la produce la gravedad terrestre: es la que mantiene a la ISS en su órbita.'
+      - titulo: Comparació
+        desarrollo: '$8,67/9,8 \approx 0,88$: a 420 km d’altura la gravetat encara és el 88 % de la de la superfície.'
+        porque: 'Aquesta acceleració la produeix la gravetat terrestre: és la que manté l’ISS a la seva òrbita.'
     resultado: '$a_n \approx$ **8,7 m/s²**, el **88 %** de $g$.'
 errores:
-  - error: Usar la altura como radio
-    explicacion: 'La ISS no gira alrededor del suelo que tiene debajo, sino del centro de la Tierra. Siempre $r = R_T + h$.'
-  - error: Creer que en la ISS no hay gravedad
-    explicacion: 'La gravedad allí es casi la de la superficie. Flotan porque están en caída libre continua: la gravedad actúa como aceleración centrípeta.'
+  - error: Fer servir l’altura com a radi
+    explicacion: 'L’ISS no gira al voltant del terra que té a sota, sinó del centre de la Terra. Sempre $r = R_T + h$.'
+  - error: Creure que a l’ISS no hi ha gravetat
+    explicacion: 'La gravetat allà és gairebé la de la superfície. Suren perquè estan en caiguda lliure contínua: la gravetat actua com a acceleració centrípeta.'

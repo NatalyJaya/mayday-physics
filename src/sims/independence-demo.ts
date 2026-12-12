@@ -101,11 +101,11 @@ class IndependenceDemo extends HTMLElement {
 		el('text', { x: X(pb.x) + 14, y: Y(Math.max(0, pb.y)) - 10, class: 'label' }, this.dyn).textContent = 'B';
 		const done = this.t >= this.T - 1e-9;
 		this.querySelector('[data-out="t"]')!.textContent = `t = ${fmt(t)} s`;
-		this.querySelector('[data-out="ya"]')!.textContent = `altura de A = ${fmt(Math.max(0, pa.y))} m`;
+		this.querySelector('[data-out="ya"]')!.textContent = `altura d’A = ${fmt(Math.max(0, pa.y))} m`;
 		this.querySelector('[data-out="yb"]')!.textContent = `altura de B = ${fmt(Math.max(0, pb.y))} m`;
 		const res = this.querySelector<HTMLElement>('[data-out="res"]')!;
 		res.hidden = !done;
-		res.textContent = `Las dos llegan al suelo a los ${fmt(this.T)} s. B, además, ha avanzado ${fmt(pb.x)} m.`;
+		res.textContent = `Les dues arriben a terra als ${fmt(this.T)} s. B, a més, ha avançat ${fmt(pb.x)} m.`;
 	}
 
 	private tick(dt: number) {
@@ -118,7 +118,7 @@ class IndependenceDemo extends HTMLElement {
 	private syncButton() {
 		const b = this.querySelector<HTMLButtonElement>('.play')!;
 		b.dataset.state = this.clock.playing ? 'playing' : 'paused';
-		b.querySelector('.lbl')!.textContent = this.clock.playing ? 'Pausa' : this.t >= this.T ? 'Repetir' : 'Soltar las dos';
+		b.querySelector('.lbl')!.textContent = this.clock.playing ? 'Pausa' : this.t >= this.T ? 'Repeteix' : 'Deixa-les anar';
 	}
 }
 

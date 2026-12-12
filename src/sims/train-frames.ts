@@ -74,7 +74,7 @@ class TrainFrames extends HTMLElement {
 
 	/** Crea el marco de una vista y devuelve el grupo donde se dibuja la escena. */
 	private panel(view: View, top: number) {
-		const title = view === 'tren' ? 'Lo que ves tú, dentro del tren' : 'Lo que ve alguien quieto en el andén';
+		const title = view === 'tren' ? 'El que veus tu, dins del tren' : 'El que veu algú quiet a l’andana';
 		el('text', { x: 4, y: top + 22, class: 'tf-title' }, this.svg).textContent = title;
 		const clipId = `tf-clip-${view}`;
 		const clip = el('clipPath', { id: clipId }, this.svg);
@@ -92,15 +92,15 @@ class TrainFrames extends HTMLElement {
 		this.scene('anden', t);
 		const dx = this.v * t;
 		this.querySelector('[data-out="t"]')!.textContent = `t = ${fmt(t)} s`;
-		this.querySelector('[data-out="tren"]')!.textContent = `respecto al tren avanza 0,00 m`;
-		this.querySelector('[data-out="anden"]')!.textContent = `respecto al andén avanza ${fmt(dx)} m`;
+		this.querySelector('[data-out="tren"]')!.textContent = `respecte al tren avança 0,00 m`;
+		this.querySelector('[data-out="anden"]')!.textContent = `respecte a l’andana avança ${fmt(dx)} m`;
 		const res = this.querySelector<HTMLElement>('[data-out="res"]')!;
 		const done = this.t >= this.T - 1e-9;
 		res.hidden = !done;
 		res.textContent =
 			this.v === 0
-				? 'Con el tren parado, las dos vistas coinciden: la pelota cae en vertical.'
-				: `Para ti, la pelota cae justo a tus pies. Para el andén ha avanzado ${fmt(dx)} m, exactamente lo mismo que el tren.`;
+				? 'Amb el tren aturat, les dues vistes coincideixen: la pilota cau en vertical.'
+				: `Per a tu, la pilota cau just als teus peus. Per a l’andana ha avançat ${fmt(dx)} m, exactament el mateix que el tren.`;
 	}
 
 	/** Dibuja una vista. Todo se calcula en metros respecto al andén; la vista solo cambia la cámara. */
@@ -158,7 +158,7 @@ class TrainFrames extends HTMLElement {
 		if (view === 'anden' && t > 0) {
 			const sx = X(launch.x0);
 			el('line', { x1: sx, x2: sx, y1: Y(FLOOR + HAND), y2: floorY, class: 'tf-start' }, g);
-			el('text', { x: sx, y: groundY + 19, class: 'tf-note', 'text-anchor': 'middle' }, g).textContent = 'se suelta aquí';
+			el('text', { x: sx, y: groundY + 19, class: 'tf-note', 'text-anchor': 'middle' }, g).textContent = 'es deixa anar aquí';
 		}
 		// Estela: dónde estaba la pelota cada 0,05 s, dibujada con la cámara de esta vista.
 		// En la vista del tren, las marcas viejas se dibujan respecto al vagón actual.
@@ -189,10 +189,10 @@ class TrainFrames extends HTMLElement {
 			const ax = W - 16;
 			if (view === 'anden') {
 				updateArrow(arrow(g, 'tf-move'), ax - 44, ay, ax, ay, 8);
-				el('text', { x: ax - 52, y: ay + 5, class: 'tf-note', 'text-anchor': 'end' }, g).textContent = 'el tren avanza';
+				el('text', { x: ax - 52, y: ay + 5, class: 'tf-note', 'text-anchor': 'end' }, g).textContent = 'el tren avança';
 			} else {
 				updateArrow(arrow(g, 'tf-move'), ax, ay, ax - 44, ay, 8);
-				el('text', { x: ax - 52, y: ay + 5, class: 'tf-note', 'text-anchor': 'end' }, g).textContent = 'el andén pasa hacia atrás';
+				el('text', { x: ax - 52, y: ay + 5, class: 'tf-note', 'text-anchor': 'end' }, g).textContent = 'l’andana passa cap enrere';
 			}
 		}
 	}
@@ -207,7 +207,7 @@ class TrainFrames extends HTMLElement {
 	private syncButton() {
 		const b = this.querySelector<HTMLButtonElement>('.play')!;
 		b.dataset.state = this.clock.playing ? 'playing' : 'paused';
-		b.querySelector('.lbl')!.textContent = this.clock.playing ? 'Pausa' : this.t >= this.T ? 'Repetir' : 'Soltar la pelota';
+		b.querySelector('.lbl')!.textContent = this.clock.playing ? 'Pausa' : this.t >= this.T ? 'Repeteix' : 'Deixa anar la pilota';
 	}
 }
 

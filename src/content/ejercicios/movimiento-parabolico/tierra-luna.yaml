@@ -1,81 +1,81 @@
-titulo: El mismo lanzamiento en la Luna
+titulo: El mateix llançament a la Lluna
 tema: movimiento-parabolico
 orden: 4
 procedencia: original
 dificultad: intermedio
 habilidades: [conceptual, matematicas]
-resumen: Cómo cambia un lanzamiento cuando cambia la gravedad, y qué no cambia.
+resumen: Com canvia un llançament quan canvia la gravetat, i què no canvia.
 enunciado: |
-  Una astronauta lanza una piedra desde el suelo a **10 m/s** con un ángulo de **45°**. Compara lo que ocurre en la Tierra ($g = 9,8$ m/s²) y en la Luna ($g = 1,62$ m/s²). En la Luna no hay aire, y en la Tierra despreciamos su efecto.
+  Una astronauta llança una pedra des de terra a **10 m/s** amb un angle de **45°**. Compara el que passa a la Terra ($g = 9,8$ m/s²) i a la Lluna ($g = 1,62$ m/s²). A la Lluna no hi ha aire, i a la Terra en menyspreem l’efecte.
 datos:
-  - { simbolo: 'v_0', valor: '10\un{m/s}', significado: 'igual en los dos sitios' }
-  - { simbolo: '\alpha', valor: '45^\circ', significado: 'el ángulo de máximo alcance desde el suelo' }
-  - { simbolo: '\cg{g_T},\ \cg{g_L}', valor: '9,8 \text{ y } 1,62\un{m/s^2}', significado: 'módulos de la gravedad en la Tierra y en la Luna' }
+  - { simbolo: 'v_0', valor: '10\un{m/s}', significado: 'igual als dos llocs' }
+  - { simbolo: '\alpha', valor: '45^\circ', significado: 'l’angle d’abast màxim des de terra' }
+  - { simbolo: '\cg{g_T},\ \cg{g_L}', valor: '9,8 \text{ i } 1,62\un{m/s^2}', significado: 'mòduls de la gravetat a la Terra i a la Lluna' }
 incognitas:
-  - El alcance en cada sitio.
-  - Cuántas veces más lejos llega en la Luna, y por qué.
+  - L’abast a cada lloc.
+  - Quantes vegades més lluny arriba a la Lluna, i per què.
 interpretacion: |
-  La piedra sale igual en los dos sitios, así que su velocidad horizontal es la misma. Lo que cambia es lo deprisa que la gravedad le quita la velocidad vertical: en la Luna tarda mucho más en hacerlo, la piedra está más tiempo en el aire y, por tanto, avanza más.
+  La pedra surt igual als dos llocs, així que la seva velocitat horitzontal és la mateixa. El que canvia és com de ràpid la gravetat li treu la velocitat vertical: a la Lluna triga molt més a fer-ho, la pedra és més temps a l’aire i, per tant, avança més.
 conceptos:
-  - 'Desde el suelo: $t_v = \dfrac{2\,\cy{v_{0y}}}{g}$ y $R = \dfrac{v_0^2\operatorname{sen}2\alpha}{g}$.'
+  - 'Des de terra: $t_v = \dfrac{2\,\cy{v_{0y}}}{g}$ i $R = \dfrac{v_0^2\sin 2\alpha}{g}$.'
 apartados:
   - id: a
-    enunciado: ¿Qué alcance tiene la piedra en la Tierra y en la Luna?
+    enunciado: Quin abast té la pedra a la Terra i a la Lluna?
     respuesta:
       tipo: numerica
       campos:
-        - { simbolo: 'R_T', etiqueta: 'Alcance en la Tierra', unidad: m, valor: 10.20 }
-        - { simbolo: 'R_L', etiqueta: 'Alcance en la Luna', unidad: m, valor: 61.73 }
+        - { simbolo: 'R_T', etiqueta: 'Abast a la Terra', unidad: m, valor: 10.20 }
+        - { simbolo: 'R_L', etiqueta: 'Abast a la Lluna', unidad: m, valor: 61.73 }
     pistas:
-      - 'Con 45°, $\operatorname{sen}2\alpha = \operatorname{sen}90° = 1$.'
+      - 'Amb 45°, $\sin 2\alpha = \sin 90° = 1$.'
     pasos:
-      - titulo: Fórmula del alcance en terreno llano
+      - titulo: Fórmula de l’abast en terreny pla
         desarrollo: |
-          $$R = \frac{v_0^2\operatorname{sen}2\alpha}{g} = \frac{100\cdot 1}{g}$$
-        porque: Sale y llega a la misma altura, así que podemos usarla.
-      - titulo: Sustituye cada gravedad
+          $$R = \frac{v_0^2\sin 2\alpha}{g} = \frac{100\cdot 1}{g}$$
+        porque: Surt i arriba a la mateixa altura, així que la podem fer servir.
+      - titulo: Substitueix cada gravetat
         desarrollo: |
           $$R_T = \frac{100}{9,8} = 10,2\un{m} \qquad R_L = \frac{100}{1,62} = 61,7\un{m}$$
-    resultado: '**10,2 m** en la Tierra y **61,7 m** en la Luna.'
+    resultado: '**10,2 m** a la Terra i **61,7 m** a la Lluna.'
   - id: b
-    enunciado: ¿Cuántas veces más lejos llega en la Luna? ¿Por qué?
+    enunciado: Quantes vegades més lluny arriba a la Lluna? Per què?
     respuesta:
       tipo: opciones
       opciones:
-        - texto: 'Unas 6 veces, porque el alcance es inversamente proporcional a $g$.'
+        - texto: 'Unes 6 vegades, perquè l’abast és inversament proporcional a $g$.'
           correcta: true
-          explicacion: '$R_L/R_T = g_T/g_L = 9,8/1,62 \approx 6,05$. Si la gravedad es seis veces menor, el alcance es seis veces mayor.'
-        - texto: 'Unas 36 veces, porque depende del cuadrado.'
-          explicacion: 'Lo que va al cuadrado es la velocidad inicial, no la gravedad. $g$ aparece una sola vez, en el denominador.'
-        - texto: 'Unas 2,5 veces, porque depende de la raíz de $g$.'
-          explicacion: 'Eso pasaría con el tiempo de caída desde una altura fija, no con el alcance de un lanzamiento desde el suelo.'
+          explicacion: '$R_L/R_T = g_T/g_L = 9,8/1,62 \approx 6,05$. Si la gravetat és sis vegades menor, l’abast és sis vegades més gran.'
+        - texto: 'Unes 36 vegades, perquè depèn del quadrat.'
+          explicacion: 'El que va al quadrat és la velocitat inicial, no la gravetat. $g$ apareix una sola vegada, al denominador.'
+        - texto: 'Unes 2,5 vegades, perquè depèn de l’arrel de $g$.'
+          explicacion: 'Això passaria amb el temps de caiguda des d’una altura fixa, no amb l’abast d’un llançament des de terra.'
     pistas:
-      - 'Divide $R_L$ entre $R_T$ usando la fórmula. ¿Qué queda?'
+      - 'Divideix $R_L$ entre $R_T$ fent servir la fórmula. Què queda?'
     pasos:
-      - titulo: Cociente de alcances
+      - titulo: Quocient d’abasts
         desarrollo: |
-          $$\frac{R_L}{R_T} = \frac{v_0^2\operatorname{sen}2\alpha/g_L}{v_0^2\operatorname{sen}2\alpha/g_T} = \frac{g_T}{g_L} = \frac{9,8}{1,62} \approx 6,05$$
-        porque: Todo lo que es igual en los dos lanzamientos se simplifica.
-    resultado: 'Llega **unas 6 veces más lejos**, porque $R \propto 1/g$.'
+          $$\frac{R_L}{R_T} = \frac{v_0^2\sin 2\alpha/g_L}{v_0^2\sin 2\alpha/g_T} = \frac{g_T}{g_L} = \frac{9,8}{1,62} \approx 6,05$$
+        porque: Tot el que és igual en els dos llançaments se simplifica.
+    resultado: 'Arriba **unes 6 vegades més lluny**, perquè $R \propto 1/g$.'
   - id: c
-    enunciado: ¿Qué magnitud es exactamente igual en la Tierra y en la Luna durante el vuelo?
+    enunciado: Quina magnitud és exactament igual a la Terra i a la Lluna durant el vol?
     respuesta:
       tipo: opciones
       opciones:
-        - texto: El tiempo de vuelo.
-          explicacion: 'En la Luna la piedra está mucho más tiempo en el aire: 8,73 s frente a 1,44 s en la Tierra.'
-        - texto: La velocidad horizontal.
+        - texto: El temps de vol.
+          explicacion: 'A la Lluna la pedra és molt més temps a l’aire: 8,73 s davant d’1,44 s a la Terra.'
+        - texto: La velocitat horitzontal.
           correcta: true
-          explicacion: 'Vale $10\cos 45° = 7,07$ m/s en los dos sitios. La gravedad solo actúa en vertical.'
-        - texto: La altura máxima.
-          explicacion: 'En la Luna sube mucho más: 15,4 m frente a 2,55 m.'
+          explicacion: 'Val $10\cos 45° = 7,07$ m/s als dos llocs. La gravetat només actua en vertical.'
+        - texto: L’altura màxima.
+          explicacion: 'A la Lluna puja molt més: 15,4 m davant de 2,55 m.'
     pistas:
-      - ¿En qué eje actúa la gravedad?
+      - En quin eix actua la gravetat?
     pasos:
-      - titulo: La gravedad solo actúa en vertical
-        desarrollo: '$\cx{v_x} = v_0\cos 45° = 7,07$ m/s en ambos casos y durante todo el vuelo.'
-    resultado: 'La **velocidad horizontal**.'
+      - titulo: La gravetat només actua en vertical
+        desarrollo: '$\cx{v_x} = v_0\cos 45° = 7,07$ m/s en tots dos casos i durant tot el vol.'
+    resultado: 'La **velocitat horitzontal**.'
 errores:
-  - error: Pensar que en la Luna los objetos «flotan» y no caen
-    explicacion: En la Luna hay gravedad, aunque más débil. La piedra describe una parábola, solo que mucho más grande.
+  - error: Pensar que a la Lluna els objectes «suren» i no cauen
+    explicacion: A la Lluna hi ha gravetat, encara que més feble. La pedra descriu una paràbola, només que molt més gran.
 laboratorio: { v0: 10, angulo: 45, h0: 0, g: 1.62 }

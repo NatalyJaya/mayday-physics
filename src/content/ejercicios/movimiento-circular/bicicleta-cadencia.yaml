@@ -1,113 +1,113 @@
-titulo: ¿A qué ritmo hay que pedalear?
+titulo: A quin ritme cal pedalar?
 tema: movimiento-circular
 orden: 2
 procedencia: original
 inspirado_en: [artur-sjo-engranajes]
 dificultad: avanzado
 habilidades: [planteamiento, multipaso, unidades]
-resumen: 'El problema de la bicicleta al revés: conoces la velocidad y las marchas, y buscas la cadencia de pedaleo.'
+resumen: 'El problema de la bicicleta a l’inrevés: coneixes la velocitat i les marxes, i busques la cadència de pedalada.'
 enunciado: |
-  Una ciclista quiere ir a **36 km/h**. Su bicicleta tiene ruedas de **70 cm de diámetro**, un plato de **48 dientes** y un piñón de **16 dientes**.
+  Una ciclista vol anar a **36 km/h**. La seva bicicleta té rodes de **70 cm de diàmetre**, un plat de **48 dents** i un pinyó de **16 dents**.
 figura:
   tipo: transmision
   ruedas:
-    - { r: 48, etiqueta: 'Plato', nota: '48 dientes · ω = ?' }
-    - { r: 16, etiqueta: 'Piñón', nota: '16 dientes', union: correa }
-    - { r: 70, etiqueta: 'Rueda', nota: 'D = 70 cm', union: eje }
+    - { r: 48, etiqueta: 'Plat', nota: '48 dents · ω = ?' }
+    - { r: 16, etiqueta: 'Pinyó', nota: '16 dents', union: correa }
+    - { r: 70, etiqueta: 'Roda', nota: 'D = 70 cm', union: eje }
 datos:
-  - { simbolo: '\clin{v}', valor: '36\un{km/h} = 10\un{m/s}', significado: 'velocidad de la bicicleta' }
-  - { simbolo: 'R', valor: '0,35\un{m}', significado: 'radio de la rueda' }
-  - { simbolo: 'z_{\text{plato}}', valor: '48', significado: 'dientes del plato' }
-  - { simbolo: 'z_{\text{piñón}}', valor: '16', significado: 'dientes del piñón (primero 16, luego 12)' }
+  - { simbolo: '\clin{v}', valor: '36\un{km/h} = 10\un{m/s}', significado: 'velocitat de la bicicleta' }
+  - { simbolo: 'R', valor: '0,35\un{m}', significado: 'radi de la roda' }
+  - { simbolo: 'z_{\text{plat}}', valor: '48', significado: 'dents del plat' }
+  - { simbolo: 'z_{\text{pinyó}}', valor: '16', significado: 'dents del pinyó (primer 16, després 12)' }
 incognitas:
-  - La velocidad angular de la rueda.
-  - La velocidad angular del plato, en rad/s y en rpm (la cadencia).
-  - La cadencia con un piñón de 12 dientes.
+  - La velocitat angular de la roda.
+  - La velocitat angular del plat, en rad/s i en rpm (la cadència).
+  - La cadència amb un pinyó de 12 dents.
 conceptos:
-  - 'Rueda sin deslizar: $\clin{v} = \cang{\omega_{\text{rueda}}}\,R$.'
-  - 'Mismo eje: $\cang{\omega_{\text{piñón}}} = \cang{\omega_{\text{rueda}}}$.'
-  - 'Cadena: los dientes pasan al mismo ritmo, $\cang{\omega_{\text{plato}}}\,z_{\text{plato}} = \cang{\omega_{\text{piñón}}}\,z_{\text{piñón}}$.'
+  - 'Roda sense lliscar: $\clin{v} = \cang{\omega_{\text{roda}}}\,R$.'
+  - 'Mateix eix: $\cang{\omega_{\text{pinyó}}} = \cang{\omega_{\text{roda}}}$.'
+  - 'Cadena: les dents passen al mateix ritme, $\cang{\omega_{\text{plat}}}\,z_{\text{plat}} = \cang{\omega_{\text{pinyó}}}\,z_{\text{pinyó}}$.'
 visual:
-  - titulo: Se recorre la transmisión hacia atrás
-    texto: 'Ahora el dato está en el suelo y la incógnita en los pedales: suelo → rueda → piñón → cadena → plato.'
+  - titulo: Es recorre la transmissió cap enrere
+    texto: 'Ara la dada és a terra i la incògnita als pedals: terra → roda → pinyó → cadena → plat.'
     figura:
       tipo: flujo
       pasos:
-        - { eje: l, titulo: 'Suelo', texto: '$\omega_{\text{rueda}} = v/R$' }
-        - { eje: w, titulo: 'Eje', texto: '$\omega_{\text{piñón}} = \omega_{\text{rueda}}$' }
-        - { eje: l, titulo: 'Cadena', texto: '$\omega_{\text{plato}} = \omega_{\text{piñón}}\,z_{\text{piñón}}/z_{\text{plato}}$' }
-        - { eje: w, titulo: 'Pedales', texto: 'rad/s → rpm' }
+        - { eje: l, titulo: 'Terra', texto: '$\omega_{\text{roda}} = v/R$' }
+        - { eje: w, titulo: 'Eix', texto: '$\omega_{\text{pinyó}} = \omega_{\text{roda}}$' }
+        - { eje: l, titulo: 'Cadena', texto: '$\omega_{\text{plat}} = \omega_{\text{pinyó}}\,z_{\text{pinyó}}/z_{\text{plat}}$' }
+        - { eje: w, titulo: 'Pedals', texto: 'rad/s → rpm' }
 apartados:
   - id: a
-    enunciado: Calcula la velocidad angular de la rueda.
+    enunciado: Calcula la velocitat angular de la roda.
     respuesta:
       tipo: numerica
       campos:
-        - simbolo: '\cang{\omega_{\text{rueda}}}'
-          etiqueta: Velocidad angular de la rueda
+        - simbolo: '\cang{\omega_{\text{roda}}}'
+          etiqueta: Velocitat angular de la roda
           unidad: rad/s
           valor: 28.571
           trampas:
-            - { valor: 14.29, explicacion: 'Has usado el diámetro como radio.' }
-            - { valor: 102.86, explicacion: 'Has usado 36 km/h sin pasar a m/s.' }
+            - { valor: 14.29, explicacion: 'Has fet servir el diàmetre com a radi.' }
+            - { valor: 102.86, explicacion: 'Has fet servir 36 km/h sense passar a m/s.' }
     pistas:
-      - 'Rodar sin deslizar: $v = \omega R$, con $R = 0,35$ m.'
+      - 'Rodar sense lliscar: $v = \omega R$, amb $R = 0,35$ m.'
     pasos:
-      - titulo: Rueda
+      - titulo: Roda
         desarrollo: |
-          $$\cang{\omega_{\text{rueda}}} = \frac{\clin{v}}{R} = \frac{10}{0,35} \approx 28,6\un{rad/s}$$
-    resultado: '$\omega_{\text{rueda}} \approx$ **28,6 rad/s**.'
+          $$\cang{\omega_{\text{roda}}} = \frac{\clin{v}}{R} = \frac{10}{0,35} \approx 28,6\un{rad/s}$$
+    resultado: '$\omega_{\text{roda}} \approx$ **28,6 rad/s**.'
   - id: b
-    enunciado: ¿A qué velocidad angular tiene que girar el plato? Dala en rad/s y en rpm.
+    enunciado: A quina velocitat angular ha de girar el plat? Dona-la en rad/s i en rpm.
     respuesta:
       tipo: numerica
       campos:
-        - simbolo: '\cang{\omega_{\text{plato}}}'
-          etiqueta: Velocidad angular del plato
+        - simbolo: '\cang{\omega_{\text{plat}}}'
+          etiqueta: Velocitat angular del plat
           unidad: rad/s
           valor: 9.524
           trampas:
-            - { valor: 85.71, explicacion: 'Has multiplicado por $48/16$. El plato es más grande que el piñón, así que gira **más despacio**: × 16/48.' }
-            - { valor: 28.571, explicacion: 'Plato y piñón están unidos por cadena, no por el mismo eje: no comparten $\omega$.' }
-        - simbolo: '\cang{\omega_{\text{plato}}}'
-          etiqueta: Cadencia de pedaleo
+            - { valor: 85.71, explicacion: 'Has multiplicat per $48/16$. El plat és més gran que el pinyó, així que gira **més a poc a poc**: × 16/48.' }
+            - { valor: 28.571, explicacion: 'Plat i pinyó estan units per cadena, no pel mateix eix: no comparteixen $\omega$.' }
+        - simbolo: '\cang{\omega_{\text{plat}}}'
+          etiqueta: Cadència de pedalada
           unidad: rpm
           valor: 90.95
           trampas:
-            - { valor: 1.516, explicacion: 'Eso son vueltas por segundo. Multiplica por 60.' }
+            - { valor: 1.516, explicacion: 'Això són voltes per segon. Multiplica per 60.' }
     pistas:
-      - 'El piñón gira como la rueda (mismo eje).'
-      - 'Por la cadena: $\omega_{\text{plato}} = \omega_{\text{piñón}}\cdot z_{\text{piñón}}/z_{\text{plato}}$.'
+      - 'El pinyó gira com la roda (mateix eix).'
+      - 'Per la cadena: $\omega_{\text{plat}} = \omega_{\text{pinyó}}\cdot z_{\text{pinyó}}/z_{\text{plat}}$.'
     pasos:
-      - titulo: Piñón
-        desarrollo: '$\cang{\omega_{\text{piñón}}} = \cang{\omega_{\text{rueda}}} \approx 28,57$ rad/s.'
-        porque: 'Están montados en el mismo eje: giran juntos.'
-      - titulo: Plato
+      - titulo: Pinyó
+        desarrollo: '$\cang{\omega_{\text{pinyó}}} = \cang{\omega_{\text{roda}}} \approx 28,57$ rad/s.'
+        porque: 'Estan muntats al mateix eix: giren junts.'
+      - titulo: Plat
         desarrollo: |
-          $$\cang{\omega_{\text{plato}}} = 28,57\cdot\frac{16}{48} \approx 9,52\un{rad/s} = 9,52\cdot\frac{60}{2\pi} \approx 91\un{rpm}$$
-        porque: 'Cada vuelta del plato hace pasar 48 eslabones, que obligan al piñón a dar $48/16 = 3$ vueltas.'
-    resultado: 'El plato gira a **9,52 rad/s ≈ 91 rpm**: una cadencia normal de ciclista.'
+          $$\cang{\omega_{\text{plat}}} = 28,57\cdot\frac{16}{48} \approx 9,52\un{rad/s} = 9,52\cdot\frac{60}{2\pi} \approx 91\un{rpm}$$
+        porque: 'Cada volta del plat fa passar 48 baules, que obliguen el pinyó a fer $48/16 = 3$ voltes.'
+    resultado: 'El plat gira a **9,52 rad/s ≈ 91 rpm**: una cadència normal de ciclista.'
   - id: c
-    enunciado: Cambia a un piñón de 12 dientes y quiere mantener los 36 km/h. ¿Cuál es la nueva cadencia?
+    enunciado: Canvia a un pinyó de 12 dents i vol mantenir els 36 km/h. Quina és la nova cadència?
     respuesta:
       tipo: numerica
       campos:
-        - simbolo: '\cang{\omega_{\text{plato}}}'
-          etiqueta: Nueva cadencia
+        - simbolo: '\cang{\omega_{\text{plat}}}'
+          etiqueta: Nova cadència
           unidad: rpm
           valor: 68.21
           trampas:
-            - { valor: 121.3, explicacion: 'Has invertido la relación. Con un piñón más pequeño cada pedalada da más vueltas de rueda, así que hay que pedalear **más despacio**.' }
+            - { valor: 121.3, explicacion: 'Has invertit la relació. Amb un pinyó més petit cada pedalada dona més voltes de roda, així que cal pedalar **més a poc a poc**.' }
     pistas:
-      - 'La rueda gira igual que antes (misma velocidad). Solo cambia la relación plato/piñón.'
+      - 'La roda gira igual que abans (la mateixa velocitat). Només canvia la relació plat/pinyó.'
     pasos:
-      - titulo: Nueva relación
+      - titulo: Nova relació
         desarrollo: |
-          $$\cang{\omega_{\text{plato}}} = 28,57\cdot\frac{12}{48} \approx 7,14\un{rad/s} \approx 68\un{rpm}$$
-        porque: 'Una marcha «más dura»: menos pedaladas por minuto, pero cada una cuesta más fuerza.'
-    resultado: '**68 rpm**, unas 23 pedaladas por minuto menos.'
+          $$\cang{\omega_{\text{plat}}} = 28,57\cdot\frac{12}{48} \approx 7,14\un{rad/s} \approx 68\un{rpm}$$
+        porque: 'Una marxa «més dura»: menys pedalades per minut, però cadascuna costa més força.'
+    resultado: '**68 rpm**, unes 23 pedalades per minut menys.'
 errores:
-  - error: Pensar que plato y rueda giran igual
-    explicacion: 'Entre el plato y la rueda hay una cadena: lo que se conserva es la velocidad de la cadena, no la $\omega$.'
-  - error: Invertir la relación de dientes
-    explicacion: 'Rueda pequeña (piñón) gira rápido; rueda grande (plato) gira despacio. Compruébalo antes de dar el resultado.'
+  - error: Pensar que plat i roda giren igual
+    explicacion: 'Entre el plat i la roda hi ha una cadena: el que es conserva és la velocitat de la cadena, no la $\omega$.'
+  - error: Invertir la relació de dents
+    explicacion: 'Roda petita (pinyó) gira ràpid; roda gran (plat) gira a poc a poc. Comprova-ho abans de donar el resultat.'

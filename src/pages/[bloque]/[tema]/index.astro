@@ -25,7 +25,7 @@ const cols = await Promise.all(
 	(await getCollections(topic.id)).map(async (c) => ({
 		...c,
 		n: (await getExercises(topic.id, 'practica')).filter((e) => e.data.coleccion === c.id).length,
-		fecha: new Date(c.data.fecha).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' }),
+		fecha: new Date(c.data.fecha).toLocaleDateString('ca-ES', { day: 'numeric', month: 'long' }),
 	})),
 );
 const reqs = topic.data.requisitos.map((r) => allTopics.find((t) => t.id === r.id)!).filter(Boolean);
@@ -48,9 +48,9 @@ const map = await Promise.all(topic.data.mapa.map(async (m) => ({ q: m.pregunta,
 				<h1>{topic.data.titulo}</h1>
 				<p class="lead">{topic.data.esencia ?? topic.data.resumen}</p>
 				<div class="actions">
-					<a class="btn btn-primary" href={stageUrl(topic, 'fenomeno')}>Empezar por el fenómeno <Icon name="arrow-right" /></a>
-					<a class="btn" href={`${stageUrl(topic, 'visualiza')}#laboratorio`}><Icon name="flask" /> Ir al laboratorio</a>
-					<a class="btn btn-ghost" href={stageUrl(topic, 'practica')}><Icon name="pencil" /> Practicar</a>
+					<a class="btn btn-primary" href={stageUrl(topic, 'fenomeno')}>Comença pel fenomen <Icon name="arrow-right" /></a>
+					<a class="btn" href={`${stageUrl(topic, 'visualiza')}#laboratorio`}><Icon name="flask" /> Ves al laboratori</a>
+					<a class="btn btn-ghost" href={stageUrl(topic, 'practica')}><Icon name="pencil" /> Practica</a>
 				</div>
 			</div>
 			<div class="card figure">
@@ -60,28 +60,28 @@ const map = await Promise.all(topic.data.mapa.map(async (m) => ({ q: m.pregunta,
 	</section>
 
 	<section class="container section-tight">
-		<h2>Tu recorrido</h2>
+		<h2>El teu recorregut</h2>
 		<MethodStrip topic={topic} lessons={lessons} exerciseCount={practice.length} />
 	</section>
 
 	{
 		cols.length > 0 && (
 			<section class="container section-tight" id="colecciones">
-				<h2>Colecciones de clase y exámenes</h2>
-				<p class="muted cols-intro">Los problemas de tus hojas de clase, resueltos y con variantes para practicar, y exámenes de práctica para ponerte a prueba.</p>
+				<h2>Col·leccions de classe i exàmens</h2>
+				<p class="muted cols-intro">Els problemes dels teus fulls de classe, resolts i amb variants per practicar, i exàmens de pràctica per posar-te a prova.</p>
 				<div class="cols">
 					{cols.map((c) => (
 						<a class="col-card" href={collectionUrl(topic, c.id)}>
 							<Icon name={c.data.tipo === 'examen' ? 'clock' : c.data.tipo === 'repaso' ? 'book' : 'layers'} size={26} />
 							<span>
-								<span class="col-k">{c.data.tipo === 'examen' ? `Examen de práctica${c.data.minutos ? ` · ${c.data.minutos} min` : ''}` : c.data.tipo === 'repaso' ? 'Review · hoja de repaso' : `Hoja de clase · ${c.fecha}`}</span>
+								<span class="col-k">{c.data.tipo === 'examen' ? `Examen de pràctica${c.data.minutos ? ` · ${c.data.minutos} min` : ''}` : c.data.tipo === 'repaso' ? 'Review · full de repàs' : `Full de classe · ${c.fecha}`}</span>
 								<strong>{c.data.titulo}</strong>
 								<span class="col-d">
 									{c.data.tipo === 'examen'
-										? `${c.data.principales.length} ejercicios de nivel examen con pistas y solución explicada`
+										? `${c.data.principales.length} exercicis de nivell d’examen amb pistes i solució explicada`
 										: c.data.tipo === 'repaso'
-											? `${c.data.principales.length} ejercicios con casillas para comprobar, pistas y solución paso a paso`
-											: `${c.data.principales.length} problemas con explicación en dibujos y ${c.n - c.data.principales.length} variantes`}
+											? `${c.data.principales.length} exercicis amb caselles per comprovar, pistes i solució pas a pas`
+											: `${c.data.principales.length} problemes amb explicació en dibuixos i ${c.n - c.data.principales.length} variants`}
 								</span>
 							</span>
 							<Icon name="arrow-right" />
@@ -94,14 +94,14 @@ const map = await Promise.all(topic.data.mapa.map(async (m) => ({ q: m.pregunta,
 
 	<section class="container section-tight two">
 		<div class="card box">
-			<h2 class="h3">Antes de empezar</h2>
-			<p>{topic.data.antes ?? 'Para este tema te conviene repasar:'}</p>
+			<h2 class="h3">Abans de començar</h2>
+			<p>{topic.data.antes ?? 'Per a aquest tema et convé repassar:'}</p>
 			<ul class="reqs">
 				{
 					reqs.map((r) => (
 						<li>
 							<strong>{r.data.sigla ?? r.data.titulo}</strong>: {r.data.resumen}
-							{!isAvailable(r) && <span class="tag tag-locked"><Icon name="lock" size={12} /> Tema en preparación</span>}
+							{!isAvailable(r) && <span class="tag tag-locked"><Icon name="lock" size={12} /> Tema en preparació</span>}
 						</li>
 					))
 				}
@@ -109,27 +109,27 @@ const map = await Promise.all(topic.data.mapa.map(async (m) => ({ q: m.pregunta,
 			{
 				topic.data.repaso && (
 					<p class="muted">
-						No hace falta que los domines: en la etapa 2 tienes un <a href={`${stageUrl(topic, 'variables')}#${topic.data.repaso}`}>repaso exprés</a> con lo imprescindible.
+						No cal que els dominis: a l’etapa 2 tens un <a href={`${stageUrl(topic, 'variables')}#${topic.data.repaso}`}>repàs exprés</a> amb l’imprescindible.
 					</p>
 				)
 			}
-			<h3 class="h4">Qué ejercicios encontrarás</h3>
+			<h3 class="h4">Quins exercicis hi trobaràs</h3>
 			<ul class="levels">
 				{
 					byDifficulty.map((d) => (
 						<li>
 							<span class="lv" data-level={d.nivel}>{'●'.repeat(d.nivel)}<span class="off">{'●'.repeat(4 - d.nivel)}</span></span>
-							<span><strong>{d.label}</strong>: {d.n} {d.n === 1 ? 'ejercicio' : 'ejercicios'}</span>
+							<span><strong>{d.label}</strong>: {d.n} {d.n === 1 ? 'exercici' : 'exercicis'}</span>
 						</li>
 					))
 				}
 			</ul>
 		</div>
 		{map.length > 0 && <div class="card box">
-			<h2 class="h3">Mapa rápido: cada pregunta, una condición</h2>
-			<p class="muted">El truco de casi todos los problemas: traducir lo que te preguntan a una condición física.</p>
+			<h2 class="h3">Mapa ràpid: cada pregunta, una condició</h2>
+			<p class="muted">El truc de gairebé tots els problemes: traduir el que et pregunten a una condició física.</p>
 			<table class="map">
-				<thead><tr><th>Si te preguntan…</th><th>Condición</th><th>Te da…</th></tr></thead>
+				<thead><tr><th>Si et pregunten…</th><th>Condició</th><th>Et dona…</th></tr></thead>
 				<tbody>
 					{
 						map.map((m) => (

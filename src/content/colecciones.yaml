@@ -3,11 +3,11 @@
 # («variante_de») se muestran agrupadas bajo su problema principal.
 
 - id: cooperativa-2026-10-28
-  titulo: Hoja cooperativa del 28 de octubre
-  corto: Hoja cooperativa 28/10
+  titulo: Full cooperatiu del 28 d’octubre
+  corto: Full cooperatiu 28/10
   tema: movimiento-parabolico
   fecha: '2026-10-28'
-  descripcion: Los tres problemas de lanzamientos del Tema 2 que se trabajaron en grupo, con las correcciones del profesor, y tres variantes de cada uno para practicar de más fácil a más difícil.
+  descripcion: Els tres problemes de llançaments del Tema 2 que es van treballar en grup, amb les correccions del professor, i tres variants de cadascun per practicar de més fàcil a més difícil.
   fuente: hoja-cooperativa-2026-10-28
   principales: [saltador-longitud, bola-mesa, moto-rampas]
 
@@ -17,54 +17,54 @@
 
 - id: examen-parabolico-a
   tipo: examen
-  titulo: 'Examen de práctica A: lanzamientos'
+  titulo: 'Examen de pràctica A: llançaments'
   corto: Examen A
   tema: movimiento-parabolico
   fecha: '2026-11-19'
   minutos: 55
   basada_en: cooperativa-2026-10-28
-  descripcion: La bola que cae de una mesa y la moto entre rampas, pero sin datos directos. Hay que deducir la velocidad de salida a partir del ángulo de llegada, saltar entre rampas de distinta altura y acertar dentro de una caja.
+  descripcion: La bola que cau d’una taula i la moto entre rampes, però sense dades directes. Cal deduir la velocitat de sortida a partir de l’angle d’arribada, saltar entre rampes d’altura diferent i encertar dins d’una capsa.
   fuente: hoja-cooperativa-2026-10-28
   principales: [examen-a1-mesa-angulo, examen-a2-moto-desnivel, examen-a3-mesa-caja]
   instrucciones:
-    - 'Toma g = 9,8 m/s² y desprecia el rozamiento con el aire.'
-    - 'Usa el método de clase: escribe las ecuaciones de cada eje y conecta los ejes con el tiempo.'
-    - Trabaja con al menos tres decimales en los senos y cosenos.
-    - Contesta todo lo que pide cada apartado, con unidades.
+    - 'Pren g = 9,8 m/s² i menysprea el fregament amb l’aire.'
+    - 'Fes servir el mètode de classe: escriu les equacions de cada eix i connecta els eixos amb el temps.'
+    - Treballa amb almenys tres decimals en els sinus i cosinus.
+    - Contesta tot el que demana cada apartat, amb unitats.
 
 - id: examen-parabolico-b
   tipo: examen
-  titulo: 'Examen de práctica B: lanzamientos'
+  titulo: 'Examen de pràctica B: llançaments'
   corto: Examen B
   tema: movimiento-parabolico
   fecha: '2026-11-19'
   minutos: 55
   basada_en: cooperativa-2026-10-28
-  descripcion: Una bola de la que solo conoces el último tramo de la caída, una moto que tiene que aterrizar sobre una rampa de longitud limitada y una moto con dos ángulos posibles para el mismo salto.
+  descripcion: Una bola de la qual només coneixes l’últim tram de la caiguda, una moto que ha d’aterrar sobre una rampa de longitud limitada i una moto amb dos angles possibles per al mateix salt.
   fuente: hoja-cooperativa-2026-10-28
   principales: [examen-b1-mesa-ultimo-tramo, examen-b2-moto-margen, examen-b3-moto-dos-angulos]
   instrucciones:
-    - 'Toma g = 9,8 m/s² y desprecia el rozamiento con el aire.'
-    - 'Usa el método de clase: escribe las ecuaciones de cada eje y conecta los ejes con el tiempo.'
-    - Trabaja con al menos tres decimales en los senos y cosenos.
-    - Contesta todo lo que pide cada apartado, con unidades.
+    - 'Pren g = 9,8 m/s² i menysprea el fregament amb l’aire.'
+    - 'Fes servir el mètode de classe: escriu les equacions de cada eix i connecta els eixos amb el temps.'
+    - Treballa amb almenys tres decimals en els sinus i cosinus.
+    - Contesta tot el que demana cada apartat, amb unitats.
 
 - id: examen-parabolico-c
   tipo: examen
-  titulo: 'Examen de práctica C: lanzamientos'
+  titulo: 'Examen de pràctica C: llançaments'
   corto: Examen C
   tema: movimiento-parabolico
   fecha: '2026-11-19'
   minutos: 55
   basada_en: cooperativa-2026-10-28
-  descripcion: Una bola de la que conoces un instante intermedio, una moto que salta hacia una rampa más alta por encima de un cartel y una bola que llega al suelo al doble de su velocidad de salida.
+  descripcion: Una bola de la qual coneixes un instant intermedi, una moto que salta cap a una rampa més alta per sobre d’un cartell i una bola que arriba a terra al doble de la seva velocitat de sortida.
   fuente: hoja-cooperativa-2026-10-28
   principales: [examen-c1-mesa-45-grados, examen-c2-moto-cartel, examen-c3-mesa-doble-velocidad]
   instrucciones:
-    - 'Toma g = 9,8 m/s² y desprecia el rozamiento con el aire.'
-    - 'Usa el método de clase: escribe las ecuaciones de cada eje y conecta los ejes con el tiempo.'
-    - Trabaja con al menos tres decimales en los senos y cosenos.
-    - Contesta todo lo que pide cada apartado, con unidades.
+    - 'Pren g = 9,8 m/s² i menysprea el fregament amb l’aire.'
+    - 'Fes servir el mètode de classe: escriu les equacions de cada eix i connecta els eixos amb el temps.'
+    - Treballa amb almenys tres decimals en els sinus i cosinus.
+    - Contesta tot el que demana cada apartat, amb unitats.
 
 # ─── Review ───
 # Hojas de ejercicios que se añaden tal cual (enunciados y resultados de la
@@ -99,30 +99,30 @@
 
 - id: examen-circular-a
   tipo: examen
-  titulo: 'Examen de práctica A: movimiento circular'
+  titulo: 'Examen de pràctica A: moviment circular'
   corto: Examen MCU A
   tema: movimiento-circular
   fecha: '2026-12-10'
   minutos: 50
-  descripcion: Un disco duro con dos pistas, una centrifugadora que hay que programar a partir de la aceleración que exige un protocolo y dos trenes que se persiguen en una vía circular.
+  descripcion: Un disc dur amb dues pistes, una centrifugadora que cal programar a partir de l’acceleració que exigeix un protocol i dos trens que es persegueixen en una via circular.
   principales: [examen-1-disco-duro, examen-2-centrifugadora, examen-3-trenes-maqueta]
   instrucciones:
-    - 'Toma g = 9,8 m/s² y π con al menos cuatro cifras.'
-    - 'Pasa todos los datos al SI antes de operar: rpm → rad/s, cm → m, km/h → m/s.'
-    - 'Usa radianes en φ = φ₀ + ωt y en s = φR.'
-    - Contesta todo lo que pide cada apartado, con unidades, y justifica las preguntas de razonar.
+    - 'Pren g = 9,8 m/s² i π amb almenys quatre xifres.'
+    - 'Passa totes les dades al SI abans d’operar: rpm → rad/s, cm → m, km/h → m/s.'
+    - 'Fes servir radiants a φ = φ₀ + ωt i a s = φR.'
+    - Contesta tot el que demana cada apartat, amb unitats, i justifica les preguntes de raonar.
 
 - id: examen-circular-b
   tipo: examen
-  titulo: 'Examen de práctica B: movimiento circular'
+  titulo: 'Examen de pràctica B: moviment circular'
   corto: Examen MCU B
   tema: movimiento-circular
   fecha: '2026-12-10'
   minutos: 45
-  descripcion: Un satélite geoestacionario, el diseño de una rotonda y una curva con un criterio de seguridad, y cinco cuestiones de teoría de las que más se repiten en los exámenes.
+  descripcion: Un satèl·lit geoestacionari, el disseny d’una rotonda i una corba amb un criteri de seguretat, i cinc qüestions de teoria de les que més es repeteixen als exàmens.
   principales: [examen-4-geoestacionario, examen-5-rotonda-diseno, examen-6-preguntas-teoria]
   instrucciones:
-    - 'Toma g = 9,8 m/s² y π con al menos cuatro cifras.'
-    - 'El radio de una órbita se mide desde el centro de la Tierra.'
-    - Usa notación científica para los números muy grandes o muy pequeños.
-    - En las cuestiones de teoría, justifica cada respuesta en una o dos líneas.
+    - 'Pren g = 9,8 m/s² i π amb almenys quatre xifres.'
+    - 'El radi d’una òrbita es mesura des del centre de la Terra.'
+    - Fes servir notació científica per als nombres molt grans o molt petits.
+    - En les qüestions de teoria, justifica cada resposta en una o dues línies.

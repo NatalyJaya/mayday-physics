@@ -1,4 +1,4 @@
-titulo: ¿Cuándo vuelven a juntarse las agujas del reloj?
+titulo: Quan tornen a ajuntar-se les agulles del rellotge?
 tema: movimiento-circular
 rol: ejemplo
 orden: 3
@@ -6,146 +6,146 @@ procedencia: original
 inspirado_en: [yoquieroaprobar-encuentros]
 dificultad: avanzado
 habilidades: [planteamiento, matematicas, multipaso]
-resumen: A las 12 en punto las dos agujas coinciden. Velocidad angular de cada una y el instante exacto en que la minutera alcanza a la horaria.
+resumen: A les 12 en punt les dues agulles coincideixen. Velocitat angular de cadascuna i l’instant exacte en què el minuter atrapa l’horari.
 enunciado: |
-  A las **12:00** la aguja horaria y la minutera de un reloj están una encima de la otra. Las dos giran con movimiento circular uniforme.
+  A les **12:00** l’agulla de les hores (l’horari) i la dels minuts (el minuter) d’un rellotge són l’una sobre l’altra. Totes dues giren amb moviment circular uniforme.
 figura:
   tipo: circular
   estilo: reloj
   radio: ''
   sentido: horario
-  giro: 'las dos, en sentido horario'
+  giro: 'totes dues, en sentit horari'
   puntos:
     - { angulo: 90, r: 0.62, aguja: true }
     - { angulo: 90, r: 0.9, aguja: true, etiqueta: '12:00' }
 datos:
-  - { simbolo: 'T_{\text{min}}', valor: '1\un{h} = 3600\un{s}', significado: 'la minutera da una vuelta cada hora' }
-  - { simbolo: 'T_{\text{hor}}', valor: '12\un{h} = 43\,200\un{s}', significado: 'la horaria da una vuelta cada 12 horas' }
-  - { simbolo: '\cang{\varphi_0}', valor: '0', significado: 'a las 12:00 las dos están en la misma posición' }
+  - { simbolo: 'T_{\text{min}}', valor: '1\un{h} = 3600\un{s}', significado: 'el minuter fa una volta cada hora' }
+  - { simbolo: 'T_{\text{hor}}', valor: '12\un{h} = 43\,200\un{s}', significado: 'l’horari fa una volta cada 12 hores' }
+  - { simbolo: '\cang{\varphi_0}', valor: '0', significado: 'a les 12:00 totes dues són a la mateixa posició' }
 incognitas:
-  - La velocidad angular de cada aguja, en rad/s.
-  - El primer instante después de las 12:00 en el que vuelven a coincidir.
-  - Cuántas veces coinciden en 12 horas.
+  - La velocitat angular de cada agulla, en rad/s.
+  - El primer instant després de les 12:00 en què tornen a coincidir.
+  - Quantes vegades coincideixen en 12 hores.
 interpretacion: |
-  Es un **problema de encuentro**, como dos coches en una carretera, pero en una circunferencia. Las dos agujas salen juntas y giran en el mismo sentido; la minutera es más rápida y se adelanta.
+  És un **problema de trobada**, com dos cotxes en una carretera, però en una circumferència. Les dues agulles surten juntes i giren en el mateix sentit; el minuter és més ràpid i s’avança.
 
-  A la **1:00** la minutera vuelve a estar en el 12, pero la horaria ya ha avanzado hasta el 1: todavía no se han juntado. La minutera la alcanza un poco después, cuando le ha sacado **una vuelta completa** de ventaja.
+  A la **1:00** el minuter torna a ser al 12, però l’horari ja ha avançat fins a l’1: encara no s’han ajuntat. El minuter l’atrapa una mica després, quan li ha tret **una volta completa** d’avantatge.
 conceptos:
   - '$\cang{\omega} = \dfrac{2\pi}{T}$'
-  - 'Ecuación del MCU: $\cang{\varphi} = \cang{\varphi_0} + \cang{\omega}\,t$'
-  - 'Encuentro en el mismo sentido: $\cang{\varphi_{\text{min}}} = \cang{\varphi_{\text{hor}}} + 2\pi$ (la rápida saca una vuelta a la lenta)'
+  - 'Equació del MCU: $\cang{\varphi} = \cang{\varphi_0} + \cang{\omega}\,t$'
+  - 'Trobada en el mateix sentit: $\cang{\varphi_{\text{min}}} = \cang{\varphi_{\text{hor}}} + 2\pi$ (la ràpida treu una volta a la lenta)'
 visual:
-  - titulo: El método de los encuentros
+  - titulo: El mètode de les trobades
     figura:
       tipo: flujo
       pasos:
-        - { eje: w, titulo: 'Cada aguja', texto: '$\omega = 2\pi/T$' }
-        - { eje: w, titulo: 'Ecuaciones', texto: '$\varphi_{\text{min}} = \omega_{\text{min}}\,t$ · $\varphi_{\text{hor}} = \omega_{\text{hor}}\,t$' }
-        - { eje: t, titulo: 'Condición', texto: '$\varphi_{\text{min}} = \varphi_{\text{hor}} + 2\pi$' }
-        - { eje: c, titulo: 'Despeja', texto: '$t = 2\pi/(\omega_{\text{min}} - \omega_{\text{hor}})$' }
-  - titulo: El momento del encuentro
-    texto: 'Las dos salen del 12 y giran en sentido horario. La minutera da una vuelta entera y un poco más; la horaria solo avanza un trozo. Se juntan cuando la minutera le ha sacado exactamente una vuelta.'
+        - { eje: w, titulo: 'Cada agulla', texto: '$\omega = 2\pi/T$' }
+        - { eje: w, titulo: 'Equacions', texto: '$\varphi_{\text{min}} = \omega_{\text{min}}\,t$ · $\varphi_{\text{hor}} = \omega_{\text{hor}}\,t$' }
+        - { eje: t, titulo: 'Condició', texto: '$\varphi_{\text{min}} = \varphi_{\text{hor}} + 2\pi$' }
+        - { eje: c, titulo: 'Aïlla', texto: '$t = 2\pi/(\omega_{\text{min}} - \omega_{\text{hor}})$' }
+  - titulo: El moment de la trobada
+    texto: 'Totes dues surten del 12 i giren en sentit horari. El minuter fa una volta sencera i una mica més; l’horari només avança un tros. S’ajunten quan el minuter li ha tret exactament una volta.'
     figura:
       tipo: encuentro
-      a: { nombre: 'Minutera', omega: -12, phi0: 90 }
-      b: { nombre: 'Horaria', omega: -1, phi0: 90 }
+      a: { nombre: 'Minuter', omega: -12, phi0: 90 }
+      b: { nombre: 'Horari', omega: -1, phi0: 90 }
       tiempo: 't ≈ 65,5 min'
       nota: '$\Delta\varphi_{\text{min}} - \Delta\varphi_{\text{hor}} = 2\pi$'
 apartados:
   - id: a
-    enunciado: Calcula la velocidad angular de cada aguja, en rad/s.
+    enunciado: Calcula la velocitat angular de cada agulla, en rad/s.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cang{\omega_{\text{min}}}'
-          etiqueta: Velocidad angular de la minutera
+          etiqueta: Velocitat angular del minuter
           unidad: rad/s
           valor: 0.0017453
           tolerancia_abs: 0.000001
           trampas:
-            - { valor: 0.10472, explicacion: 'Eso es en rad/**min** (o has usado 60 s como periodo). La minutera tarda 1 hora, 3600 s, en dar una vuelta.' }
+            - { valor: 0.10472, explicacion: 'Això és en rad/**min** (o has fet servir 60 s com a període). El minuter triga 1 hora, 3600 s, a fer una volta.' }
         - simbolo: '\cang{\omega_{\text{hor}}}'
-          etiqueta: Velocidad angular de la horaria
+          etiqueta: Velocitat angular de l’horari
           unidad: rad/s
           valor: 0.00014544
           tolerancia_abs: 0.0000001
           trampas:
-            - { valor: 0.00007272, explicacion: 'Eso sería una vuelta en 24 h. La aguja horaria de un reloj da la vuelta a la esfera en **12** horas.' }
+            - { valor: 0.00007272, explicacion: 'Això seria una volta en 24 h. L’agulla de les hores d’un rellotge fa la volta a l’esfera en **12** hores.' }
     pistas:
-      - 'Pasa los periodos a segundos: 1 h = 3600 s y 12 h = 43 200 s.'
-      - 'Puedes escribir los resultados con notación científica: 1,745·10⁻³ se escribe 1,745e-3.'
+      - 'Passa els períodes a segons: 1 h = 3600 s i 12 h = 43 200 s.'
+      - 'Pots escriure els resultats amb notació científica: 1,745·10⁻³ s’escriu 1,745e-3.'
     pasos:
-      - titulo: Los periodos, en segundos
-        piensa: ¿Cuánto tarda cada aguja en dar una vuelta completa a la esfera?
-        desarrollo: 'Minutera: $T_{\text{min}} = 1$ h $= 3600$ s. Horaria: $T_{\text{hor}} = 12$ h $= 43\,200$ s.'
-        porque: La aguja horaria recorre las 12 horas de la esfera en 12 horas. Es un error frecuente pensar que tarda 24.
-      - titulo: Las velocidades angulares
+      - titulo: Els períodes, en segons
+        piensa: Quant triga cada agulla a fer una volta completa a l’esfera?
+        desarrollo: 'Minuter: $T_{\text{min}} = 1$ h $= 3600$ s. Horari: $T_{\text{hor}} = 12$ h $= 43\,200$ s.'
+        porque: L’agulla de les hores recorre les 12 hores de l’esfera en 12 hores. És un error freqüent pensar que en triga 24.
+      - titulo: Les velocitats angulars
         desarrollo: |
           $$\cang{\omega_{\text{min}}} = \frac{2\pi}{3600} = 1,745\cdot 10^{-3}\un{rad/s} \qquad \cang{\omega_{\text{hor}}} = \frac{2\pi}{43\,200} = 1,454\cdot 10^{-4}\un{rad/s}$$
-        porque: 'La minutera es exactamente 12 veces más rápida que la horaria. Conviene dejarlas como fracciones de $\pi$ para el siguiente apartado.'
-    resultado: '$\omega_{\text{min}} = \dfrac{\pi}{1800} \approx$ **1,745·10⁻³ rad/s** y $\omega_{\text{hor}} = \dfrac{\pi}{21\,600} \approx$ **1,454·10⁻⁴ rad/s**.'
+        porque: 'El minuter és exactament 12 vegades més ràpid que l’horari. Convé deixar-les com a fraccions de $\pi$ per a l’apartat següent.'
+    resultado: '$\omega_{\text{min}} = \dfrac{\pi}{1800} \approx$ **1,745·10⁻³ rad/s** i $\omega_{\text{hor}} = \dfrac{\pi}{21\,600} \approx$ **1,454·10⁻⁴ rad/s**.'
   - id: b
-    enunciado: ¿Cuánto tiempo después de las 12:00 vuelven a coincidir por primera vez? Da el resultado en minutos e indica la hora (con los segundos).
+    enunciado: Quant de temps després de les 12:00 tornen a coincidir per primera vegada? Dona el resultat en minuts i indica l’hora (amb els segons).
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 't'
-          etiqueta: Tiempo hasta el primer encuentro
+          etiqueta: Temps fins a la primera trobada
           unidad: min
           valor: 65.4545
           trampas:
-            - { valor: 60, explicacion: 'A la 1:00 la minutera está en el 12, pero la horaria ya está en el 1. Todavía no se han juntado.' }
-            - { valor: 0, explicacion: '$t = 0$ es el instante de salida. Con $\varphi_{\text{min}} = \varphi_{\text{hor}}$ sin sumar la vuelta solo sale esa solución: falta el $2\pi$.' }
-            - { valor: 55.38, explicacion: 'Has sumado las velocidades angulares. Se suman cuando giran en sentidos **contrarios**; aquí giran en el mismo sentido y se restan.' }
+            - { valor: 60, explicacion: 'A la 1:00 el minuter és al 12, però l’horari ja és a l’1. Encara no s’han ajuntat.' }
+            - { valor: 0, explicacion: '$t = 0$ és l’instant de sortida. Amb $\varphi_{\text{min}} = \varphi_{\text{hor}}$ sense sumar la volta només surt aquesta solució: falta el $2\pi$.' }
+            - { valor: 55.38, explicacion: 'Has sumat les velocitats angulars. Se sumen quan giren en sentits **contraris**; aquí giren en el mateix sentit i es resten.' }
     pistas:
-      - 'Escribe la ecuación de cada aguja: $\varphi = \omega\,t$ (las dos salen de $\varphi_0 = 0$).'
-      - 'Coinciden cuando la minutera ha girado **una vuelta más** que la horaria: $\omega_{\text{min}}\,t = \omega_{\text{hor}}\,t + 2\pi$.'
+      - 'Escriu l’equació de cada agulla: $\varphi = \omega\,t$ (totes dues surten de $\varphi_0 = 0$).'
+      - 'Coincideixen quan el minuter ha girat **una volta més** que l’horari: $\omega_{\text{min}}\,t = \omega_{\text{hor}}\,t + 2\pi$.'
     pasos:
-      - titulo: Ecuaciones del movimiento
-        piensa: Con el origen de ángulos en el 12 y las 12:00 como $t = 0$, ¿qué ecuación tiene cada aguja?
+      - titulo: Equacions del moviment
+        piensa: Amb l’origen d’angles al 12 i les 12:00 com a $t = 0$, quina equació té cada agulla?
         desarrollo: |
           $$\cang{\varphi_{\text{min}}} = \frac{\pi}{1800}\,t \qquad\qquad \cang{\varphi_{\text{hor}}} = \frac{\pi}{21\,600}\,t$$
-        porque: Las dos giran en el mismo sentido (horario). Tomamos ese sentido como positivo para trabajar con números positivos.
-      - titulo: La condición de encuentro
-        piensa: Si igualas los dos ángulos, ¿qué solución sale? ¿Es la que buscas?
+        porque: Totes dues giren en el mateix sentit (horari). Prenem aquest sentit com a positiu per treballar amb nombres positius.
+      - titulo: La condició de trobada
+        piensa: Si iguales els dos angles, quina solució surt? És la que busques?
         desarrollo: |
           $$\cang{\varphi_{\text{min}}} = \cang{\varphi_{\text{hor}}} + 2\pi$$
-        porque: 'Si pones $\varphi_{\text{min}} = \varphi_{\text{hor}}$ solo sale $t = 0$, la salida. Un ángulo y ese ángulo más una vuelta son la misma posición: la minutera alcanza a la horaria cuando le ha sacado exactamente una vuelta.'
-      - titulo: Despeja el tiempo
+        porque: 'Si poses $\varphi_{\text{min}} = \varphi_{\text{hor}}$ només surt $t = 0$, la sortida. Un angle i aquest angle més una volta són la mateixa posició: el minuter atrapa l’horari quan li ha tret exactament una volta.'
+      - titulo: Aïlla el temps
         desarrollo: |
           $$\frac{\pi}{1800}\,t - \frac{\pi}{21\,600}\,t = 2\pi \;\Rightarrow\; t\left(\frac{12 - 1}{21\,600}\right) = 2 \;\Rightarrow\; t = \frac{43\,200}{11} = 3927,3\un{s}$$
-        porque: 'Se divide todo entre $\pi$ y se pone denominador común. Equivale a $t = 2\pi/(\omega_{\text{min}} - \omega_{\text{hor}})$: el ángulo que hay que recuperar entre la velocidad angular relativa.'
-      - titulo: Pásalo a minutos y a hora
+        porque: 'Es divideix tot entre $\pi$ i es posa denominador comú. Equival a $t = 2\pi/(\omega_{\text{min}} - \omega_{\text{hor}})$: l’angle que cal recuperar entre la velocitat angular relativa.'
+      - titulo: Passa-ho a minuts i a hora
         desarrollo: |
           $$t = \frac{3927,3}{60} = 65,45\un{min} = 1\un{h}\ 5\un{min}\ 27\un{s}$$
-        porque: 'Tiene sentido: es un poco más de una hora, porque a la 1:00 la horaria está en el 1 (5 minutos de esfera por delante) y la minutera tarda algo más de 5 minutos en alcanzarla.'
-    resultado: 'Vuelven a coincidir a los **65,45 min**, es decir, a la **1:05:27** aproximadamente.'
+        porque: 'Té sentit: és una mica més d’una hora, perquè a la 1:00 l’horari és a l’1 (5 minuts d’esfera per davant) i el minuter triga una mica més de 5 minuts a atrapar-lo.'
+    resultado: 'Tornen a coincidir als **65,45 min**, és a dir, a la **1:05:27** aproximadament.'
   - id: c
-    enunciado: ¿Cuántas veces coinciden las agujas en 12 horas (contando las 12:00 una sola vez)?
+    enunciado: Quantes vegades coincideixen les agulles en 12 hores (comptant les 12:00 una sola vegada)?
     respuesta:
       tipo: opciones
       opciones:
-        - texto: '12 veces, una cada hora.'
-          explicacion: 'Coinciden cada 65,45 min, no cada 60 min. En 12 horas caben $720/65,45 = 11$ intervalos.'
-        - texto: '11 veces.'
+        - texto: '12 vegades, una cada hora.'
+          explicacion: 'Coincideixen cada 65,45 min, no cada 60 min. En 12 hores hi caben $720/65,45 = 11$ intervals.'
+        - texto: '11 vegades.'
           correcta: true
-          explicacion: 'Coinciden cada $12/11$ h. En 12 h: $12 \div (12/11) = 11$ veces. La minutera da 12 vueltas y la horaria 1: la minutera le saca 11 vueltas, y cada vuelta de ventaja es un encuentro.'
-        - texto: '24 veces, porque también coinciden al pasar por el 6.'
-          explicacion: 'Al pasar por el 6 están en sentidos opuestos (forman 180°), no superpuestas.'
+          explicacion: 'Coincideixen cada $12/11$ h. En 12 h: $12 \div (12/11) = 11$ vegades. El minuter fa 12 voltes i l’horari 1: el minuter li treu 11 voltes, i cada volta d’avantatge és una trobada.'
+        - texto: '24 vegades, perquè també coincideixen en passar pel 6.'
+          explicacion: 'En passar pel 6 són en sentits oposats (formen 180°), no superposades.'
     pistas:
-      - 'En 12 horas, ¿cuántas vueltas da la minutera? ¿Y la horaria? ¿Cuántas vueltas le saca una a la otra?'
+      - 'En 12 hores, quantes voltes fa el minuter? I l’horari? Quantes voltes li treu l’un a l’altre?'
     pasos:
-      - titulo: Cuenta las vueltas de ventaja
-        desarrollo: 'En 12 h la minutera da 12 vueltas y la horaria, 1. La minutera le saca **11 vueltas**, y cada vuelta de ventaja es un encuentro.'
-        porque: 'También: $720\un{min}/65,45\un{min} = 11$.'
-    resultado: 'Coinciden **11 veces** en 12 horas.'
+      - titulo: Compta les voltes d’avantatge
+        desarrollo: 'En 12 h el minuter fa 12 voltes i l’horari, 1. El minuter li treu **11 voltes**, i cada volta d’avantatge és una trobada.'
+        porque: 'També: $720\un{min}/65,45\un{min} = 11$.'
+    resultado: 'Coincideixen **11 vegades** en 12 hores.'
 errores:
-  - error: Igualar los ángulos sin sumar la vuelta
-    explicacion: 'Con $\omega_{\text{min}} t = \omega_{\text{hor}} t$ solo sale $t = 0$. El primer encuentro es cuando la rápida le ha sacado $2\pi$ a la lenta.'
-  - error: Creer que la horaria tarda 24 horas en dar la vuelta
-    explicacion: 'La esfera tiene 12 horas: la aguja horaria da dos vueltas al día.'
-  - error: Sumar las velocidades angulares
-    explicacion: 'Se suman cuando los móviles van en sentidos contrarios (se acercan por los dos lados). Aquí van en el mismo sentido: se restan.'
+  - error: Igualar els angles sense sumar la volta
+    explicacion: 'Amb $\omega_{\text{min}} t = \omega_{\text{hor}} t$ només surt $t = 0$. La primera trobada és quan la ràpida li ha tret $2\pi$ a la lenta.'
+  - error: Creure que l’horari triga 24 hores a fer la volta
+    explicacion: 'L’esfera té 12 hores: l’agulla de les hores fa dues voltes al dia.'
+  - error: Sumar les velocitats angulars
+    explicacion: 'Se sumen quan els mòbils van en sentits contraris (s’acosten pels dos costats). Aquí van en el mateix sentit: es resten.'
 alternativas:
-  - titulo: Con grados por minuto, sin radianes
-    desarrollo: 'La minutera gira 6°/min y la horaria, 0,5°/min. La minutera gana 5,5° por minuto y tiene que ganar 360°: $t = 360/5,5 = 65,45$ min. Vale porque aquí solo se comparan ángulos; para arcos o velocidades lineales sí hacen falta radianes.'
+  - titulo: Amb graus per minut, sense radiants
+    desarrollo: 'El minuter gira 6°/min i l’horari, 0,5°/min. El minuter guanya 5,5° per minut i ha de guanyar 360°: $t = 360/5,5 = 65,45$ min. Val perquè aquí només es comparen angles; per a arcs o velocitats lineals sí que calen radiants.'

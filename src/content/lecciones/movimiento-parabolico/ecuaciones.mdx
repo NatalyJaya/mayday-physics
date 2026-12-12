@@ -1,204 +1,204 @@
 ---
 tema: movimiento-parabolico
 etapa: ecuaciones
-titulo: De dónde salen las ecuaciones
-descripcion: Deducimos las ecuaciones a partir de una sola idea física y vemos qué suponen, cuándo usarlas y, sobre todo, cuándo no.
+titulo: D’on surten les equacions
+descripcion: Deduïm les equacions a partir d’una sola idea física i veiem què suposen, quan fer-les servir i, sobretot, quan no.
 minutos: 20
 ---
 
 ## Una sola idea física
 
-Todo lo que viene a continuación sale de un único hecho: **durante el vuelo, la única fuerza que actúa es el peso**, que apunta hacia abajo. Por tanto, la aceleración del objeto es:
+Tot el que ve a continuació surt d’un únic fet: **durant el vol, l’única força que actua és el pes**, que apunta cap avall. Per tant, l’acceleració de l’objecte és:
 
 $$
 \vec a = (\,\cx{a_x},\ \cy{a_y}\,) = (\,0,\ -9,8\,)\ \text{m/s}^2
 $$
 
-En horizontal no hay aceleración y en vertical hay la de la gravedad. No necesitamos nada más: el resto son los dos movimientos que ya conoces, aplicados cada uno en su eje.
+En horitzontal no hi ha acceleració i en vertical hi ha la de la gravetat. No necessitem res més: la resta són els dos moviments que ja coneixes, aplicats cadascun al seu eix.
 
-## Las ecuaciones, paso a paso
+## Les equacions, pas a pas
 
-<Derivation titulo="Deducción de las ecuaciones del movimiento parabólico">
-	<Paso titulo="Descompón la velocidad inicial en sus dos componentes" porque="Cada eje tiene su propio movimiento, así que cada uno necesita su propia velocidad inicial. El enunciado te da el módulo y el ángulo; las ecuaciones necesitan las componentes.">
+<Derivation titulo="Deducció de les equacions del moviment parabòlic">
+	<Paso titulo="Descompon la velocitat inicial en les seves dues components" porque="Cada eix té el seu propi moviment, així que cadascun necessita la seva pròpia velocitat inicial. L’enunciat et dona el mòdul i l’angle; les equacions necessiten les components.">
 		$$
-		\cx{v_{0x}} = v_0\cos\alpha \qquad \cy{v_{0y}} = v_0\operatorname{sen}\alpha
+		\cx{v_{0x}} = v_0\cos\alpha \qquad \cy{v_{0y}} = v_0\sin\alpha
 		$$
 	</Paso>
-	<Paso titulo="Eje X: como $a_x = 0$, es un MRU" porque="Si no hay aceleración horizontal, la velocidad horizontal no cambia nunca. Es la ecuación del MRU con la velocidad $v_{0x}$.">
+	<Paso titulo="Eix X: com que $a_x = 0$, és un MRU" porque="Si no hi ha acceleració horitzontal, la velocitat horitzontal no canvia mai. És l’equació del MRU amb la velocitat $v_{0x}$.">
 		$$
 		\cx{v_x} = \cx{v_{0x}} \qquad\qquad \cx{x} = x_0 + \cx{v_{0x}}\,t
 		$$
 	</Paso>
-	<Paso titulo="Eje Y: como $a_y = -9,8$ m/s², es un MRUA" porque="Son las ecuaciones del MRUA con $a = g = -9,8$ m/s². El término $\tfrac12\,g\,t^2$ es el que, en la práctica, escribimos como $-4,9\,t^2$.">
+	<Paso titulo="Eix Y: com que $a_y = -9,8$ m/s², és un MRUA" porque="Són les equacions del MRUA amb $a = g = -9,8$ m/s². El terme $\tfrac12\,g\,t^2$ és el que, a la pràctica, escrivim com $-4,9\,t^2$.">
 		$$
 		\cy{v_y} = \cy{v_{0y}} + g\,t = \cy{v_{0y}} - 9,8\,t \qquad\qquad \cy{y} = y_0 + \cy{v_{0y}}\,t + \tfrac12\,g\,t^2 = y_0 + \cy{v_{0y}}\,t - 4,9\,t^2
 		$$
 	</Paso>
-	<Paso titulo="El tiempo es el mismo en los dos ejes" porque="No son dos objetos, es uno solo: está en un único sitio en cada instante. Por eso el $t$ de la ecuación de $x$ y el de la de $y$ son el mismo número.">
-		Con estas cuatro ecuaciones sabes **dónde está** $(x,\ y)$ y **cómo se mueve** $(v_x,\ v_y)$ en cualquier instante.
+	<Paso titulo="El temps és el mateix als dos eixos" porque="No són dos objectes, és un de sol: és en un únic lloc a cada instant. Per això el $t$ de l’equació de $x$ i el de la de $y$ són el mateix número.">
+		Amb aquestes quatre equacions saps **on és** $(x,\ y)$ i **com es mou** $(v_x,\ v_y)$ en qualsevol instant.
 	</Paso>
 </Derivation>
 
 <Formula
-	titulo="Ecuaciones del movimiento parabólico"
-	usala="un objeto se mueve libremente por el aire tras ser lanzado, solo bajo la acción de la gravedad. Sirve tanto si sale horizontal como inclinado, desde el suelo o desde una altura."
-	nousar="hay rozamiento importante, el objeto se impulsa a sí mismo, rueda por una superficie o recorre distancias tan grandes que $g$ ya no es constante."
+	titulo="Equacions del moviment parabòlic"
+	usala="un objecte es mou lliurement per l’aire després de ser llançat, només sota l’acció de la gravetat. Serveix tant si surt horitzontal com inclinat, des de terra o des d’una altura."
+	nousar="hi ha un fregament important, l’objecte s’impulsa ell mateix, rodola per una superfície o recorre distàncies tan grans que $g$ ja no és constant."
 >
 	$$
 	\begin{aligned}
 	\cx{x} &= x_0 + v_0\cos\alpha\cdot t & \cx{v_x} &= v_0\cos\alpha \\
-	\cy{y} &= y_0 + v_0\operatorname{sen}\alpha\cdot t - 4,9\,t^2 & \cy{v_y} &= v_0\operatorname{sen}\alpha - 9,8\,t
+	\cy{y} &= y_0 + v_0\sin\alpha\cdot t - 4,9\,t^2 & \cy{v_y} &= v_0\sin\alpha - 9,8\,t
 	\end{aligned}
 	$$
 </Formula>
 
-El **lanzamiento horizontal** es un caso particular: con $\alpha = 0°$, $\cos 0° = 1$ y $\operatorname{sen} 0° = 0$. Queda $\cx{v_{0x}} = v_0$ y $\cy{v_{0y}} = 0$.
+El **llançament horitzontal** és un cas particular: amb $\alpha = 0°$, $\cos 0° = 1$ i $\sin 0° = 0$. Queda $\cx{v_{0x}} = v_0$ i $\cy{v_{0y}} = 0$.
 
-| | Eje X (MRU) | Eje Y (MRUA) |
+| | Eix X (MRU) | Eix Y (MRUA) |
 | --- | --- | --- |
-| Velocidad inicial | $\cx{v_{0x}} = v_0\cos\alpha$ | $\cy{v_{0y}} = v_0\operatorname{sen}\alpha$ (0 si es horizontal) |
-| Aceleración | $0$ | $-9,8$ m/s² |
-| Posición | $\cx{x} = x_0 + \cx{v_{0x}}\,t$ | $\cy{y} = y_0 + \cy{v_{0y}}\,t - 4,9\,t^2$ |
-| Velocidad | $\cx{v_x} = \cx{v_{0x}}$ (constante) | $\cy{v_y} = \cy{v_{0y}} - 9,8\,t$ |
+| Velocitat inicial | $\cx{v_{0x}} = v_0\cos\alpha$ | $\cy{v_{0y}} = v_0\sin\alpha$ (0 si és horitzontal) |
+| Acceleració | $0$ | $-9,8$ m/s² |
+| Posició | $\cx{x} = x_0 + \cx{v_{0x}}\,t$ | $\cy{y} = y_0 + \cy{v_{0y}}\,t - 4,9\,t^2$ |
+| Velocitat | $\cx{v_x} = \cx{v_{0x}}$ (constant) | $\cy{v_y} = \cy{v_{0y}} - 9,8\,t$ |
 
-<Callout tipo="ojo" titulo="Un error copiado del cuaderno">
-	En la ecuación del eje X a veces aparece escrito $x = x_0\cdot v_{0x}\cdot\cos\alpha\cdot\Delta t$. Está mal por dos motivos: es una **suma** ($x_0 +$ lo que avanza) y el coseno **no se pone dos veces**. O escribes $v_{0x}\,t$ o escribes $v_0\cos\alpha\cdot t$, pero no las dos cosas a la vez.
+<Callout tipo="ojo" titulo="Un error copiat del quadern">
+	A l’equació de l’eix X de vegades apareix escrit $x = x_0\cdot v_{0x}\cdot\cos\alpha\cdot\Delta t$. Està malament per dos motius: és una **suma** ($x_0 +$ el que avança) i el cosinus **no es posa dues vegades**. O escrius $v_{0x}\,t$ o escrius $v_0\cos\alpha\cdot t$, però no les dues coses alhora.
 </Callout>
 
-## De las ecuaciones a las preguntas típicas
+## De les equacions a les preguntes típiques
 
-Las ecuaciones describen todo el movimiento. Para contestar a una pregunta concreta hay que **traducirla a una condición** y despejar.
+Les equacions descriuen tot el moviment. Per contestar una pregunta concreta cal **traduir-la a una condició** i aïllar.
 
-### Tiempo de vuelo: cuando $y = 0$
+### Temps de vol: quan $y = 0$
 
-El objeto llega al suelo cuando su altura vale cero. Se sustituye $y = 0$ en la ecuación del eje Y y se despeja $t$.
+L’objecte arriba a terra quan la seva altura val zero. Se substitueix $y = 0$ a l’equació de l’eix Y i s’aïlla $t$.
 
-**Desde el suelo** ($y_0 = 0$), la ecuación no tiene término independiente y se resuelve sacando factor común:
+**Des de terra** ($y_0 = 0$), l’equació no té terme independent i es resol traient factor comú:
 
 $$
 0 = \cy{v_{0y}}\,t - 4,9\,t^2 = t\,(\cy{v_{0y}} - 4,9\,t) \quad\Rightarrow\quad t = 0 \quad\text{o}\quad t_v = \frac{\cy{v_{0y}}}{4,9} = \frac{2\,\cy{v_{0y}}}{9,8}
 $$
 
-La solución $t = 0$ es el instante del lanzamiento, que también está en el suelo. La que nos interesa es la otra.
+La solució $t = 0$ és l’instant del llançament, que també és a terra. La que ens interessa és l’altra.
 
-**Desde una altura** ($y_0 > 0$) queda una ecuación de segundo grado completa:
+**Des d’una altura** ($y_0 > 0$) queda una equació de segon grau completa:
 
 $$
 4,9\,t^2 - \cy{v_{0y}}\,t - y_0 = 0 \quad\Rightarrow\quad t = \frac{\cy{v_{0y}} \pm \sqrt{\cy{v_{0y}}^2 + 4\cdot 4,9\cdot y_0}}{2\cdot 4,9}
 $$
 
-Una de las dos soluciones es **negativa**, es decir, anterior al lanzamiento, y se descarta.
+Una de les dues solucions és **negativa**, és a dir, anterior al llançament, i es descarta.
 
-<Callout tipo="porque" titulo="¿Por qué salen dos soluciones?">
-	Las ecuaciones describen la parábola completa, como si el objeto existiera también antes de lanzarlo. La solución negativa dice cuándo habría pasado por el suelo «subiendo» si la trayectoria hubiera empezado antes. Físicamente no ocurre, pero las matemáticas no lo saben: el que decide qué solución tiene sentido eres tú.
+<Callout tipo="porque" titulo="Per què surten dues solucions?">
+	Les equacions descriuen la paràbola completa, com si l’objecte existís també abans de llançar-lo. La solució negativa diu quan hauria passat per terra «pujant» si la trajectòria hagués començat abans. Físicament no passa, però les matemàtiques no ho saben: qui decideix quina solució té sentit ets tu.
 </Callout>
 
-### Altura máxima: cuando $v_y = 0$
+### Altura màxima: quan $v_y = 0$
 
-En el punto más alto el objeto deja de subir y todavía no ha empezado a bajar: su velocidad vertical es **cero**. Ojo: su velocidad **horizontal** no lo es, así que el objeto sigue moviéndose.
+Al punt més alt l’objecte deixa de pujar i encara no ha començat a baixar: la seva velocitat vertical és **zero**. Compte: la seva velocitat **horitzontal** no ho és, així que l’objecte continua movent-se.
 
 $$
 0 = \cy{v_{0y}} - 9,8\,t \quad\Rightarrow\quad t_s = \frac{\cy{v_{0y}}}{9,8}
-\qquad\text{y sustituyendo:}\qquad
-h_{\text{máx}} = y_0 + \frac{\cy{v_{0y}}^2}{2\cdot 9,8}
+\qquad\text{i substituint:}\qquad
+h_{\text{màx}} = y_0 + \frac{\cy{v_{0y}}^2}{2\cdot 9,8}
 $$
 
-<Callout tipo="idea" titulo="Simetría">
-	Si sale del suelo y vuelve al suelo, **tarda lo mismo en subir que en bajar**: $t_v = 2\,t_s$. Además, llega al suelo con la misma rapidez con la que salió y con el mismo ángulo, pero hacia abajo. Es una buena forma de comprobar tus resultados.
+<Callout tipo="idea" titulo="Simetria">
+	Si surt de terra i torna a terra, **triga el mateix a pujar que a baixar**: $t_v = 2\,t_s$. A més, arriba a terra amb la mateixa rapidesa amb què va sortir i amb el mateix angle, però cap avall. És una bona manera de comprovar els teus resultats.
 </Callout>
 
-### Alcance: la $x$ en el tiempo de vuelo
+### Abast: la $x$ en el temps de vol
 
-El alcance es lo que ha avanzado en horizontal durante todo el vuelo. Basta con usar el tiempo de vuelo en el eje X:
+L’abast és el que ha avançat en horitzontal durant tot el vol. N’hi ha prou de fer servir el temps de vol a l’eix X:
 
 $$
 R = \cx{v_{0x}}\cdot t_v
 $$
 
-Si sale del suelo y llega al suelo, se puede ir más allá. Sustituyendo $t_v = 2\,v_0\operatorname{sen}\alpha / 9,8$ y usando la identidad trigonométrica $2\operatorname{sen}\alpha\cos\alpha = \operatorname{sen} 2\alpha$:
+Si surt de terra i arriba a terra, es pot anar més enllà. Substituint $t_v = 2\,v_0\sin\alpha / 9,8$ i fent servir la identitat trigonomètrica $2\sin\alpha\cos\alpha = \sin 2\alpha$:
 
 $$
-R = v_0\cos\alpha\cdot\frac{2\,v_0\operatorname{sen}\alpha}{9,8} = \frac{v_0^2\cdot 2\operatorname{sen}\alpha\cos\alpha}{9,8} = \frac{v_0^2\operatorname{sen} 2\alpha}{9,8}
+R = v_0\cos\alpha\cdot\frac{2\,v_0\sin\alpha}{9,8} = \frac{v_0^2\cdot 2\sin\alpha\cos\alpha}{9,8} = \frac{v_0^2\sin 2\alpha}{9,8}
 $$
 
 <Formula
-	titulo="Alcance en terreno llano"
-	usala="el objeto sale y llega a la misma altura, como un balón chutado desde el césped que vuelve al césped."
-	nousar="se lanza desde una altura (un edificio, un acantilado, una mano a 2 m del suelo) o cae en un sitio más alto o más bajo. En ese caso calcula el tiempo de vuelo con $y = 0$ y luego $R = v_{0x}\,t_v$."
+	titulo="Abast en terreny pla"
+	usala="l’objecte surt i arriba a la mateixa altura, com una pilota xutada des de la gespa que torna a la gespa."
+	nousar="es llança des d’una altura (un edifici, un penya-segat, una mà a 2 m de terra) o cau en un lloc més alt o més baix. En aquest cas calcula el temps de vol amb $y = 0$ i després $R = v_{0x}\,t_v$."
 >
 	$$
-	R = \frac{v_0^2\operatorname{sen} 2\alpha}{g}
+	R = \frac{v_0^2\sin 2\alpha}{g}
 	$$
 </Formula>
 
-<Callout tipo="ojo" titulo="En el examen, el método de clase">
-	Esta fórmula no se ha visto en clase. Úsala para **comprobar** tus resultados, pero en el examen el profesor espera el método completo: tiempo de vuelo con $y = 0$ y después $R = v_{0x}\,t_v$. Lo mismo pasa con $v_y^2 = v_{0y}^2 + 2\,g\,\Delta y$: en una corrección escribió «¿de dónde sale esto? No lo hemos hecho en clase».
+<Callout tipo="ojo" titulo="A l’examen, el mètode de classe">
+	Aquesta fórmula no s’ha vist a classe. Fes-la servir per **comprovar** els teus resultats, però a l’examen el professor espera el mètode complet: temps de vol amb $y = 0$ i després $R = v_{0x}\,t_v$. El mateix passa amb $v_y^2 = v_{0y}^2 + 2\,g\,\Delta y$: en una correcció va escriure «d’on surt això? No ho hem fet a classe».
 </Callout>
 
-Esta fórmula esconde dos resultados muy útiles:
+Aquesta fórmula amaga dos resultats molt útils:
 
-- $\operatorname{sen} 2\alpha$ vale como mucho 1, y eso ocurre cuando $2\alpha = 90°$. Por tanto, **el alcance máximo se consigue con 45°**.
-- $\operatorname{sen}(2\cdot 30°) = \operatorname{sen} 60°$ y $\operatorname{sen}(2\cdot 60°) = \operatorname{sen} 120°$ valen lo mismo. **Dos ángulos complementarios** (que suman 90°) dan el **mismo alcance**.
+- $\sin 2\alpha$ val com a molt 1, i això passa quan $2\alpha = 90°$. Per tant, **l’abast màxim s’aconsegueix amb 45°**.
+- $\sin(2\cdot 30°) = \sin 60°$ i $\sin(2\cdot 60°) = \sin 120°$ valen el mateix. **Dos angles complementaris** (que sumen 90°) donen el **mateix abast**.
 
 <AngleExplorer />
 
-### Velocidad en cualquier instante
+### Velocitat en qualsevol instant
 
-Se calcula cada componente por separado y después se juntan con Pitágoras. El ángulo lo da la tangente:
+Es calcula cada component per separat i després s’ajunten amb Pitàgores. L’angle el dona la tangent:
 
 $$
 v = \sqrt{\cx{v_x}^2 + \cy{v_y}^2} \qquad\qquad \tan\theta = \frac{\cy{v_y}}{\cx{v_x}}
 $$
 
-El **signo** de $\cy{v_y}$ te dice si en ese instante sube (positivo) o baja (negativo). La velocidad siempre es **tangente** a la trayectoria: apunta hacia donde se está moviendo el objeto en ese momento.
+El **signe** de $\cy{v_y}$ et diu si en aquell instant puja (positiu) o baixa (negatiu). La velocitat sempre és **tangent** a la trajectòria: apunta cap a on s’està movent l’objecte en aquell moment.
 
 <VelocityTriangle />
 
-Las tres razones salen del **mismo triángulo**: la velocidad $v$ es la hipotenusa, $\cx{v_x}$ es el cateto contiguo al ángulo y $\cy{v_y}$ el opuesto.
+Les tres raons surten del **mateix triangle**: la velocitat $v$ és la hipotenusa, $\cx{v_x}$ és el catet contigu a l’angle i $\cy{v_y}$ l’oposat.
 
-- $\cos\theta = \cx{v_x}/v$ y $\operatorname{sen}\theta = \cy{v_y}/v$ son las que usas **al principio**, para descomponer $v_0$: $\cx{v_{0x}} = v_0\cos\alpha$ y $\cy{v_{0y}} = v_0\operatorname{sen}\alpha$.
-- $\tan\theta = \cy{v_y}/\cx{v_x}$ es la que usas **en un instante cualquiera**, porque entonces las ecuaciones te dan las dos componentes y lo que no conoces es $v$ ni $\theta$. La tangente no necesita la hipotenusa: $\tan\theta = \dfrac{\operatorname{sen}\theta}{\cos\theta} = \dfrac{\cy{v_y}/v}{\cx{v_x}/v} = \dfrac{\cy{v_y}}{\cx{v_x}}$.
+- $\cos\theta = \cx{v_x}/v$ i $\sin\theta = \cy{v_y}/v$ són les que fas servir **al principi**, per descompondre $v_0$: $\cx{v_{0x}} = v_0\cos\alpha$ i $\cy{v_{0y}} = v_0\sin\alpha$.
+- $\tan\theta = \cy{v_y}/\cx{v_x}$ és la que fas servir **en un instant qualsevol**, perquè llavors les equacions et donen les dues components i el que no coneixes és $v$ ni $\theta$. La tangent no necessita la hipotenusa: $\tan\theta = \dfrac{\sin\theta}{\cos\theta} = \dfrac{\cy{v_y}/v}{\cx{v_x}/v} = \dfrac{\cy{v_y}}{\cx{v_x}}$.
 
 <Callout tipo="ojo">
-	Si $\cy{v_y}$ es negativa, $\tan\theta$ también lo es y el ángulo sale **negativo**: la velocidad apunta por **debajo** de la horizontal. No es un error, es el objeto bajando.
+	Si $\cy{v_y}$ és negativa, $\tan\theta$ també ho és i l’angle surt **negatiu**: la velocitat apunta per **sota** de l’horitzontal. No és un error, és l’objecte baixant.
 </Callout>
 
-## Para saber más: la ecuación de la trayectoria
+## Per saber-ne més: l’equació de la trajectòria
 
-Las ecuaciones de posición te dicen dónde está el objeto **en cada instante**. A veces interesa otra cosa: **a qué altura pasa cuando está a una distancia dada**, sin pasar por el tiempo. Para eso hay que eliminar $t$ de las ecuaciones.
+Les equacions de posició et diuen on és l’objecte **a cada instant**. De vegades interessa una altra cosa: **a quina altura passa quan és a una distància donada**, sense passar pel temps. Per a això cal eliminar $t$ de les equacions.
 
-<Derivation titulo="De las ecuaciones de posición a la ecuación de la trayectoria">
-	<Paso titulo="Parte de las dos ecuaciones de posición" porque="Son las que ya tienes. Tomamos $x_0 = 0$ (medimos las distancias desde el punto de lanzamiento) para que las cuentas queden más limpias.">
+<Derivation titulo="De les equacions de posició a l’equació de la trajectòria">
+	<Paso titulo="Parteix de les dues equacions de posició" porque="Són les que ja tens. Prenem $x_0 = 0$ (mesurem les distàncies des del punt de llançament) perquè els càlculs quedin més nets.">
 		$$
-		\cx{x} = v_0\cos\alpha\cdot t \qquad\qquad \cy{y} = y_0 + v_0\operatorname{sen}\alpha\cdot t - 4,9\,t^2
+		\cx{x} = v_0\cos\alpha\cdot t \qquad\qquad \cy{y} = y_0 + v_0\sin\alpha\cdot t - 4,9\,t^2
 		$$
 	</Paso>
-	<Paso titulo="Despeja el tiempo de la ecuación del eje X" porque="El tiempo es lo único que comparten las dos ecuaciones. Si lo escribes en función de $x$, podrás quitarlo de la ecuación de $y$. Se despeja de la de X porque es la más sencilla: no tiene $t^2$.">
+	<Paso titulo="Aïlla el temps de l’equació de l’eix X" porque="El temps és l’única cosa que comparteixen les dues equacions. Si l’escrius en funció de $x$, el podràs treure de l’equació de $y$. S’aïlla de la de X perquè és la més senzilla: no té $t^2$.">
 		$$
 		t = \frac{\cx{x}}{v_0\cos\alpha}
 		$$
 	</Paso>
-	<Paso titulo="Sustituye ese $t$ en la ecuación del eje Y" porque="Donde ponía $t$, ahora pones lo que vale $t$. Ojo con el último término: el $t^2$ significa que **toda** la fracción va al cuadrado.">
+	<Paso titulo="Substitueix aquest $t$ a l’equació de l’eix Y" porque="On posava $t$, ara poses el que val $t$. Compte amb l’últim terme: el $t^2$ vol dir que **tota** la fracció va al quadrat.">
 		$$
-		\cy{y} = y_0 + v_0\operatorname{sen}\alpha\cdot\frac{\cx{x}}{v_0\cos\alpha} - 4,9\left(\frac{\cx{x}}{v_0\cos\alpha}\right)^{2}
-		$$
-	</Paso>
-	<Paso titulo="Simplifica el término del medio" porque="$v_0$ está arriba y abajo, así que se cancela. Lo que queda, $\operatorname{sen}\alpha/\cos\alpha$, es por definición $\tan\alpha$.">
-		$$
-		v_0\operatorname{sen}\alpha\cdot\frac{\cx{x}}{v_0\cos\alpha} = \cx{x}\cdot\frac{\operatorname{sen}\alpha}{\cos\alpha} = \cx{x}\tan\alpha
+		\cy{y} = y_0 + v_0\sin\alpha\cdot\frac{\cx{x}}{v_0\cos\alpha} - 4,9\left(\frac{\cx{x}}{v_0\cos\alpha}\right)^{2}
 		$$
 	</Paso>
-	<Paso titulo="Simplifica el último término" porque="Elevar una fracción al cuadrado es elevar el numerador y el denominador. Además, $4,9$ es $9,8/2$: escribirlo así deja a la vista la gravedad.">
+	<Paso titulo="Simplifica el terme del mig" porque="$v_0$ és a dalt i a baix, així que es cancel·la. El que queda, $\sin\alpha/\cos\alpha$, és per definició $\tan\alpha$.">
+		$$
+		v_0\sin\alpha\cdot\frac{\cx{x}}{v_0\cos\alpha} = \cx{x}\cdot\frac{\sin\alpha}{\cos\alpha} = \cx{x}\tan\alpha
+		$$
+	</Paso>
+	<Paso titulo="Simplifica l’últim terme" porque="Elevar una fracció al quadrat és elevar-ne el numerador i el denominador. A més, $4,9$ és $9,8/2$: escriure-ho així deixa a la vista la gravetat.">
 		$$
 		4,9\left(\frac{\cx{x}}{v_0\cos\alpha}\right)^{2} = \frac{4,9\,\cx{x}^2}{v_0^2\cos^2\alpha} = \frac{9,8\,\cx{x}^2}{2\,v_0^2\cos^2\alpha}
 		$$
 	</Paso>
-	<Paso titulo="Junta las piezas" porque="Ya no aparece $t$: la altura depende solo de la distancia horizontal.">
+	<Paso titulo="Ajunta les peces" porque="Ja no hi apareix $t$: l’altura depèn només de la distància horitzontal.">
 		$$
 		\cy{y} = y_0 + \cx{x}\tan\alpha - \frac{9,8\,\cx{x}^2}{2\,v_0^2\cos^2\alpha}
 		$$
 	</Paso>
-	<Paso titulo="Reconoce la forma de una parábola" porque="En un lanzamiento concreto, $y_0$, $v_0$ y $\alpha$ son números fijos. Entonces los tres coeficientes son constantes, y una ecuación de la forma $y = a + b\,x - c\,x^2$ es justo una parábola que se abre hacia abajo.">
+	<Paso titulo="Reconeix la forma d’una paràbola" porque="En un llançament concret, $y_0$, $v_0$ i $\alpha$ són números fixos. Aleshores els tres coeficients són constants, i una equació de la forma $y = a + b\,x - c\,x^2$ és justament una paràbola que s’obre cap avall.">
 		$$
 		\cy{y} = \underbrace{y_0}_{a} + \underbrace{\tan\alpha}_{b}\;\cx{x} - \underbrace{\frac{9,8}{2\,v_0^2\cos^2\alpha}}_{c}\;\cx{x}^2
 		$$
@@ -206,36 +206,36 @@ Las ecuaciones de posición te dicen dónde está el objeto **en cada instante**
 </Derivation>
 
 <Formula
-	titulo="Ecuación de la trayectoria"
-	usala="te preguntan por la altura a una distancia horizontal concreta, por ejemplo si el objeto supera una red, una barrera o un muro."
-	nousar="te preguntan por un instante (cuándo llega o cuánto tarda): para eso están las ecuaciones con el tiempo. Además, aquí $x$ se mide desde el punto de lanzamiento, no desde otro origen."
+	titulo="Equació de la trajectòria"
+	usala="et pregunten per l’altura a una distància horitzontal concreta, per exemple si l’objecte supera una xarxa, una barrera o un mur."
+	nousar="et pregunten per un instant (quan arriba o quant triga): per a això hi ha les equacions amb el temps. A més, aquí $x$ es mesura des del punt de llançament, no des d’un altre origen."
 >
 	$$
 	y = y_0 + x\tan\alpha - \frac{9,8\,x^2}{2\,v_0^2\cos^2\alpha}
 	$$
 </Formula>
 
-<Reveal titulo="Ejemplo rápido: ¿supera el muro?">
-	Lanzas una pelota desde el suelo a $20$ m/s y $45°$. Hay un muro de $7$ m de alto a $10$ m de distancia. ¿Pasa por encima?
+<Reveal titulo="Exemple ràpid: supera el mur?">
+	Llances una pilota des de terra a $20$ m/s i $45°$. Hi ha un mur de $7$ m d’alt a $10$ m de distància. Passa per sobre?
 
-	Con $\tan 45° = 1$ y $\cos^2 45° = 0,5$:
+	Amb $\tan 45° = 1$ i $\cos^2 45° = 0,5$:
 
 	$$
 	y = 0 + 10\cdot 1 - \frac{9,8\cdot 10^2}{2\cdot 20^2\cdot 0,5} = 10 - \frac{980}{400} = 10 - 2,45 = 7,55\ \text{m}
 	$$
 
-	A $10$ m de distancia la pelota está a $7,55$ m de altura, así que **sí pasa**, con $55$ cm de margen. Ni siquiera ha hecho falta calcular el tiempo.
+	A $10$ m de distància la pilota és a $7,55$ m d’altura, així que **sí que hi passa**, amb $55$ cm de marge. Ni tan sols ha calgut calcular el temps.
 </Reveal>
 
-Tiene la forma $y = a + b\,x - c\,x^2$: es **una parábola**. Es la demostración de lo que intuimos en la etapa 1. También es muy práctica cuando te preguntan si el objeto **supera un obstáculo** situado a una distancia conocida, como una barrera, una red o un muro.
+Té la forma $y = a + b\,x - c\,x^2$: és **una paràbola**. És la demostració del que vam intuir a l’etapa 1. També és molt pràctica quan et pregunten si l’objecte **supera un obstacle** situat a una distància coneguda, com una barrera, una xarxa o un mur.
 
-## Cuándo NO sirven estas ecuaciones
+## Quan NO serveixen aquestes equacions
 
 <Callout tipo="limite">
-	- **Cuando el aire importa**: objetos ligeros o con mucha superficie (pelotas de playa, plumas, paracaídas) o muy rápidos (un balón de fútbol a 100 km/h se queda bastante más corto que lo que predice el modelo).
-	- **Cuando el objeto tiene propulsión o efecto**: un cohete, un dron o un balón con mucho giro.
-	- **Cuando no vuela libremente**: mientras rueda por una rampa o después de rebotar, el movimiento es otro.
-	- **Cuando las distancias son enormes**: para proyectiles de cientos de kilómetros, $g$ cambia de dirección y de valor.
+	- **Quan l’aire importa**: objectes lleugers o amb molta superfície (pilotes de platja, plomes, paracaigudes) o molt ràpids (una pilota de futbol a 100 km/h es queda força més curta del que prediu el model).
+	- **Quan l’objecte té propulsió o efecte**: un coet, un dron o una pilota amb molt de gir.
+	- **Quan no vola lliurement**: mentre rodola per una rampa o després de rebotar, el moviment és un altre.
+	- **Quan les distàncies són enormes**: per a projectils de centenars de quilòmetres, $g$ canvia de direcció i de valor.
 </Callout>
 
-En los problemas de 1.º de Bachillerato, salvo que digan lo contrario, se supone siempre que estas condiciones se cumplen.
+Als problemes de 1r de Batxillerat, tret que diguin el contrari, se suposa sempre que aquestes condicions es compleixen.

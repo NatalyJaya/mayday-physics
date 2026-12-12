@@ -5,39 +5,39 @@ import Icon from '../ui/Icon.astro';
 
 <belt-transmission class="sim wide">
 	<div class="sim-head">
-		<h4>Transmitir un giro: correa o mismo eje</h4>
-		<p class="muted">El punto naranja de cada rueda te deja contar las vueltas.</p>
+		<h4>Transmetre un gir: corretja o mateix eix</h4>
+		<p class="muted">El punt taronja de cada roda et permet comptar les voltes.</p>
 	</div>
 	<div class="mc-layout">
-		<svg class="sim-svg" viewBox="0 0 660 340" role="img" aria-label="Dos ruedas unidas por una correa o montadas en el mismo eje, girando."></svg>
+		<svg class="sim-svg" viewBox="0 0 660 340" role="img" aria-label="Dues rodes unides per una corretja o muntades al mateix eix, girant."></svg>
 		<div class="mc-panel">
 			<fieldset class="mode">
-				<legend>Cómo se unen</legend>
-				<label><input type="radio" name="bt-mode" value="correa" checked /> Correa o cadena</label>
-				<label><input type="radio" name="bt-mode" value="eje" /> Mismo eje</label>
+				<legend>Com s’uneixen</legend>
+				<label><input type="radio" name="bt-mode" value="correa" checked /> Corretja o cadena</label>
+				<label><input type="radio" name="bt-mode" value="eje" /> Mateix eix</label>
 			</fieldset>
 			<div class="mc-param">
-				<label>Radio de la rueda 1, <i>R₁</i>: <output class="num" data-out="R1"></output></label>
-				<input type="range" data-k="R1" min="3" max="15" step="0.5" value="12" aria-label="Radio de la rueda 1 (cm)" />
+				<label>Radi de la roda 1, <i>R₁</i>: <output class="num" data-out="R1"></output></label>
+				<input type="range" data-k="R1" min="3" max="15" step="0.5" value="12" aria-label="Radi de la roda 1 (cm)" />
 			</div>
 			<div class="mc-param">
-				<label>Radio de la rueda 2, <i>R₂</i>: <output class="num" data-out="R2"></output></label>
-				<input type="range" data-k="R2" min="3" max="15" step="0.5" value="5" aria-label="Radio de la rueda 2 (cm)" />
+				<label>Radi de la roda 2, <i>R₂</i>: <output class="num" data-out="R2"></output></label>
+				<input type="range" data-k="R2" min="3" max="15" step="0.5" value="5" aria-label="Radi de la roda 2 (cm)" />
 			</div>
 			<div class="mc-param">
-				<label>Velocidad angular de la rueda 1, <i>ω₁</i>: <output class="num" data-out="w1"></output></label>
-				<input type="range" data-k="w1" min="0.5" max="4" step="0.1" value="2" aria-label="Velocidad angular de la rueda 1 (rad/s)" />
+				<label>Velocitat angular de la roda 1, <i>ω₁</i>: <output class="num" data-out="w1"></output></label>
+				<input type="range" data-k="w1" min="0.5" max="4" step="0.1" value="2" aria-label="Velocitat angular de la roda 1 (rad/s)" />
 			</div>
 			<dl>
-				<div class="l"><dt>Borde de la rueda 1</dt><dd data-out="v1"></dd></div>
-				<div class="w"><dt>Rueda 2</dt><dd data-out="w2"></dd></div>
-				<div class="l"><dt>Borde de la rueda 2</dt><dd data-out="v2"></dd></div>
+				<div class="l"><dt>Vora de la roda 1</dt><dd data-out="v1"></dd></div>
+				<div class="w"><dt>Roda 2</dt><dd data-out="w2"></dd></div>
+				<div class="l"><dt>Vora de la roda 2</dt><dd data-out="v2"></dd></div>
 			</dl>
 			<p class="mc-note" data-out="rule"></p>
 			<div class="sim-controls">
 				<button type="button" class="btn btn-sm mc-play" data-state="paused">
 					<span class="i-play"><Icon name="play" size={16} /></span><span class="i-pause"><Icon name="pause" size={16} /></span>
-					<span>Girar / parar</span>
+					<span>Gira / atura</span>
 				</button>
 			</div>
 		</div>

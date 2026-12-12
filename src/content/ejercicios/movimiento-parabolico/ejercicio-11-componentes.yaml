@@ -1,75 +1,75 @@
-titulo: La componente que falta
+titulo: La component que falta
 tema: movimiento-parabolico
 orden: 2
 procedencia: alumno
 fuente: cuaderno-alumno
-nota_fuente: Ejercicio 11 del cuaderno. En el cuaderno solo aparecen los datos (v₀ = 32 m/s y v₀ₓ = 20 m/s) y la incógnita; el enunciado es una reconstrucción mínima.
+nota_fuente: Exercici 11 del quadern. Al quadern només hi apareixen les dades (v₀ = 32 m/s i v₀ₓ = 20 m/s) i la incògnita; l’enunciat és una reconstrucció mínima.
 dificultad: basico
 habilidades: [vectores, matematicas]
-resumen: Conocidos el módulo de la velocidad inicial y su componente horizontal, halla la vertical y el ángulo.
+resumen: Coneguts el mòdul de la velocitat inicial i la seva component horitzontal, troba la vertical i l’angle.
 enunciado: |
-  Un objeto se lanza con una velocidad inicial de **32 m/s**. Su componente horizontal vale **20 m/s**.
+  Un objecte es llança amb una velocitat inicial de **32 m/s**. La seva component horitzontal val **20 m/s**.
 datos:
-  - { simbolo: 'v_0', valor: '32\un{m/s}', significado: 'módulo de la velocidad inicial (la hipotenusa)' }
-  - { simbolo: '\cx{v_{0x}}', valor: '20\un{m/s}', significado: 'componente horizontal (un cateto)' }
+  - { simbolo: 'v_0', valor: '32\un{m/s}', significado: 'mòdul de la velocitat inicial (la hipotenusa)' }
+  - { simbolo: '\cx{v_{0x}}', valor: '20\un{m/s}', significado: 'component horitzontal (un catet)' }
 incognitas:
-  - 'La componente vertical $\cy{v_{0y}}$.'
-  - 'El ángulo de lanzamiento $\alpha$.'
+  - 'La component vertical $\cy{v_{0y}}$.'
+  - 'L’angle de llançament $\alpha$.'
 interpretacion: |
-  La velocidad inicial y sus dos componentes forman un triángulo rectángulo: $v_0$ es la hipotenusa y $\cx{v_{0x}}$ y $\cy{v_{0y}}$ son los catetos. Nos dan la hipotenusa y un cateto y nos piden el otro cateto.
+  La velocitat inicial i les seves dues components formen un triangle rectangle: $v_0$ és la hipotenusa i $\cx{v_{0x}}$ i $\cy{v_{0y}}$ són els catets. Ens donen la hipotenusa i un catet i ens demanen l’altre catet.
 conceptos:
-  - 'Teorema de Pitágoras: $v_0^2 = \cx{v_{0x}}^2 + \cy{v_{0y}}^2$.'
-  - 'Coseno: $\cos\alpha = \dfrac{\cx{v_{0x}}}{v_0}$ (cateto contiguo entre hipotenusa).'
+  - 'Teorema de Pitàgores: $v_0^2 = \cx{v_{0x}}^2 + \cy{v_{0y}}^2$.'
+  - 'Cosinus: $\cos\alpha = \dfrac{\cx{v_{0x}}}{v_0}$ (catet contigu entre hipotenusa).'
 apartados:
   - id: a
-    enunciado: ¿Cuánto vale la componente vertical de la velocidad inicial?
+    enunciado: Quant val la component vertical de la velocitat inicial?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cy{v_{0y}}'
-          etiqueta: Componente vertical
+          etiqueta: Component vertical
           unidad: m/s
           valor: 24.98
           trampas:
-            - { valor: 12, explicacion: 'Has restado $32 - 20$. Las componentes no se suman ni se restan: forman un triángulo rectángulo con $v_0$.' }
-            - { valor: 37.74, explicacion: 'Has sumado los cuadrados. $v_0$ es la hipotenusa, así que hay que **restar**: $v_{0y}^2 = v_0^2 - v_{0x}^2$.' }
-            - { valor: 624, explicacion: 'Eso es $v_{0y}^2$. Te falta la raíz cuadrada.' }
+            - { valor: 12, explicacion: 'Has restat $32 - 20$. Les components no se sumen ni es resten: formen un triangle rectangle amb $v_0$.' }
+            - { valor: 37.74, explicacion: 'Has sumat els quadrats. $v_0$ és la hipotenusa, així que cal **restar**: $v_{0y}^2 = v_0^2 - v_{0x}^2$.' }
+            - { valor: 624, explicacion: 'Això és $v_{0y}^2$. Et falta l’arrel quadrada.' }
     pistas:
-      - Dibuja el triángulo. ¿Cuál de los tres lados es la hipotenusa?
-      - 'Pitágoras al revés: $v_{0y} = \sqrt{v_0^2 - v_{0x}^2}$.'
+      - Dibuixa el triangle. Quin dels tres costats és la hipotenusa?
+      - 'Pitàgores a l’inrevés: $v_{0y} = \sqrt{v_0^2 - v_{0x}^2}$.'
     pasos:
-      - titulo: Identifica el triángulo
-        desarrollo: '$v_0 = 32$ m/s es la hipotenusa. $v_{0x} = 20$ m/s y $v_{0y}$ son los catetos.'
-        porque: Las componentes son perpendiculares entre sí y el vector es la diagonal.
-      - titulo: Despeja con Pitágoras
+      - titulo: Identifica el triangle
+        desarrollo: '$v_0 = 32$ m/s és la hipotenusa. $v_{0x} = 20$ m/s i $v_{0y}$ són els catets.'
+        porque: Les components són perpendiculars entre si i el vector és la diagonal.
+      - titulo: Aïlla amb Pitàgores
         desarrollo: |
           $$v_0^2 = \cx{v_{0x}}^2 + \cy{v_{0y}}^2 \;\Rightarrow\; \cy{v_{0y}} = \sqrt{v_0^2 - \cx{v_{0x}}^2} = \sqrt{32^2 - 20^2} = \sqrt{624} = 24,98\un{m/s}$$
-        porque: 'Primero se despeja $v_{0y}^2$ y después se hace la raíz. No escribas «$\sqrt{\ldots} = v_{0y}^2$»: la raíz ya te da $v_{0y}$.'
-    resultado: '$v_{0y} = 24,98$ m/s (hacia arriba).'
+        porque: 'Primer s’aïlla $v_{0y}^2$ i després es fa l’arrel. No escriguis «$\sqrt{\ldots} = v_{0y}^2$»: l’arrel ja et dona $v_{0y}$.'
+    resultado: '$v_{0y} = 24,98$ m/s (cap amunt).'
   - id: b
-    enunciado: ¿Qué ángulo forma la velocidad inicial con la horizontal?
+    enunciado: Quin angle forma la velocitat inicial amb l’horitzontal?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\alpha'
-          etiqueta: Ángulo con la horizontal
+          etiqueta: Angle amb l’horitzontal
           unidad: '°'
           valor: 51.32
           trampas:
-            - { valor: 38.68, explicacion: 'Ese es el ángulo con la **vertical**. Con la horizontal, el cateto contiguo es $v_{0x}$: $\cos\alpha = 20/32$.' }
+            - { valor: 38.68, explicacion: 'Aquest és l’angle amb la **vertical**. Amb l’horitzontal, el catet contigu és $v_{0x}$: $\cos\alpha = 20/32$.' }
     pistas:
-      - ¿Qué cateto es contiguo al ángulo que forma con la horizontal?
+      - Quin catet és contigu a l’angle que forma amb l’horitzontal?
       - '$\cos\alpha = v_{0x}/v_0$.'
     pasos:
-      - titulo: Elige la razón trigonométrica
+      - titulo: Tria la raó trigonomètrica
         desarrollo: |
           $$\cos\alpha = \frac{\cx{v_{0x}}}{v_0} = \frac{20}{32} = 0,625 \;\Rightarrow\; \alpha = \arccos(0,625) = 51,3^\circ$$
-        porque: 'Conocemos la hipotenusa y el cateto contiguo, así que lo más directo es el coseno. También valdría $\operatorname{sen}\alpha = 24,98/32$ o $\tan\alpha = 24,98/20$.'
-      - titulo: Comprueba
-        desarrollo: '$32\cos 51,3° = 20,0$ m/s y $32\operatorname{sen} 51,3° = 24,98$ m/s. Cuadra.'
-    resultado: 'La velocidad inicial forma **51,3°** con la horizontal.'
+        porque: 'Coneixem la hipotenusa i el catet contigu, així que el més directe és el cosinus. També valdria $\sin\alpha = 24,98/32$ o $\tan\alpha = 24,98/20$.'
+      - titulo: Comprova
+        desarrollo: '$32\cos 51,3° = 20,0$ m/s i $32\sin 51,3° = 24,98$ m/s. Quadra.'
+    resultado: 'La velocitat inicial forma **51,3°** amb l’horitzontal.'
 errores:
-  - error: 'Escribir $\sqrt{32^2 - 20^2} = v_{0y}^2$'
-    explicacion: 'La raíz ya despeja $v_{0y}$. Si escribes $v_{0y}^2$ al otro lado, el resultado parece correcto por casualidad, pero la igualdad es falsa.'
-  - error: Calcular el ángulo con la vertical en lugar de con la horizontal
-    explicacion: Los dos ángulos suman 90°. Fíjate siempre en respecto a qué eje te piden el ángulo.
+  - error: 'Escriure $\sqrt{32^2 - 20^2} = v_{0y}^2$'
+    explicacion: 'L’arrel ja aïlla $v_{0y}$. Si escrius $v_{0y}^2$ a l’altre costat, el resultat sembla correcte per casualitat, però la igualtat és falsa.'
+  - error: Calcular l’angle amb la vertical en lloc de amb l’horitzontal
+    explicacion: Els dos angles sumen 90°. Fixa’t sempre respecte a quin eix et demanen l’angle.

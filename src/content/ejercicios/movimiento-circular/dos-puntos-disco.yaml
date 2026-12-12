@@ -1,13 +1,13 @@
-titulo: Dos puntos del mismo disco
+titulo: Dos punts del mateix disc
 tema: movimiento-circular
 orden: 4
 procedencia: original
 inspirado_en: [uv-bosch-repaso-circular]
 dificultad: intermedio
 habilidades: [conceptual, planteamiento]
-resumen: Conoces la velocidad del borde de un disco. Deduce ω y compara velocidad y aceleración de un punto interior.
+resumen: Coneixes la velocitat de la vora d’un disc. Dedueix ω i compara la velocitat i l’acceleració d’un punt interior.
 enunciado: |
-  Un disco gira con MCU. Un punto **A** del borde, a **30 cm** del eje, se mueve a **4,5 m/s**. Otro punto **B** está a **10 cm** del eje.
+  Un disc gira amb MCU. Un punt **A** de la vora, a **30 cm** de l’eix, es mou a **4,5 m/s**. Un altre punt **B** és a **10 cm** de l’eix.
 figura:
   tipo: circular
   estilo: disco
@@ -16,80 +16,80 @@ figura:
     - { angulo: 20, etiqueta: 'A', v: 'v_A = 4,5 m/s', a: 'a_A' }
     - { angulo: 200, r: 0.333, etiqueta: 'B', v: 'v_B' }
 datos:
-  - { simbolo: 'R_A', valor: '0,30\un{m}', significado: 'radio del punto A' }
-  - { simbolo: '\clin{v_A}', valor: '4,5\un{m/s}', significado: 'velocidad del punto A' }
-  - { simbolo: 'R_B', valor: '0,10\un{m}', significado: 'radio del punto B' }
+  - { simbolo: 'R_A', valor: '0,30\un{m}', significado: 'radi del punt A' }
+  - { simbolo: '\clin{v_A}', valor: '4,5\un{m/s}', significado: 'velocitat del punt A' }
+  - { simbolo: 'R_B', valor: '0,10\un{m}', significado: 'radi del punt B' }
 incognitas:
-  - La velocidad angular del disco, en rad/s y en rpm.
-  - La velocidad de B.
-  - La aceleración normal de A y de B.
+  - La velocitat angular del disc, en rad/s i en rpm.
+  - La velocitat de B.
+  - L’acceleració normal d’A i de B.
 conceptos:
-  - 'Todos los puntos del disco tienen la misma $\cang{\omega}$.'
-  - '$\clin{v} = \cang{\omega}\,R$ y $\cg{a_n} = \cang{\omega}^2 R$: las dos crecen con el radio.'
+  - 'Tots els punts del disc tenen la mateixa $\cang{\omega}$.'
+  - '$\clin{v} = \cang{\omega}\,R$ i $\cg{a_n} = \cang{\omega}^2 R$: totes dues creixen amb el radi.'
 apartados:
   - id: a
-    enunciado: Calcula la velocidad angular del disco (en rad/s y en rpm) y la velocidad del punto B.
+    enunciado: Calcula la velocitat angular del disc (en rad/s i en rpm) i la velocitat del punt B.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cang{\omega}'
-          etiqueta: Velocidad angular
+          etiqueta: Velocitat angular
           unidad: rad/s
           valor: 15
           trampas:
-            - { valor: 45, explicacion: 'Has usado el radio de B. La $\omega$ se saca del punto del que lo sabes todo: A.' }
-            - { valor: 1.35, explicacion: 'Has multiplicado $v\cdot R$. Es $\omega = v/R$.' }
+            - { valor: 45, explicacion: 'Has fet servir el radi de B. La $\omega$ es treu del punt del qual ho saps tot: A.' }
+            - { valor: 1.35, explicacion: 'Has multiplicat $v\cdot R$. És $\omega = v/R$.' }
         - simbolo: '\cang{\omega}'
-          etiqueta: Velocidad angular
+          etiqueta: Velocitat angular
           unidad: rpm
           valor: 143.2
         - simbolo: '\clin{v_B}'
-          etiqueta: Velocidad de B
+          etiqueta: Velocitat de B
           unidad: m/s
           valor: 1.5
           trampas:
-            - { valor: 4.5, explicacion: 'B comparte la velocidad **angular** con A, no la lineal. Está más cerca del eje y va más despacio.' }
-            - { valor: 13.5, explicacion: 'Has dividido en lugar de multiplicar. Al estar más cerca del eje, B tiene que ir más despacio que A.' }
+            - { valor: 4.5, explicacion: 'B comparteix la velocitat **angular** amb A, no la lineal. És més a prop de l’eix i va més a poc a poc.' }
+            - { valor: 13.5, explicacion: 'Has dividit en lloc de multiplicar. Com que és més a prop de l’eix, B ha d’anar més a poc a poc que A.' }
     pistas:
-      - 'Saca $\omega$ del punto A, que tiene $v$ y $R$ conocidos.'
-      - 'Luego aplica $v = \omega R$ a B con la misma $\omega$.'
+      - 'Treu $\omega$ del punt A, que té $v$ i $R$ coneguts.'
+      - 'Després aplica $v = \omega R$ a B amb la mateixa $\omega$.'
     pasos:
-      - titulo: Velocidad angular
+      - titulo: Velocitat angular
         desarrollo: |
           $$\cang{\omega} = \frac{\clin{v_A}}{R_A} = \frac{4,5}{0,30} = 15\un{rad/s} = 15\cdot\frac{60}{2\pi} \approx 143\un{rpm}$$
-      - titulo: Velocidad de B
+      - titulo: Velocitat de B
         desarrollo: |
           $$\clin{v_B} = \cang{\omega}\,R_B = 15\cdot 0,10 = 1,5\un{m/s}$$
-        porque: 'Con la misma $\omega$, $v$ es proporcional a $R$: B está a un tercio del radio y va a un tercio de la velocidad.'
-    resultado: '$\omega =$ **15 rad/s ≈ 143 rpm** y $v_B =$ **1,5 m/s**.'
+        porque: 'Amb la mateixa $\omega$, $v$ és proporcional a $R$: B és a un terç del radi i va a un terç de la velocitat.'
+    resultado: '$\omega =$ **15 rad/s ≈ 143 rpm** i $v_B =$ **1,5 m/s**.'
   - id: b
-    enunciado: Calcula la aceleración normal de A y de B.
+    enunciado: Calcula l’acceleració normal d’A i de B.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cg{a_A}'
-          etiqueta: Aceleración de A
+          etiqueta: Acceleració d’A
           unidad: m/s²
           valor: 67.5
           trampas:
-            - { valor: 15, explicacion: 'Has hecho $v/R$, que es $\omega$. La aceleración es $v^2/R$.' }
+            - { valor: 15, explicacion: 'Has fet $v/R$, que és $\omega$. L’acceleració és $v^2/R$.' }
         - simbolo: '\cg{a_B}'
-          etiqueta: Aceleración de B
+          etiqueta: Acceleració de B
           unidad: m/s²
           valor: 22.5
           trampas:
-            - { valor: 202.5, explicacion: 'Has hecho $v_A^2/R_B$, mezclando datos de los dos puntos.' }
-            - { valor: 7.5, explicacion: 'Has dividido la aceleración de A entre 9. Con la misma $\omega$, $a_n$ es proporcional a $R$, no a $R^2$: se divide entre 3.' }
+            - { valor: 202.5, explicacion: 'Has fet $v_A^2/R_B$, barrejant dades dels dos punts.' }
+            - { valor: 7.5, explicacion: 'Has dividit l’acceleració d’A entre 9. Amb la mateixa $\omega$, $a_n$ és proporcional a $R$, no a $R^2$: es divideix entre 3.' }
     pistas:
-      - 'Como $\omega$ es común, la fórmula más cómoda es $a_n = \omega^2 R$.'
+      - 'Com que $\omega$ és comuna, la fórmula més còmoda és $a_n = \omega^2 R$.'
     pasos:
-      - titulo: Aceleraciones
+      - titulo: Acceleracions
         desarrollo: |
           $$\cg{a_A} = 15^2\cdot 0,30 = 67,5\un{m/s^2} \qquad \cg{a_B} = 15^2\cdot 0,10 = 22,5\un{m/s^2}$$
-        porque: 'Con $v^2/R$ sale lo mismo: $4,5^2/0,30 = 67,5$ y $1,5^2/0,10 = 22,5$ m/s².'
-    resultado: '$a_A =$ **67,5 m/s²** y $a_B =$ **22,5 m/s²**: A acelera el triple.'
+        porque: 'Amb $v^2/R$ surt el mateix: $4,5^2/0,30 = 67,5$ i $1,5^2/0,10 = 22,5$ m/s².'
+    resultado: '$a_A =$ **67,5 m/s²** i $a_B =$ **22,5 m/s²**: A accelera el triple.'
 errores:
-  - error: Pensar que todos los puntos del disco tienen la misma velocidad
-    explicacion: 'Comparten las magnitudes angulares ($\omega$, $T$, $f$). Las lineales ($v$, $a_n$) crecen con el radio.'
-  - error: Elegir $a_n = v^2/R$ y razonar que, como $R$ es menor, la aceleración de B es mayor
-    explicacion: 'En esa fórmula $v$ también cambia con $R$. Cuando $\omega$ es común, lo claro es $a_n = \omega^2 R$.'
+  - error: Pensar que tots els punts del disc tenen la mateixa velocitat
+    explicacion: 'Comparteixen les magnituds angulars ($\omega$, $T$, $f$). Les lineals ($v$, $a_n$) creixen amb el radi.'
+  - error: Triar $a_n = v^2/R$ i raonar que, com que $R$ és menor, l’acceleració de B és més gran
+    explicacion: 'En aquesta fórmula $v$ també canvia amb $R$. Quan $\omega$ és comuna, el més clar és $a_n = \omega^2 R$.'

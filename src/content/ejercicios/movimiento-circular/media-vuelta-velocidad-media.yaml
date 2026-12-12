@@ -1,13 +1,13 @@
-titulo: Media vuelta y magnitudes medias
+titulo: Mitja volta i magnituds mitjanes
 tema: movimiento-circular
 orden: 6
 procedencia: original
 inspirado_en: [uv-bosch-repaso-circular]
 dificultad: avanzado
 habilidades: [vectores, conceptual, multipaso]
-resumen: En media vuelta, distancia y desplazamiento no coinciden, ni rapidez media y velocidad media. Y la aceleración media no es la normal.
+resumen: En mitja volta, distància i desplaçament no coincideixen, ni rapidesa mitjana i velocitat mitjana. I l’acceleració mitjana no és la normal.
 enunciado: |
-  Un punto recorre una circunferencia de **10 m de radio** con MCU y tarda **20 s** en dar una vuelta. Estudiamos el tramo de **media vuelta**, desde A hasta el punto diametralmente opuesto B.
+  Un punt recorre una circumferència de **10 m de radi** amb MCU i triga **20 s** a fer una volta. Estudiem el tram de **mitja volta**, des d’A fins al punt diametralment oposat B.
 figura:
   tipo: circular
   estilo: disco
@@ -17,110 +17,110 @@ figura:
     - { angulo: 0, etiqueta: 'A', v: 'v_A' }
     - { angulo: 180, etiqueta: 'B', v: 'v_B' }
 datos:
-  - { simbolo: 'R', valor: '10\un{m}', significado: 'radio' }
-  - { simbolo: 'T', valor: '20\un{s}', significado: 'periodo' }
-  - { simbolo: '\Delta t', valor: '10\un{s}', significado: 'tiempo de media vuelta: $T/2$' }
+  - { simbolo: 'R', valor: '10\un{m}', significado: 'radi' }
+  - { simbolo: 'T', valor: '20\un{s}', significado: 'període' }
+  - { simbolo: '\Delta t', valor: '10\un{s}', significado: 'temps de mitja volta: $T/2$' }
 incognitas:
-  - La distancia recorrida y la rapidez media.
-  - El desplazamiento y el módulo de la velocidad media.
-  - El cambio de velocidad, la aceleración media y la aceleración normal.
+  - La distància recorreguda i la rapidesa mitjana.
+  - El desplaçament i el mòdul de la velocitat mitjana.
+  - El canvi de velocitat, l’acceleració mitjana i l’acceleració normal.
 conceptos:
-  - 'Distancia recorrida: lo que mide el arco, $\clin{s} = \cang{\varphi}R$. Desplazamiento: el segmento de A a B.'
-  - 'Rapidez media $= s/\Delta t$; velocidad media $= \Delta\vec r/\Delta t$.'
-  - 'Aceleración media $= \Delta\vec v/\Delta t$; en el MCU $|\Delta\vec v| = 2v\operatorname{sen}(\Delta\varphi/2)$.'
+  - 'Distància recorreguda: el que fa l’arc, $\clin{s} = \cang{\varphi}R$. Desplaçament: el segment d’A a B.'
+  - 'Rapidesa mitjana $= s/\Delta t$; velocitat mitjana $= \Delta\vec r/\Delta t$.'
+  - 'Acceleració mitjana $= \Delta\vec v/\Delta t$; en el MCU $|\Delta\vec v| = 2v\sin(\Delta\varphi/2)$.'
 apartados:
   - id: a
-    enunciado: Calcula la distancia recorrida en media vuelta y la rapidez media.
+    enunciado: Calcula la distància recorreguda en mitja volta i la rapidesa mitjana.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\clin{s}'
-          etiqueta: Distancia recorrida
+          etiqueta: Distància recorreguda
           unidad: m
           valor: 31.42
           trampas:
-            - { valor: 20, explicacion: 'Eso es el desplazamiento (el diámetro). La distancia recorrida es el arco.' }
-            - { valor: 62.83, explicacion: 'Eso es una vuelta entera. Media vuelta es $\pi R$.' }
+            - { valor: 20, explicacion: 'Això és el desplaçament (el diàmetre). La distància recorreguda és l’arc.' }
+            - { valor: 62.83, explicacion: 'Això és una volta sencera. Mitja volta és $\pi R$.' }
         - simbolo: '\clin{v}'
-          etiqueta: Rapidez media
+          etiqueta: Rapidesa mitjana
           unidad: m/s
           valor: 3.1416
     pistas:
-      - 'Media vuelta son $\pi$ rad: $s = \pi R$.'
+      - 'Mitja volta són $\pi$ rad: $s = \pi R$.'
     pasos:
-      - titulo: Arco
+      - titulo: Arc
         desarrollo: '$\clin{s} = \pi R = 10\pi \approx 31,4$ m.'
-      - titulo: Rapidez media
+      - titulo: Rapidesa mitjana
         desarrollo: '$\dfrac{s}{\Delta t} = \dfrac{10\pi}{10} = \pi \approx 3,14$ m/s.'
-        porque: 'En un MCU la rapidez es constante, así que la media coincide con la instantánea: $v = \omega R = (2\pi/20)\cdot 10 = \pi$ m/s.'
-    resultado: '$s = 10\pi \approx$ **31,4 m** y rapidez media $= \pi \approx$ **3,14 m/s**.'
+        porque: 'En un MCU la rapidesa és constant, així que la mitjana coincideix amb la instantània: $v = \omega R = (2\pi/20)\cdot 10 = \pi$ m/s.'
+    resultado: '$s = 10\pi \approx$ **31,4 m** i rapidesa mitjana $= \pi \approx$ **3,14 m/s**.'
   - id: b
-    enunciado: Calcula el módulo del desplazamiento y de la velocidad media.
+    enunciado: Calcula el mòdul del desplaçament i de la velocitat mitjana.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '|\Delta\vec r|'
-          etiqueta: Desplazamiento
+          etiqueta: Desplaçament
           unidad: m
           valor: 20
           trampas:
-            - { valor: 31.42, explicacion: 'Eso es el arco recorrido. El desplazamiento es el segmento recto de A a B.' }
-            - { valor: 0, explicacion: 'El desplazamiento es nulo tras una vuelta entera, no tras media.' }
+            - { valor: 31.42, explicacion: 'Això és l’arc recorregut. El desplaçament és el segment recte d’A a B.' }
+            - { valor: 0, explicacion: 'El desplaçament és nul després d’una volta sencera, no després de mitja.' }
         - simbolo: '|\vec v_m|'
-          etiqueta: Velocidad media
+          etiqueta: Velocitat mitjana
           unidad: m/s
           valor: 2
           trampas:
-            - { valor: 3.1416, explicacion: 'Esa es la rapidez media. La velocidad media usa el desplazamiento, no la distancia.' }
+            - { valor: 3.1416, explicacion: 'Aquesta és la rapidesa mitjana. La velocitat mitjana fa servir el desplaçament, no la distància.' }
     pistas:
-      - 'A y B son diametralmente opuestos.'
+      - 'A i B són diametralment oposats.'
     pasos:
-      - titulo: Desplazamiento
-        desarrollo: '$|\Delta\vec r| = 2R = 20$ m, de A a B.'
-      - titulo: Velocidad media
+      - titulo: Desplaçament
+        desarrollo: '$|\Delta\vec r| = 2R = 20$ m, d’A a B.'
+      - titulo: Velocitat mitjana
         desarrollo: '$|\vec v_m| = \dfrac{20}{10} = 2$ m/s.'
-        porque: 'Es menor que la rapidez media porque el camino recto es más corto que el arco.'
-    resultado: '$|\Delta\vec r| =$ **20 m** y $|\vec v_m| =$ **2 m/s**.'
+        porque: 'És menor que la rapidesa mitjana perquè el camí recte és més curt que l’arc.'
+    resultado: '$|\Delta\vec r| =$ **20 m** i $|\vec v_m| =$ **2 m/s**.'
   - id: c
-    enunciado: Calcula el módulo del cambio de velocidad, la aceleración media en ese tramo y la aceleración normal.
+    enunciado: Calcula el mòdul del canvi de velocitat, l’acceleració mitjana en aquest tram i l’acceleració normal.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '|\Delta\vec v|'
-          etiqueta: Cambio de velocidad
+          etiqueta: Canvi de velocitat
           unidad: m/s
           valor: 6.2832
           trampas:
-            - { valor: 0, explicacion: 'El módulo no cambia, pero el vector sí: en B la velocidad apunta en sentido contrario a la de A.' }
+            - { valor: 0, explicacion: 'El mòdul no canvia, però el vector sí: a B la velocitat apunta en sentit contrari a la d’A.' }
         - simbolo: '|\vec a_m|'
-          etiqueta: Aceleración media
+          etiqueta: Acceleració mitjana
           unidad: m/s²
           valor: 0.6283
           trampas:
-            - { valor: 0, explicacion: 'Si el vector velocidad cambia, hay aceleración media.' }
-            - { valor: 0.987, explicacion: 'Esa es la aceleración normal (instantánea). La media en media vuelta es $|\Delta\vec v|/\Delta t$.' }
+            - { valor: 0, explicacion: 'Si el vector velocitat canvia, hi ha acceleració mitjana.' }
+            - { valor: 0.987, explicacion: 'Aquesta és l’acceleració normal (instantània). La mitjana en mitja volta és $|\Delta\vec v|/\Delta t$.' }
         - simbolo: '\cg{a_n}'
-          etiqueta: Aceleración normal
+          etiqueta: Acceleració normal
           unidad: m/s²
           valor: 0.987
           trampas:
-            - { valor: 0.6283, explicacion: 'Esa es la aceleración media. La normal es $v^2/R$.' }
+            - { valor: 0.6283, explicacion: 'Aquesta és l’acceleració mitjana. La normal és $v^2/R$.' }
     pistas:
-      - 'En A y en B la velocidad tiene el mismo módulo y sentidos opuestos: $\Delta\vec v = \vec v_B - \vec v_A$.'
+      - 'A A i a B la velocitat té el mateix mòdul i sentits oposats: $\Delta\vec v = \vec v_B - \vec v_A$.'
       - '$a_n = v^2/R$.'
     pasos:
-      - titulo: Cambio de velocidad
-        desarrollo: '$\vec v_B = -\vec v_A$, así que $|\Delta\vec v| = 2v = 2\pi \approx 6,28$ m/s.'
-        porque: 'Es la fórmula general $2v\operatorname{sen}(\Delta\varphi/2)$ con $\Delta\varphi = \pi$: $\operatorname{sen}(\pi/2) = 1$.'
-      - titulo: Aceleración media y normal
+      - titulo: Canvi de velocitat
+        desarrollo: '$\vec v_B = -\vec v_A$, així que $|\Delta\vec v| = 2v = 2\pi \approx 6,28$ m/s.'
+        porque: 'És la fórmula general $2v\sin(\Delta\varphi/2)$ amb $\Delta\varphi = \pi$: $\sin(\pi/2) = 1$.'
+      - titulo: Acceleració mitjana i normal
         desarrollo: |
           $$|\vec a_m| = \frac{2\pi}{10} \approx 0,628\un{m/s^2} \qquad \cg{a_n} = \frac{\clin{v}^2}{R} = \frac{\pi^2}{10} \approx 0,987\un{m/s^2}$$
-        porque: 'No coinciden porque la aceleración va girando durante el tramo y las contribuciones se compensan en parte. Cuanto más corto es el tramo, más se parece la media a $a_n$ (compruébalo en la simulación de la lección de ecuaciones).'
-    resultado: '$|\Delta\vec v| = 2\pi \approx$ **6,28 m/s**, $|\vec a_m| \approx$ **0,63 m/s²** y $a_n \approx$ **0,99 m/s²**.'
+        porque: 'No coincideixen perquè l’acceleració va girant durant el tram i les contribucions es compensen en part. Com més curt és el tram, més s’assembla la mitjana a $a_n$ (comprova-ho a la simulació de la lliçó d’equacions).'
+    resultado: '$|\Delta\vec v| = 2\pi \approx$ **6,28 m/s**, $|\vec a_m| \approx$ **0,63 m/s²** i $a_n \approx$ **0,99 m/s²**.'
 errores:
-  - error: Confundir rapidez media con velocidad media
-    explicacion: 'La rapidez usa el camino recorrido (escalar); la velocidad, el desplazamiento (vector). En un camino curvo, la velocidad media es menor.'
-  - error: Decir que el cambio de velocidad es cero porque el módulo no cambia
-    explicacion: 'La velocidad es un vector. En media vuelta pasa de $+v$ a $-v$: cambia $2v$.'
-  - error: Identificar la aceleración media con la normal
-    explicacion: '$a_n = v^2/R$ es instantánea. La media sobre un tramo largo es menor; solo coinciden en el límite $\Delta t\to 0$.'
+  - error: Confondre rapidesa mitjana amb velocitat mitjana
+    explicacion: 'La rapidesa fa servir el camí recorregut (escalar); la velocitat, el desplaçament (vector). En un camí corbat, la velocitat mitjana és menor.'
+  - error: Dir que el canvi de velocitat és zero perquè el mòdul no canvia
+    explicacion: 'La velocitat és un vector. En mitja volta passa de $+v$ a $-v$: canvia $2v$.'
+  - error: Identificar l’acceleració mitjana amb la normal
+    explicacion: '$a_n = v^2/R$ és instantània. La mitjana sobre un tram llarg és menor; només coincideixen en el límit $\Delta t\to 0$.'

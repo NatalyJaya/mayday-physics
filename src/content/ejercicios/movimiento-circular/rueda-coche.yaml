@@ -1,89 +1,89 @@
-titulo: Las ruedas de un coche en la autovía
+titulo: Les rodes d’un cotxe a l’autovia
 tema: movimiento-circular
 orden: 3
 procedencia: original
 inspirado_en: [artur-sjo-parcial-circular]
 dificultad: intermedio
 habilidades: [unidades, planteamiento]
-resumen: Un coche a 90 km/h con ruedas de 64 cm. ¿A cuántas rpm giran? ¿Cuántas vueltas dan en un kilómetro?
+resumen: Un cotxe a 90 km/h amb rodes de 64 cm. A quantes rpm giren? Quantes voltes fan en un quilòmetre?
 enunciado: |
-  Un coche circula por una autovía a **90 km/h**. Sus ruedas tienen **64 cm de diámetro** y ruedan sin deslizar.
+  Un cotxe circula per una autovia a **90 km/h**. Les seves rodes tenen **64 cm de diàmetre** i roden sense lliscar.
 figura:
   tipo: circular
   estilo: rueda
   radio: 'R = 32 cm'
-  centro: 'eje'
+  centro: 'eix'
   puntos:
-    - { angulo: 90, etiqueta: 'borde', v: 'v rel. al eje' }
+    - { angulo: 90, etiqueta: 'vora', v: 'v resp. de l’eix' }
 datos:
-  - { simbolo: '\clin{v}', valor: '90\un{km/h} = 25\un{m/s}', significado: 'velocidad del coche' }
-  - { simbolo: 'D', valor: '64\un{cm}', significado: 'diámetro de la rueda' }
+  - { simbolo: '\clin{v}', valor: '90\un{km/h} = 25\un{m/s}', significado: 'velocitat del cotxe' }
+  - { simbolo: 'D', valor: '64\un{cm}', significado: 'diàmetre de la roda' }
 incognitas:
-  - La velocidad angular de las ruedas en rad/s y en rpm.
-  - Cuántas vueltas da cada rueda en 1 km.
+  - La velocitat angular de les rodes en rad/s i en rpm.
+  - Quantes voltes fa cada roda en 1 km.
 conceptos:
-  - 'Rodar sin deslizar: el coche avanza en cada vuelta lo que mide el perímetro de la rueda, así que $\clin{v_{\text{coche}}} = \cang{\omega}\,R$.'
+  - 'Rodar sense lliscar: el cotxe avança a cada volta el que fa el perímetre de la roda, així que $\clin{v_{\text{cotxe}}} = \cang{\omega}\,R$.'
   - '$\text{rpm} = \cang{\omega}\cdot\dfrac{60}{2\pi}$'
   - '$N = \dfrac{d}{2\pi R}$'
 apartados:
   - id: a
-    enunciado: Calcula la velocidad angular de las ruedas en rad/s y en rpm.
+    enunciado: Calcula la velocitat angular de les rodes en rad/s i en rpm.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cang{\omega}'
-          etiqueta: Velocidad angular
+          etiqueta: Velocitat angular
           unidad: rad/s
           valor: 78.125
           trampas:
-            - { valor: 39.06, explicacion: 'Has usado el diámetro como radio. $R = 0,32$ m.' }
-            - { valor: 281.25, explicacion: 'Has usado 90 (km/h) en lugar de 25 m/s.' }
+            - { valor: 39.06, explicacion: 'Has fet servir el diàmetre com a radi. $R = 0,32$ m.' }
+            - { valor: 281.25, explicacion: 'Has fet servir 90 (km/h) en lloc de 25 m/s.' }
         - simbolo: '\cang{\omega}'
-          etiqueta: Velocidad angular
+          etiqueta: Velocitat angular
           unidad: rpm
           valor: 746.0
           trampas:
-            - { valor: 12.43, explicacion: 'Esas son vueltas por segundo. Multiplica por 60 para tener rpm.' }
-            - { valor: 4687.5, explicacion: 'Has multiplicado los rad/s por 60, pero falta dividir entre $2\pi$ (rad por vuelta).' }
+            - { valor: 12.43, explicacion: 'Això són voltes per segon. Multiplica per 60 per tenir rpm.' }
+            - { valor: 4687.5, explicacion: 'Has multiplicat els rad/s per 60, però falta dividir entre $2\pi$ (rad per volta).' }
     pistas:
-      - 'Si la rueda no desliza, el punto de contacto está quieto respecto al suelo y el eje avanza a $v = \omega R$.'
-      - 'Para pasar de rad/s a rpm: × 60 / 2π.'
+      - 'Si la roda no llisca, el punt de contacte està quiet respecte al terra i l’eix avança a $v = \omega R$.'
+      - 'Per passar de rad/s a rpm: × 60 / 2π.'
     pasos:
-      - titulo: Velocidad angular
+      - titulo: Velocitat angular
         desarrollo: |
           $$\cang{\omega} = \frac{\clin{v}}{R} = \frac{25}{0,32} \approx 78,1\un{rad/s}$$
-        porque: 'Respecto al eje, el borde de la rueda gira a la misma velocidad a la que avanza el coche.'
+        porque: 'Respecte de l’eix, la vora de la roda gira a la mateixa velocitat a què avança el cotxe.'
       - titulo: En rpm
         desarrollo: |
-          $$78,125\un{rad/s}\cdot\frac{60\un{s/min}}{2\pi\un{rad/vuelta}} \approx 746\un{rpm}$$
+          $$78,125\un{rad/s}\cdot\frac{60\un{s/min}}{2\pi\un{rad/volta}} \approx 746\un{rpm}$$
     resultado: '$\omega \approx$ **78,1 rad/s ≈ 746 rpm**.'
   - id: b
-    enunciado: ¿Cuántas vueltas da cada rueda en un kilómetro?
+    enunciado: Quantes voltes fa cada roda en un quilòmetre?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 'N'
-          etiqueta: Vueltas en 1 km
-          unidad: vueltas
+          etiqueta: Voltes en 1 km
+          unidad: voltes
           valor: 497.4
           trampas:
-            - { valor: 994.7, explicacion: 'Has usado el radio en lugar del diámetro en el perímetro. El perímetro es $2\pi R = \pi D \approx 2,01$ m.' }
-            - { valor: 3125, explicacion: 'Has dividido 1000 m entre el radio: eso son radianes, no vueltas.' }
+            - { valor: 994.7, explicacion: 'Has fet servir el radi en lloc del diàmetre al perímetre. El perímetre és $2\pi R = \pi D \approx 2,01$ m.' }
+            - { valor: 3125, explicacion: 'Has dividit 1000 m entre el radi: això són radiants, no voltes.' }
     pistas:
-      - 'En cada vuelta el coche avanza un perímetro: $2\pi R$.'
+      - 'A cada volta el cotxe avança un perímetre: $2\pi R$.'
     pasos:
-      - titulo: Perímetro de la rueda
+      - titulo: Perímetre de la roda
         desarrollo: '$2\pi R = 2\pi\cdot 0,32 \approx 2,011$ m.'
-      - titulo: Vueltas
+      - titulo: Voltes
         desarrollo: |
-          $$N = \frac{1000}{2,011} \approx 497\ \text{vueltas}$$
-        porque: 'Comprobación: a 90 km/h, 1 km se recorre en 40 s; a 12,43 vueltas/s son $12,43\cdot 40 \approx 497$ vueltas.'
-    resultado: 'Unas **497 vueltas** por kilómetro.'
+          $$N = \frac{1000}{2,011} \approx 497\ \text{voltes}$$
+        porque: 'Comprovació: a 90 km/h, 1 km es recorre en 40 s; a 12,43 voltes/s són $12,43\cdot 40 \approx 497$ voltes.'
+    resultado: 'Unes **497 voltes** per quilòmetre.'
 errores:
-  - error: Usar el diámetro como radio
-    explicacion: 'El fabricante da el diámetro de la rueda; las fórmulas usan el radio.'
-  - error: Confundir rad/s con rpm
-    explicacion: '1 rpm = $2\pi/60 \approx 0,105$ rad/s. Para pasar de rad/s a rpm, multiplica por $60/(2\pi) \approx 9,55$.'
+  - error: Fer servir el diàmetre com a radi
+    explicacion: 'El fabricant dona el diàmetre de la roda; les fórmules fan servir el radi.'
+  - error: Confondre rad/s amb rpm
+    explicacion: '1 rpm = $2\pi/60 \approx 0,105$ rad/s. Per passar de rad/s a rpm, multiplica per $60/(2\pi) \approx 9,55$.'
 alternativas:
-  - titulo: Vueltas como ángulo total
-    desarrollo: 'El ángulo girado es $\varphi = s/R = 1000/0,32 = 3125$ rad, y $N = \varphi/2\pi \approx 497$ vueltas.'
+  - titulo: Voltes com a angle total
+    desarrollo: 'L’angle girat és $\varphi = s/R = 1000/0,32 = 3125$ rad, i $N = \varphi/2\pi \approx 497$ voltes.'

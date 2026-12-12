@@ -1,80 +1,80 @@
-titulo: Descompón un chut
+titulo: Descompon un xut
 tema: movimiento-parabolico
 orden: 5
 procedencia: original
 dificultad: basico
 habilidades: [vectores, conceptual]
-resumen: Calcular las componentes de la velocidad inicial y entender qué hace cada una.
+resumen: Calcular les components de la velocitat inicial i entendre què fa cadascuna.
 enunciado: |
-  Una jugadora chuta el balón desde el césped a **18 m/s** formando **35°** con la horizontal.
+  Una jugadora xuta la pilota des de la gespa a **18 m/s** formant **35°** amb l’horitzontal.
 figura:
   tipo: lanzamiento
   v0: 18
   angulo: 35
 datos:
-  - { simbolo: 'v_0', valor: '18\un{m/s}', significado: 'módulo de la velocidad inicial' }
-  - { simbolo: '\alpha', valor: '35^\circ', significado: 'ángulo con la horizontal' }
+  - { simbolo: 'v_0', valor: '18\un{m/s}', significado: 'mòdul de la velocitat inicial' }
+  - { simbolo: '\alpha', valor: '35^\circ', significado: 'angle amb l’horitzontal' }
 incognitas:
-  - 'Las componentes $\cx{v_{0x}}$ y $\cy{v_{0y}}$.'
+  - 'Les components $\cx{v_{0x}}$ i $\cy{v_{0y}}$.'
 interpretacion: |
-  La velocidad del chut se reparte entre dos «tareas»: la componente horizontal hace avanzar el balón y la vertical lo hace subir. El ángulo decide cuánto va a cada una.
+  La velocitat del xut es reparteix entre dues «tasques»: la component horitzontal fa avançar la pilota i la vertical la fa pujar. L’angle decideix quant va a cadascuna.
 conceptos:
-  - '$\cx{v_{0x}} = v_0\cos\alpha$ y $\cy{v_{0y}} = v_0\operatorname{sen}\alpha$.'
+  - '$\cx{v_{0x}} = v_0\cos\alpha$ i $\cy{v_{0y}} = v_0\sin\alpha$.'
 apartados:
   - id: a
-    enunciado: Calcula las componentes horizontal y vertical de la velocidad inicial.
+    enunciado: Calcula les components horitzontal i vertical de la velocitat inicial.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cx{v_{0x}}'
-          etiqueta: Componente horizontal
+          etiqueta: Component horitzontal
           unidad: m/s
           valor: 14.74
           trampas:
-            - { valor: -16.27, explicacion: '¡La calculadora está en **radianes**! Cámbiala a grados (DEG) y repite el cálculo.' }
-            - { valor: 10.32, explicacion: 'Has intercambiado seno y coseno. La horizontal es el cateto **contiguo** al ángulo: va con el coseno.' }
+            - { valor: -16.27, explicacion: 'La calculadora és en **radiants**! Canvia-la a graus (DEG) i repeteix el càlcul.' }
+            - { valor: 10.32, explicacion: 'Has intercanviat sinus i cosinus. L’horitzontal és el catet **contigu** a l’angle: va amb el cosinus.' }
         - simbolo: '\cy{v_{0y}}'
-          etiqueta: Componente vertical
+          etiqueta: Component vertical
           unidad: m/s
           valor: 10.32
           trampas:
-            - { valor: -7.71, explicacion: '¡La calculadora está en **radianes**! Cámbiala a grados (DEG).' }
-            - { valor: 14.74, explicacion: 'Has intercambiado seno y coseno. La vertical es el cateto **opuesto** al ángulo: va con el seno.' }
+            - { valor: -7.71, explicacion: 'La calculadora és en **radiants**! Canvia-la a graus (DEG).' }
+            - { valor: 14.74, explicacion: 'Has intercanviat sinus i cosinus. La vertical és el catet **oposat** a l’angle: va amb el sinus.' }
     pistas:
-      - 'La velocidad es la hipotenusa. ¿Qué cateto es contiguo al ángulo de 35°?'
-      - 'Comprueba que la calculadora está en grados: $\cos 35° \approx 0,82$.'
+      - 'La velocitat és la hipotenusa. Quin catet és contigu a l’angle de 35°?'
+      - 'Comprova que la calculadora és en graus: $\cos 35° \approx 0,82$.'
     pasos:
-      - titulo: Componente horizontal (cateto contiguo)
+      - titulo: Component horitzontal (catet contigu)
         desarrollo: |
           $$\cx{v_{0x}} = 18\cos 35^\circ = 18\cdot 0,819 = 14,74\un{m/s}$$
-      - titulo: Componente vertical (cateto opuesto)
+      - titulo: Component vertical (catet oposat)
         desarrollo: |
-          $$\cy{v_{0y}} = 18\operatorname{sen}35^\circ = 18\cdot 0,574 = 10,32\un{m/s}$$
-      - titulo: Comprueba
-        desarrollo: '$\sqrt{14,74^2 + 10,32^2} = 18,0$ m/s. Cuadra.'
-        porque: 'Si al recomponer no te sale $v_0$, hay un error. Es una comprobación que cuesta diez segundos.'
-    resultado: '$v_{0x} = 14,74$ m/s y $v_{0y} = 10,32$ m/s.'
+          $$\cy{v_{0y}} = 18\sin 35^\circ = 18\cdot 0,574 = 10,32\un{m/s}$$
+      - titulo: Comprova
+        desarrollo: '$\sqrt{14,74^2 + 10,32^2} = 18,0$ m/s. Quadra.'
+        porque: 'Si en recompondre no et surt $v_0$, hi ha un error. És una comprovació que costa deu segons.'
+    resultado: '$v_{0x} = 14,74$ m/s i $v_{0y} = 10,32$ m/s.'
   - id: b
-    enunciado: ¿Qué componente decide cuánto tiempo está el balón en el aire?
+    enunciado: Quina component decideix quant de temps és la pilota a l’aire?
     respuesta:
       tipo: opciones
       opciones:
-        - texto: La horizontal, porque es la más grande.
-          explicacion: 'La componente horizontal decide lo deprisa que avanza, no cuánto tiempo vuela. El tiempo de vuelo sale de la ecuación del eje Y.'
+        - texto: L’horitzontal, perquè és la més gran.
+          explicacion: 'La component horitzontal decideix com de ràpid avança, no quant de temps vola. El temps de vol surt de l’equació de l’eix Y.'
         - texto: La vertical.
           correcta: true
-          explicacion: 'El balón está en el aire hasta que la gravedad anula su velocidad vertical y lo devuelve al suelo. Desde el suelo, $t_v = 2\,v_{0y}/9,8$.'
-        - texto: Las dos por igual.
-          explicacion: 'La ecuación del eje Y, que es la que da el tiempo de vuelo, no contiene $v_{0x}$.'
+          explicacion: 'La pilota és a l’aire fins que la gravetat anul·la la seva velocitat vertical i la torna a terra. Des de terra, $t_v = 2\,v_{0y}/9,8$.'
+        - texto: Totes dues per igual.
+          explicacion: 'L’equació de l’eix Y, que és la que dona el temps de vol, no conté $v_{0x}$.'
     pistas:
-      - ¿En qué ecuación pones la condición «vuelve al suelo»? ¿Qué componente aparece en ella?
+      - En quina equació poses la condició «torna a terra»? Quina component hi apareix?
     pasos:
-      - titulo: El tiempo de vuelo sale del eje Y
-        desarrollo: '$0 = \cy{v_{0y}}\,t - 4,9\,t^2 \Rightarrow t_v = \cy{v_{0y}}/4,9 = 2,11$ s. Solo interviene $\cy{v_{0y}}$.'
-    resultado: 'La **componente vertical**. La horizontal decide dónde cae, no cuándo.'
+      - titulo: El temps de vol surt de l’eix Y
+        desarrollo: '$0 = \cy{v_{0y}}\,t - 4,9\,t^2 \Rightarrow t_v = \cy{v_{0y}}/4,9 = 2,11$ s. Només hi intervé $\cy{v_{0y}}$.'
+    resultado: 'La **component vertical**. L’horitzontal decideix on cau, no quan.'
 errores:
-  - error: Calculadora en radianes
-    explicacion: 'Con radianes, $\cos 35$ da $-0,90$ y sale una velocidad horizontal negativa. Si una componente te sale con un signo que no tiene sentido, revisa el modo de la calculadora.'
-  - error: Intercambiar seno y coseno
-    explicacion: 'El coseno va con el cateto **contiguo** al ángulo. Si el ángulo es con la horizontal, el coseno da la componente horizontal.'
+  - error: Calculadora en radiants
+    explicacion: 'Amb radiants, $\cos 35$ dona $-0,90$ i surt una velocitat horitzontal negativa. Si una component et surt amb un signe que no té sentit, revisa el mode de la calculadora.'
+  - error: Intercanviar sinus i cosinus
+    explicacion: 'El cosinus va amb el catet **contigu** a l’angle. Si l’angle és amb l’horitzontal, el cosinus dona la component horitzontal.'
 laboratorio: { v0: 18, angulo: 35, h0: 0 }
