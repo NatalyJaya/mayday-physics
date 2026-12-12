@@ -126,3 +126,22 @@
     - 'El radi d’una òrbita es mesura des del centre de la Terra.'
     - Fes servir notació científica per als nombres molt grans o molt petits.
     - En les qüestions de teoria, justifica cada resposta en una o dues línies.
+
+# ─── Review: movimiento circular ───
+# Del full «Exercicis moviment circular» solo se añade, por ahora, el
+# ejercicio de MCU (el 4). Los ejercicios 1-3 son de MCUA.
+
+- id: review-circular-joan-oro
+  tipo: repaso
+  titulo: 'Review: exercicis de moviment circular'
+  corto: Review MCU
+  tema: movimiento-circular
+  fecha: '2026-12-12'
+  descripcion: 'L’exercici de MCU del full «Exercicis moviment circular» de 1r de Batxillerat, tal com és, amb una variant més fàcil i una de més difícil. Resol-lo al teu quadern i comprova aquí els teus resultats.'
+  fuente: joan-oro-circular
+  principales:
+    - review-4-moviles-sentidos-opuestos
+  instrucciones:
+    - 'Passa totes les dades al SI abans d’operar: hores i minuts a segons, rad/min a rad/s.'
+    - 'Fes servir radiants a φ = ω·t i a s = φ·R.'
+    - 'Comença per l’exercici del full; si se t’encalla, fes primer la variant fàcil. La difícil afegeix una sortida retardada i una segona trobada.'

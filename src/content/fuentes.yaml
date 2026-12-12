@@ -75,6 +75,14 @@
   consultado: '2026-11-25'
   uso: Els set exercicis de la col·lecció «Review», amb els enunciats tal com apareixen al full i els seus resultats. Les pistes, les solucions pas a pas i els errors freqüents són nous.
 
+- id: joan-oro-circular
+  tipo: alumno
+  titulo: Exercicis moviment circular (Física, 1r de Batxillerat)
+  autor: INS Joan Oró (Lleida). Full d’exercicis de l’alumne, resolt per Nataly Jaya
+  licencia: Material privat de classe, utilitzat amb permís
+  consultado: '2026-12-12'
+  uso: 'L’exercici 4 (el de MCU) a la col·lecció «Review» de moviment circular, amb l’enunciat tal com apareix al full i el seu resultat. Els exercicis 1, 2 i 3 són de MCUA i encara no s’hi han afegit. Les pistes, la solució pas a pas, els errors freqüents i les variants fàcil i difícil són nous.'
+
 # ─── Movimiento circular uniforme (consultado el 10 de diciembre de 2026) ───
 
 - id: fisiquimicamente-circular

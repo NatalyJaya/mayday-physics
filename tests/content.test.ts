@@ -399,6 +399,27 @@ const expected: Record<string, number[]> = {
 			r = 42164e3;
 		return [w, 42164 - 6370, C.linearSpeed(w, r) / 1000, C.normalAccel(w, r)];
 	})(),
+	[`${mc}/review-4-moviles-sentidos-opuestos`]: (() => {
+		const w1 = C.omegaFromPeriod(2 * 3600 + 4 * 60),
+			w2 = 0.1134 / 60,
+			t = C.meetingTime(w1, 0, -w2, 0);
+		return [w1, w2, t, w1 * t, w2 * t];
+	})(),
+	[`${mc}/review-4-v1-encuentro-facil`]: (() => {
+		const wA = C.omegaFromPeriod(20),
+			wB = C.omegaFromPeriod(30),
+			t = C.meetingTime(wA, 0, -wB, 0);
+		return [wA, wB, t, wA * t, wB * t];
+	})(),
+	[`${mc}/review-4-v2-encuentro-dificil`]: (() => {
+		const wA = C.omegaFromPeriod(180),
+			wB = 2 / 30,
+			phiA0 = C.angleAt(0, wA, 30),
+			// Desde que sale B (t = 30 s): A en φ = π/3 y B en 0, en sentido contrario.
+			t1 = 30 + C.meetingTime(wA, phiA0, -wB, 0),
+			t2 = 30 + C.meetingTime(wA, phiA0, -wB, 0, 2);
+		return [wA, wB, phiA0, t1, wA * t1, C.arcLength(wA * t1, 30), t2];
+	})(),
 	[`${mc}/examen-5-rotonda-diseno`]: (() => {
 		const v = Math.sqrt(4.9 * 30);
 		return [v, v * 3.6, C.periodFromOmega(v / 30), C.kmhToMs(72) ** 2 / 4.9];

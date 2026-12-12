@@ -1,0 +1,122 @@
+titulo: Dos joguines en una pista circular
+tema: movimiento-circular
+orden: 302
+procedencia: original
+nota_fuente: Variant fàcil de l’exercici 4 del full «Exercicis moviment circular». Mateix plantejament amb dades directes, sense canvis d’unitats.
+coleccion: review-circular-joan-oro
+variante_de: review-4-moviles-sentidos-opuestos
+dificultad: basico
+habilidades: [planteamiento, matematicas]
+resumen: Dos cotxets surten del mateix punt en sentits oposats; l’un fa una volta en 20 s i l’altre en 30 s. Quan i on es creuen?
+enunciado: |
+  Dos cotxets de joguina surten **alhora i del mateix punt** d’una pista circular, en **sentits oposats**. El cotxet A fa una volta cada **20 s** i el cotxet B, una volta cada **30 s**. Tots dos van amb velocitat constant.
+visual:
+  - titulo: Es creuen quan entre tots dos han fet una volta
+    texto: 'A va més ràpid, així que es creuen més enllà de la meitat de la pista en el sentit d’A.'
+    figura:
+      tipo: encuentro
+      a: { nombre: 'A', omega: 0.31416 }
+      b: { nombre: 'B', omega: -0.20944 }
+      tiempo: 't = 12 s'
+      nota: '$\varphi_A + \varphi_B = 2\pi$'
+datos:
+  - { simbolo: 'T_A', valor: '20\un{s}', significado: 'període del cotxet A' }
+  - { simbolo: 'T_B', valor: '30\un{s}', significado: 'període del cotxet B' }
+incognitas:
+  - La velocitat angular de cada cotxet.
+  - Quan es creuen i quin angle ha descrit cadascun.
+conceptos:
+  - '$\cang{\omega} = \dfrac{2\pi}{T}$'
+  - '$\cang{\varphi} = \cang{\omega}\,t$'
+  - 'Sentits oposats: $\cang{\varphi_A} + \cang{\varphi_B} = 2\pi$.'
+apartados:
+  - id: a
+    enunciado: Calcula la velocitat angular de cada cotxet.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega_A}'
+          etiqueta: Velocitat angular d’A
+          unidad: rad/s
+          valor: 0.31416
+          tolerancia_abs: 0.002
+          trampas:
+            - { valor: 0.05, explicacion: 'Això és la freqüència ($1/T$). Per tenir rad/s multiplica per $2\pi$.' }
+        - simbolo: '\cang{\omega_B}'
+          etiqueta: Velocitat angular de B
+          unidad: rad/s
+          valor: 0.20944
+          tolerancia_abs: 0.002
+          trampas:
+            - { valor: 0.03333, tolerancia: 0.03, explicacion: 'Això és la freqüència ($1/T$). Per tenir rad/s multiplica per $2\pi$.' }
+    pistas:
+      - 'Una volta són $2\pi$ rad i dura un període.'
+    pasos:
+      - titulo: Velocitat angular d’A
+        desarrollo: |
+          $$\cang{\omega_A} = \frac{2\pi}{T_A} = \frac{2\pi}{20} = \frac{\pi}{10} \approx 0,314\un{rad/s}$$
+      - titulo: Velocitat angular de B
+        desarrollo: |
+          $$\cang{\omega_B} = \frac{2\pi}{T_B} = \frac{2\pi}{30} = \frac{\pi}{15} \approx 0,209\un{rad/s}$$
+        porque: 'Com més llarg és el període, més a poc a poc gira: B és el lent.'
+    resultado: '$\omega_A = \pi/10 \approx$ **0,314 rad/s** i $\omega_B = \pi/15 \approx$ **0,209 rad/s**.'
+  - id: b
+    enunciado: Quant de temps tarden a creuar-se per primera vegada?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 't'
+          etiqueta: Temps fins al creuament
+          unidad: s
+          valor: 12
+          trampas:
+            - { valor: 60, explicacion: 'Has restat les velocitats angulars (com si anessin en el mateix sentit). Quan van l’un cap a l’altre se sumen.' }
+            - { valor: 6, explicacion: 'Has igualat la suma d’angles a $\pi$. Entre tots dos han de completar una volta: $2\pi$.' }
+            - { valor: 25, explicacion: 'Has fet la mitjana dels períodes. Cal plantejar la condició de trobada amb els angles.' }
+    pistas:
+      - 'Cadascun avança cap a l’altre: es troben quan entre tots dos han fet una volta.'
+      - '$\omega_A\,t + \omega_B\,t = 2\pi$.'
+    pasos:
+      - titulo: Condició de trobada
+        desarrollo: |
+          $$\cang{\varphi_A} + \cang{\varphi_B} = 2\pi \;\Rightarrow\; \frac{\pi}{10}\,t + \frac{\pi}{15}\,t = 2\pi$$
+        porque: 'Surten del mateix punt i van en sentits oposats: el que fa l’un més el que fa l’altre és la volta sencera.'
+      - titulo: Aïllem el temps
+        desarrollo: |
+          $$\left(\frac{1}{10} + \frac{1}{15}\right) t = 2 \;\Rightarrow\; \frac{1}{6}\,t = 2 \;\Rightarrow\; t = 12\un{s}$$
+        porque: 'Dividint per $\pi$ els nombres queden molt nets.'
+    resultado: 'Es creuen als **12 s**.'
+  - id: c
+    enunciado: Quin angle ha descrit cada cotxet en el moment de creuar-se?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\varphi_A}'
+          etiqueta: Angle descrit per A
+          unidad: rad
+          valor: 3.77
+          trampas:
+            - { valor: 216, explicacion: 'Això són graus. En radiants: $\varphi_A = \omega_A\,t$.' }
+        - simbolo: '\cang{\varphi_B}'
+          etiqueta: Angle descrit per B
+          unidad: rad
+          valor: 2.513
+          trampas:
+            - { valor: 144, explicacion: 'Això són graus. En radiants: $\varphi_B = \omega_B\,t$.' }
+    pistas:
+      - 'Substitueix $t = 12$ s a $\varphi = \omega\,t$.'
+    pasos:
+      - titulo: Angles
+        desarrollo: |
+          $$\cang{\varphi_A} = \frac{\pi}{10}\cdot 12 = 1,2\pi \approx 3,77\un{rad} \qquad \cang{\varphi_B} = \frac{\pi}{15}\cdot 12 = 0,8\pi \approx 2,51\un{rad}$$
+      - titulo: Comprovació
+        desarrollo: '$1,2\pi + 0,8\pi = 2\pi$. ✔ A ha fet 0,6 voltes (216°) i B, 0,4 voltes (144°).'
+    resultado: '$\varphi_A \approx$ **3,77 rad** i $\varphi_B \approx$ **2,51 rad**: es creuen més a prop del punt de sortida pel costat de B.'
+errores:
+  - error: Restar les velocitats angulars
+    explicacion: 'Es resten quan van en el mateix sentit. Aquí s’acosten l’un a l’altre i se sumen.'
+  - error: Pensar que es creuen a mitja volta
+    explicacion: 'Només si anessin igual de ràpid. A va més ràpid i fa més camí (0,6 voltes) que B (0,4 voltes).'
+alternativas:
+  - titulo: Amb fraccions de volta
+    desarrollo: 'Cada segon A fa $1/20$ de volta i B $1/30$. Junts fan $1/20 + 1/30 = 1/12$ de volta per segon, així que tarden 12 s a completar-ne una.'

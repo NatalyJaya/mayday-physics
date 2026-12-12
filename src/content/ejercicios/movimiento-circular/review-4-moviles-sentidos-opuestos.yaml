@@ -1,0 +1,143 @@
+titulo: Dos mòbils en sentits oposats
+tema: movimiento-circular
+orden: 301
+procedencia: alumno
+fuente: joan-oro-circular
+nota_fuente: 'Exercici 4 del full «Exercicis moviment circular» (INS Joan Oró). Resultat del full: 2301,5 s; 1,93 rad i 4,34 rad. El full arrodoneix $\omega_1$ a $8,4\cdot10^{-4}$ rad/s; sense arrodonir surt 2298 s, i les caselles accepten tots dos valors.'
+coleccion: review-circular-joan-oro
+dificultad: intermedio
+habilidades: [unidades, planteamiento, multipaso]
+resumen: Dos mòbils surten del mateix punt en sentits oposats, un amb el període i l’altre amb l’arc que fa en un minut. On i quan es troben?
+enunciado: |
+  Des del mateix punt d’una circumferència parteixen dos mòbils en **sentits oposats**. El primer recorre la circumferència en **2 h i 4 min**; el segon recorre un arc de **0,1134 rad en 1 min**. Determina en quin punt es trobaran i el temps invertit.
+representacion:
+  titulo: Representació gràfica del moviment
+  texto: 'Tots dos surten del mateix punt. El mòbil 1 gira en sentit antihorari i el 2 en sentit horari, més ràpid. Es troben quan entre tots dos han escombrat una volta sencera.'
+  figura:
+    tipo: encuentro
+    a: { nombre: '1', omega: 0.00084451 }
+    b: { nombre: '2', omega: -0.00189 }
+    tiempo: 't ≈ 2298 s'
+    nota: '$\varphi_1 + \varphi_2 = 2\pi$'
+datos:
+  - { simbolo: 'T_1', valor: '2\un{h}\ 4\un{min} = 7440\un{s}', significado: 'període del mòbil 1 (una volta)' }
+  - { simbolo: '\cang{\Delta\varphi_2}', valor: '0,1134\un{rad}', significado: 'angle que escombra el mòbil 2…' }
+  - { simbolo: '\Delta t_2', valor: '1\un{min} = 60\un{s}', significado: '…en aquest temps' }
+incognitas:
+  - El temps que tarden a trobar-se.
+  - El punt de trobada (l’angle que ha descrit cada mòbil).
+conceptos:
+  - '$\cang{\omega} = \dfrac{2\pi}{T}$ i $\cang{\omega} = \dfrac{\Delta\varphi}{\Delta t}$'
+  - '$\cang{\varphi} = \cang{\omega}\,t$ (surten de $\varphi_0 = 0$)'
+  - 'Sentits oposats: es troben quan $\cang{\varphi_1} + \cang{\varphi_2} = 2\pi$.'
+apartados:
+  - id: a
+    enunciado: Calcula la velocitat angular de cada mòbil en rad/s.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega_1}'
+          etiqueta: Velocitat angular del mòbil 1
+          unidad: rad/s
+          valor: 0.00084451
+          tolerancia: 0.02
+          tolerancia_abs: 0.00001
+          trampas:
+            - { valor: 0.05067, tolerancia: 0.03, explicacion: 'Has fet servir el període en minuts (124 min). En el SI va en segons: 7440 s.' }
+            - { valor: 0.0001344, tolerancia: 0.03, explicacion: 'Has dividit 1 entre 7440: això és la freqüència. Multiplica per $2\pi$.' }
+        - simbolo: '\cang{\omega_2}'
+          etiqueta: Velocitat angular del mòbil 2
+          unidad: rad/s
+          valor: 0.00189
+          tolerancia: 0.02
+          tolerancia_abs: 0.00001
+          trampas:
+            - { valor: 0.1134, explicacion: 'Això són rad/min. Divideix entre 60 per tenir rad/s.' }
+    pistas:
+      - 'Passa 2 h i 4 min a segons: $2\cdot 3600 + 4\cdot 60$.'
+      - 'Per al mòbil 2, la velocitat angular és l’angle escombrat entre el temps que hi dedica.'
+    pasos:
+      - titulo: Període del mòbil 1 en segons
+        desarrollo: |
+          $$T_1 = 2\cdot 3600 + 4\cdot 60 = 7440\un{s}$$
+      - titulo: Velocitat angular del mòbil 1
+        desarrollo: |
+          $$\cang{\omega_1} = \frac{2\pi}{T_1} = \frac{2\pi}{7440} \approx 8,45\cdot 10^{-4}\un{rad/s}$$
+        porque: 'En un període escombra una volta, és a dir, $2\pi$ rad.'
+      - titulo: Velocitat angular del mòbil 2
+        desarrollo: |
+          $$\cang{\omega_2} = \frac{\Delta\varphi_2}{\Delta t_2} = \frac{0,1134\un{rad}}{60\un{s}} = 1,89\cdot 10^{-3}\un{rad/s}$$
+        porque: 'En un MCU l’angle creix al mateix ritme: el que fa en un minut ens dona directament $\omega$.'
+    resultado: '$\omega_1 \approx$ **8,45·10⁻⁴ rad/s** i $\omega_2 =$ **1,89·10⁻³ rad/s**. El mòbil 2 va més del doble de ràpid.'
+  - id: b
+    enunciado: Quant de temps tarden a trobar-se?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 't'
+          etiqueta: Temps fins a la trobada
+          unidad: s
+          valor: 2298
+          tolerancia: 0.01
+          trampas:
+            - { valor: 6010, tolerancia: 0.02, explicacion: 'Has restat les velocitats angulars. Això seria si anessin en el mateix sentit; en sentits oposats s’acosten i se sumen.' }
+            - { valor: 1149, tolerancia: 0.01, explicacion: 'Has igualat la suma d’angles a $\pi$. Entre tots dos han de cobrir una volta sencera, $2\pi$.' }
+            - { valor: 38.3, tolerancia: 0.02, explicacion: 'Aquest és el temps en minuts. La resposta en segons és unes 2300 s.' }
+    pistas:
+      - 'Escriu $\varphi_1 = \omega_1\,t$ i $\varphi_2 = \omega_2\,t$, cadascun mesurat en el seu sentit.'
+      - 'Com que van l’un cap a l’altre, es troben quan la suma dels dos angles és una volta: $2\pi$.'
+    pasos:
+      - titulo: Equacions de moviment
+        desarrollo: |
+          $$\cang{\varphi_1} = 8,45\cdot 10^{-4}\,t \qquad \cang{\varphi_2} = 1,89\cdot 10^{-3}\,t$$
+        porque: 'Tots dos surten del mateix punt ($\varphi_0 = 0$) i cadascun mesura l’angle en el seu sentit de gir.'
+      - titulo: Condició de trobada
+        desarrollo: |
+          $$\cang{\varphi_1} + \cang{\varphi_2} = 2\pi \;\Rightarrow\; (\cang{\omega_1} + \cang{\omega_2})\,t = 2\pi$$
+        porque: 'En sentits oposats, el que ha recorregut l’un més el que ha recorregut l’altre completa la circumferència.'
+      - titulo: Aïllem el temps
+        desarrollo: |
+          $$t = \frac{2\pi}{8,45\cdot 10^{-4} + 1,89\cdot 10^{-3}} = \frac{2\pi}{2,734\cdot 10^{-3}} \approx 2298\un{s}$$
+        porque: 'Uns 38 minuts. Si arrodoneixes $\omega_1$ a $8,4\cdot10^{-4}$ com el full, surt 2301,5 s: la diferència és només d’arrodoniment.'
+    resultado: 'Es troben al cap de **≈ 2300 s** (uns 38 min).'
+  - id: c
+    enunciado: En quin punt es troben? Dona l’angle que ha descrit cada mòbil des de la sortida.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\varphi_1}'
+          etiqueta: Angle descrit pel mòbil 1
+          unidad: rad
+          valor: 1.94
+          tolerancia: 0.02
+          trampas:
+            - { valor: 111.2, tolerancia: 0.02, explicacion: 'Això són graus. Et demanen radiants: $\varphi = \omega\,t$ ja surt en rad.' }
+        - simbolo: '\cang{\varphi_2}'
+          etiqueta: Angle descrit pel mòbil 2
+          unidad: rad
+          valor: 4.34
+          tolerancia: 0.02
+    pistas:
+      - 'Substitueix el temps de la trobada a cada equació $\varphi = \omega\,t$.'
+      - 'Comprovació: la suma dels dos angles ha de donar $2\pi \approx 6,28$ rad.'
+    pasos:
+      - titulo: Angle del mòbil 1
+        desarrollo: |
+          $$\cang{\varphi_1} = 8,45\cdot 10^{-4}\cdot 2298 \approx 1,94\un{rad} \;(\approx 111^\circ)$$
+      - titulo: Angle del mòbil 2
+        desarrollo: |
+          $$\cang{\varphi_2} = 1,89\cdot 10^{-3}\cdot 2298 \approx 4,34\un{rad} \;(\approx 249^\circ)$$
+      - titulo: Comprovació
+        desarrollo: '$1,94 + 4,34 = 6,28$ rad $= 2\pi$. ✔'
+        porque: 'És el mateix punt vist des dels dos sentits: a 1,94 rad de la sortida en el sentit del mòbil 1, o a 4,34 rad en el sentit del mòbil 2.'
+    resultado: 'Es troben a **1,94 rad** del punt de sortida en el sentit del mòbil 1, que és el mateix que **4,34 rad** en el sentit del mòbil 2.'
+errores:
+  - error: Restar les velocitats angulars
+    explicacion: 'Es resten quan van en el mateix sentit (un ha d’atrapar l’altre). En sentits oposats s’acosten tots dos i els angles se sumen.'
+  - error: Deixar el període o l’arc en minuts
+    explicacion: 'Si barreges rad/min i rad/s el temps de trobada surt malament. Passa-ho tot a segons des del principi.'
+  - error: Pensar que el punt de trobada és la meitat de la circumferència
+    explicacion: 'Només seria així si anessin igual de ràpid. El mòbil 2 va més del doble de ràpid, així que es troben molt més a prop de la sortida pel costat del mòbil 1.'
+alternativas:
+  - titulo: Amb fraccions de volta
+    desarrollo: 'Cada segon el mòbil 1 fa $1/7440$ de volta i el 2, $0,00189/(2\pi) = 1/3324$ de volta. Junts fan $1/7440 + 1/3324 = 1/2298$ de volta per segon: necessiten 2298 s per completar-ne una. El mòbil 1 ha fet $2298/7440 = 0,309$ voltes, és a dir, $0,309\cdot 2\pi = 1,94$ rad.'
