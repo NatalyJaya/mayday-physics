@@ -1,16 +1,16 @@
-titulo: Leer una gráfica ángulo–tiempo
+titulo: Llegir una gràfica angle–temps
 tema: movimiento-circular
 orden: 6
 procedencia: original
 inspirado_en: [artur-sjo-parcial-circular]
 dificultad: intermedio
 habilidades: [graficas, matematicas]
-resumen: A partir de la recta φ(t) de un punto que gira, obtén ω, la posición inicial, la ecuación del movimiento y las magnitudes lineales.
+resumen: A partir de la recta φ(t) d’un punt que gira, obtén ω, la posició inicial, l’equació del moviment i les magnituds lineals.
 enunciado: |
-  La gráfica muestra la posición angular de un punto que gira en una circunferencia de **80 cm de radio**.
+  La gràfica mostra la posició angular d’un punt que gira en una circumferència de **80 cm de radi**.
 figura:
   tipo: grafica
-  titulo: Posición angular frente al tiempo
+  titulo: Posició angular en funció del temps
   x: { simbolo: 't', unidad: 's', min: 0, max: 10 }
   y: { simbolo: 'φ', unidad: 'rad', min: 0, max: 7 }
   series:
@@ -18,96 +18,96 @@ figura:
       eje: x
       puntos: [[0, 1], [10, 6]]
 datos:
-  - { simbolo: '\cang{\varphi}(0)', valor: '1\un{rad}', significado: 'se lee en la gráfica, en $t = 0$' }
-  - { simbolo: '\cang{\varphi}(10)', valor: '6\un{rad}', significado: 'se lee en la gráfica, en $t = 10$ s' }
-  - { simbolo: 'R', valor: '0,80\un{m}', significado: 'radio de la circunferencia' }
+  - { simbolo: '\cang{\varphi}(0)', valor: '1\un{rad}', significado: 'es llegeix a la gràfica, a $t = 0$' }
+  - { simbolo: '\cang{\varphi}(10)', valor: '6\un{rad}', significado: 'es llegeix a la gràfica, a $t = 10$ s' }
+  - { simbolo: 'R', valor: '0,80\un{m}', significado: 'radi de la circumferència' }
 incognitas:
-  - El tipo de movimiento, la velocidad angular y la posición inicial.
-  - La ecuación del movimiento y el periodo.
-  - La velocidad lineal y la aceleración normal.
+  - El tipus de moviment, la velocitat angular i la posició inicial.
+  - L’equació del moviment i el període.
+  - La velocitat lineal i l’acceleració normal.
 conceptos:
-  - 'En un MCU, $\cang{\varphi}(t) = \cang{\varphi_0} + \cang{\omega}\,t$ es una recta.'
-  - 'La pendiente de la recta es $\cang{\omega}$ y la ordenada en el origen, $\cang{\varphi_0}$.'
+  - 'En un MCU, $\cang{\varphi}(t) = \cang{\varphi_0} + \cang{\omega}\,t$ és una recta.'
+  - 'El pendent de la recta és $\cang{\omega}$ i l’ordenada a l’origen, $\cang{\varphi_0}$.'
 apartados:
   - id: a
-    enunciado: ¿Qué tipo de movimiento es? Calcula la velocidad angular y la posición angular inicial.
+    enunciado: Quin tipus de moviment és? Calcula la velocitat angular i la posició angular inicial.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cang{\omega}'
-          etiqueta: Velocidad angular
+          etiqueta: Velocitat angular
           unidad: rad/s
           valor: 0.5
           tolerancia_abs: 0.005
           trampas:
-            - { valor: 0.6, explicacion: 'Has dividido 6 rad entre 10 s, pero el punto no empieza en 0: la pendiente es $(6-1)/10$.' }
-            - { valor: 2, explicacion: 'Has dividido el tiempo entre el ángulo. La pendiente es $\Delta\varphi/\Delta t$.' }
+            - { valor: 0.6, explicacion: 'Has dividit 6 rad entre 10 s, però el punt no comença a 0: el pendent és $(6-1)/10$.' }
+            - { valor: 2, explicacion: 'Has dividit el temps entre l’angle. El pendent és $\Delta\varphi/\Delta t$.' }
         - simbolo: '\cang{\varphi_0}'
-          etiqueta: Posición angular inicial
+          etiqueta: Posició angular inicial
           unidad: rad
           valor: 1
     pistas:
-      - 'Una recta en una gráfica $\varphi$–$t$ significa que el ángulo crece lo mismo cada segundo.'
-      - 'Pendiente: $\Delta\varphi/\Delta t$ entre dos puntos de la recta.'
+      - 'Una recta en una gràfica $\varphi$–$t$ vol dir que l’angle creix el mateix cada segon.'
+      - 'Pendent: $\Delta\varphi/\Delta t$ entre dos punts de la recta.'
     pasos:
-      - titulo: Tipo de movimiento
-        desarrollo: 'La gráfica es una recta con pendiente constante: es un **MCU**.'
-        porque: 'Es lo mismo que en el MRU, donde $x(t)$ es una recta; aquí la posición es angular.'
-      - titulo: Pendiente y ordenada
+      - titulo: Tipus de moviment
+        desarrollo: 'La gràfica és una recta amb pendent constant: és un **MCU**.'
+        porque: 'És el mateix que en el MRU, on $x(t)$ és una recta; aquí la posició és angular.'
+      - titulo: Pendent i ordenada
         desarrollo: |
           $$\cang{\omega} = \frac{\Delta\cang{\varphi}}{\Delta t} = \frac{6 - 1}{10 - 0} = 0,5\un{rad/s} \qquad \cang{\varphi_0} = 1\un{rad}$$
-    resultado: 'Es un MCU con $\omega =$ **0,5 rad/s** y $\varphi_0 =$ **1 rad** (unos 57°).'
+    resultado: 'És un MCU amb $\omega =$ **0,5 rad/s** i $\varphi_0 =$ **1 rad** (uns 57°).'
   - id: b
-    enunciado: Escribe la ecuación del movimiento y calcula el periodo.
+    enunciado: Escriu l’equació del moviment i calcula el període.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 'T'
-          etiqueta: Periodo
+          etiqueta: Període
           unidad: s
           valor: 12.566
           trampas:
-            - { valor: 6.283, explicacion: 'Has usado $T = \pi/\omega$. Una vuelta son $2\pi$ rad.' }
-            - { valor: 2, explicacion: 'Eso es $1/\omega$. El periodo es $2\pi/\omega$.' }
+            - { valor: 6.283, explicacion: 'Has fet servir $T = \pi/\omega$. Una volta són $2\pi$ rad.' }
+            - { valor: 2, explicacion: 'Això és $1/\omega$. El període és $2\pi/\omega$.' }
     pistas:
       - '$T = 2\pi/\omega$.'
     pasos:
-      - titulo: Ecuación del movimiento
-        desarrollo: '$\cang{\varphi}(t) = 1 + 0,5\,t$ (en rad, con $t$ en s).'
-      - titulo: Periodo
+      - titulo: Equació del moviment
+        desarrollo: '$\cang{\varphi}(t) = 1 + 0,5\,t$ (en rad, amb $t$ en s).'
+      - titulo: Període
         desarrollo: |
           $$T = \frac{2\pi}{0,5} = 4\pi \approx 12,6\un{s}$$
-        porque: 'La gráfica solo llega a 10 s, así que no se ve una vuelta entera: en ese tiempo gira 5 rad, menos de $2\pi \approx 6,28$.'
-    resultado: '$\varphi(t) = 1 + 0,5\,t$ y $T = 4\pi \approx$ **12,6 s**.'
+        porque: 'La gràfica només arriba a 10 s, així que no s’hi veu una volta sencera: en aquest temps gira 5 rad, menys de $2\pi \approx 6,28$.'
+    resultado: '$\varphi(t) = 1 + 0,5\,t$ i $T = 4\pi \approx$ **12,6 s**.'
   - id: c
-    enunciado: Calcula la velocidad lineal y la aceleración normal del punto.
+    enunciado: Calcula la velocitat lineal i l’acceleració normal del punt.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\clin{v}'
-          etiqueta: Velocidad lineal
+          etiqueta: Velocitat lineal
           unidad: m/s
           valor: 0.4
           tolerancia_abs: 0.005
           trampas:
-            - { valor: 40, explicacion: 'Has usado el radio en centímetros.' }
+            - { valor: 40, explicacion: 'Has fet servir el radi en centímetres.' }
         - simbolo: '\cg{a_n}'
-          etiqueta: Aceleración normal
+          etiqueta: Acceleració normal
           unidad: m/s²
           valor: 0.2
           tolerancia_abs: 0.003
           trampas:
-            - { valor: 0.4, explicacion: 'Has hecho $\omega\cdot R$, que es la velocidad. La aceleración es $\omega^2 R$.' }
+            - { valor: 0.4, explicacion: 'Has fet $\omega\cdot R$, que és la velocitat. L’acceleració és $\omega^2 R$.' }
     pistas:
-      - '$v = \omega R$ y $a_n = \omega^2 R$, con $R = 0,80$ m.'
+      - '$v = \omega R$ i $a_n = \omega^2 R$, amb $R = 0,80$ m.'
     pasos:
-      - titulo: Magnitudes lineales
+      - titulo: Magnituds lineals
         desarrollo: |
           $$\clin{v} = 0,5\cdot 0,80 = 0,40\un{m/s} \qquad \cg{a_n} = 0,5^2\cdot 0,80 = 0,20\un{m/s^2}$$
-    resultado: '$v =$ **0,40 m/s** y $a_n =$ **0,20 m/s²**.'
+    resultado: '$v =$ **0,40 m/s** i $a_n =$ **0,20 m/s²**.'
 errores:
-  - error: Calcular la pendiente como $\varphi/t$ en un solo punto
-    explicacion: 'Solo funciona si la recta pasa por el origen. Si $\varphi_0 \ne 0$, usa siempre dos puntos: $\Delta\varphi/\Delta t$.'
-  - error: Confundir la gráfica $\varphi$–$t$ con la trayectoria
-    explicacion: 'La trayectoria es una circunferencia. La recta solo dice cómo crece el ángulo con el tiempo.'
+  - error: Calcular el pendent com $\varphi/t$ en un sol punt
+    explicacion: 'Només funciona si la recta passa per l’origen. Si $\varphi_0 \ne 0$, fes servir sempre dos punts: $\Delta\varphi/\Delta t$.'
+  - error: Confondre la gràfica $\varphi$–$t$ amb la trajectòria
+    explicacion: 'La trajectòria és una circumferència. La recta només diu com creix l’angle amb el temps.'
 laboratorio: { radio: 0.8, omega: 0.5 }

@@ -96,10 +96,10 @@ class BeltTransmission extends HTMLElement {
 		}
 		const lab = (x: number, y: number, txt: string, cls = 'label') => (el('text', { x, y, class: cls, 'text-anchor': 'middle' }, this.dyn).textContent = txt);
 		if (mode === 'correa') {
-			lab(x1, CY + 15 * PX + 26, 'Rueda 1 (motriz)');
-			lab(x2, CY + 15 * PX + 26, 'Rueda 2');
+			lab(x1, CY + 15 * PX + 26, 'Roda 1 (motriu)');
+			lab(x2, CY + 15 * PX + 26, 'Roda 2');
 		} else {
-			lab(x1, CY + 15 * PX + 26, 'Ruedas 1 y 2 en el mismo eje');
+			lab(x1, CY + 15 * PX + 26, 'Rodes 1 i 2 al mateix eix');
 		}
 
 		const out = (k: string, txt: string) => (this.querySelector(`[data-out="${k}"]`)!.textContent = txt);
@@ -111,14 +111,14 @@ class BeltTransmission extends HTMLElement {
 			'w2',
 			mode === 'correa'
 				? `ω₂ = ω₁·R₁/R₂ = ${fmtTrim(w1, 2)} · ${fmtTrim(R1, 1)} / ${fmtTrim(R2, 1)} = ${fmt(w2)} rad/s (${fmt(radToRpm(w2), 1)} rpm)`
-				: `ω₂ = ω₁ = ${fmt(w2)} rad/s: comparten eje`,
+				: `ω₂ = ω₁ = ${fmt(w2)} rad/s: comparteixen eix`,
 		);
 		out('v2', `v₂ = ω₂·R₂ = ${fmt(w2)} · ${fmt(R2 / 100)} = ${fmt(v2, 3)} m/s`);
 		out(
 			'rule',
 			mode === 'correa'
-				? 'Correa: misma velocidad lineal en el borde (v₁ = v₂). La rueda pequeña da más vueltas.'
-				: 'Mismo eje: misma velocidad angular (ω₁ = ω₂). El borde de la rueda grande va más rápido.',
+				? 'Corretja: mateixa velocitat lineal a la vora (v₁ = v₂). La roda petita fa més voltes.'
+				: 'Mateix eix: mateixa velocitat angular (ω₁ = ω₂). La vora de la roda gran va més ràpid.',
 		);
 	}
 }

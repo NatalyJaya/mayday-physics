@@ -1,99 +1,99 @@
 ---
 tema: movimiento-parabolico
 etapa: visualiza
-titulo: Laboratorio de lanzamientos
-descripcion: Cambia la velocidad, el ángulo, la altura y hasta la gravedad, y comprueba en directo lo que predicen las ecuaciones.
+titulo: Laboratori de llançaments
+descripcion: Canvia la velocitat, l’angle, l’altura i fins i tot la gravetat, i comprova en directe el que prediuen les equacions.
 minutos: 25
 ---
 
-## Cómo usar el laboratorio
+## Com fer servir el laboratori
 
-- Mueve los **deslizadores** (o escribe el número) para fijar $v_0$, $\alpha$ y la altura de lanzamiento. Elige también la **gravedad**: Tierra, Luna, Marte o Júpiter.
-- Pulsa **Lanzar**. Con **Δt** avanzas el movimiento a saltos iguales de tiempo, y con la barra de tiempo puedes ir a cualquier instante.
-- Debajo tienes los valores en el instante actual, los resultados del lanzamiento y **las ecuaciones con tus números**. Las cuatro gráficas están sincronizadas con la animación.
-- **Fija** una trayectoria para compararla con la siguiente.
+- Mou els **controls lliscants** (o escriu el número) per fixar $v_0$, $\alpha$ i l’altura de llançament. Tria també la **gravetat**: Terra, Lluna, Mart o Júpiter.
+- Prem **Llança**. Amb **Δt** avances el moviment a salts iguals de temps, i amb la barra de temps pots anar a qualsevol instant.
+- A sota tens els valors a l’instant actual, els resultats del llançament i **les equacions amb els teus números**. Les quatre gràfiques estan sincronitzades amb l’animació.
+- **Fixa** una trajectòria per comparar-la amb la següent.
 
 <ProjectileLab id="laboratorio" leerUrl v0={15} angulo={40} />
 
-Las gráficas están colocadas a propósito: **arriba lo horizontal y abajo lo vertical; a la izquierda la posición y a la derecha la velocidad.** La fila de arriba es un MRU (una recta y una constante). La de abajo es un MRUA (una parábola y una recta inclinada).
+Les gràfiques estan col·locades a propòsit: **a dalt l’horitzontal i a baix el vertical; a l’esquerra la posició i a la dreta la velocitat.** La fila de dalt és un MRU (una recta i una constant). La de baix és un MRUA (una paràbola i una recta inclinada).
 
-## Experimentos guiados
+## Experiments guiats
 
-Antes de tocar nada en cada experimento, **escribe tu predicción**. Después compruébala.
+Abans de tocar res en cada experiment, **escriu la teva predicció**. Després comprova-la.
 
-### 1. ¿Qué cambia la gravedad?
+### 1. Què canvia la gravetat?
 
 <Predict
-	pregunta="Lanzas en la Luna ($g = 1,62$ m/s²) exactamente igual que en la Tierra. ¿Qué le pasa a la gráfica de $v_x$?"
+	pregunta="Llances a la Lluna ($g = 1,62$ m/s²) exactament igual que a la Terra. Què li passa a la gràfica de $v_x$?"
 	opciones={[
-		{ texto: 'Baja más despacio.', explicacion: 'La gráfica de $v_x$ no baja: es horizontal en la Tierra y en la Luna. La gravedad solo actúa en vertical.' },
-		{ texto: 'Sigue siendo una recta horizontal a la misma altura.', correcta: true, explicacion: 'La componente horizontal no depende de la gravedad. Lo que cambia es la gráfica de $v_y$: su pendiente pasa de $-9,8$ a $-1,62$ y el vuelo dura mucho más.' },
-		{ texto: 'Se vuelve más inclinada.', explicacion: 'Lo que se vuelve **menos** inclinado es la gráfica de $v_y$, porque su pendiente es $g$. La de $v_x$ sigue plana.' },
+		{ texto: 'Baixa més a poc a poc.', explicacion: 'La gràfica de $v_x$ no baixa: és horitzontal a la Terra i a la Lluna. La gravetat només actua en vertical.' },
+		{ texto: 'Continua sent una recta horitzontal a la mateixa altura.', correcta: true, explicacion: 'La component horitzontal no depèn de la gravetat. El que canvia és la gràfica de $v_y$: el seu pendent passa de $-9,8$ a $-1,62$ i el vol dura molt més.' },
+		{ texto: 'Es torna més inclinada.', explicacion: 'El que es torna **menys** inclinat és la gràfica de $v_y$, perquè el seu pendent és $g$. La de $v_x$ continua plana.' },
 	]}
 />
 
-**Haz esto.** Pulsa *Fijar esta trayectoria*, cambia a *Luna* y vuelve a lanzar.
+**Fes això.** Prem *Fixa aquesta trajectòria*, canvia a *Lluna* i torna a llançar.
 
-**Observa.** La trayectoria lunar es enorme. En las gráficas, la recta de $v_x$ no cambia de altura, pero dura más. La recta de $v_y$ es mucho menos inclinada.
+**Observa.** La trajectòria lunar és enorme. A les gràfiques, la recta de $v_x$ no canvia d’altura, però dura més. La recta de $v_y$ és molt menys inclinada.
 
-**Por qué.** La pendiente de la gráfica $v_y$–$t$ es la aceleración, $g$. Con menos gravedad la velocidad vertical tarda más en anularse, así que el objeto sube más y está más tiempo en el aire, y durante ese tiempo avanza en horizontal a la misma velocidad de siempre.
+**Per què.** El pendent de la gràfica $v_y$–$t$ és l’acceleració, $g$. Amb menys gravetat la velocitat vertical triga més a anul·lar-se, així que l’objecte puja més i és més temps a l’aire, i durant aquest temps avança en horitzontal a la mateixa velocitat de sempre.
 
-### 2. El punto más alto
+### 2. El punt més alt
 
 <Predict
-	pregunta="En el punto más alto de la trayectoria, la velocidad del objeto es…"
+	pregunta="Al punt més alt de la trajectòria, la velocitat de l’objecte és…"
 	opciones={[
-		{ texto: 'Cero: el objeto se para un instante.', explicacion: 'Solo se anula la componente **vertical**. La horizontal sigue valiendo $v_{0x}$, así que el objeto sigue avanzando. Solo se para del todo si se lanza en vertical.' },
-		{ texto: 'Solo horizontal, igual a $v_{0x}$.', correcta: true, explicacion: 'Justo arriba $v_y = 0$ y solo queda la componente horizontal, que no ha cambiado desde el lanzamiento. Por eso es el punto donde el objeto va más despacio, pero no está parado.' },
-		{ texto: 'Solo vertical.', explicacion: 'Es al revés: arriba lo que desaparece es la componente vertical.' },
+		{ texto: 'Zero: l’objecte s’atura un instant.', explicacion: 'Només s’anul·la la component **vertical**. L’horitzontal continua valent $v_{0x}$, així que l’objecte continua avançant. Només s’atura del tot si es llança en vertical.' },
+		{ texto: 'Només horitzontal, igual a $v_{0x}$.', correcta: true, explicacion: 'Just a dalt $v_y = 0$ i només queda la component horitzontal, que no ha canviat des del llançament. Per això és el punt on l’objecte va més a poc a poc, però no està aturat.' },
+		{ texto: 'Només vertical.', explicacion: 'És al revés: a dalt el que desapareix és la component vertical.' },
 	]}
 />
 
-**Haz esto.** Usa la barra de tiempo para colocarte justo en el instante de la altura máxima (lo tienes escrito en la escena).
+**Fes això.** Fes servir la barra de temps per col·locar-te just a l’instant de l’altura màxima (el tens escrit a l’escena).
 
-**Observa.** La flecha naranja ($v_y$) desaparece y la flecha negra ($v$) coincide con la azul ($v_x$). En la gráfica de $v_y$ el cursor cruza el cero.
+**Observa.** La fletxa taronja ($v_y$) desapareix i la fletxa negra ($v$) coincideix amb la blava ($v_x$). A la gràfica de $v_y$ el cursor travessa el zero.
 
-**Por qué.** Antes de ese instante $v_y > 0$ (sube) y después $v_y < 0$ (baja). Justo arriba vale cero.
+**Per què.** Abans d’aquest instant $v_y > 0$ (puja) i després $v_y < 0$ (baixa). Just a dalt val zero.
 
-### 3. Dos ángulos, un alcance
+### 3. Dos angles, un abast
 
-**Haz esto.** Con $v_0 = 20$ m/s, lanza a 30°. Fija la trayectoria, cambia a 60° y lanza otra vez.
+**Fes això.** Amb $v_0 = 20$ m/s, llança a 30°. Fixa la trajectòria, canvia a 60° i llança una altra vegada.
 
-**Observa.** Las dos caen **en el mismo sitio** (35,35 m), pero la de 60° sube tres veces más alto y tarda más.
+**Observa.** Totes dues cauen **al mateix lloc** (35,35 m), però la de 60° puja tres vegades més amunt i triga més.
 
-**Por qué.** El alcance desde el suelo es $R = v_0^2\operatorname{sen}2\alpha / g$, y $\operatorname{sen} 60° = \operatorname{sen} 120°$. Si quieres que un pase llegue antes, te conviene el ángulo bajo. Si quieres superar un obstáculo alto, el alto.
+**Per què.** L’abast des de terra és $R = v_0^2\sin2\alpha / g$, i $\sin 60° = \sin 120°$. Si vols que una passada arribi abans, et convé l’angle baix. Si vols superar un obstacle alt, l’alt.
 
-### 4. ¿Sigue siendo 45° el mejor ángulo desde una altura?
+### 4. Continua sent 45° el millor angle des d’una altura?
 
 <Predict
-	pregunta="Lanzas a 15 m/s desde 20 m de altura. ¿Con qué ángulo llega más lejos?"
+	pregunta="Llances a 15 m/s des de 20 m d’altura. Amb quin angle arriba més lluny?"
 	opciones={[
-		{ texto: 'Con 45°, como siempre.', explicacion: 'Los 45° solo son el óptimo cuando sale y llega a la misma altura. Desde arriba ya tienes tiempo de caída «gratis», y compensa dedicar más velocidad a avanzar.' },
-		{ texto: 'Con un ángulo menor que 45°.', correcta: true, explicacion: 'Desde 20 m, el mejor ángulo es de unos 31° (alcance de unos 38,0 m), frente a los 35,8 m que se consiguen con 45°.' },
-		{ texto: 'Con un ángulo mayor que 45°.', explicacion: 'Subiendo el ángulo ganas tiempo de vuelo, pero pierdes velocidad horizontal. Desde una altura sale más a cuenta lo contrario.' },
+		{ texto: 'Amb 45°, com sempre.', explicacion: 'Els 45° només són l’òptim quan surt i arriba a la mateixa altura. Des de dalt ja tens temps de caiguda «gratis», i compensa dedicar més velocitat a avançar.' },
+		{ texto: 'Amb un angle més petit que 45°.', correcta: true, explicacion: 'Des de 20 m, el millor angle és d’uns 31° (abast d’uns 38,0 m), davant dels 35,8 m que s’aconsegueixen amb 45°.' },
+		{ texto: 'Amb un angle més gran que 45°.', explicacion: 'Pujant l’angle guanyes temps de vol, però perds velocitat horitzontal. Des d’una altura surt més a compte el contrari.' },
 	]}
 />
 
-**Haz esto.** Pon $h_0 = 20$ m y $v_0 = 15$ m/s. Prueba 45°, fija, y luego prueba 30° y 35°.
+**Fes això.** Posa $h_0 = 20$ m i $v_0 = 15$ m/s. Prova 45°, fixa, i després prova 30° i 35°.
 
-**Por qué.** La fórmula $R = v_0^2\operatorname{sen}2\alpha/g$ **no vale** aquí, porque el objeto cae más abajo de donde salió. Hay que calcular el tiempo de vuelo con $y = 0$ y después $R = v_{0x}\,t_v$.
+**Per què.** La fórmula $R = v_0^2\sin2\alpha/g$ **no val** aquí, perquè l’objecte cau més avall d’on va sortir. Cal calcular el temps de vol amb $y = 0$ i després $R = v_{0x}\,t_v$.
 
-### 5. Simetría de subida y bajada
+### 5. Simetria de pujada i baixada
 
-**Haz esto.** Desde el suelo, lanza con cualquier velocidad y ángulo. Compara el tiempo de la altura máxima con el tiempo de vuelo, y la rapidez de llegada con $v_0$.
+**Fes això.** Des de terra, llança amb qualsevol velocitat i angle. Compara el temps de l’altura màxima amb el temps de vol, i la rapidesa d’arribada amb $v_0$.
 
-**Observa.** El tiempo de subida es exactamente la mitad del de vuelo, y el objeto llega al suelo con la misma rapidez y el mismo ángulo con los que salió, pero hacia abajo.
+**Observa.** El temps de pujada és exactament la meitat del de vol, i l’objecte arriba a terra amb la mateixa rapidesa i el mateix angle amb què va sortir, però cap avall.
 
-**Por qué.** La gráfica de $v_y$ es una recta que va de $+v_{0y}$ a $-v_{0y}$. Sube y baja con la misma aceleración, así que es simétrica respecto al punto más alto.
+**Per què.** La gràfica de $v_y$ és una recta que va de $+v_{0y}$ a $-v_{0y}$. Puja i baixa amb la mateixa acceleració, així que és simètrica respecte al punt més alt.
 
-### 6. Las sombras sobre los ejes
+### 6. Les ombres sobre els eixos
 
-**Haz esto.** Activa *Posición cada Δt* y *Sombras en los ejes* y avanza con **Δt**.
+**Fes això.** Activa *Posició cada Δt* i *Ombres als eixos* i avança amb **Δt**.
 
-**Observa.** Las marcas azules sobre el suelo están **igual de separadas**. Las naranjas sobre el eje vertical se juntan arriba y se separan abajo.
+**Observa.** Les marques blaves sobre el terra estan **igual de separades**. Les taronges sobre l’eix vertical s’ajunten a dalt i se separen a baix.
 
-**Por qué.** En el eje X, en tiempos iguales recorre distancias iguales (MRU). En el eje Y, la velocidad cambia, así que en tiempos iguales recorre distancias distintas (MRUA). Es la independencia de movimientos de la etapa 1, ahora medida.
+**Per què.** A l’eix X, en temps iguals recorre distàncies iguals (MRU). A l’eix Y, la velocitat canvia, així que en temps iguals recorre distàncies diferents (MRUA). És la independència de moviments de l’etapa 1, ara mesurada.
 
 <Callout tipo="idea">
-	Cuando resuelvas un problema, puedes abrir el laboratorio con sus datos para **ver** si tu resultado tiene sentido. Cada ejercicio de la etapa 6 tiene un enlace que lo carga directamente aquí.
+	Quan resolguis un problema, pots obrir el laboratori amb les seves dades per **veure** si el teu resultat té sentit. Cada exercici de l’etapa 6 té un enllaç que el carrega directament aquí.
 </Callout>

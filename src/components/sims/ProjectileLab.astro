@@ -22,26 +22,26 @@ const planets = [
 	{ v: 24.79, label: 'Júpiter' },
 ];
 const params = [
-	{ key: 'v0', label: 'Velocidad inicial', sym: 'v₀', unit: 'm/s', min: 0, max: 40, step: 0.5, numMax: 400 },
-	{ key: 'angle', label: 'Ángulo de lanzamiento', sym: 'α', unit: '°', min: 0, max: 90, step: 1, numMax: 90 },
-	{ key: 'h0', label: 'Altura de lanzamiento', sym: 'h₀', unit: 'm', min: 0, max: 50, step: 0.5, numMax: 3000 },
+	{ key: 'v0', label: 'Velocitat inicial', sym: 'v₀', unit: 'm/s', min: 0, max: 40, step: 0.5, numMax: 400 },
+	{ key: 'angle', label: 'Angle de llançament', sym: 'α', unit: '°', min: 0, max: 90, step: 1, numMax: 90 },
+	{ key: 'h0', label: 'Altura de llançament', sym: 'h₀', unit: 'm', min: 0, max: 50, step: 0.5, numMax: 3000 },
 ];
 const toggles = [
-	{ key: 'vectors', label: 'Velocidad v' },
-	{ key: 'components', label: 'Componentes vₓ y vᵧ' },
-	{ key: 'gravity', label: 'Gravedad g' },
-	{ key: 'strobe', label: 'Posición cada Δt' },
-	{ key: 'shadows', label: 'Sombras en los ejes' },
-	{ key: 'keys', label: 'Altura máx. y alcance' },
+	{ key: 'vectors', label: 'Velocitat v' },
+	{ key: 'components', label: 'Components vₓ i vᵧ' },
+	{ key: 'gravity', label: 'Gravetat g' },
+	{ key: 'strobe', label: 'Posició cada Δt' },
+	{ key: 'shadows', label: 'Ombres als eixos' },
+	{ key: 'keys', label: 'Altura màx. i abast' },
 ];
 const presets = [
-	{ v: '15,0,20,9.8', label: 'Ventana a 20 m: tiro horizontal a 15 m/s' },
-	{ v: '8.5,40,0,9.8', label: 'Problema 1: 8,5 m/s con 40° desde el suelo' },
-	{ v: '20,40,15,9.8', label: 'Chorro de agua: 20 m/s y 40° desde 15 m' },
-	{ v: '20,45,0,9.8', label: 'Tiro a 45°: el alcance máximo' },
-	{ v: '20,30,0,9.8', label: '30° (compárala con 60°)' },
-	{ v: '20,60,0,9.8', label: '60° (compárala con 30°)' },
-	{ v: '20,90,0,9.8', label: 'Lanzamiento vertical (90°)' },
+	{ v: '15,0,20,9.8', label: 'Finestra a 20 m: tir horitzontal a 15 m/s' },
+	{ v: '8.5,40,0,9.8', label: 'Problema 1: 8,5 m/s amb 40° des de terra' },
+	{ v: '20,40,15,9.8', label: 'Raig d’aigua: 20 m/s i 40° des de 15 m' },
+	{ v: '20,45,0,9.8', label: 'Tir a 45°: l’abast màxim' },
+	{ v: '20,30,0,9.8', label: '30° (compara-la amb 60°)' },
+	{ v: '20,60,0,9.8', label: '60° (compara-la amb 30°)' },
+	{ v: '20,90,0,9.8', label: 'Llançament vertical (90°)' },
 ];
 const gName = `${id}-g`;
 ---
@@ -57,34 +57,34 @@ const gName = `${id}-g`;
 >
 	<div class="lab-scene card">
 		<div class="scene-wrap">
-			<svg class="scene" viewBox="0 0 800 430" role="img" aria-label="Simulación de un lanzamiento"></svg>
+			<svg class="scene" viewBox="0 0 800 430" role="img" aria-label="Simulació d’un llançament"></svg>
 			<p class="scene-msg" hidden>
-				Con α = 0° y desde el suelo, el objeto no llega a despegar. Sube el ángulo o la altura de lanzamiento.
+				Amb α = 0° i des de terra, l’objecte no arriba a enlairar-se. Puja l’angle o l’altura de llançament.
 			</p>
 		</div>
 		<div class="scene-foot">
 			<ul class="legend" aria-label="Leyenda">
-				<li><i class="sw sw-v"></i> v (velocidad)</li>
-				<li><i class="sw sw-x"></i> vₓ (horizontal)</li>
+				<li><i class="sw sw-v"></i> v (velocitat)</li>
+				<li><i class="sw sw-x"></i> vₓ (horitzontal)</li>
 				<li><i class="sw sw-y"></i> vᵧ (vertical)</li>
-				<li><i class="sw sw-g"></i> g (gravedad)</li>
+				<li><i class="sw sw-g"></i> g (gravetat)</li>
 			</ul>
 			<span class="strobe-note muted"></span>
 		</div>
 		<div class="transport">
 			<button type="button" class="btn btn-primary play" data-state="paused">
 				<span class="i-play"><Icon name="play" size={16} /></span><span class="i-pause"><Icon name="pause" size={16} /></span>
-				<span class="lbl">Lanzar</span>
+				<span class="lbl">Llança</span>
 			</button>
-			<button type="button" class="btn btn-sm step" title="Avanzar un intervalo Δt"><Icon name="step" size={16} /> Δt</button>
-			<button type="button" class="btn btn-ghost btn-sm reset" aria-label="Volver a t = 0"><Icon name="reset" size={16} /></button>
+			<button type="button" class="btn btn-sm step" title="Avança un interval Δt"><Icon name="step" size={16} /> Δt</button>
+			<button type="button" class="btn btn-ghost btn-sm reset" aria-label="Torna a t = 0"><Icon name="reset" size={16} /></button>
 			<label class="time">
-				<span class="visually-hidden">Instante</span>
-				<input class="t-slider" type="range" min="0" max="1000" step="1" value="0" aria-label="Instante de tiempo" />
+				<span class="visually-hidden">Instant</span>
+				<input class="t-slider" type="range" min="0" max="1000" step="1" value="0" aria-label="Instant de temps" />
 				<output class="t-out num">0,00 s</output>
 			</label>
 			<label class="speed">
-				<span>Ritmo</span>
+				<span>Ritme</span>
 				<select>
 					<option value="0.25">× 0,25</option>
 					<option value="0.5">× 0,5</option>
@@ -95,8 +95,8 @@ const gName = `${id}-g`;
 	</div>
 
 	<div class="lab-panels">
-		<section class="panel controls" aria-label="Condiciones del lanzamiento">
-			<h3>Condiciones iniciales</h3>
+		<section class="panel controls" aria-label="Condicions del llançament">
+			<h3>Condicions inicials</h3>
 			{
 				params.map((p) => (
 					<div class="param" data-param={p.key}>
@@ -114,7 +114,7 @@ const gName = `${id}-g`;
 				))
 			}
 			<fieldset class="seg">
-				<legend>Gravedad <i>g</i> (m/s²)</legend>
+				<legend>Gravetat <i>g</i> (m/s²)</legend>
 				<div class="seg-opts">
 					{
 						planets.map((pl) => (
@@ -129,7 +129,7 @@ const gName = `${id}-g`;
 				</div>
 			</fieldset>
 
-			<h3>Qué mostrar</h3>
+			<h3>Què es mostra</h3>
 			<div class="chips">
 				{
 					toggles.map((t) => (
@@ -141,20 +141,20 @@ const gName = `${id}-g`;
 				}
 			</div>
 
-			<h3>Comparar lanzamientos</h3>
-			<p class="hint muted">Fija la trayectoria actual, cambia algo y observa la diferencia. Puedes fijar hasta tres.</p>
+			<h3>Compara llançaments</h3>
+			<p class="hint muted">Fixa la trajectòria actual, canvia alguna cosa i observa’n la diferència. En pots fixar fins a tres.</p>
 			<div class="pin-actions">
-				<button type="button" class="btn btn-sm pin"><Icon name="pin" size={16} /> Fijar esta trayectoria</button>
-				<button type="button" class="btn btn-ghost btn-sm unpin-all" hidden>Borrar todas</button>
+				<button type="button" class="btn btn-sm pin"><Icon name="pin" size={16} /> Fixa aquesta trajectòria</button>
+				<button type="button" class="btn btn-ghost btn-sm unpin-all" hidden>Esborra-les totes</button>
 			</div>
-			<ol class="pins" aria-label="Trayectorias fijadas"></ol>
+			<ol class="pins" aria-label="Trajectòries fixades"></ol>
 
 			{
 				ejemplos && (
 					<label class="preset-row">
-						<span>Cargar una situación</span>
+						<span>Carrega una situació</span>
 						<select class="preset">
-							<option value="">Elige una situación de ejemplo…</option>
+							<option value="">Tria una situació d’exemple…</option>
 							{presets.map((p) => (
 								<option value={p.v}>{p.label}</option>
 							))}
@@ -164,8 +164,8 @@ const gName = `${id}-g`;
 			}
 		</section>
 
-		<section class="panel readouts" aria-label="Valores de la simulación">
-			<h3>En el instante <span class="num">t = <span data-tnow>0,00</span> s</span> <span class="state" data-out="state"></span></h3>
+		<section class="panel readouts" aria-label="Valors de la simulació">
+			<h3>A l’instant <span class="num">t = <span data-tnow>0,00</span> s</span> <span class="state" data-out="state"></span></h3>
 			<dl class="instant">
 				<div><dt>t</dt><dd class="num" data-out="t">0,00 s</dd></div>
 				<div class="cx"><dt>x</dt><dd class="num" data-out="x"></dd></div>
@@ -183,25 +183,25 @@ const gName = `${id}-g`;
 						<circle cx="24" cy="24" r="2.5" class="td-dot"></circle>
 					</svg>
 					<div>
-						<dt>θ <span class="hint">dirección de la velocidad · <span class="nw">tan θ = <span class="q-y">vᵧ</span> / <span class="q-x">vₓ</span></span></span></dt>
+						<dt>θ <span class="hint">direcció de la velocitat · <span class="nw">tan θ = <span class="q-y">vᵧ</span> / <span class="q-x">vₓ</span></span></span></dt>
 						<dd class="num"><span data-out="theta"></span> <span class="theta-desc" data-out="theta-desc"></span></dd>
 					</div>
 				</div>
 			</dl>
 
-			<h3>Resultados del lanzamiento</h3>
+			<h3>Resultats del llançament</h3>
 			<dl class="results" aria-live="polite">
-				<div><dt>Tiempo de vuelo</dt><dd class="num" data-res="T"></dd></div>
-				<div><dt>Altura máxima</dt><dd class="num" data-res="H"></dd></div>
-				<div><dt>Alcance</dt><dd class="num" data-res="R"></dd></div>
-				<div class="wide-row"><dt>Llega al suelo con</dt><dd class="num" data-res="vimp"></dd></div>
+				<div><dt>Temps de vol</dt><dd class="num" data-res="T"></dd></div>
+				<div><dt>Altura màxima</dt><dd class="num" data-res="H"></dd></div>
+				<div><dt>Abast</dt><dd class="num" data-res="R"></dd></div>
+				<div class="wide-row"><dt>Arriba a terra amb</dt><dd class="num" data-res="vimp"></dd></div>
 			</dl>
 
-			<h3>Las ecuaciones, con tus números</h3>
+			<h3>Les equacions, amb els teus números</h3>
 			<div class="eqs num">
 				<p class="eq-intro muted">
 					v₀ₓ = <span data-eq="v0"></span>·cos <span data-eq="angle"></span>° = <span class="q-x" data-eq="v0x"></span> m/s ·
-					v₀ᵧ = <span data-eq="v0"></span>·sen <span data-eq="angle"></span>° = <span class="q-y" data-eq="v0y"></span> m/s
+					v₀ᵧ = <span data-eq="v0"></span>·sin <span data-eq="angle"></span>° = <span class="q-y" data-eq="v0y"></span> m/s
 				</p>
 				<p class="eq"><span class="lhs q-x">x</span> = 0 + <span class="q-x" data-eq="v0x"></span>·t<span class="ev" data-eval="x"></span></p>
 				<p class="eq">
@@ -219,19 +219,19 @@ const gName = `${id}-g`;
 
 	<div class="lab-graphs">
 		<figure class="card">
-			<figcaption><span class="q-x">Horizontal</span> · posición: una <strong>recta</strong> (MRU)</figcaption>
+			<figcaption><span class="q-x">Horitzontal</span> · posició: una <strong>recta</strong> (MRU)</figcaption>
 			<div class="plot" data-plot="x"></div>
 		</figure>
 		<figure class="card">
-			<figcaption><span class="q-x">Horizontal</span> · velocidad: <strong>constante</strong></figcaption>
+			<figcaption><span class="q-x">Horitzontal</span> · velocitat: <strong>constant</strong></figcaption>
 			<div class="plot" data-plot="vx"></div>
 		</figure>
 		<figure class="card">
-			<figcaption><span class="q-y">Vertical</span> · altura: una <strong>parábola</strong> (MRUA)</figcaption>
+			<figcaption><span class="q-y">Vertical</span> · altura: una <strong>paràbola</strong> (MRUA)</figcaption>
 			<div class="plot" data-plot="y"></div>
 		</figure>
 		<figure class="card">
-			<figcaption><span class="q-y">Vertical</span> · velocidad: <strong>recta</strong> de pendiente −g</figcaption>
+			<figcaption><span class="q-y">Vertical</span> · velocitat: <strong>recta</strong> de pendent −g</figcaption>
 			<div class="plot" data-plot="vy"></div>
 		</figure>
 	</div>

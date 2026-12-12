@@ -209,7 +209,7 @@ class CircularLab extends HTMLElement {
 		const hd = el('g', { class: 'arrow' }, this.dyn);
 		el('path', { d: headPath(e1.x, e1.y, e2.x, e2.y), fill: 'var(--accent)' }, hd);
 		const gl = polar(CX, CY, 5 * PX_M + 44, (gA[0] + gA[1]) / 2);
-		el('text', { x: gl.x, y: gl.y, class: 'label', 'text-anchor': 'end' }, this.dyn).textContent = s > 0 ? 'antihorario' : 'horario';
+		el('text', { x: gl.x, y: gl.y, class: 'label', 'text-anchor': 'end' }, this.dyn).textContent = s > 0 ? 'antihorari' : 'horari';
 
 		// Lecturas
 		const out = (k: string, txt: string) => {
@@ -217,15 +217,15 @@ class CircularLab extends HTMLElement {
 			if (o) o.textContent = txt;
 		};
 		out('t', `${fmt(t)} s`);
-		out('phi', `${fmt(phi)} rad = ${fmtTrim((phi * 180) / Math.PI, 0)}° = ${fmt(phi / TAU)} vueltas`);
+		out('phi', `${fmt(phi)} rad = ${fmtTrim((phi * 180) / Math.PI, 0)}° = ${fmt(phi / TAU)} voltes`);
 		out('s', `s = φ·R = ${fmt(phi)} · ${fmtTrim(R, 2)} = ${fmt(phi * R)} m`);
 		out('w', `${fmtTrim(w, 2)} rad/s = ${fmt(radToRpm(w), 1)} rpm`);
 		out('T', `T = 2π/ω = ${fmt(T)} s  ·  f = 1/T = ${fmt(freqFromOmega(w), 3)} Hz`);
 		out('v', `v = ω·R = ${fmtTrim(w, 2)} · ${fmtTrim(R, 2)} = ${fmt(v)} m/s`);
 		out('a', `aₙ = ω²·R = ${fmtTrim(w, 2)}² · ${fmtTrim(R, 2)} = ${fmt(a)} m/s²`);
-		out('second', this.on.second ? `Punto a R/2: v = ${fmt(v / 2)} m/s · aₙ = ${fmt(a / 2)} m/s² (la mitad, con la misma ω)` : '');
+		out('second', this.on.second ? `Punt a R/2: v = ${fmt(v / 2)} m/s · aₙ = ${fmt(a / 2)} m/s² (la meitat, amb la mateixa ω)` : '');
 		this.q('[data-out="second"]').toggleAttribute('hidden', !this.on.second);
-		out('wrap', `Vueltas completas: ${turns} · ángulo dentro de la vuelta: ${fmtTrim((wrap(phi) * 180) / Math.PI, 0)}°`);
+		out('wrap', `Voltes completes: ${turns} · angle dins de la volta: ${fmtTrim((wrap(phi) * 180) / Math.PI, 0)}°`);
 	}
 }
 

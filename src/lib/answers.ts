@@ -35,10 +35,10 @@ export function checkNumeric(input: string, spec: NumericSpec): CheckResult {
 
 /** Mensajes genéricos (las trampas traen el suyo). */
 export const MESSAGES: Record<Exclude<CheckStatus, 'trap'>, string> = {
-	correct: '¡Correcto!',
-	sign: 'El valor es el correcto, pero el signo no. Piensa hacia dónde apunta: positivo es hacia arriba o hacia la derecha.',
-	close: 'Te acercas, pero no del todo. Revisa los redondeos: no redondees los pasos intermedios a menos de tres cifras.',
-	wrong: 'No es correcto. Revisa el planteamiento o pide una pista.',
-	invalid: 'Escribe solo el número, sin unidades. Puedes usar coma decimal (por ejemplo, 2,02).',
-	empty: 'Escribe tu resultado antes de comprobar.',
+	correct: 'Correcte!',
+	sign: 'El valor és correcte, però el signe no. Pensa cap a on apunta: positiu és cap amunt o cap a la dreta.',
+	close: 'T’hi acostes, però no del tot. Revisa els arrodoniments: no arrodoneixis els passos intermedis a menys de tres xifres.',
+	wrong: 'No és correcte. Revisa el plantejament o demana una pista.',
+	invalid: 'Escriu només el número, sense unitats. Pots fer servir la coma decimal (per exemple, 2,02).',
+	empty: 'Escriu el teu resultat abans de comprovar.',
 };

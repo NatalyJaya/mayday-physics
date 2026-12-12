@@ -51,7 +51,7 @@ export class MiniPlot {
 			viewBox: `0 0 ${W} ${H}`,
 			class: `miniplot tone-${o.tone}`,
 			role: 'img',
-			'aria-label': o.title ?? `${o.symbol} frente a t`,
+			'aria-label': o.title ?? `${o.symbol} en funció de t`,
 		}, host);
 		this.gGrid = el('g', { class: 'grid' }, this.svg);
 		this.gGhost = el('g', { class: 'ghosts' }, this.svg);

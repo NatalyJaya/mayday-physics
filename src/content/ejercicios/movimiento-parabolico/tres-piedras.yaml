@@ -1,87 +1,87 @@
-titulo: Tres piedras desde un acantilado
+titulo: Tres pedres des d’un penya-segat
 tema: movimiento-parabolico
 orden: 3
 procedencia: original
 dificultad: basico
 habilidades: [conceptual]
-resumen: Razonar sin calcular. Qué decide el tiempo de caída y qué decide dónde cae una piedra lanzada en horizontal.
+resumen: Raonar sense calcular. Què decideix el temps de caiguda i què decideix on cau una pedra llançada en horitzontal.
 enunciado: |
-  Desde lo alto de un acantilado, en el mismo instante:
+  Des de dalt d’un penya-segat, en el mateix instant:
 
-  - la piedra **A** se deja caer,
-  - la piedra **B** se lanza horizontalmente a 5 m/s,
-  - la piedra **C** se lanza horizontalmente a 15 m/s.
+  - la pedra **A** es deixa caure,
+  - la pedra **B** es llança horitzontalment a 5 m/s,
+  - la pedra **C** es llança horitzontalment a 15 m/s.
 
-  No hay rozamiento con el aire.
+  No hi ha fregament amb l’aire.
 interpretacion: |
-  Las tres piedras empiezan con velocidad vertical **cero** y caen la misma altura con la misma aceleración. Lo único que las diferencia es su velocidad horizontal.
+  Les tres pedres comencen amb velocitat vertical **zero** i cauen la mateixa altura amb la mateixa acceleració. L’únic que les diferencia és la seva velocitat horitzontal.
 conceptos:
-  - 'El tiempo de caída sale solo del eje Y: $0 = h - 4,9\,t^2 \Rightarrow t = \sqrt{h/4,9}$.'
-  - 'La distancia horizontal es $x = \cx{v_{0x}}\,t$.'
+  - 'El temps de caiguda surt només de l’eix Y: $0 = h - 4,9\,t^2 \Rightarrow t = \sqrt{h/4,9}$.'
+  - 'La distància horitzontal és $x = \cx{v_{0x}}\,t$.'
 apartados:
   - id: a
-    enunciado: ¿En qué orden llegan al agua?
+    enunciado: En quin ordre arriben a l’aigua?
     respuesta:
       tipo: opciones
       opciones:
-        - texto: Primero A, luego B y por último C.
-          explicacion: 'Las piedras lanzadas recorren un camino más largo, pero también más deprisa. Lo que decide cuándo llegan es su movimiento **vertical**, que es idéntico en las tres.'
-        - texto: Primero C, luego B y por último A.
-          explicacion: La velocidad horizontal no ayuda a bajar antes. Las tres empiezan con velocidad vertical cero.
-        - texto: Las tres llegan a la vez.
+        - texto: Primer A, després B i finalment C.
+          explicacion: 'Les pedres llançades recorren un camí més llarg, però també més de pressa. El que decideix quan arriben és el seu moviment **vertical**, que és idèntic en les tres.'
+        - texto: Primer C, després B i finalment A.
+          explicacion: La velocitat horitzontal no ajuda a baixar abans. Les tres comencen amb velocitat vertical zero.
+        - texto: Les tres arriben alhora.
           correcta: true
-          explicacion: 'Caen la misma altura, empezando con $v_y = 0$ y con la misma aceleración. En vertical hacen exactamente el mismo movimiento.'
+          explicacion: 'Cauen la mateixa altura, començant amb $v_y = 0$ i amb la mateixa acceleració. En vertical fan exactament el mateix moviment.'
     pistas:
-      - ¿Cuánto vale la velocidad vertical inicial de cada piedra?
+      - Quant val la velocitat vertical inicial de cada pedra?
     pasos:
-      - titulo: Fíjate solo en el eje Y
-        desarrollo: 'Para las tres, $y = h - 4,9\,t^2$. La ecuación no contiene la velocidad horizontal, así que el tiempo hasta $y = 0$ es el mismo.'
-        porque: Los movimientos horizontal y vertical son independientes.
-    resultado: '**Llegan las tres a la vez.**'
+      - titulo: Fixa’t només en l’eix Y
+        desarrollo: 'Per a les tres, $y = h - 4,9\,t^2$. L’equació no conté la velocitat horitzontal, així que el temps fins a $y = 0$ és el mateix.'
+        porque: Els moviments horitzontal i vertical són independents.
+    resultado: '**Arriben les tres alhora.**'
   - id: b
-    enunciado: ¿Dónde cae C comparada con B?
+    enunciado: On cau C comparada amb B?
     respuesta:
       tipo: opciones
       opciones:
-        - texto: A la misma distancia de la base del acantilado.
-          explicacion: 'Tardan lo mismo, pero C avanza más deprisa durante ese tiempo.'
-        - texto: Al triple de distancia.
+        - texto: A la mateixa distància de la base del penya-segat.
+          explicacion: 'Triguen el mateix, però C avança més de pressa durant aquest temps.'
+        - texto: Al triple de distància.
           correcta: true
-          explicacion: 'Las dos están en el aire el mismo tiempo $t$. Como $x = v_{0x}\,t$, si la velocidad horizontal es el triple, la distancia también.'
-        - texto: A nueve veces la distancia, porque depende del cuadrado de la velocidad.
-          explicacion: 'Eso pasaría con la altura de una piedra lanzada hacia arriba, que depende de $v_0^2$. Aquí el tiempo es fijo y la distancia es proporcional a la velocidad horizontal.'
+          explicacion: 'Totes dues són a l’aire el mateix temps $t$. Com que $x = v_{0x}\,t$, si la velocitat horitzontal és el triple, la distància també.'
+        - texto: A nou vegades la distància, perquè depèn del quadrat de la velocitat.
+          explicacion: 'Això passaria amb l’altura d’una pedra llançada cap amunt, que depèn de $v_0^2$. Aquí el temps és fix i la distància és proporcional a la velocitat horitzontal.'
     pistas:
-      - Las dos están en el aire el mismo tiempo. ¿Qué ecuación da la distancia horizontal?
+      - Totes dues són a l’aire el mateix temps. Quina equació dona la distància horitzontal?
     pasos:
-      - titulo: Mismo tiempo, distinta velocidad horizontal
+      - titulo: El mateix temps, una velocitat horitzontal diferent
         desarrollo: |
           $$\frac{x_C}{x_B} = \frac{15\,t}{5\,t} = 3$$
-    resultado: 'C cae **al triple de distancia** que B. A cae justo al pie del acantilado.'
+    resultado: 'C cau **al triple de distància** que B. A cau just al peu del penya-segat.'
   - id: c
-    enunciado: Si B se lanzara exactamente igual pero desde el doble de altura, ¿por cuánto se multiplicaría su tiempo de caída?
+    enunciado: Si B es llancés exactament igual però des del doble d’altura, per quant es multiplicaria el seu temps de caiguda?
     respuesta:
       tipo: opciones
       opciones:
-        - texto: Por 2.
-          explicacion: 'La altura no es proporcional al tiempo, sino al tiempo **al cuadrado**: $h = 4,9\,t^2$. Cae cada vez más deprisa, así que el segundo tramo lo recorre en menos tiempo que el primero.'
-        - texto: 'Por $\sqrt 2 \approx 1,41$.'
+        - texto: Per 2.
+          explicacion: 'L’altura no és proporcional al temps, sinó al temps **al quadrat**: $h = 4,9\,t^2$. Cau cada vegada més de pressa, així que el segon tram el recorre en menys temps que el primer.'
+        - texto: 'Per $\sqrt 2 \approx 1,41$.'
           correcta: true
-          explicacion: 'De $h = 4,9\,t^2$ sale $t = \sqrt{h/4,9}$. Si $h$ se duplica, $t$ se multiplica por $\sqrt 2$.'
-        - texto: Por 4.
-          explicacion: 'Al revés: si el **tiempo** se duplicara, la altura caída se multiplicaría por 4.'
-        - texto: No cambiaría, porque sigue saliendo a 5 m/s.
-          explicacion: 'La velocidad horizontal no influye en el tiempo de caída, pero la altura sí.'
+          explicacion: 'De $h = 4,9\,t^2$ surt $t = \sqrt{h/4,9}$. Si $h$ es duplica, $t$ es multiplica per $\sqrt 2$.'
+        - texto: Per 4.
+          explicacion: 'A l’inrevés: si el **temps** es duplicés, l’altura caiguda es multiplicaria per 4.'
+        - texto: No canviaria, perquè continua sortint a 5 m/s.
+          explicacion: 'La velocitat horitzontal no influeix en el temps de caiguda, però l’altura sí.'
     pistas:
-      - 'Despeja $t$ de $0 = h - 4,9\,t^2$. ¿Cómo depende $t$ de $h$?'
+      - 'Aïlla $t$ de $0 = h - 4,9\,t^2$. Com depèn $t$ de $h$?'
     pasos:
-      - titulo: Tiempo en función de la altura
+      - titulo: Temps en funció de l’altura
         desarrollo: |
           $$t = \sqrt{\frac{h}{4,9}} \qquad\Rightarrow\qquad \frac{t'}{t} = \sqrt{\frac{2h}{h}} = \sqrt 2 \approx 1,41$$
-        porque: El tiempo crece con la raíz cuadrada de la altura.
-    resultado: 'El tiempo de caída se multiplica por **√2 ≈ 1,41**.'
+        porque: El temps creix amb l’arrel quadrada de l’altura.
+    resultado: 'El temps de caiguda es multiplica per **√2 ≈ 1,41**.'
 errores:
-  - error: Pensar que lo que va más rápido llega antes
-    explicacion: Solo cuenta la velocidad en la dirección en la que hay que avanzar. Para llegar al suelo, la vertical.
-  - error: Suponer que todo es proporcional
-    explicacion: 'La distancia horizontal sí es proporcional a la velocidad horizontal ($x = v_x\,t$), pero el tiempo de caída va con la raíz de la altura.'
+  - error: Pensar que el que va més ràpid arriba abans
+    explicacion: Només compta la velocitat en la direcció en què cal avançar. Per arribar a terra, la vertical.
+  - error: Suposar que tot és proporcional
+    explicacion: 'La distància horitzontal sí que és proporcional a la velocitat horitzontal ($x = v_x\,t$), però el temps de caiguda va amb l’arrel de l’altura.'
 laboratorio: { v0: 5, angulo: 0, h0: 30 }

@@ -30,9 +30,9 @@ const TO = { x: 46, y: TH / 2 };
 type Ratio = 'cos' | 'sen' | 'tan';
 
 const NOTES: Record<Ratio, string> = {
-	cos: 'Coseno = cateto <b>contiguo</b> / hipotenusa. Por eso <b class="q-x">vₓ = v · cos θ</b>: así se calcula la componente horizontal.',
-	sen: 'Seno = cateto <b>opuesto</b> / hipotenusa. Por eso <b class="q-y">vᵧ = v · sen θ</b>: así se calcula la componente vertical.',
-	tan: 'Tangente = opuesto / contiguo = sen θ / cos θ = (vᵧ/v) / (vₓ/v). <b>La v se cancela</b> y queda <b>tan θ = vᵧ / vₓ</b>. Las ecuaciones te dan vₓ y vᵧ, no v ni θ: la tangente es la única de las tres que solo usa lo que ya conoces.',
+	cos: 'Cosinus = catet <b>contigu</b> / hipotenusa. Per això <b class="q-x">vₓ = v · cos θ</b>: així es calcula la component horitzontal.',
+	sen: 'Sinus = catet <b>oposat</b> / hipotenusa. Per això <b class="q-y">vᵧ = v · sin θ</b>: així es calcula la component vertical.',
+	tan: 'Tangent = oposat / contigu = sin θ / cos θ = (vᵧ/v) / (vₓ/v). <b>La v es cancel·la</b> i queda <b>tan θ = vᵧ / vₓ</b>. Les equacions et donen vₓ i vᵧ, no v ni θ: la tangent és l’única de les tres que només fa servir el que ja coneixes.',
 };
 
 class VelocityTriangle extends HTMLElement {
@@ -120,7 +120,7 @@ class VelocityTriangle extends HTMLElement {
 		out('t', `t = ${fmt(t)} s`);
 		out('vx', `<span class="q-x">vₓ = ${n(vx)} m/s</span>`);
 		out('vy', `<span class="q-y">vᵧ = ${n(vy)} m/s</span>`);
-		const state = Math.abs(vy) < 0.15 ? 'punto más alto: vᵧ = 0' : vy > 0 ? 'vᵧ > 0: sube' : 'vᵧ < 0: baja';
+		const state = Math.abs(vy) < 0.15 ? 'punt més alt: vᵧ = 0' : vy > 0 ? 'vᵧ > 0: puja' : 'vᵧ < 0: baixa';
 		out('state', state);
 		out('cos', `= ${n(vx)} / ${n(speed)} = ${fmt(vx / speed, 3)}`);
 		out('sen', `= ${n(vy)} / ${n(speed)} = ${fmt(vy / speed, 3)}`);
@@ -170,8 +170,8 @@ class VelocityTriangle extends HTMLElement {
 
 		// Referencia fija: la horizontal que pasa por el origen
 		el('line', { x1: 12, x2: TW - 12, y1: O.y, y2: O.y, class: 'comp-guide' }, g);
-		el('text', { x: TW - 12, y: O.y - 46, class: 'tick', 'text-anchor': 'end' }, g).textContent = 'sube ↑';
-		el('text', { x: TW - 12, y: O.y + 56, class: 'tick', 'text-anchor': 'end' }, g).textContent = 'baja ↓';
+		el('text', { x: TW - 12, y: O.y - 46, class: 'tick', 'text-anchor': 'end' }, g).textContent = 'puja ↑';
+		el('text', { x: TW - 12, y: O.y + 56, class: 'tick', 'text-anchor': 'end' }, g).textContent = 'baixa ↓';
 
 		// Ángulo recto
 		if (!flat) {
@@ -213,7 +213,7 @@ class VelocityTriangle extends HTMLElement {
 	private syncButton() {
 		const b = this.querySelector<HTMLButtonElement>('.play')!;
 		b.dataset.state = this.clock.playing ? 'playing' : 'paused';
-		b.querySelector('.lbl')!.textContent = this.clock.playing ? 'Pausa' : this.t >= T - 1e-6 ? 'Repetir' : 'Reproducir';
+		b.querySelector('.lbl')!.textContent = this.clock.playing ? 'Pausa' : this.t >= T - 1e-6 ? 'Repeteix' : 'Reprodueix';
 	}
 }
 

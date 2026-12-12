@@ -28,48 +28,48 @@ const cols = (await getCollections(topic.id)).map((c) => ({
 }));
 ---
 
-<BaseLayout title={`Práctica · ${topic.data.titulo}`} description={`Ejercicios de ${topic.data.titulo} con pistas y solución explicada.`}>
+<BaseLayout title={`Pràctica · ${topic.data.titulo}`} description={`Exercicis de ${topic.data.titulo} amb pistes i solució explicada.`}>
 	<div class="container head">
 		<Breadcrumbs
 			items={[
 				{ label: block?.data.titulo ?? '', href: blockUrl(topic.data.bloque.id) },
 				{ label: topic.data.titulo, href: topicUrl(topic) },
-				{ label: '6. Práctica' },
+				{ label: '6. Pràctica' },
 			]}
 		/>
 		<StageNav topic={topic} current="practica" />
 		<p class="eyebrow">Etapa 6 de 6 · {stage.titulo}</p>
-		<h1>Practica por tu cuenta</h1>
+		<h1>Practica pel teu compte</h1>
 		<p class="lead">
-			{exercises.length} ejercicios ordenados de menos a más difícil. Inténtalo primero en tu cuaderno; si te atascas,
-			pide una pista, y cuando quieras, compara tu resolución con la explicada paso a paso.
+			{exercises.length} exercicis ordenats de menys a més difícil. Prova-ho primer al teu quadern; si t’encalles,
+			demana una pista i, quan vulguis, compara la teva resolució amb l’explicada pas a pas.
 		</p>
-		<ol class="howto" aria-label="Cómo trabajar cada ejercicio">
-			<li><Icon name="pencil" size={18} /> <span><strong>Plantea</strong>: dibujo, datos con signo, condición</span></li>
-			<li><Icon name="bulb" size={18} /> <span><strong>Pista</strong> si te atascas</span></li>
-			<li><Icon name="check" size={18} /> <span><strong>Comprueba</strong> tu resultado</span></li>
-			<li><Icon name="eye" size={18} /> <span><strong>Compara</strong> con la solución explicada</span></li>
+		<ol class="howto" aria-label="Com treballar cada exercici">
+			<li><Icon name="pencil" size={18} /> <span><strong>Planteja</strong>: dibuix, dades amb signe, condició</span></li>
+			<li><Icon name="bulb" size={18} /> <span><strong>Pista</strong> si t’encalles</span></li>
+			<li><Icon name="check" size={18} /> <span><strong>Comprova</strong> el teu resultat</span></li>
+			<li><Icon name="eye" size={18} /> <span><strong>Compara</strong> amb la solució explicada</span></li>
 		</ol>
 	</div>
 
 	{
 		cols.length > 0 && (
-			<section class="container cols" aria-label="Colecciones de clase y exámenes">
+			<section class="container cols" aria-label="Col·leccions de classe i exàmens">
 				{cols.map((c) => (
 					<a class="col-card" href={collectionUrl(topic, c.id)}>
 						<Icon name={c.data.tipo === 'examen' ? 'clock' : c.data.tipo === 'repaso' ? 'book' : 'layers'} size={22} />
 						<span>
 							<span class="col-k">
 								{c.data.tipo === 'repaso' && <span class="review-badge">Review</span>}
-								{c.data.tipo === 'examen' ? 'Examen de práctica' : c.data.tipo === 'repaso' ? 'Hoja de repaso' : 'Colección de clase'}
+								{c.data.tipo === 'examen' ? 'Examen de pràctica' : c.data.tipo === 'repaso' ? 'Full de repàs' : 'Col·lecció de classe'}
 							</span>
 							<strong>{c.data.titulo}</strong>
 							<span class="col-d">
 								{c.data.tipo === 'examen'
-									? `${c.n} ejercicios de nivel examen${c.data.minutos ? `, ${c.data.minutos} min` : ''}`
+									? `${c.n} exercicis de nivell d’examen${c.data.minutos ? `, ${c.data.minutos} min` : ''}`
 									: c.data.tipo === 'repaso'
-										? `${c.n} ejercicios tal cual aparecen en la hoja, para comprobar tus resultados`
-										: `${c.n} ejercicios: los problemas de la hoja con sus variantes, en orden`}
+										? `${c.n} exercicis tal com apareixen al full, per comprovar els teus resultats`
+										: `${c.n} exercicis: els problemes del full amb les seves variants, en ordre`}
 							</span>
 						</span>
 						<Icon name="arrow-right" />
@@ -79,33 +79,33 @@ const cols = (await getCollections(topic.id)).map((c) => ({
 		)
 	}
 
-	<section class="container" aria-label="Ejercicios">
+	<section class="container" aria-label="Exercicis">
 		<exercise-filters class="filters card">
 			<div class="f-row">
-				<span class="f-k" id="f-diff">Dificultad</span>
+				<span class="f-k" id="f-diff">Dificultat</span>
 				<div class="seg" role="group" aria-labelledby="f-diff">
-					<button type="button" data-diff="" aria-pressed="true">Todas</button>
+					<button type="button" data-diff="" aria-pressed="true">Totes</button>
 					{groups.map((g) => <button type="button" data-diff={g.id} aria-pressed="false">{g.label}</button>)}
 				</div>
 			</div>
 			<div class="f-row">
-				<span class="f-k" id="f-skill">Habilidad</span>
+				<span class="f-k" id="f-skill">Habilitat</span>
 				<div class="chips-f" role="group" aria-labelledby="f-skill">
 					{usedSkills.map((s) => <button type="button" data-skill={s} aria-pressed="false">{SKILLS[s].label}</button>)}
 				</div>
 			</div>
 			<div class="f-row">
-				<span class="f-k" id="f-orig">Procedencia</span>
+				<span class="f-k" id="f-orig">Procedència</span>
 				<div class="seg" role="group" aria-labelledby="f-orig">
-					<button type="button" data-origin="" aria-pressed="true">Todas</button>
+					<button type="button" data-origin="" aria-pressed="true">Totes</button>
 					{Object.entries(ORIGINS).map(([k, o]) => <button type="button" data-origin={k} aria-pressed="false">{o.label}</button>)}
 				</div>
 			</div>
 			{cols.length > 0 && (
 				<div class="f-row">
-					<span class="f-k" id="f-col">Colección</span>
+					<span class="f-k" id="f-col">Col·lecció</span>
 					<div class="seg" role="group" aria-labelledby="f-col">
-						<button type="button" data-col="" aria-pressed="true">Todas</button>
+						<button type="button" data-col="" aria-pressed="true">Totes</button>
 						{cols.map((c) => <button type="button" data-col={c.id} aria-pressed="false">{c.data.corto}</button>)}
 					</div>
 				</div>
@@ -135,7 +135,7 @@ const cols = (await getCollections(topic.id)).map((c) => ({
 							>
 								<a class="ex-card" href={exerciseUrl(topic, e)} data-solved-id={e.id}>
 									<span class="solved-mark" aria-hidden="true">
-										<Icon name="check" size={14} /> Resuelto
+										<Icon name="check" size={14} /> Resolt
 									</span>
 									<h3>{e.data.titulo}</h3>
 									<p>{e.data.resumen}</p>
@@ -147,8 +147,8 @@ const cols = (await getCollections(topic.id)).map((c) => ({
 				</section>
 			))
 		}
-		<p class="empty" hidden>Ningún ejercicio cumple esos filtros. Prueba a quitar alguno.</p>
-		<p class="back"><a href={stageUrl(topic, 'aplica')}><Icon name="arrow-left" size={16} /> Volver a los ejemplos guiados</a></p>
+		<p class="empty" hidden>Cap exercici compleix aquests filtres. Prova de treure’n algun.</p>
+		<p class="back"><a href={stageUrl(topic, 'aplica')}><Icon name="arrow-left" size={16} /> Torna als exemples guiats</a></p>
 	</section>
 </BaseLayout>
 
@@ -214,7 +214,7 @@ const cols = (await getCollections(topic.id)).map((c) => ({
 				g.hidden = !g.querySelector('.ex-item:not([hidden])');
 			});
 			document.querySelector<HTMLElement>('.empty')!.hidden = n > 0;
-			this.querySelector('.f-count')!.textContent = `Mostrando ${n} de ${items.length} ejercicios`;
+			this.querySelector('.f-count')!.textContent = `Es mostren ${n} de ${items.length} exercicis`;
 		}
 	}
 	customElements.define('exercise-filters', ExerciseFilters);

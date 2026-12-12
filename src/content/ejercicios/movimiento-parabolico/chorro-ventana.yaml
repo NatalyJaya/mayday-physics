@@ -1,15 +1,15 @@
-titulo: Un chorro de agua desde una ventana
+titulo: Un raig d’aigua des d’una finestra
 tema: movimiento-parabolico
 rol: ejemplo
 orden: 3
 procedencia: externo
 fuente: fisiquimicamente-parabolico
-nota_fuente: 'Se reutilizan los datos y la pregunta del ejemplo resuelto «chorro de agua desde una ventana». La redacción, la resolución comentada, las pistas y los errores frecuentes son nuevos. Esta adaptación se comparte bajo la misma licencia, CC BY-SA 4.0.'
+nota_fuente: 'Es reutilitzen les dades i la pregunta de l’exemple resolt «chorro de agua desde una ventana». La redacció, la resolució comentada, les pistes i els errors freqüents són nous. Aquesta adaptació es comparteix sota la mateixa llicència, CC BY-SA 4.0.'
 dificultad: avanzado
 habilidades: [planteamiento, vectores, matematicas, multipaso]
-resumen: Lanzamiento oblicuo hacia arriba desde 15 m. Ecuación de segundo grado completa, alcance y velocidad de llegada.
+resumen: Llançament oblic cap amunt des de 15 m. Equació de segon grau completa, abast i velocitat d’arribada.
 enunciado: |
-  Desde una ventana a **15 m** de altura se lanza un chorro de agua a **20 m/s** formando **40°** por encima de la horizontal. Tratamos cada gota como un proyectil y despreciamos el rozamiento con el aire.
+  Des d’una finestra a **15 m** d’altura es llança un raig d’aigua a **20 m/s** formant **40°** per sobre de l’horitzontal. Tractem cada gota com un projectil i menyspreem el fregament amb l’aire.
 figura:
   tipo: lanzamiento
   v0: 20
@@ -17,112 +17,112 @@ figura:
   h0: 15
   soporte: edificio
 datos:
-  - { simbolo: 'x_0', valor: '0', significado: 'origen en el suelo, bajo la ventana' }
-  - { simbolo: 'y_0', valor: '15\un{m}', significado: 'altura de la ventana' }
-  - { simbolo: 'v_0', valor: '20\un{m/s}', significado: 'velocidad del chorro' }
-  - { simbolo: '\alpha', valor: '40^\circ', significado: 'por encima de la horizontal, así que la velocidad vertical inicial es positiva' }
-  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'hacia abajo' }
+  - { simbolo: 'x_0', valor: '0', significado: 'origen a terra, sota la finestra' }
+  - { simbolo: 'y_0', valor: '15\un{m}', significado: 'altura de la finestra' }
+  - { simbolo: 'v_0', valor: '20\un{m/s}', significado: 'velocitat del raig' }
+  - { simbolo: '\alpha', valor: '40^\circ', significado: 'per sobre de l’horitzontal, així que la velocitat vertical inicial és positiva' }
+  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'cap avall' }
 incognitas:
-  - A qué distancia de la pared cae el agua (el alcance).
-  - Con qué velocidad llega al suelo.
+  - A quina distància de la paret cau l’aigua (l’abast).
+  - Amb quina velocitat arriba a terra.
 interpretacion: |
-  El agua primero **sube** (porque sale inclinada hacia arriba), llega a un punto más alto y luego cae **más abajo de donde salió**. No vuelve a la altura de partida, así que el movimiento **no es simétrico**. Tarda más en bajar que en subir y la fórmula del alcance en terreno llano no sirve.
+  L’aigua primer **puja** (perquè surt inclinada cap amunt), arriba a un punt més alt i després cau **més avall d’on va sortir**. No torna a l’altura de partida, així que el moviment **no és simètric**. Triga més a baixar que a pujar i la fórmula de l’abast en terreny pla no serveix.
 conceptos:
-  - 'Descomposición: $\cx{v_{0x}} = v_0\cos\alpha$ y $\cy{v_{0y}} = v_0\operatorname{sen}\alpha$.'
-  - 'Posición vertical: $\cy{y} = y_0 + \cy{v_{0y}}\,t - 4,9\,t^2$.'
-  - 'Ecuación de segundo grado: $t = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$.'
+  - 'Descomposició: $\cx{v_{0x}} = v_0\cos\alpha$ i $\cy{v_{0y}} = v_0\sin\alpha$.'
+  - 'Posició vertical: $\cy{y} = y_0 + \cy{v_{0y}}\,t - 4,9\,t^2$.'
+  - 'Equació de segon grau: $t = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$.'
 apartados:
   - id: a
-    enunciado: ¿A qué distancia de la pared cae el agua?
+    enunciado: A quina distància de la paret cau l’aigua?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 't_v'
-          etiqueta: Tiempo de vuelo
+          etiqueta: Temps de vol
           unidad: s
           valor: 3.499
           trampas:
-            - { valor: -0.875, explicacion: 'Es la solución negativa de la ecuación: un instante anterior al lanzamiento. Descártala y quédate con la positiva.' }
-            - { valor: 2.62, explicacion: 'Ese sería el tiempo de vuelo si saliera del suelo ($2\,v_{0y}/9,8$). Aquí sale desde 15 m y cae más abajo: necesitas resolver la ecuación completa.' }
+            - { valor: -0.875, explicacion: 'És la solució negativa de l’equació: un instant anterior al llançament. Descarta-la i queda’t amb la positiva.' }
+            - { valor: 2.62, explicacion: 'Aquest seria el temps de vol si sortís de terra ($2\,v_{0y}/9,8$). Aquí surt des de 15 m i cau més avall: has de resoldre l’equació completa.' }
         - simbolo: '\cx{x}'
-          etiqueta: Distancia a la pared (alcance)
+          etiqueta: Distància a la paret (abast)
           unidad: m
           valor: 53.60
           trampas:
-            - { valor: 40.20, explicacion: 'Has usado $R = v_0^2\operatorname{sen}2\alpha/g$, que solo vale si sale y llega a la misma altura. Aquí cae 15 m más abajo.' }
+            - { valor: 40.20, explicacion: 'Has fet servir $R = v_0^2\sin 2\alpha/g$, que només val si surt i arriba a la mateixa altura. Aquí cau 15 m més avall.' }
     pistas:
-      - Descompón la velocidad y escribe $y(t)$ con $y_0 = 15$ m.
-      - 'Llega al suelo cuando $y = 0$: te queda $4,9\,t^2 - 12,86\,t - 15 = 0$, una ecuación de segundo grado completa.'
-      - De las dos soluciones, una es negativa. ¿Cuál tiene sentido físico?
+      - Descompon la velocitat i escriu $y(t)$ amb $y_0 = 15$ m.
+      - 'Arriba a terra quan $y = 0$: et queda $4,9\,t^2 - 12,86\,t - 15 = 0$, una equació de segon grau completa.'
+      - De les dues solucions, una és negativa. Quina té sentit físic?
     pasos:
-      - titulo: Descompón la velocidad inicial
+      - titulo: Descompon la velocitat inicial
         desarrollo: |
-          $$\cx{v_{0x}} = 20\cos 40^\circ = 15,32\un{m/s} \qquad \cy{v_{0y}} = 20\operatorname{sen}40^\circ = 12,86\un{m/s}$$
-        porque: Cada eje necesita su propia velocidad inicial.
-      - titulo: Ecuaciones del movimiento
+          $$\cx{v_{0x}} = 20\cos 40^\circ = 15,32\un{m/s} \qquad \cy{v_{0y}} = 20\sin 40^\circ = 12,86\un{m/s}$$
+        porque: Cada eix necessita la seva pròpia velocitat inicial.
+      - titulo: Equacions del moviment
         desarrollo: |
           $$\cx{x = 15,32\,t} \qquad \cy{y = 15 + 12,86\,t - 4,9\,t^2}$$
-        porque: 'Esta vez $y_0 = 15$ m, porque el origen está en el suelo y el agua sale desde la ventana.'
-      - titulo: Condición de llegada al suelo
-        piensa: Al poner $y = 0$, ¿qué tipo de ecuación te queda? ¿Puedes sacar factor común como en el ejemplo 2?
+        porque: 'Aquesta vegada $y_0 = 15$ m, perquè l’origen és a terra i l’aigua surt des de la finestra.'
+      - titulo: Condició d’arribada a terra
+        piensa: En posar $y = 0$, quin tipus d’equació et queda? Pots treure factor comú com a l’exemple 2?
         desarrollo: |
           $$0 = 15 + 12,86\,t - 4,9\,t^2 \;\Rightarrow\; 4,9\,t^2 - 12,86\,t - 15 = 0$$
 
           $$t = \frac{12,86 \pm \sqrt{12,86^2 + 4\cdot 4,9\cdot 15}}{2\cdot 4,9} = \frac{12,86 \pm 21,43}{9,8}$$
-        porque: 'Ahora hay término independiente ($y_0 = 15$), así que no se puede sacar factor común: hay que usar la fórmula. Se cambia el signo de todo para que $t^2$ sea positivo; las soluciones no cambian.'
-      - titulo: Elige la solución con sentido físico
-        piensa: Una de las dos soluciones es negativa. ¿Qué significaría?
+        porque: 'Ara hi ha terme independent ($y_0 = 15$), així que no es pot treure factor comú: cal fer servir la fórmula. Es canvia el signe de tot perquè $t^2$ sigui positiu; les solucions no canvien.'
+      - titulo: Tria la solució amb sentit físic
+        piensa: Una de les dues solucions és negativa. Què voldria dir?
         desarrollo: |
           $$t_1 = \frac{12,86 + 21,43}{9,8} = 3,50\un{s} \qquad t_2 = \frac{12,86 - 21,43}{9,8} = -0,87\un{s}$$
 
-          Nos quedamos con $t_v = 3,50$ s.
-        porque: Un tiempo negativo sería un instante anterior al lanzamiento. Las ecuaciones describen la parábola entera, pero el chorro solo existe desde $t = 0$.
-      - titulo: Alcance
+          Ens quedem amb $t_v = 3,50$ s.
+        porque: Un temps negatiu seria un instant anterior al llançament. Les equacions descriuen la paràbola sencera, però el raig només existeix des de $t = 0$.
+      - titulo: Abast
         desarrollo: |
           $$\cx{x} = 15,32\cdot 3,50 = 53,6\un{m}$$
-    resultado: 'El agua cae a **53,6 m** de la pared, 3,50 s después de salir.'
+    resultado: 'L’aigua cau a **53,6 m** de la paret, 3,50 s després de sortir.'
   - id: b
-    enunciado: ¿Con qué velocidad llega el agua al suelo?
+    enunciado: Amb quina velocitat arriba l’aigua a terra?
     respuesta:
       tipo: numerica
       campos:
-        - { simbolo: '\cx{v_x}', etiqueta: 'Componente horizontal', unidad: m/s, valor: 15.32 }
+        - { simbolo: '\cx{v_x}', etiqueta: 'Component horitzontal', unidad: m/s, valor: 15.32 }
         - simbolo: '\cy{v_y}'
-          etiqueta: Componente vertical
+          etiqueta: Component vertical
           unidad: m/s
           valor: -21.43
         - simbolo: 'v'
-          etiqueta: Módulo
+          etiqueta: Mòdul
           unidad: m/s
           valor: 26.34
           trampas:
-            - { valor: 20, explicacion: 'Llegaría con 20 m/s si cayera a la misma altura de la que salió. Al caer 15 m más abajo, la gravedad le añade velocidad.' }
+            - { valor: 20, explicacion: 'Arribaria amb 20 m/s si caigués a la mateixa altura de la qual va sortir. En caure 15 m més avall, la gravetat li afegeix velocitat.' }
     pistas:
-      - Calcula cada componente en $t = 3,50$ s.
-      - 'Recuerda: $v_x$ no cambia y $v_y = v_{0y} - 9,8\,t$.'
+      - Calcula cada component a $t = 3,50$ s.
+      - 'Recorda: $v_x$ no canvia i $v_y = v_{0y} - 9,8\,t$.'
     pasos:
-      - titulo: Componentes en el instante de llegada
+      - titulo: Components en l’instant d’arribada
         desarrollo: |
           $$\cx{v_x} = 15,32\un{m/s} \qquad \cy{v_y} = 12,86 - 9,8\cdot 3,50 = -21,43\un{m/s}$$
-        porque: '$v_y$ negativa: el agua baja. Es mayor en valor absoluto que $v_{0y}$ porque ha caído por debajo de la ventana.'
-      - titulo: Módulo y dirección
+        porque: '$v_y$ negativa: l’aigua baixa. És més gran en valor absolut que $v_{0y}$ perquè ha caigut per sota de la finestra.'
+      - titulo: Mòdul i direcció
         desarrollo: |
-          $$v = \sqrt{15,32^2 + 21,43^2} = 26,3\un{m/s} \qquad \tan\theta = \frac{21,43}{15,32} \;\Rightarrow\; \theta = 54,4^\circ \text{ bajo la horizontal}$$
-        porque: Las componentes son perpendiculares, así que se combinan con Pitágoras.
-    resultado: 'Llega con $\vec v = (15,3;\ -21,4)$ m/s, es decir, a **26,3 m/s** formando **54,4° por debajo** de la horizontal.'
+          $$v = \sqrt{15,32^2 + 21,43^2} = 26,3\un{m/s} \qquad \tan\theta = \frac{21,43}{15,32} \;\Rightarrow\; \theta = 54,4^\circ \text{ sota l’horitzontal}$$
+        porque: Les components són perpendiculars, així que es combinen amb Pitàgores.
+    resultado: 'Arriba amb $\vec v = (15,3;\ -21,4)$ m/s, és a dir, a **26,3 m/s** formant **54,4° per sota** de l’horitzontal.'
 errores:
-  - error: Usar la fórmula del alcance en terreno llano
-    explicacion: '$R = v_0^2\operatorname{sen}2\alpha/g$ daría 40,2 m, un resultado falso. Esa fórmula supone que sale y llega a la misma altura.'
-  - error: Quedarse con la solución negativa, o sumar las dos
-    explicacion: 'Solo una solución corresponde a un instante después del lanzamiento. La negativa no tiene significado físico en este problema.'
-  - error: 'Olvidar el $y_0$ y escribir $y = 12,86\,t - 4,9\,t^2$'
-    explicacion: 'Así calcularías cuándo vuelve a la altura de la ventana (2,62 s), no cuándo llega al suelo.'
+  - error: Fer servir la fórmula de l’abast en terreny pla
+    explicacion: '$R = v_0^2\sin 2\alpha/g$ donaria 40,2 m, un resultat fals. Aquesta fórmula suposa que surt i arriba a la mateixa altura.'
+  - error: Quedar-se amb la solució negativa, o sumar-les totes dues
+    explicacion: 'Només una solució correspon a un instant després del llançament. La negativa no té significat físic en aquest problema.'
+  - error: 'Oblidar el $y_0$ i escriure $y = 12,86\,t - 4,9\,t^2$'
+    explicacion: 'Així calcularies quan torna a l’altura de la finestra (2,62 s), no quan arriba a terra.'
 alternativas:
-  - titulo: 'Para comprobar: la velocidad de llegada sin el tiempo (no visto en clase)'
+  - titulo: 'Per comprovar: la velocitat d’arribada sense el temps (no vist a classe)'
     desarrollo: |
-      En el eje Y, $v_y^2 = v_{0y}^2 + 2\,g\,\Delta y$ con $\Delta y = 0 - 15 = -15$ m:
+      A l’eix Y, $v_y^2 = v_{0y}^2 + 2\,g\,\Delta y$ amb $\Delta y = 0 - 15 = -15$ m:
 
       $$v_y^2 = 12,86^2 + 2\cdot(-9,8)\cdot(-15) = 165,3 + 294 = 459,3 \;\Rightarrow\; |v_y| = 21,4\un{m/s}$$
 
-      Coincide con lo anterior. Cuando estudies energía verás que este resultado también se obtiene con su conservación.
+      Coincideix amb l’anterior. Quan estudiïs energia veuràs que aquest resultat també s’obté amb la seva conservació.
 laboratorio: { v0: 20, angulo: 40, h0: 15 }

@@ -58,7 +58,7 @@ class VectorDecomposition extends HTMLElement {
 		}
 		el('line', { x1: O.x, x2: W - 10, y1: O.y, y2: O.y, class: 'axis' }, g);
 		el('line', { x1: O.x, x2: O.x, y1: 14, y2: O.y, class: 'axis' }, g);
-		el('text', { x: W - 10, y: O.y + 34, class: 'tick', 'text-anchor': 'end' }, g).textContent = 'componente horizontal (m/s)';
+		el('text', { x: W - 10, y: O.y + 34, class: 'tick', 'text-anchor': 'end' }, g).textContent = 'component horitzontal (m/s)';
 		el('text', { x: O.x - 8, y: 10, class: 'tick', 'text-anchor': 'start' }, g).textContent = 'vertical (m/s)';
 	}
 
@@ -112,7 +112,7 @@ class VectorDecomposition extends HTMLElement {
 		out('v', `${fmtTrim(this.v, 1)} m/s`);
 		out('a', `${fmtTrim(this.a, 0)}°`);
 		out('vx', `${fmtTrim(this.v, 1)} · cos ${fmtTrim(this.a, 0)}° = ${fmt(vx)} m/s`);
-		out('vy', `${fmtTrim(this.v, 1)} · sen ${fmtTrim(this.a, 0)}° = ${fmt(vy)} m/s`);
+		out('vy', `${fmtTrim(this.v, 1)} · sin ${fmtTrim(this.a, 0)}° = ${fmt(vy)} m/s`);
 		out('check', `√(${fmt(vx)}² + ${fmt(vy)}²) = ${fmt(Math.hypot(vx, vy))} m/s`);
 	}
 }

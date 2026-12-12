@@ -1,15 +1,15 @@
-titulo: La bola que cae de la mesa
+titulo: La bola que cau de la taula
 tema: movimiento-parabolico
 orden: 70
 procedencia: alumno
 fuente: hoja-cooperativa-2026-10-28
-nota_fuente: Problema 2 de la hoja cooperativa del 28/10 (traducido del catalán), con la corrección del profesor.
+nota_fuente: Problema 2 del full cooperatiu del 28/10, amb la correcció del professor.
 coleccion: cooperativa-2026-10-28
 dificultad: intermedio
 habilidades: [planteamiento, vectores, matematicas, multipaso]
-resumen: Horizontal «al revés». Dan la velocidad final y hay que sacar el ángulo, la altura de la mesa y la distancia.
+resumen: Horitzontal «a l’inrevés». Donen la velocitat final i cal treure’n l’angle, l’altura de la taula i la distància.
 enunciado: |
-  Una bola rueda sobre una mesa y cae al suelo. Sale de la mesa a **1,8 m/s** y llega al suelo a **4,2 m/s**. Determina la dirección y el sentido de la velocidad al llegar al suelo (el ángulo), la **altura** desde la que cae y la **distancia horizontal** que recorre hasta tocar el suelo. Desprecia el rozamiento con el aire.
+  Una bola rodola sobre una taula i cau a terra. Surt de la taula a **1,8 m/s** i arriba a terra a **4,2 m/s**. Determina la direcció i el sentit de la velocitat en arribar a terra (l’angle), l’**altura** des de la qual cau i la **distància horitzontal** que recorre fins a tocar a terra. Menysprea el fregament amb l’aire.
 figura:
   tipo: lanzamiento
   v0: 1.8
@@ -18,114 +18,114 @@ figura:
   soporte: mesa
   etiquetas: { v0: '1,8 m/s', h0: 'h = ?', alcance: 'x = ?' }
   claves:
-    - { t: 0.3872, etiqueta: 'llega a 4,2 m/s' }
+    - { t: 0.3872, etiqueta: 'arriba a 4,2 m/s' }
 visual:
-  - titulo: Lo que sabes y lo que no
+  - titulo: El que saps i el que no
     texto: |
-      La bola sale **rodando**, así que es un **lanzamiento horizontal**: $v_{0x} = 1,8$ m/s y $v_{0y} = 0$. Lo raro de este problema (mira el dibujo del enunciado) es que **no dan la altura**: dan lo rápido que llega al suelo. Hay que trabajar «hacia atrás».
-  - titulo: La velocidad final es la hipotenusa
+      La bola surt **rodolant**, així que és un **llançament horitzontal**: $v_{0x} = 1,8$ m/s i $v_{0y} = 0$. El que és estrany d’aquest problema (mira el dibuix de l’enunciat) és que **no donen l’altura**: donen com de ràpid arriba a terra. Cal treballar «cap enrere».
+  - titulo: La velocitat final és la hipotenusa
     figura:
       tipo: triangulo
       vx: 1.8
       vy: -3.79
-      etiquetas: { vx: 'vₓ = 1,8 m/s (no cambia)', vy: 'vᵧ = ?', v: 'v = 4,2 m/s', angulo: 'α = ?' }
+      etiquetas: { vx: 'vₓ = 1,8 m/s (no canvia)', vy: 'vᵧ = ?', v: 'v = 4,2 m/s', angulo: 'α = ?' }
     texto: |
-      Al llegar, $v_x$ sigue valiendo 1,8 m/s (MRU). Los 4,2 m/s son la **hipotenusa**: con Pitágoras «al revés» sale $v_y$, y con el arcotangente, el ángulo. $v_y$ apunta hacia abajo, así que será **negativa**.
-  - titulo: El tiempo hace de puente
+      En arribar, $v_x$ continua valent 1,8 m/s (MRU). Els 4,2 m/s són la **hipotenusa**: amb Pitàgores «a l’inrevés» surt $v_y$, i amb l’arctangent, l’angle. $v_y$ apunta cap avall, així que serà **negativa**.
+  - titulo: El temps fa de pont
     figura:
       tipo: flujo
       pasos:
-        - { eje: y, titulo: 'Velocidad vertical', texto: 'Pitágoras: $v_y = -\sqrt{v^2 - v_x^2}$' }
-        - { eje: y, titulo: 'Tiempo de caída', texto: '$v_y = 0 - 9,8\,t$ → $t$' }
-        - { eje: y, titulo: 'Altura de la mesa', texto: '$0 = h - 4,9\,t^2$ → $h$' }
-        - { eje: x, titulo: 'Distancia', texto: '$x = 1,8\cdot t$' }
+        - { eje: y, titulo: 'Velocitat vertical', texto: 'Pitàgores: $v_y = -\sqrt{v^2 - v_x^2}$' }
+        - { eje: y, titulo: 'Temps de caiguda', texto: '$v_y = 0 - 9,8\,t$ → $t$' }
+        - { eje: y, titulo: 'Altura de la taula', texto: '$0 = h - 4,9\,t^2$ → $h$' }
+        - { eje: x, titulo: 'Distància', texto: '$x = 1,8\cdot t$' }
     texto: |
-      Aunque falte un dato, el esquema es el de siempre: se saca lo que se pueda de cada eje y el **tiempo** conecta los dos.
+      Encara que falti una dada, l’esquema és el de sempre: es treu el que es pugui de cada eix i el **temps** connecta tots dos.
 datos:
-  - { simbolo: '\cx{v_{0x}}', valor: '1,8\un{m/s}', significado: 'sale rodando en horizontal' }
-  - { simbolo: '\cy{v_{0y}}', valor: '0', significado: 'no tiene velocidad vertical al salir' }
-  - { simbolo: 'v', valor: '4,2\un{m/s}', significado: 'módulo de la velocidad al llegar al suelo' }
-  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'hacia abajo' }
+  - { simbolo: '\cx{v_{0x}}', valor: '1,8\un{m/s}', significado: 'surt rodolant en horitzontal' }
+  - { simbolo: '\cy{v_{0y}}', valor: '0', significado: 'no té velocitat vertical en sortir' }
+  - { simbolo: 'v', valor: '4,2\un{m/s}', significado: 'mòdul de la velocitat en arribar a terra' }
+  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'cap avall' }
 incognitas:
-  - El ángulo de la velocidad al llegar.
-  - 'La altura $h$ de la mesa.'
-  - La distancia horizontal recorrida.
+  - L’angle de la velocitat en arribar.
+  - 'L’altura $h$ de la taula.'
+  - La distància horitzontal recorreguda.
 interpretacion: |
-  En un lanzamiento horizontal la velocidad horizontal no cambia y la vertical crece hacia abajo mientras cae. Por eso, al llegar, la velocidad es mayor que al salir (4,2 frente a 1,8 m/s): toda la diferencia es velocidad **vertical** que le ha dado la gravedad.
+  En un llançament horitzontal la velocitat horitzontal no canvia i la vertical creix cap avall mentre cau. Per això, en arribar, la velocitat és més gran que en sortir (4,2 davant d’1,8 m/s): tota la diferència és velocitat **vertical** que li ha donat la gravetat.
 conceptos:
-  - 'Pitágoras: $v^2 = \cx{v_x}^2 + \cy{v_y}^2$; ángulo: $\tan\alpha = \cy{v_y}/\cx{v_x}$.'
-  - '$\cy{v_y} = \cy{v_{0y}} - 9,8\,t$ e $\cy{y} = h - 4,9\,t^2$; $\cx{x} = \cx{v_{0x}}\,t$.'
+  - 'Pitàgores: $v^2 = \cx{v_x}^2 + \cy{v_y}^2$; angle: $\tan\alpha = \cy{v_y}/\cx{v_x}$.'
+  - '$\cy{v_y} = \cy{v_{0y}} - 9,8\,t$ i $\cy{y} = h - 4,9\,t^2$; $\cx{x} = \cx{v_{0x}}\,t$.'
 apartados:
   - id: a
-    enunciado: ¿Con qué ángulo llega al suelo?
+    enunciado: Amb quin angle arriba a terra?
     respuesta:
       tipo: numerica
       campos:
-        - { simbolo: '\cy{v_y}', etiqueta: 'Componente vertical al llegar', unidad: m/s, valor: -3.795 }
+        - { simbolo: '\cy{v_y}', etiqueta: 'Component vertical en arribar', unidad: m/s, valor: -3.795 }
         - simbolo: '\alpha'
-          etiqueta: Ángulo por debajo de la horizontal (sin signo)
+          etiqueta: Angle per sota de l’horitzontal (sense signe)
           unidad: '°'
           valor: 64.62
           trampas:
-            - { valor: 2.108, explicacion: 'Eso es el valor de la **tangente**, no el ángulo. Aplica el arcotangente: $\alpha = \arctan(2,11)$.' }
-            - { valor: -64.62, explicacion: 'Bien calculado: el signo menos indica que apunta hacia abajo. Aquí se pide el ángulo por debajo de la horizontal, sin signo.' }
+            - { valor: 2.108, explicacion: 'Això és el valor de la **tangent**, no l’angle. Aplica l’arctangent: $\alpha = \arctan(2,11)$.' }
+            - { valor: -64.62, explicacion: 'Ben calculat: el signe menys indica que apunta cap avall. Aquí es demana l’angle per sota de l’horitzontal, sense signe.' }
     pistas:
-      - '$v_x$ no ha cambiado: 1,8 m/s. ¿Qué lado del triángulo es la velocidad de 4,2 m/s?'
-      - '$v_y = -\sqrt{4,2^2 - 1,8^2}$ (negativa porque baja).'
+      - '$v_x$ no ha canviat: 1,8 m/s. Quin costat del triangle és la velocitat de 4,2 m/s?'
+      - '$v_y = -\sqrt{4,2^2 - 1,8^2}$ (negativa perquè baixa).'
     pasos:
-      - titulo: Componente vertical de la velocidad final
-        piensa: Si $v_x$ sigue siendo 1,8 m/s y el módulo es 4,2 m/s, ¿qué relación hay entre los tres?
+      - titulo: Component vertical de la velocitat final
+        piensa: Si $v_x$ continua sent 1,8 m/s i el mòdul és 4,2 m/s, quina relació hi ha entre tots tres?
         desarrollo: |
           $$v^2 = \cx{v_x}^2 + \cy{v_y}^2 \;\Rightarrow\; |\cy{v_y}| = \sqrt{4,2^2 - 1,8^2} = \sqrt{17,64 - 3,24} = 3,79\un{m/s}$$
 
-          La bola baja, así que $\cy{v_y} = -3,79$ m/s.
-        porque: '4,2 m/s es la hipotenusa y las componentes, los catetos.'
-      - titulo: Ángulo
+          La bola baixa, així que $\cy{v_y} = -3,79$ m/s.
+        porque: '4,2 m/s és la hipotenusa i les components, els catets.'
+      - titulo: Angle
         desarrollo: |
           $$\tan\alpha = \frac{\cy{v_y}}{\cx{v_x}} = \frac{-3,79}{1,8} = -2,11 \;\Rightarrow\; \alpha = \arctan(-2,11) = -64,6^\circ$$
-        porque: 'La tangente da un número; el **arcotangente** devuelve el ángulo. El signo menos significa «por debajo de la horizontal».'
-    resultado: 'Llega a 4,2 m/s formando **64,6° por debajo** de la horizontal.'
+        porque: 'La tangent dona un nombre; l’**arctangent** retorna l’angle. El signe menys vol dir «per sota de l’horitzontal».'
+    resultado: 'Arriba a 4,2 m/s formant **64,6° per sota** de l’horitzontal.'
   - id: b
-    enunciado: ¿Desde qué altura cae?
+    enunciado: Des de quina altura cau?
     respuesta:
       tipo: numerica
       campos:
-        - { simbolo: 't', etiqueta: 'Tiempo de caída', unidad: s, valor: 0.3872 }
-        - { simbolo: 'h', etiqueta: 'Altura de la mesa', unidad: m, valor: 0.7347 }
+        - { simbolo: 't', etiqueta: 'Temps de caiguda', unidad: s, valor: 0.3872 }
+        - { simbolo: 'h', etiqueta: 'Altura de la taula', unidad: m, valor: 0.7347 }
     pistas:
-      - 'Primero el tiempo, con la ecuación de la **velocidad** en Y: $v_y = 0 - 9,8\,t$.'
-      - 'Después, la ecuación de la **posición** en Y: la bola sale de $y_0 = h$ y llega a $y = 0$.'
+      - 'Primer el temps, amb l’equació de la **velocitat** en Y: $v_y = 0 - 9,8\,t$.'
+      - 'Després, l’equació de la **posició** en Y: la bola surt de $y_0 = h$ i arriba a $y = 0$.'
     pasos:
-      - titulo: Tiempo de caída
+      - titulo: Temps de caiguda
         desarrollo: |
           $$\cy{v_y} = \cy{v_{0y}} + g\,t \;\Rightarrow\; -3,79 = 0 - 9,8\,t \;\Rightarrow\; t = 0,387\un{s}$$
-      - titulo: 'Altura de la mesa (método de clase)'
+      - titulo: 'Altura de la taula (mètode de classe)'
         desarrollo: |
           $$\cy{y} = h - 4,9\,t^2 \;\Rightarrow\; 0 = h - 4,9\cdot 0,387^2 \;\Rightarrow\; h = 0,73\un{m}$$
-        porque: 'Es lo que pide el profesor: usar el tiempo en la ecuación de la posición.'
-    resultado: 'La mesa mide **0,73 m** de alto. La bola tarda 0,39 s en caer.'
+        porque: 'És el que demana el professor: fer servir el temps a l’equació de la posició.'
+    resultado: 'La taula fa **0,73 m** d’alt. La bola triga 0,39 s a caure.'
   - id: c
-    enunciado: ¿Qué distancia horizontal recorre hasta tocar el suelo?
+    enunciado: Quina distància horitzontal recorre fins a tocar a terra?
     respuesta:
       tipo: numerica
       campos:
-        - { simbolo: '\cx{x}', etiqueta: 'Distancia horizontal', unidad: m, valor: 0.697 }
+        - { simbolo: '\cx{x}', etiqueta: 'Distància horitzontal', unidad: m, valor: 0.697 }
     pistas:
-      - 'En horizontal es un MRU: $x = v_x\cdot t$ con el tiempo de caída.'
+      - 'En horitzontal és un MRU: $x = v_x\cdot t$ amb el temps de caiguda.'
     pasos:
-      - titulo: Eje X (MRU)
+      - titulo: Eix X (MRU)
         desarrollo: |
           $$\cx{x} = 1,8\cdot 0,387 = 0,70\un{m}$$
-    resultado: 'Cae a **0,70 m** del borde de la mesa.'
+    resultado: 'Cau a **0,70 m** de la vora de la taula.'
 errores:
-  - error: 'Usar $v_y^2 = v_{0y}^2 + 2gh$ (corrección del profesor: «¿de dónde sale esto? No lo hemos hecho en clase»)'
-    explicacion: 'El resultado (0,73 m) es correcto, pero en el examen el profesor quiere **su método**: sacar el tiempo y usarlo en la ecuación de la posición.'
-  - error: 'Escribir $\alpha = \tan(v_y/v_x)$'
-    explicacion: 'Al revés: $\tan\alpha = v_y/v_x$, así que $\alpha = \arctan(v_y/v_x)$. La tangente da un número; el arcotangente, el ángulo.'
-  - error: Olvidar el signo de vᵧ
-    explicacion: 'La bola baja: $v_y$ es negativa. Si la pones positiva, el tiempo te sale negativo.'
+  - error: 'Fer servir $v_y^2 = v_{0y}^2 + 2gh$ (correcció del professor: «d’on surt això? No ho hem fet a classe»)'
+    explicacion: 'El resultat (0,73 m) és correcte, però a l’examen el professor vol **el seu mètode**: treure el temps i fer-lo servir a l’equació de la posició.'
+  - error: 'Escriure $\alpha = \tan(v_y/v_x)$'
+    explicacion: 'A l’inrevés: $\tan\alpha = v_y/v_x$, així que $\alpha = \arctan(v_y/v_x)$. La tangent dona un nombre; l’arctangent, l’angle.'
+  - error: Oblidar el signe de vᵧ
+    explicacion: 'La bola baixa: $v_y$ és negativa. Si la poses positiva, el temps et surt negatiu.'
 alternativas:
-  - titulo: La fórmula que usó el grupo (no vista en clase)
+  - titulo: La fórmula que va fer servir el grup (no vista a classe)
     desarrollo: |
-      $v_y^2 = v_{0y}^2 + 2\,g\,\Delta y$ relaciona la velocidad con la altura sin pasar por el tiempo: $3,79^2 = 0 + 2\cdot 9,8\cdot h$, de donde $h = 0,73$ m. Sirve para **comprobar** tu resultado, pero en el examen usa el método del tiempo.
+      $v_y^2 = v_{0y}^2 + 2\,g\,\Delta y$ relaciona la velocitat amb l’altura sense passar pel temps: $3,79^2 = 0 + 2\cdot 9,8\cdot h$, d’on $h = 0,73$ m. Serveix per **comprovar** el teu resultat, però a l’examen fes servir el mètode del temps.
 laboratorio: { v0: 1.8, angulo: 0, h0: 0.73 }

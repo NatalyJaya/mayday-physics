@@ -1,111 +1,111 @@
-titulo: El centrifugado de la lavadora
+titulo: El centrifugat de la rentadora
 tema: movimiento-circular
 orden: 1
 procedencia: original
 inspirado_en: [superprof-mcu]
 dificultad: intermedio
 habilidades: [unidades, matematicas, conceptual]
-resumen: Un tambor de 50 cm de diámetro a 1200 rpm. ¿Cuántas «g» siente la ropa? Cuidado con radio y diámetro.
+resumen: Un tambor de 50 cm de diàmetre a 1200 rpm. Quantes «g» nota la roba? Compte amb el radi i el diàmetre.
 enunciado: |
-  El tambor de una lavadora tiene **50 cm de diámetro** y, durante el centrifugado, gira a **1200 rpm**. La ropa va pegada a la pared del tambor.
+  El tambor d’una rentadora té **50 cm de diàmetre** i, durant el centrifugat, gira a **1200 rpm**. La roba va enganxada a la paret del tambor.
 figura:
   tipo: circular
   estilo: rueda
   radio: 'R = 25 cm'
   giro: '1200 rpm'
   puntos:
-    - { angulo: 210, etiqueta: 'ropa', v: 'v', a: 'aₙ' }
+    - { angulo: 210, etiqueta: 'roba', v: 'v', a: 'aₙ' }
 datos:
-  - { simbolo: 'D', valor: '50\un{cm}', significado: 'diámetro del tambor: el radio es la mitad' }
-  - { simbolo: '\cang{\omega}', valor: '1200\un{rpm}', significado: 'velocidad de giro en el centrifugado' }
-  - { simbolo: 'g', valor: '9,8\un{m/s^2}', significado: 'para comparar la aceleración con la gravedad' }
+  - { simbolo: 'D', valor: '50\un{cm}', significado: 'diàmetre del tambor: el radi és la meitat' }
+  - { simbolo: '\cang{\omega}', valor: '1200\un{rpm}', significado: 'velocitat de gir en el centrifugat' }
+  - { simbolo: 'g', valor: '9,8\un{m/s^2}', significado: 'per comparar l’acceleració amb la gravetat' }
 incognitas:
-  - La velocidad angular en rad/s y la velocidad de la ropa.
-  - La aceleración normal de la ropa y cuántas veces es mayor que $g$.
+  - La velocitat angular en rad/s i la velocitat de la roba.
+  - L’acceleració normal de la roba i quantes vegades és més gran que $g$.
 conceptos:
   - '$R = D/2$'
-  - '$\cang{\omega} = \text{rpm}\cdot\dfrac{2\pi}{60}$ y $\clin{v} = \cang{\omega}\,R$'
+  - '$\cang{\omega} = \text{rpm}\cdot\dfrac{2\pi}{60}$ i $\clin{v} = \cang{\omega}\,R$'
   - '$\cg{a_n} = \cang{\omega}^2 R = \dfrac{\clin{v}^2}{R}$'
-interpretacion: 'El agua sale por los agujeros del tambor porque la pared obliga a la ropa a curvar, pero no al agua que pasa por los agujeros: esa sigue recta, tangente, y se escapa.'
+interpretacion: 'L’aigua surt pels forats del tambor perquè la paret obliga la roba a corbar-se, però no l’aigua que passa pels forats: aquesta continua recta, tangent, i s’escapa.'
 apartados:
   - id: a
-    enunciado: Calcula la velocidad angular del tambor en rad/s y la velocidad lineal de la ropa.
+    enunciado: Calcula la velocitat angular del tambor en rad/s i la velocitat lineal de la roba.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cang{\omega}'
-          etiqueta: Velocidad angular
+          etiqueta: Velocitat angular
           unidad: rad/s
           valor: 125.66
           trampas:
-            - { valor: 20, explicacion: 'Eso son vueltas por segundo (Hz). Multiplica por $2\pi$.' }
+            - { valor: 20, explicacion: 'Això són voltes per segon (Hz). Multiplica per $2\pi$.' }
         - simbolo: '\clin{v}'
-          etiqueta: Velocidad de la ropa
+          etiqueta: Velocitat de la roba
           unidad: m/s
           valor: 31.42
           trampas:
-            - { valor: 62.83, explicacion: 'Has usado el diámetro como radio. El radio es la mitad: 0,25 m.' }
+            - { valor: 62.83, explicacion: 'Has fet servir el diàmetre com a radi. El radi és la meitat: 0,25 m.' }
     pistas:
-      - 'El radio es la mitad del diámetro, y en metros: 0,25 m.'
+      - 'El radi és la meitat del diàmetre, i en metres: 0,25 m.'
     pasos:
-      - titulo: Velocidad angular
+      - titulo: Velocitat angular
         desarrollo: |
           $$\cang{\omega} = 1200\cdot\frac{2\pi}{60} = 40\pi \approx 125,7\un{rad/s}$$
-      - titulo: Velocidad lineal
+      - titulo: Velocitat lineal
         desarrollo: |
           $$\clin{v} = \cang{\omega}\,R = 40\pi\cdot 0,25 = 10\pi \approx 31,4\un{m/s}$$
-        porque: 'El radio es $D/2 = 25$ cm $= 0,25$ m.'
-    resultado: '$\omega \approx$ **125,7 rad/s** y $v \approx$ **31,4 m/s** (unos 113 km/h).'
+        porque: 'El radi és $D/2 = 25$ cm $= 0,25$ m.'
+    resultado: '$\omega \approx$ **125,7 rad/s** i $v \approx$ **31,4 m/s** (uns 113 km/h).'
   - id: b
-    enunciado: Calcula la aceleración normal de la ropa. ¿Cuántas veces es mayor que la gravedad?
+    enunciado: Calcula l’acceleració normal de la roba. Quantes vegades és més gran que la gravetat?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cg{a_n}'
-          etiqueta: Aceleración normal
+          etiqueta: Acceleració normal
           unidad: m/s²
           valor: 3947.8
           trampas:
-            - { valor: 7895.7, explicacion: 'Has usado el diámetro (0,5 m) en $\omega^2 R$. El radio es 0,25 m.' }
-            - { valor: 31.42, explicacion: 'Esa es la velocidad. La aceleración es $v^2/R$ o $\omega^2 R$.' }
+            - { valor: 7895.7, explicacion: 'Has fet servir el diàmetre (0,5 m) a $\omega^2 R$. El radi és 0,25 m.' }
+            - { valor: 31.42, explicacion: 'Aquesta és la velocitat. L’acceleració és $v^2/R$ o $\omega^2 R$.' }
         - simbolo: '\cg{a_n}/g'
-          etiqueta: Veces la gravedad
+          etiqueta: Vegades la gravetat
           unidad: ''
           valor: 402.8
           trampas:
-            - { valor: 805.7, explicacion: 'Arrastras el error del diámetro. Usa $R = 0,25$ m.' }
+            - { valor: 805.7, explicacion: 'Arrossegues l’error del diàmetre. Fes servir $R = 0,25$ m.' }
     pistas:
-      - '$a_n = \omega^2 R$. Si tienes $v$, también vale $a_n = v^2/R$; las dos dan lo mismo.'
-      - 'Para comparar con $g$, divide entre 9,8.'
+      - '$a_n = \omega^2 R$. Si tens $v$, també val $a_n = v^2/R$; totes dues donen el mateix.'
+      - 'Per comparar amb $g$, divideix entre 9,8.'
     pasos:
-      - titulo: Aceleración normal
+      - titulo: Acceleració normal
         desarrollo: |
           $$\cg{a_n} = \cang{\omega}^2 R = (40\pi)^2\cdot 0,25 \approx 3948\un{m/s^2}$$
-        porque: 'Comprobación con la otra fórmula: $v^2/R = (10\pi)^2/0,25 \approx 3948$ m/s².'
-      - titulo: Comparación con g
-        desarrollo: '$\dfrac{3948}{9,8} \approx 403$: la ropa siente unas 400 «g».'
-        porque: 'Por eso la ropa sale casi seca. Un piloto de caza aguanta unas 9 g.'
-    resultado: '$a_n \approx$ **3950 m/s²**, unas **403 veces** la gravedad.'
+        porque: 'Comprovació amb l’altra fórmula: $v^2/R = (10\pi)^2/0,25 \approx 3948$ m/s².'
+      - titulo: Comparació amb g
+        desarrollo: '$\dfrac{3948}{9,8} \approx 403$: la roba nota unes 400 «g».'
+        porque: 'Per això la roba surt gairebé seca. Un pilot de caça aguanta unes 9 g.'
+    resultado: '$a_n \approx$ **3950 m/s²**, unes **403 vegades** la gravetat.'
   - id: c
-    enunciado: Si el centrifugado se programa a 600 rpm (la mitad), ¿qué le pasa a la aceleración de la ropa?
+    enunciado: Si el centrifugat es programa a 600 rpm (la meitat), què li passa a l’acceleració de la roba?
     respuesta:
       tipo: opciones
       opciones:
-        - texto: Se reduce a la mitad.
-          explicacion: 'La velocidad lineal sí se reduce a la mitad, pero la aceleración depende de $\omega^2$.'
-        - texto: Se reduce a la cuarta parte.
+        - texto: Es redueix a la meitat.
+          explicacion: 'La velocitat lineal sí que es redueix a la meitat, però l’acceleració depèn de $\omega^2$.'
+        - texto: Es redueix a la quarta part.
           correcta: true
-          explicacion: 'Con $a_n = \omega^2 R$, la mitad de $\omega$ da $(1/2)^2 = 1/4$ de aceleración: unas 100 g.'
-        - texto: No cambia, porque el radio es el mismo.
-          explicacion: 'El radio es el mismo, pero la aceleración también depende de la velocidad angular.'
+          explicacion: 'Amb $a_n = \omega^2 R$, la meitat de $\omega$ dona $(1/2)^2 = 1/4$ d’acceleració: unes 100 g.'
+        - texto: No canvia, perquè el radi és el mateix.
+          explicacion: 'El radi és el mateix, però l’acceleració també depèn de la velocitat angular.'
     pistas:
-      - '¿Cómo depende $a_n$ de $\omega$: lineal o cuadrática?'
+      - 'Com depèn $a_n$ de $\omega$: de manera lineal o quadràtica?'
     pasos:
-      - titulo: Dependencia cuadrática
-        desarrollo: '$a_n\propto\omega^2$: si $\omega$ se divide entre 2, $a_n$ se divide entre $2^2 = 4$.'
-    resultado: '**Se divide entre 4**, unas 100 g.'
+      - titulo: Dependència quadràtica
+        desarrollo: '$a_n\propto\omega^2$: si $\omega$ es divideix entre 2, $a_n$ es divideix entre $2^2 = 4$.'
+    resultado: '**Es divideix entre 4**, unes 100 g.'
 errores:
-  - error: Usar el diámetro como radio
-    explicacion: 'Es el error más frecuente en ejercicios de ruedas y tambores. Con el diámetro, $v$ sale el doble y $a_n$ también.'
-  - error: Pensar que la ropa «sale despedida hacia fuera»
-    explicacion: 'La pared empuja la ropa hacia el centro (fuerza centrípeta). El agua que pasa por un agujero deja de ser empujada y sigue recta, tangente.'
+  - error: Fer servir el diàmetre com a radi
+    explicacion: 'És l’error més freqüent en exercicis de rodes i tambors. Amb el diàmetre, $v$ surt el doble i $a_n$ també.'
+  - error: Pensar que la roba «surt disparada cap enfora»
+    explicacion: 'La paret empeny la roba cap al centre (força centrípeta). L’aigua que passa per un forat deixa de ser empesa i continua recta, tangent.'

@@ -5,102 +5,102 @@ procedencia: original
 inspirado_en: [artur-sjo-engranajes]
 dificultad: avanzado
 habilidades: [planteamiento, multipaso, conceptual]
-resumen: Motor, correa, polea y tambor en el mismo eje. Encadenar «misma v» y «misma ω» para hallar la velocidad de la cinta.
+resumen: Motor, corretja, politja i tambor al mateix eix. Encadenar «la mateixa v» i «la mateixa ω» per trobar la velocitat de la cinta.
 enunciado: |
-  Un motor gira a **1440 rpm** con una polea de **5 cm de radio**. Una correa la une a una polea de **18 cm de radio**, montada en el mismo eje que un tambor de **30 cm de radio**. Sobre el tambor se enrolla una cinta transportadora que no desliza.
+  Un motor gira a **1440 rpm** amb una politja de **5 cm de radi**. Una corretja la uneix a una politja de **18 cm de radi**, muntada al mateix eix que un tambor de **30 cm de radi**. Sobre el tambor s’enrotlla una cinta transportadora que no llisca.
 figura:
   tipo: transmision
   ruedas:
     - { r: 5, etiqueta: 'Motor', nota: 'R₁ = 5 cm · 1440 rpm' }
-    - { r: 18, etiqueta: 'Polea', nota: 'R₂ = 18 cm', union: correa }
+    - { r: 18, etiqueta: 'Politja', nota: 'R₂ = 18 cm', union: correa }
     - { r: 30, etiqueta: 'Tambor', nota: 'R₃ = 30 cm · v = ?', union: eje }
 datos:
-  - { simbolo: '\cang{\omega_1}', valor: '1440\un{rpm}', significado: 'velocidad del motor' }
-  - { simbolo: 'R_1', valor: '0,05\un{m}', significado: 'polea del motor' }
-  - { simbolo: 'R_2', valor: '0,18\un{m}', significado: 'polea arrastrada por la correa' }
-  - { simbolo: 'R_3', valor: '0,30\un{m}', significado: 'tambor, en el mismo eje que la polea 2' }
+  - { simbolo: '\cang{\omega_1}', valor: '1440\un{rpm}', significado: 'velocitat del motor' }
+  - { simbolo: 'R_1', valor: '0,05\un{m}', significado: 'politja del motor' }
+  - { simbolo: 'R_2', valor: '0,18\un{m}', significado: 'politja arrossegada per la corretja' }
+  - { simbolo: 'R_3', valor: '0,30\un{m}', significado: 'tambor, al mateix eix que la politja 2' }
 incognitas:
-  - La velocidad angular del motor y la velocidad de la correa.
-  - La velocidad angular del eje de la polea y el tambor.
-  - La velocidad de la cinta transportadora.
+  - La velocitat angular del motor i la velocitat de la corretja.
+  - La velocitat angular de l’eix de la politja i el tambor.
+  - La velocitat de la cinta transportadora.
 conceptos:
-  - 'Correa entre 1 y 2: $\cang{\omega_1}R_1 = \cang{\omega_2}R_2$ (misma $\clin{v}$).'
-  - 'Mismo eje entre 2 y 3: $\cang{\omega_3} = \cang{\omega_2}$ (misma $\cang{\omega}$).'
+  - 'Corretja entre 1 i 2: $\cang{\omega_1}R_1 = \cang{\omega_2}R_2$ (la mateixa $\clin{v}$).'
+  - 'Mateix eix entre 2 i 3: $\cang{\omega_3} = \cang{\omega_2}$ (la mateixa $\cang{\omega}$).'
   - '$\clin{v_{\text{cinta}}} = \cang{\omega_3}R_3$'
 apartados:
   - id: a
-    enunciado: Calcula la velocidad angular del motor en rad/s y la velocidad de la correa.
+    enunciado: Calcula la velocitat angular del motor en rad/s i la velocitat de la corretja.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cang{\omega_1}'
-          etiqueta: Velocidad angular del motor
+          etiqueta: Velocitat angular del motor
           unidad: rad/s
           valor: 150.80
           trampas:
-            - { valor: 24, explicacion: 'Eso son vueltas por segundo. Multiplica por $2\pi$.' }
-        - simbolo: '\clin{v_{\text{correa}}}'
-          etiqueta: Velocidad de la correa
+            - { valor: 24, explicacion: 'Això són voltes per segon. Multiplica per $2\pi$.' }
+        - simbolo: '\clin{v_{\text{corretja}}}'
+          etiqueta: Velocitat de la corretja
           unidad: m/s
           valor: 7.540
     pistas:
-      - '$\omega_1 = 1440\cdot 2\pi/60$ y $v = \omega_1 R_1$.'
+      - '$\omega_1 = 1440\cdot 2\pi/60$ i $v = \omega_1 R_1$.'
     pasos:
       - titulo: Motor
         desarrollo: |
           $$\cang{\omega_1} = 1440\cdot\frac{2\pi}{60} = 48\pi \approx 150,8\un{rad/s}$$
-      - titulo: Correa
-        desarrollo: '$\clin{v_{\text{correa}}} = 48\pi\cdot 0,05 = 2,4\pi \approx 7,54$ m/s.'
-    resultado: '$\omega_1 \approx$ **150,8 rad/s** y la correa va a **7,54 m/s**.'
+      - titulo: Corretja
+        desarrollo: '$\clin{v_{\text{corretja}}} = 48\pi\cdot 0,05 = 2,4\pi \approx 7,54$ m/s.'
+    resultado: '$\omega_1 \approx$ **150,8 rad/s** i la corretja va a **7,54 m/s**.'
   - id: b
-    enunciado: ¿Con qué velocidad angular gira el eje de la polea y el tambor? Dala en rad/s y en rpm.
+    enunciado: Amb quina velocitat angular gira l’eix de la politja i el tambor? Dona-la en rad/s i en rpm.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cang{\omega_2}'
-          etiqueta: Velocidad angular del eje
+          etiqueta: Velocitat angular de l’eix
           unidad: rad/s
           valor: 41.888
           trampas:
-            - { valor: 25.13, explicacion: 'Has usado el radio del tambor en lugar del de la polea. La correa toca la polea de 18 cm.' }
-            - { valor: 542.9, explicacion: 'Has invertido la proporción: la polea grande gira más despacio.' }
+            - { valor: 25.13, explicacion: 'Has fet servir el radi del tambor en lloc del de la politja. La corretja toca la politja de 18 cm.' }
+            - { valor: 542.9, explicacion: 'Has invertit la proporció: la politja gran gira més a poc a poc.' }
         - simbolo: '\cang{\omega_2}'
-          etiqueta: Velocidad angular del eje
+          etiqueta: Velocitat angular de l’eix
           unidad: rpm
           valor: 400
     pistas:
-      - 'La correa une el motor con la polea de 18 cm, no con el tambor.'
+      - 'La corretja uneix el motor amb la politja de 18 cm, no amb el tambor.'
     pasos:
-      - titulo: Correa
+      - titulo: Corretja
         desarrollo: |
           $$\cang{\omega_2} = \cang{\omega_1}\,\frac{R_1}{R_2} = 48\pi\cdot\frac{5}{18} \approx 41,9\un{rad/s} = 400\un{rpm}$$
         porque: 'En rpm: $1440\cdot 5/18 = 400$.'
     resultado: '$\omega_2 \approx$ **41,9 rad/s = 400 rpm**; el tambor gira igual.'
   - id: c
-    enunciado: ¿A qué velocidad avanza la cinta transportadora?
+    enunciado: A quina velocitat avança la cinta transportadora?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\clin{v_{\text{cinta}}}'
-          etiqueta: Velocidad de la cinta
+          etiqueta: Velocitat de la cinta
           unidad: m/s
           valor: 12.566
           trampas:
-            - { valor: 7.540, explicacion: 'Esa es la velocidad de la correa. La cinta va sobre el tambor, que tiene otro radio: lo común entre polea y tambor es $\omega$, no $v$.' }
-            - { valor: 4.524, explicacion: 'Has multiplicado la velocidad de la correa por $R_3/R_2$ al revés. El tambor es mayor que la polea, así que su borde va más rápido.' }
+            - { valor: 7.540, explicacion: 'Aquesta és la velocitat de la corretja. La cinta va sobre el tambor, que té un altre radi: el que és comú entre politja i tambor és $\omega$, no $v$.' }
+            - { valor: 4.524, explicacion: 'Has multiplicat la velocitat de la corretja per $R_3/R_2$ a l’inrevés. El tambor és més gran que la politja, així que la seva vora va més ràpid.' }
     pistas:
-      - 'El tambor comparte $\omega$ con la polea 2 (mismo eje).'
+      - 'El tambor comparteix $\omega$ amb la politja 2 (mateix eix).'
     pasos:
       - titulo: Tambor
         desarrollo: |
           $$\clin{v_{\text{cinta}}} = \cang{\omega_2}\,R_3 = 41,89\cdot 0,30 \approx 12,6\un{m/s}$$
-        porque: 'Mayor radio con la misma $\omega$ da mayor velocidad lineal. El tambor «amplifica» la velocidad de la correa en un factor $30/18$.'
-    resultado: 'La cinta avanza a **12,6 m/s** (= $4\pi$ m/s).'
+        porque: 'Més radi amb la mateixa $\omega$ dona més velocitat lineal. El tambor «amplifica» la velocitat de la corretja en un factor $30/18$.'
+    resultado: 'La cinta avança a **12,6 m/s** (= $4\pi$ m/s).'
 errores:
-  - error: Igualar velocidades lineales en ruedas del mismo eje
-    explicacion: 'En el mismo eje se iguala $\omega$. La velocidad lineal solo se iguala en los puntos que toca la correa.'
-  - error: Aplicar la correa al tambor
-    explicacion: 'Lee bien el montaje: la correa abraza la polea de 18 cm. El tambor solo comparte el eje.'
+  - error: Igualar velocitats lineals en rodes del mateix eix
+    explicacion: 'Al mateix eix s’iguala $\omega$. La velocitat lineal només s’iguala als punts que toca la corretja.'
+  - error: Aplicar la corretja al tambor
+    explicacion: 'Llegeix bé el muntatge: la corretja abraça la politja de 18 cm. El tambor només comparteix l’eix.'
 alternativas:
-  - titulo: En un solo paso
-    desarrollo: '$v_{\text{cinta}} = v_{\text{correa}}\cdot R_3/R_2 = 7,54\cdot 30/18 \approx 12,6$ m/s.'
+  - titulo: En un sol pas
+    desarrollo: '$v_{\text{cinta}} = v_{\text{corretja}}\cdot R_3/R_2 = 7,54\cdot 30/18 \approx 12,6$ m/s.'

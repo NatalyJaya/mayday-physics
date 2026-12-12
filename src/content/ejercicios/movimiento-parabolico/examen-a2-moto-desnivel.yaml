@@ -1,17 +1,17 @@
-titulo: Salto hacia una rampa más baja
+titulo: Salt cap a una rampa més baixa
 tema: movimiento-parabolico
 orden: 102
 procedencia: original
 inspirado_en: [hoja-cooperativa-2026-10-28]
-nota_fuente: Ejercicio 2 del examen de práctica A. Amplía el problema 3 de la hoja cooperativa del 28/10 (la moto entre rampas).
+nota_fuente: Exercici 2 de l’examen de pràctica A. Amplia el problema 3 del full cooperatiu del 28/10 (la moto entre rampes).
 coleccion: examen-parabolico-a
 dificultad: examen
 habilidades: [planteamiento, matematicas, multipaso, unidades, vectores]
-resumen: Como la moto de la hoja, pero las rampas tienen alturas distintas. Los términos de altura ya no se cancelan.
+resumen: Com la moto del full, però les rampes tenen altures diferents. Els termes d’altura ja no es cancel·len.
 enunciado: |
-  Un especialista salta con su moto desde una rampa inclinada **20°** cuyo extremo está a **5,0 m** del suelo. Debe aterrizar en otra rampa cuyo borde está a **2,0 m** del suelo y a **40 m** de distancia horizontal. Trata la moto como un punto y desprecia el rozamiento con el aire.
+  Un especialista salta amb la seva moto des d’una rampa inclinada **20°** l’extrem de la qual és a **5,0 m** de terra. Ha d’aterrar en una altra rampa la vora de la qual és a **2,0 m** de terra i a **40 m** de distància horitzontal. Tracta la moto com un punt i menysprea el fregament amb l’aire.
 
-  a) ¿Con qué velocidad debe salir, en m/s y en km/h? b) ¿Qué altura máxima alcanza sobre el suelo? c) ¿Con qué velocidad y qué ángulo llega a la segunda rampa?
+  a) Amb quina velocitat ha de sortir, en m/s i en km/h? b) Quina altura màxima assoleix sobre terra? c) Amb quina velocitat i quin angle arriba a la segona rampa?
 figura:
   tipo: lanzamiento
   v0: 22.4866
@@ -23,119 +23,119 @@ figura:
   marcas:
     - { tipo: rampa, x: 40, altura: 2 }
   claves:
-    - { t: 0.7848, etiqueta: 'altura máx. = ?' }
+    - { t: 0.7848, etiqueta: 'altura màx. = ?' }
   ancho: 46
 datos:
-  - { simbolo: 'y_0', valor: '5,0\un{m}', significado: 'altura de la rampa de salida' }
-  - { simbolo: '(x,\ y)_{\text{llegada}}', valor: '(40;\ 2,0)\un{m}', significado: 'borde de la rampa de llegada' }
-  - { simbolo: '\alpha', valor: '20^\circ', significado: 'inclinación de la rampa de salida' }
-  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'hacia abajo' }
+  - { simbolo: 'y_0', valor: '5,0\un{m}', significado: 'altura de la rampa de sortida' }
+  - { simbolo: '(x,\ y)_{\text{arribada}}', valor: '(40;\ 2,0)\un{m}', significado: 'vora de la rampa d’arribada' }
+  - { simbolo: '\alpha', valor: '20^\circ', significado: 'inclinació de la rampa de sortida' }
+  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'cap avall' }
 incognitas:
-  - 'La velocidad inicial $v_0$ (en m/s y km/h).'
-  - La altura máxima desde el suelo.
-  - 'El módulo y el ángulo de la velocidad al aterrizar.'
+  - 'La velocitat inicial $v_0$ (en m/s i km/h).'
+  - L’altura màxima des de terra.
+  - 'El mòdul i l’angle de la velocitat en aterrar.'
 interpretacion: |
-  Igual que en la hoja, conocemos el punto de llegada y buscamos $v_0$: dos incógnitas ($v_0$ y $t$) y dos ecuaciones. La diferencia es que ahora la moto **baja 3 m** durante el salto, así que en la ecuación del eje Y los términos de altura ya no se cancelan.
+  Igual que al full, coneixem el punt d’arribada i busquem $v_0$: dues incògnites ($v_0$ i $t$) i dues equacions. La diferència és que ara la moto **baixa 3 m** durant el salt, així que a l’equació de l’eix Y els termes d’altura ja no es cancel·len.
 conceptos:
-  - '$\cx{x} = v_0\cos\alpha\cdot t$ e $\cy{y} = y_0 + v_0\operatorname{sen}\alpha\cdot t - 4,9\,t^2$.'
-  - 'En el punto más alto, $\cy{v_y} = 0$.'
-  - 'Velocidad en un instante: $\cx{v_x} = v_0\cos\alpha$, $\cy{v_y} = v_0\operatorname{sen}\alpha - 9,8\,t$; módulo con Pitágoras y ángulo con el arcotangente.'
+  - '$\cx{x} = v_0\cos\alpha\cdot t$ i $\cy{y} = y_0 + v_0\sin\alpha\cdot t - 4,9\,t^2$.'
+  - 'Al punt més alt, $\cy{v_y} = 0$.'
+  - 'Velocitat en un instant: $\cx{v_x} = v_0\cos\alpha$, $\cy{v_y} = v_0\sin\alpha - 9,8\,t$; mòdul amb Pitàgores i angle amb l’arctangent.'
 apartados:
   - id: a
-    enunciado: ¿Con qué velocidad debe salir la moto? Dala en m/s y en km/h.
+    enunciado: Amb quina velocitat ha de sortir la moto? Dona-la en m/s i en km/h.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 't'
-          etiqueta: Tiempo de vuelo
+          etiqueta: Temps de vol
           unidad: s
           valor: 1.893
           trampas:
-            - { valor: 1.724, explicacion: 'Has cancelado las alturas como en la hoja. Aquí sale de 5 m y llega a 2 m: la ecuación es $2 = 5 + 0,342\,v_0\,t - 4,9\,t^2$.' }
+            - { valor: 1.724, explicacion: 'Has cancel·lat les altures com al full. Aquí surt de 5 m i arriba a 2 m: l’equació és $2 = 5 + 0,342\,v_0\,t - 4,9\,t^2$.' }
         - simbolo: 'v_0'
-          etiqueta: Velocidad inicial
+          etiqueta: Velocitat inicial
           unidad: m/s
           valor: 22.49
           trampas:
-            - { valor: 24.69, explicacion: 'Has cancelado las alturas como en la hoja. Aquí sale de 5 m y llega a 2 m: los términos de altura no se van.' }
-        - { simbolo: 'v_0', etiqueta: 'La misma velocidad', unidad: km/h, valor: 80.95 }
+            - { valor: 24.69, explicacion: 'Has cancel·lat les altures com al full. Aquí surt de 5 m i arriba a 2 m: els termes d’altura no se’n van.' }
+        - { simbolo: 'v_0', etiqueta: 'La mateixa velocitat', unidad: km/h, valor: 80.95 }
     pistas:
-      - 'Ecuaciones en el punto de llegada: $40 = 0,940\,v_0\,t$ y $2 = 5 + 0,342\,v_0\,t - 4,9\,t^2$.'
-      - 'De la primera, $v_0\,t = 42,57$. Sustitúyelo en la segunda: el producto $v_0\,t$ aparece entero.'
+      - 'Equacions al punt d’arribada: $40 = 0,940\,v_0\,t$ i $2 = 5 + 0,342\,v_0\,t - 4,9\,t^2$.'
+      - 'De la primera, $v_0\,t = 42,57$. Substitueix-lo a la segona: el producte $v_0\,t$ hi apareix sencer.'
     pasos:
-      - titulo: Ecuaciones con v₀ como incógnita
+      - titulo: Equacions amb v₀ com a incògnita
         desarrollo: |
-          $$\cos 20^\circ = 0,940 \qquad \operatorname{sen}20^\circ = 0,342$$
+          $$\cos 20^\circ = 0,940 \qquad \sin 20^\circ = 0,342$$
 
           $$(1)\quad 40 = 0,940\,v_0\,t \qquad\qquad (2)\quad 2 = 5 + 0,342\,v_0\,t - 4,9\,t^2$$
-        porque: 'En el instante del aterrizaje la moto está en $(40;\ 2)$.'
-      - titulo: Sustitución
-        piensa: '¿Qué aparece en la ecuación (2) que puedas sacar entero de la (1)?'
+        porque: 'En l’instant de l’aterratge la moto és a $(40;\ 2)$.'
+      - titulo: Substitució
+        piensa: 'Què apareix a l’equació (2) que puguis treure sencer de la (1)?'
         desarrollo: |
-          De (1), $v_0\,t = \dfrac{40}{0,940} = 42,57$. En (2):
+          De (1), $v_0\,t = \dfrac{40}{0,940} = 42,57$. A (2):
 
           $$2 = 5 + 0,342\cdot 42,57 - 4,9\,t^2 = 5 + 14,56 - 4,9\,t^2 \;\Rightarrow\; 4,9\,t^2 = 17,56 \;\Rightarrow\; t = 1,89\un{s}$$
-        porque: 'Es lo mismo que despejar $v_0 = 42,57/t$ y sustituir solo donde aparece $v_0$: la $t$ se simplifica.'
-      - titulo: v₀ y paso a km/h
+        porque: 'És el mateix que aïllar $v_0 = 42,57/t$ i substituir només on apareix $v_0$: la $t$ se simplifica.'
+      - titulo: v₀ i pas a km/h
         desarrollo: |
           $$v_0 = \frac{42,57}{1,893} = 22,49\un{m/s} \qquad 22,49\cdot 3,6 = 81,0\un{km/h}$$
-    resultado: 'Tiene que salir a **22,5 m/s = 81 km/h**. El vuelo dura 1,89 s.'
+    resultado: 'Ha de sortir a **22,5 m/s = 81 km/h**. El vol dura 1,89 s.'
   - id: b
-    enunciado: ¿Qué altura máxima alcanza, medida desde el suelo?
+    enunciado: Quina altura màxima assoleix, mesurada des de terra?
     respuesta:
       tipo: numerica
       campos:
-        - simbolo: 'y_{\text{máx}}'
-          etiqueta: Altura máxima desde el suelo
+        - simbolo: 'y_{\text{màx}}'
+          etiqueta: Altura màxima des de terra
           unidad: m
           valor: 8.018
           trampas:
-            - { valor: 3.018, explicacion: 'Eso es lo que sube **por encima de la rampa de salida**. Desde el suelo hay que sumar los 5 m.' }
+            - { valor: 3.018, explicacion: 'Això és el que puja **per sobre de la rampa de sortida**. Des de terra cal sumar-hi els 5 m.' }
     pistas:
-      - '$v_{0y} = 22,49\cdot 0,342$. En el punto más alto, $v_y = 0$.'
+      - '$v_{0y} = 22,49\cdot 0,342$. Al punt més alt, $v_y = 0$.'
     pasos:
-      - titulo: 'Punto más alto: vᵧ = 0'
+      - titulo: 'Punt més alt: vᵧ = 0'
         desarrollo: |
           $$\cy{v_{0y}} = 22,49\cdot 0,342 = 7,69\un{m/s} \qquad 0 = 7,69 - 9,8\,t \;\Rightarrow\; t = 0,785\un{s}$$
-      - titulo: Sustituye en y
+      - titulo: Substitueix a y
         desarrollo: |
           $$\cy{y} = 5 + 7,69\cdot 0,785 - 4,9\cdot 0,785^2 = 8,02\un{m}$$
-        porque: 'Ojo: aquí 0,785 s **no** es la mitad del vuelo (1,89 s), porque salida y llegada están a alturas distintas.'
-    resultado: 'Llega a **8,02 m** del suelo.'
+        porque: 'Compte: aquí 0,785 s **no** és la meitat del vol (1,89 s), perquè sortida i arribada són a altures diferents.'
+    resultado: 'Arriba a **8,02 m** de terra.'
   - id: c
-    enunciado: ¿Con qué velocidad (módulo) y con qué ángulo por debajo de la horizontal llega a la segunda rampa?
+    enunciado: Amb quina velocitat (mòdul) i amb quin angle per sota de l’horitzontal arriba a la segona rampa?
     respuesta:
       tipo: numerica
       campos:
-        - { simbolo: '\cy{v_y}', etiqueta: 'Componente vertical al aterrizar', unidad: m/s, valor: -10.86 }
+        - { simbolo: '\cy{v_y}', etiqueta: 'Component vertical en aterrar', unidad: m/s, valor: -10.86 }
         - simbolo: 'v'
-          etiqueta: Módulo de la velocidad al aterrizar
+          etiqueta: Mòdul de la velocitat en aterrar
           unidad: m/s
           valor: 23.76
           trampas:
-            - { valor: 22.49, explicacion: 'Esa es la velocidad de salida. Como llega 3 m más abajo, aterriza algo más rápido.' }
+            - { valor: 22.49, explicacion: 'Aquesta és la velocitat de sortida. Com que arriba 3 m més avall, aterra una mica més ràpid.' }
         - simbolo: '\beta'
-          etiqueta: Ángulo bajo la horizontal (sin signo)
+          etiqueta: Angle sota l’horitzontal (sense signe)
           unidad: '°'
           valor: 27.20
           trampas:
-            - { valor: 20, explicacion: 'Solo llegaría con 20° si saliera y llegara a la misma altura. Aquí baja 3 m: calcula el ángulo con las componentes.' }
+            - { valor: 20, explicacion: 'Només arribaria amb 20° si sortís i arribés a la mateixa altura. Aquí baixa 3 m: calcula l’angle amb les components.' }
     pistas:
-      - '$v_x = 22,49\cdot 0,940$ no cambia. $v_y = 7,69 - 9,8\cdot 1,893$.'
+      - '$v_x = 22,49\cdot 0,940$ no canvia. $v_y = 7,69 - 9,8\cdot 1,893$.'
     pasos:
-      - titulo: Componentes en el aterrizaje
+      - titulo: Components a l’aterratge
         desarrollo: |
           $$\cx{v_x} = 22,49\cdot 0,940 = 21,13\un{m/s} \qquad \cy{v_y} = 7,69 - 9,8\cdot 1,893 = -10,86\un{m/s}$$
-      - titulo: Módulo y ángulo
+      - titulo: Mòdul i angle
         desarrollo: |
           $$v = \sqrt{21,13^2 + 10,86^2} = 23,8\un{m/s} \qquad \tan\beta = \frac{-10,86}{21,13} \Rightarrow \beta = -27,2^\circ$$
-        porque: 'El signo menos indica que la velocidad apunta por debajo de la horizontal.'
-    resultado: 'Aterriza a **23,8 m/s** formando **27,2° por debajo** de la horizontal.'
+        porque: 'El signe menys indica que la velocitat apunta per sota de l’horitzontal.'
+    resultado: 'Aterra a **23,8 m/s** formant **27,2° per sota** de l’horitzontal.'
 errores:
-  - error: 'Cancelar las alturas como en la hoja'
-    explicacion: 'En la hoja los 3,75 m se iban porque salida y llegada estaban a la misma altura. Aquí $2 \neq 5$: queda $-3 = 14,56 - 4,9\,t^2$.'
-  - error: 'Dividir toda la expresión al sustituir'
-    explicacion: 'Es el mismo error de la hoja. $v_0$ solo se sustituye en el término que lo contiene; el $-4,9\,t^2$ no se toca.'
-  - error: 'Suponer que el punto más alto está a mitad del vuelo'
-    explicacion: 'Eso solo ocurre si sale y llega a la misma altura. Calcula siempre el instante con $v_y = 0$.'
+  - error: 'Cancel·lar les altures com al full'
+    explicacion: 'Al full els 3,75 m se n’anaven perquè sortida i arribada eren a la mateixa altura. Aquí $2 \neq 5$: queda $-3 = 14,56 - 4,9\,t^2$.'
+  - error: 'Dividir tota l’expressió en substituir'
+    explicacion: 'És el mateix error del full. $v_0$ només se substitueix al terme que el conté; el $-4,9\,t^2$ no es toca.'
+  - error: 'Suposar que el punt més alt és a la meitat del vol'
+    explicacion: 'Això només passa si surt i arriba a la mateixa altura. Calcula sempre l’instant amb $v_y = 0$.'
 laboratorio: { v0: 22.49, angulo: 20, h0: 5 }

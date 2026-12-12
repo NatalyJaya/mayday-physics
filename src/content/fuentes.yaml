@@ -7,11 +7,11 @@
 
 - id: cuaderno-alumno
   tipo: alumno
-  titulo: Cuaderno de Física del alumno (1.º de Bachillerato). Tema 1, Cinemática en una dimensión, y Tema 2, Cinemática en dos dimensiones
-  autor: Alumno de 1.º de Bachillerato. Apuntes transcritos, traducidos del catalán y revisados por Nataly Jaya
-  licencia: Material privado de clase, usado con permiso
+  titulo: Quadern de Física de l’alumne (1r de Batxillerat). Tema 1, Cinemàtica en una dimensió, i Tema 2, Cinemàtica en dues dimensions
+  autor: Alumne de 1r de Batxillerat. Apunts transcrits i revisats per Nataly Jaya
+  licencia: Material privat de classe, utilitzat amb permís
   consultado: '2026-11-07'
-  uso: Ejemplos guiados y ejercicios marcados «Del cuaderno de clase». Los enunciados se han reconstruido a partir del cuaderno y los resultados se han recalculado. Los errores del cuaderno alimentan la sección «Errores frecuentes».
+  uso: Exemples guiats i exercicis marcats «Del quadern de classe». Els enunciats s’han reconstruït a partir del quadern i els resultats s’han recalculat. Els errors del quadern alimenten la secció «Errors freqüents».
 
 - id: fisiquimicamente-parabolico
   tipo: externo
@@ -21,7 +21,7 @@
   licencia: CC BY-SA 4.0
   licencia_url: https://creativecommons.org/licenses/by-sa/4.0/deed.es
   consultado: '2026-11-07'
-  uso: Ejemplo del chorro de agua lanzado desde una ventana. Se reutilizan los datos y la pregunta del ejemplo original. La redacción, la resolución comentada, las pistas y los errores frecuentes son nuevos. Esta adaptación se comparte con la misma licencia, CC BY-SA 4.0.
+  uso: Exemple del raig d’aigua llançat des d’una finestra. Es reutilitzen les dades i la pregunta de l’exemple original. La redacció (traduïda al català), la resolució comentada, les pistes i els errors freqüents són nous. Aquesta adaptació es comparteix amb la mateixa llicència, CC BY-SA 4.0.
 
 - id: uv-bosch-tiro
   tipo: referencia
@@ -30,7 +30,7 @@
   url: https://www.uv.es/jbosch/PDF/TiroParabolico.pdf
   licencia: No indicada
   consultado: '2026-11-07'
-  uso: Solo como referencia de tipos de problema. Alcance y altura máxima desde el suelo o desde una altura, posición y velocidad en un instante, y problemas inversos (hallar el ángulo para un alcance dado o la velocidad para dar en un blanco). No se reproduce ningún enunciado.
+  uso: Només com a referència de tipus de problema. Abast i altura màxima des de terra o des d’una altura, posició i velocitat en un instant, i problemes inversos (trobar l’angle per a un abast donat o la velocitat per encertar un blanc). No es reprodueix cap enunciat.
 
 - id: ermengol-estiu-2026
   tipo: referencia
@@ -39,41 +39,41 @@
   url: https://agora.xtec.cat/iesermengolquart/wp-content/uploads/usu1239/2026/06/1r-Batxillerat-FISICA-DEURES-ESTIU-2026.pdf
   licencia: No indicada
   consultado: '2026-11-07'
-  uso: Referencia del nivel de examen en Cataluña. Tipologías como el avión que suelta un paquete sobre un terreno, el proyectil lanzado desde un acantilado, el pase a un jugador que corre o el tiro con arco. No se reproduce ningún enunciado.
+  uso: Referència del nivell d’examen a Catalunya. Tipologies com l’avió que deixa anar un paquet sobre un terreny, el projectil llançat des d’un penya-segat, la passada a un jugador que corre o el tir amb arc. No es reprodueix cap enunciat.
 
 - id: rd-243-2022
   tipo: curriculo
   titulo: Real Decreto 243/2022, de 5 de abril, por el que se establecen la ordenación y las enseñanzas mínimas del Bachillerato (Física y Química de 1.º)
   autor: Ministerio de Educación y Formación Profesional (BOE)
   url: https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521
-  licencia: Texto normativo
+  licencia: Text normatiu
   consultado: '2026-11-07'
-  uso: Estructura del temario de 1.º. Bloques de Cinemática, Estática y dinámica, y Energía.
+  uso: Estructura del temari de 1r. Blocs de Cinemàtica, Estàtica i dinàmica, i Energia.
 
 - id: decret-171-2022
   tipo: curriculo
   titulo: Decret 171/2022, d'ordenació dels ensenyaments del batxillerat (annex de Física). DOGC núm. 8758, 22.9.2022
   autor: Generalitat de Catalunya, Departament d'Educació
   url: https://www.sindicat.net/wp-content/uploads/2023/05/decret171_annex_2_Fisica.pdf
-  licencia: Texto normativo
+  licencia: Text normatiu
   consultado: '2026-11-07'
-  uso: En Cataluña, «Física» es una materia propia en 1r con tres sabers (cinemàtica, estàtica i dinàmica, energia). El campo gravitatorio, el electromagnetismo y las ondas son de 2n.
+  uso: A Catalunya, «Física» és una matèria pròpia a 1r amb tres sabers (cinemàtica, estàtica i dinàmica, energia). El camp gravitatori, l’electromagnetisme i les ones són de 2n.
 
 - id: hoja-cooperativa-2026-10-28
   tipo: alumno
-  titulo: Hoja de problemas cooperativos de cinemática (Tema 2, lanzamientos), 28 de octubre de 2026
-  autor: Trabajo en grupo del alumno con las correcciones del profesor. Transcrito, traducido del catalán y resuelto por Nataly Jaya, que también preparó las variantes
-  licencia: Material privado de clase, usado con permiso
+  titulo: Full de problemes cooperatius de cinemàtica (Tema 2, llançaments), 28 d’octubre de 2026
+  autor: Treball en grup de l’alumne amb les correccions del professor. Transcrit i resolt per Nataly Jaya, que també va preparar les variants
+  licencia: Material privat de classe, utilitzat amb permís
   consultado: '2026-11-08'
-  uso: Los tres problemas principales (saltador, bola de la mesa y moto entre rampas) con su resolución y las correcciones del profesor, y las nueve variantes de práctica.
+  uso: Els tres problemes principals (saltador, bola de la taula i moto entre rampes) amb la seva resolució i les correccions del professor, i les nou variants de pràctica.
 
 - id: joan-oro-parabolico
   tipo: alumno
   titulo: Exercicis moviment parabòlic (Física, 1r de Batxillerat)
-  autor: INS Joan Oró (Lleida). Hoja de ejercicios del alumno, resuelta por Nataly Jaya
-  licencia: Material privado de clase, usado con permiso
+  autor: INS Joan Oró (Lleida). Full d’exercicis de l’alumne, resolt per Nataly Jaya
+  licencia: Material privat de classe, utilitzat amb permís
   consultado: '2026-11-25'
-  uso: Los siete ejercicios de la colección «Review», con los enunciados en catalán tal cual aparecen en la hoja y sus resultados. Las pistas, las soluciones paso a paso y los errores frecuentes son nuevos.
+  uso: Els set exercicis de la col·lecció «Review», amb els enunciats tal com apareixen al full i els seus resultats. Les pistes, les solucions pas a pas i els errors freqüents són nous.
 
 # ─── Movimiento circular uniforme (consultado el 10 de diciembre de 2026) ───
 
@@ -84,7 +84,7 @@
   url: https://fisiquimicamente.com/recursos-fisica-quimica/apuntes/1bach/movimiento-circular/
   licencia: CC BY-SA
   consultado: '2026-12-10'
-  uso: Solo como referencia del alcance del tema en 1.º (MCU, aceleración normal y avance del MCUA). No se adapta ningún texto ni ejercicio.
+  uso: Només com a referència de l’abast del tema a 1r (MCU, acceleració normal i avançament del MCUA). No s’adapta cap text ni exercici.
 
 - id: uv-bosch-repaso-circular
   tipo: referencia
@@ -93,16 +93,16 @@
   url: https://www.uv.es/jbosch/PDF/RepasoFisicaParCir.pdf
   licencia: No indicada
   consultado: '2026-12-10'
-  uso: Solo como referencia de tipos de problema. Molino o aerogenerador en rpm (velocidad angular, periodo, frecuencia, velocidad de la punta y aceleración centrípeta) y rueda que frena (MCUA). No se reproduce ningún enunciado.
+  uso: Només com a referència de tipus de problema. Molí o aerogenerador en rpm (velocitat angular, període, freqüència, velocitat de la punta i acceleració centrípeta) i roda que frena (MCUA). No es reprodueix cap enunciat.
 
 - id: artur-sjo-parcial-circular
   tipo: referencia
   titulo: Física 1r de Batxillerat. Examen parcial de moviment circular (curs 2024-25)
-  autor: Artur Sjö, materiales de Física de 1r de Batxillerat
+  autor: Artur Sjö, materials de Física de 1r de Batxillerat
   url: https://artur-sjo.github.io/Fisica_1r_Batx/curs_24_25/parcial_circular_24_25.pdf
   licencia: No indicada
   consultado: '2026-12-10'
-  uso: Solo como referencia del nivel y del formato de examen en Cataluña. Ecuación del movimiento angular de un disco, ruedas de un camión que frena y una estación espacial en órbita (radio de la Tierra más la altura). No se reproduce ningún enunciado.
+  uso: Només com a referència del nivell i del format d’examen a Catalunya. Equació del moviment angular d’un disc, rodes d’un camió que frena i una estació espacial en òrbita (radi de la Terra més l’altura). No es reprodueix cap enunciat.
 
 - id: artur-sjo-engranajes
   tipo: referencia
@@ -111,7 +111,7 @@
   url: https://artur-sjo.github.io/Tecno_1r_Batx/gears.pdf
   licencia: No indicada
   consultado: '2026-12-10'
-  uso: Solo como referencia de la relación de transmisión con correas y engranajes (velocidad angular y número de dientes). No se reproduce ningún enunciado.
+  uso: Només com a referència de la relació de transmissió amb corretges i engranatges (velocitat angular i nombre de dents). No es reprodueix cap enunciat.
 
 - id: superprof-mcu
   tipo: referencia
@@ -120,7 +120,7 @@
   url: https://www.superprof.es/apuntes/escolar/fisica/mecanica-clasica/cinematica/ejercicios-de-movimiento-circular-uniforme-mcu.html
   licencia: No indicada
   consultado: '2026-12-10'
-  uso: Solo como referencia de ejercicios de aplicación directa (periodo y frecuencia a partir de las vueltas, velocidad lineal, aceleración centrípeta, ruedas de vehículos). No se reproduce ningún enunciado.
+  uso: Només com a referència d’exercicis d’aplicació directa (període i freqüència a partir de les voltes, velocitat lineal, acceleració centrípeta, rodes de vehicles). No es reprodueix cap enunciat.
 
 - id: yoquieroaprobar-encuentros
   tipo: referencia
@@ -129,4 +129,4 @@
   url: https://yoquieroaprobar.es/_pdf/04833.pdf
   licencia: No indicada
   consultado: '2026-12-10'
-  uso: Solo como referencia del tipo de problema de dos móviles en una trayectoria circular (en el mismo sentido y en sentidos contrarios). No se reproduce ningún enunciado.
+  uso: Només com a referència del tipus de problema de dos mòbils en una trajectòria circular (en el mateix sentit i en sentits contraris). No es reprodueix cap enunciat.

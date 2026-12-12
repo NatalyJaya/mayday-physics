@@ -1,101 +1,101 @@
-titulo: Corriendo en una pista circular
+titulo: Corrent en una pista circular
 tema: movimiento-circular
 orden: 7
 procedencia: original
 inspirado_en: [yoquieroaprobar-encuentros]
 dificultad: basico
 habilidades: [matematicas, unidades]
-resumen: 'Una corredora a 5 m/s en una pista de 50 m de radio: velocidad angular, periodo, y ángulo y distancia en 20 s.'
+resumen: 'Una corredora a 5 m/s en una pista de 50 m de radi: velocitat angular, període, i angle i distància en 20 s.'
 enunciado: |
-  Una corredora da vueltas a una pista circular de **50 m de radio** con una rapidez constante de **5 m/s**. Sale desde el punto marcado como inicio ($\varphi_0 = 0$).
+  Una corredora fa voltes a una pista circular de **50 m de radi** amb una rapidesa constant de **5 m/s**. Surt des del punt marcat com a inici ($\varphi_0 = 0$).
 figura:
   tipo: circular
   estilo: pista
   radio: 'R = 50 m'
   arco: { desde: 0, hasta: 114.6, angulo: 'φ = ?', longitud: 's = ?' }
   puntos:
-    - { angulo: 0, etiqueta: 'inicio' }
+    - { angulo: 0, etiqueta: 'inici' }
     - { angulo: 114.6, etiqueta: 't = 20 s', v: 'v = 5 m/s' }
 datos:
-  - { simbolo: 'R', valor: '50\un{m}', significado: 'radio de la pista' }
-  - { simbolo: '\clin{v}', valor: '5\un{m/s}', significado: 'rapidez constante' }
-  - { simbolo: '\cang{\varphi_0}', valor: '0', significado: 'sale del inicio' }
+  - { simbolo: 'R', valor: '50\un{m}', significado: 'radi de la pista' }
+  - { simbolo: '\clin{v}', valor: '5\un{m/s}', significado: 'rapidesa constant' }
+  - { simbolo: '\cang{\varphi_0}', valor: '0', significado: 'surt de l’inici' }
 incognitas:
-  - La velocidad angular y el tiempo que tarda en dar una vuelta.
-  - El ángulo girado y la distancia recorrida en 20 s.
+  - La velocitat angular i el temps que triga a fer una volta.
+  - L’angle girat i la distància recorreguda en 20 s.
 conceptos:
   - '$\cang{\omega} = \dfrac{\clin{v}}{R}$'
   - '$T = \dfrac{2\pi}{\cang{\omega}}$'
-  - '$\cang{\varphi} = \cang{\varphi_0} + \cang{\omega}\,t$ y $\clin{s} = \cang{\varphi}\,R$'
+  - '$\cang{\varphi} = \cang{\varphi_0} + \cang{\omega}\,t$ i $\clin{s} = \cang{\varphi}\,R$'
 apartados:
   - id: a
-    enunciado: Calcula la velocidad angular de la corredora y el tiempo que tarda en dar una vuelta.
+    enunciado: Calcula la velocitat angular de la corredora i el temps que triga a fer una volta.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cang{\omega}'
-          etiqueta: Velocidad angular
+          etiqueta: Velocitat angular
           unidad: rad/s
           valor: 0.1
           tolerancia_abs: 0.001
           trampas:
-            - { valor: 250, explicacion: 'Has multiplicado $v\cdot R$. Es al revés: $\omega = v/R$.' }
-            - { valor: 10, explicacion: 'Has dividido $R/v$. La velocidad angular es $v/R$.' }
+            - { valor: 250, explicacion: 'Has multiplicat $v\cdot R$. És a l’inrevés: $\omega = v/R$.' }
+            - { valor: 10, explicacion: 'Has dividit $R/v$. La velocitat angular és $v/R$.' }
         - simbolo: 'T'
-          etiqueta: Tiempo de una vuelta
+          etiqueta: Temps d’una volta
           unidad: s
           valor: 62.83
           trampas:
-            - { valor: 10, explicacion: 'Has dividido el radio entre la velocidad. En una vuelta recorre $2\pi R$, no $R$.' }
-            - { valor: 31.42, explicacion: 'Has usado $\pi$ en lugar de $2\pi$: eso es media vuelta.' }
+            - { valor: 10, explicacion: 'Has dividit el radi entre la velocitat. En una volta recorre $2\pi R$, no $R$.' }
+            - { valor: 31.42, explicacion: 'Has fet servir $\pi$ en lloc de $2\pi$: això és mitja volta.' }
     pistas:
-      - 'De $v = \omega R$ se despeja $\omega = v/R$.'
-      - 'Una vuelta son $2\pi$ rad: $T = 2\pi/\omega$.'
+      - 'De $v = \omega R$ s’aïlla $\omega = v/R$.'
+      - 'Una volta són $2\pi$ rad: $T = 2\pi/\omega$.'
     pasos:
-      - titulo: Velocidad angular
+      - titulo: Velocitat angular
         desarrollo: |
           $$\cang{\omega} = \frac{\clin{v}}{R} = \frac{5}{50} = 0,1\un{rad/s}$$
-      - titulo: Periodo
+      - titulo: Període
         desarrollo: |
           $$T = \frac{2\pi}{\cang{\omega}} = \frac{2\pi}{0,1} = 20\pi \approx 62,8\un{s}$$
-        porque: 'Comprobación: la pista mide $2\pi\cdot 50 \approx 314$ m, y a 5 m/s se tarda $314/5 \approx 62,8$ s.'
-    resultado: '$\omega =$ **0,1 rad/s** y $T = 20\pi \approx$ **62,8 s**.'
+        porque: 'Comprovació: la pista fa $2\pi\cdot 50 \approx 314$ m, i a 5 m/s es triga $314/5 \approx 62,8$ s.'
+    resultado: '$\omega =$ **0,1 rad/s** i $T = 20\pi \approx$ **62,8 s**.'
   - id: b
-    enunciado: ¿Qué ángulo ha girado a los 20 s? Dalo en radianes y en grados. ¿Qué distancia ha recorrido?
+    enunciado: Quin angle ha girat als 20 s? Dona’l en radiants i en graus. Quina distància ha recorregut?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cang{\varphi}'
-          etiqueta: Ángulo girado
+          etiqueta: Angle girat
           unidad: rad
           valor: 2
         - simbolo: '\cang{\varphi}'
-          etiqueta: Ángulo girado
+          etiqueta: Angle girat
           unidad: '°'
           valor: 114.6
           trampas:
-            - { valor: 0.0349, explicacion: 'Has multiplicado por $\pi/180$. De radianes a grados se multiplica por $180/\pi$.' }
+            - { valor: 0.0349, explicacion: 'Has multiplicat per $\pi/180$. De radiants a graus es multiplica per $180/\pi$.' }
         - simbolo: '\clin{s}'
-          etiqueta: Distancia recorrida
+          etiqueta: Distància recorreguda
           unidad: m
           valor: 100
           trampas:
-            - { valor: 5730, explicacion: 'Has usado el ángulo en grados en $s = \varphi R$. Tiene que ir en radianes.' }
+            - { valor: 5730, explicacion: 'Has fet servir l’angle en graus a $s = \varphi R$. Ha d’anar en radiants.' }
     pistas:
-      - '$\varphi = \varphi_0 + \omega t$, con $\varphi_0 = 0$.'
-      - 'Comprueba la distancia con el MRU: $s = v\,t$.'
+      - '$\varphi = \varphi_0 + \omega t$, amb $\varphi_0 = 0$.'
+      - 'Comprova la distància amb el MRU: $s = v\,t$.'
     pasos:
-      - titulo: Ángulo
+      - titulo: Angle
         desarrollo: |
           $$\cang{\varphi} = 0 + 0,1\cdot 20 = 2\un{rad} = 2\cdot\frac{180°}{\pi} \approx 114,6°$$
-        porque: 'Es la ecuación del MRU, pero con ángulos: $\varphi$ hace el papel de $x$ y $\omega$ el de $v$.'
-      - titulo: Distancia recorrida
+        porque: 'És l’equació del MRU, però amb angles: $\varphi$ fa el paper de $x$ i $\omega$ el de $v$.'
+      - titulo: Distància recorreguda
         desarrollo: |
           $$\clin{s} = \cang{\varphi}\,R = 2\cdot 50 = 100\un{m}$$
-        porque: 'Coincide con $s = v\,t = 5\cdot 20 = 100$ m: sobre la pista, la rapidez es constante.'
-    resultado: '$\varphi =$ **2 rad ≈ 114,6°** y ha recorrido **100 m**.'
+        porque: 'Coincideix amb $s = v\,t = 5\cdot 20 = 100$ m: sobre la pista, la rapidesa és constant.'
+    resultado: '$\varphi =$ **2 rad ≈ 114,6°** i ha recorregut **100 m**.'
 errores:
-  - error: Usar grados en $s = \varphi R$
-    explicacion: 'Con 114,6° saldría un arco de 5730 m, más que 18 vueltas a la pista. Los radianes son obligatorios en esa fórmula.'
-  - error: Confundir distancia recorrida con desplazamiento
-    explicacion: 'Ha recorrido 100 m sobre la pista, pero la distancia en línea recta entre la salida y donde está es menor: la cuerda, $2R\operatorname{sen}(\varphi/2) \approx 84$ m.'
+  - error: Fer servir graus a $s = \varphi R$
+    explicacion: 'Amb 114,6° sortiria un arc de 5730 m, més de 18 voltes a la pista. Els radiants són obligatoris en aquesta fórmula.'
+  - error: Confondre distància recorreguda amb desplaçament
+    explicacion: 'Ha recorregut 100 m sobre la pista, però la distància en línia recta entre la sortida i on és ara és menor: la corda, $2R\sin(\varphi/2) \approx 84$ m.'

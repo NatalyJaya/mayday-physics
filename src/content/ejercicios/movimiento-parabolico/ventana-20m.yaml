@@ -1,15 +1,15 @@
-titulo: Objeto lanzado desde una ventana
+titulo: Objecte llançat des d’una finestra
 tema: movimiento-parabolico
 rol: ejemplo
 orden: 1
 procedencia: alumno
 fuente: cuaderno-alumno
-nota_fuente: Tema 2, ejemplo de clase de lanzamiento horizontal. El enunciado es el del cuaderno y los resultados se han recalculado.
+nota_fuente: Tema 2, exemple de classe de llançament horitzontal. L’enunciat és el del quadern i els resultats s’han recalculat.
 dificultad: basico
 habilidades: [planteamiento, matematicas, vectores]
-resumen: Lanzamiento horizontal desde 20 m a 15 m/s. Dónde toca el suelo y con qué velocidad llega.
+resumen: Llançament horitzontal des de 20 m a 15 m/s. On toca a terra i amb quina velocitat hi arriba.
 enunciado: |
-  Desde una ventana situada a **20 m** sobre el suelo se lanza **horizontalmente** un objeto a **15 m/s**. No hay rozamiento con el aire.
+  Des d’una finestra situada a **20 m** sobre terra es llança **horitzontalment** un objecte a **15 m/s**. No hi ha fregament amb l’aire.
 figura:
   tipo: lanzamiento
   v0: 15
@@ -17,142 +17,142 @@ figura:
   h0: 20
   soporte: edificio
 datos:
-  - { simbolo: 'x_0', valor: '0', significado: 'origen en el suelo, bajo la ventana' }
-  - { simbolo: 'y_0', valor: '20\un{m}', significado: 'altura de la ventana' }
-  - { simbolo: '\cx{v_{0x}}', valor: '15\un{m/s}', significado: 'toda la velocidad inicial es horizontal' }
-  - { simbolo: '\cy{v_{0y}}', valor: '0', significado: 'se lanza horizontalmente' }
-  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'hacia abajo, por eso es negativa' }
+  - { simbolo: 'x_0', valor: '0', significado: 'origen a terra, sota la finestra' }
+  - { simbolo: 'y_0', valor: '20\un{m}', significado: 'altura de la finestra' }
+  - { simbolo: '\cx{v_{0x}}', valor: '15\un{m/s}', significado: 'tota la velocitat inicial és horitzontal' }
+  - { simbolo: '\cy{v_{0y}}', valor: '0', significado: 'es llança horitzontalment' }
+  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'cap avall, per això és negativa' }
 incognitas:
-  - Las ecuaciones $x(t)$ e $y(t)$.
-  - El punto del suelo donde cae, es decir, cuánto vale $x$ cuando $y = 0$.
-  - La velocidad al llegar (su módulo) y el ángulo que forma con la horizontal.
+  - Les equacions $x(t)$ i $y(t)$.
+  - El punt de terra on cau, és a dir, quant val $x$ quan $y = 0$.
+  - La velocitat en arribar (el seu mòdul) i l’angle que forma amb l’horitzontal.
 interpretacion: |
-  El objeto sale con velocidad horizontal y empieza a caer desde el primer instante. En **horizontal** nada lo frena ni lo empuja, así que avanza 15 m cada segundo (MRU). En **vertical** se comporta exactamente como si lo hubiéramos soltado desde la ventana: es una caída libre desde 20 m.
+  L’objecte surt amb velocitat horitzontal i comença a caure des del primer instant. En **horitzontal** res no el frena ni l’empeny, així que avança 15 m cada segon (MRU). En **vertical** es comporta exactament com si l’haguéssim deixat anar des de la finestra: és una caiguda lliure des de 20 m.
 
-  Por eso tarda en llegar al suelo **lo mismo que si lo dejáramos caer**. La velocidad horizontal no influye en el tiempo de caída.
+  Per això triga a arribar a terra **el mateix que si el deixéssim caure**. La velocitat horitzontal no influeix en el temps de caiguda.
 conceptos:
-  - 'Eje X (MRU): $\cx{x} = x_0 + \cx{v_{0x}}\,t$'
-  - 'Eje Y (MRUA): $\cy{y} = y_0 + \cy{v_{0y}}\,t - 4,9\,t^2$ y $\cy{v_y} = \cy{v_{0y}} - 9,8\,t$'
-  - 'El objeto toca el suelo cuando $\cy{y} = 0$.'
-  - 'Módulo de un vector, $v = \sqrt{\cx{v_x}^2 + \cy{v_y}^2}$, y su ángulo, $\tan\alpha = |\cy{v_y}| / \cx{v_x}$.'
+  - 'Eix X (MRU): $\cx{x} = x_0 + \cx{v_{0x}}\,t$'
+  - 'Eix Y (MRUA): $\cy{y} = y_0 + \cy{v_{0y}}\,t - 4,9\,t^2$ i $\cy{v_y} = \cy{v_{0y}} - 9,8\,t$'
+  - 'L’objecte toca a terra quan $\cy{y} = 0$.'
+  - 'Mòdul d’un vector, $v = \sqrt{\cx{v_x}^2 + \cy{v_y}^2}$, i el seu angle, $\tan\alpha = |\cy{v_y}| / \cx{v_x}$.'
 apartados:
   - id: a
-    enunciado: Escribe las ecuaciones del movimiento.
-    respuesta: { tipo: abierta, criterio: 'Necesitas cuatro: posición y velocidad en cada eje.' }
+    enunciado: Escriu les equacions del moviment.
+    respuesta: { tipo: abierta, criterio: 'En necessites quatre: posició i velocitat a cada eix.' }
     pistas:
-      - Escribe una ecuación para cada eje. ¿Qué tipo de movimiento hay en horizontal? ¿Y en vertical?
-      - 'En el eje Y, $y_0 = 20$ m y $v_{0y} = 0$, porque el lanzamiento es horizontal.'
+      - Escriu una equació per a cada eix. Quin tipus de moviment hi ha en horitzontal? I en vertical?
+      - 'A l’eix Y, $y_0 = 20$ m i $v_{0y} = 0$, perquè el llançament és horitzontal.'
     pasos:
-      - titulo: Elige el origen y los ejes
-        piensa: ¿Dónde pondrías el origen para que las cuentas sean lo más sencillas posible?
+      - titulo: Tria l’origen i els eixos
+        piensa: On posaries l’origen perquè els càlculs siguin tan senzills com sigui possible?
         desarrollo: |
-          Origen en el suelo, justo debajo de la ventana. Eje X positivo hacia donde se lanza y eje Y positivo hacia arriba. Así $x_0 = 0$ e $y_0 = 20$ m.
-        porque: Con el origen en el suelo, «llegar al suelo» se traduce en una condición muy simple, $y = 0$.
-      - titulo: 'Eje X: movimiento uniforme'
-        piensa: ¿Hay alguna fuerza horizontal? Entonces, ¿puede cambiar $v_x$?
+          Origen a terra, just a sota de la finestra. Eix X positiu cap on es llança i eix Y positiu cap amunt. Així $x_0 = 0$ i $y_0 = 20$ m.
+        porque: Amb l’origen a terra, «arribar a terra» es tradueix en una condició molt simple, $y = 0$.
+      - titulo: 'Eix X: moviment uniforme'
+        piensa: Hi ha alguna força horitzontal? Llavors, pot canviar $v_x$?
         desarrollo: |
           $$\cx{x} = x_0 + \cx{v_{0x}}\,t = 0 + 15\,t \quad\Rightarrow\quad \cx{x = 15\,t}$$
 
-          $$\cx{v_x} = 15\un{m/s} \quad \text{(constante)}$$
-        porque: Sin rozamiento no actúa ninguna fuerza horizontal, así que la velocidad horizontal no cambia en todo el vuelo.
-      - titulo: 'Eje Y: caída libre'
-        piensa: ¿Cuánto vale la velocidad vertical inicial si se lanza horizontalmente?
+          $$\cx{v_x} = 15\un{m/s} \quad \text{(constant)}$$
+        porque: Sense fregament no actua cap força horitzontal, així que la velocitat horitzontal no canvia en tot el vol.
+      - titulo: 'Eix Y: caiguda lliure'
+        piensa: Quant val la velocitat vertical inicial si es llança horitzontalment?
         desarrollo: |
           $$\cy{y} = y_0 + \cy{v_{0y}}\,t + \tfrac12\,\cg{g}\,t^2 = 20 + 0\cdot t - 4,9\,t^2 \quad\Rightarrow\quad \cy{y = 20 - 4,9\,t^2}$$
 
           $$\cy{v_y} = \cy{v_{0y}} + \cg{g}\,t \quad\Rightarrow\quad \cy{v_y = -9,8\,t}$$
-        porque: 'Lanzar «horizontalmente» significa que toda la velocidad inicial está en el eje X, así que $v_{0y} = 0$. El $-4,9$ sale de $\tfrac12\cdot(-9,8)$.'
+        porque: 'Llançar «horitzontalment» vol dir que tota la velocitat inicial és a l’eix X, així que $v_{0y} = 0$. El $-4,9$ surt de $\tfrac12\cdot(-9,8)$.'
     resultado: |
-      $$\cx{x = 15\,t} \qquad \cy{y = 20 - 4,9\,t^2} \qquad \cx{v_x = 15} \qquad \cy{v_y = -9,8\,t} \qquad (\text{unidades del SI})$$
+      $$\cx{x = 15\,t} \qquad \cy{y = 20 - 4,9\,t^2} \qquad \cx{v_x = 15} \qquad \cy{v_y = -9,8\,t} \qquad (\text{unitats del SI})$$
   - id: b
-    enunciado: ¿Cuánto tarda en llegar al suelo y a qué distancia de la pared cae?
+    enunciado: Quant triga a arribar a terra i a quina distància de la paret cau?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 't'
-          etiqueta: Tiempo hasta el suelo
+          etiqueta: Temps fins a terra
           unidad: s
           valor: 2.0203
           trampas:
-            - { valor: 4.08, explicacion: 'Eso es $t^2$. Te falta hacer la raíz cuadrada.' }
+            - { valor: 4.08, explicacion: 'Això és $t^2$. Et falta fer l’arrel quadrada.' }
         - simbolo: '\cx{x}'
-          etiqueta: Distancia a la pared
+          etiqueta: Distància a la paret
           unidad: m
           valor: 30.30
     pistas:
-      - ¿Qué vale la altura $y$ en el instante en que el objeto toca el suelo?
-      - 'Pon $y = 0$ en la ecuación del eje Y y despeja $t$. Luego usa ese $t$ en la ecuación del eje X.'
+      - Quant val l’altura $y$ en l’instant en què l’objecte toca a terra?
+      - 'Posa $y = 0$ a l’equació de l’eix Y i aïlla $t$. Després fes servir aquest $t$ a l’equació de l’eix X.'
     pasos:
-      - titulo: Traduce la pregunta a una condición
-        piensa: ¿Qué vale $y$ justo cuando el objeto toca el suelo?
-        desarrollo: 'En el suelo, $y = 0$. Lo sustituimos en la ecuación del eje Y, que es la única que contiene $y$.'
-        porque: El tiempo es lo que une los dos ejes. Primero lo sacamos del eje Y y después lo usamos en el eje X.
-      - titulo: Despeja el tiempo
+      - titulo: Tradueix la pregunta a una condició
+        piensa: Quant val $y$ just quan l’objecte toca a terra?
+        desarrollo: 'A terra, $y = 0$. Ho substituïm a l’equació de l’eix Y, que és l’única que conté $y$.'
+        porque: El temps és el que uneix els dos eixos. Primer el traiem de l’eix Y i després el fem servir a l’eix X.
+      - titulo: Aïlla el temps
         desarrollo: |
           $$0 = 20 - 4,9\,t^2 \;\Rightarrow\; 4,9\,t^2 = 20 \;\Rightarrow\; t^2 = \frac{20}{4,9} = 4,08 \;\Rightarrow\; t = \sqrt{4,08} = 2,02\un{s}$$
 
-          La raíz también tiene una solución negativa, $t = -2,02$ s, pero sería un instante anterior al lanzamiento y no tiene sentido físico.
-        porque: 'Al pasar $4,9\,t^2$ al otro lado cambia de signo. Por eso queda $t^2 = 20/4,9$.'
-      - titulo: Usa ese tiempo en el eje X
+          L’arrel també té una solució negativa, $t = -2,02$ s, però seria un instant anterior al llançament i no té sentit físic.
+        porque: 'En passar $4,9\,t^2$ a l’altre costat canvia de signe. Per això queda $t^2 = 20/4,9$.'
+      - titulo: Fes servir aquest temps a l’eix X
         desarrollo: |
           $$\cx{x} = 15 \cdot 2,02 = 30,3\un{m}$$
-        porque: El objeto avanza en horizontal durante todo el tiempo que tarda en caer.
-    resultado: 'Toca el suelo a los **2,02 s**, a **30,3 m** de la pared. Es el punto $(30,3;\ 0)$ m.'
+        porque: L’objecte avança en horitzontal durant tot el temps que triga a caure.
+    resultado: 'Toca a terra als **2,02 s**, a **30,3 m** de la paret. És el punt $(30,3;\ 0)$ m.'
   - id: c
-    enunciado: ¿Con qué velocidad llega al suelo? ¿Qué ángulo forma con la horizontal?
+    enunciado: Amb quina velocitat arriba a terra? Quin angle forma amb l’horitzontal?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cy{v_y}'
-          etiqueta: Componente vertical al llegar
+          etiqueta: Component vertical en arribar
           unidad: m/s
           valor: -19.80
         - simbolo: 'v'
-          etiqueta: Módulo de la velocidad
+          etiqueta: Mòdul de la velocitat
           unidad: m/s
           valor: 24.84
           trampas:
-            - { valor: 34.8, explicacion: 'Has sumado $15 + 19,8$. Las componentes son perpendiculares: se combinan con Pitágoras, no se suman.' }
+            - { valor: 34.8, explicacion: 'Has sumat $15 + 19,8$. Les components són perpendiculars: es combinen amb Pitàgores, no se sumen.' }
         - simbolo: '\alpha'
-          etiqueta: Ángulo por debajo de la horizontal
+          etiqueta: Angle per sota de l’horitzontal
           unidad: '°'
           valor: 52.85
           trampas:
-            - { valor: 37.15, explicacion: 'Ese es el ángulo con la **vertical**. Con la horizontal, $\tan\alpha = |v_y| / v_x$.' }
+            - { valor: 37.15, explicacion: 'Aquest és l’angle amb la **vertical**. Amb l’horitzontal, $\tan\alpha = |v_y| / v_x$.' }
     pistas:
-      - Calcula cada componente de la velocidad en el instante en que llega al suelo ($t = 2,02$ s).
-      - 'La componente horizontal no ha cambiado. La vertical sale de $v_y = -9,8\,t$.'
-      - Las dos componentes forman un triángulo rectángulo con la velocidad total.
+      - Calcula cada component de la velocitat en l’instant en què arriba a terra ($t = 2,02$ s).
+      - 'La component horitzontal no ha canviat. La vertical surt de $v_y = -9,8\,t$.'
+      - Les dues components formen un triangle rectangle amb la velocitat total.
     pasos:
-      - titulo: Componentes en el instante del impacto
-        piensa: ¿Cuánto vale $v_x$ al llegar al suelo? ¿Y $v_y$?
+      - titulo: Components en l’instant de l’impacte
+        piensa: Quant val $v_x$ en arribar a terra? I $v_y$?
         desarrollo: |
           $$\cx{v_x} = 15\un{m/s} \qquad \cy{v_y} = -9,8 \cdot 2,02 = -19,8\un{m/s}$$
-        porque: '$v_x$ no cambia nunca. $v_y$ es negativa porque el objeto está bajando.'
-      - titulo: Módulo con Pitágoras
+        porque: '$v_x$ no canvia mai. $v_y$ és negativa perquè l’objecte baixa.'
+      - titulo: Mòdul amb Pitàgores
         desarrollo: |
           $$v = \sqrt{\cx{v_x}^2 + \cy{v_y}^2} = \sqrt{15^2 + 19,8^2} = \sqrt{617} = 24,8\un{m/s}$$
-        porque: 'Las dos componentes son perpendiculares: son los catetos y la velocidad total es la hipotenusa.'
-      - titulo: Ángulo con la tangente
+        porque: 'Les dues components són perpendiculars: són els catets i la velocitat total és la hipotenusa.'
+      - titulo: Angle amb la tangent
         desarrollo: |
           $$\tan\alpha = \frac{|\cy{v_y}|}{\cx{v_x}} = \frac{19,8}{15} = 1,32 \;\Rightarrow\; \alpha = \arctan(1,32) = 52,9^\circ$$
-        porque: 'La tangente es «cateto opuesto entre cateto contiguo». Respecto a la horizontal, el opuesto es $v_y$ y el contiguo es $v_x$.'
-    resultado: 'Llega a **24,8 m/s** formando **52,9° por debajo** de la horizontal. Es más rápido que al salir porque la gravedad le ha añadido velocidad vertical.'
+        porque: 'La tangent és «catet oposat entre catet contigu». Respecte a l’horitzontal, l’oposat és $v_y$ i el contigu és $v_x$.'
+    resultado: 'Arriba a **24,8 m/s** formant **52,9° per sota** de l’horitzontal. És més ràpid que en sortir perquè la gravetat li ha afegit velocitat vertical.'
 errores:
-  - error: 'Escribir $t^2 = 4,9 / (-20)$ al despejar'
-    explicacion: 'El 4,9 pasa dividiendo al 20, no al revés. Además, un número negativo dentro de una raíz debe hacerte sospechar: un tiempo al cuadrado no puede ser negativo.'
-  - error: 'Llamar $v_y$ a la componente horizontal'
-    explicacion: 'La horizontal es $v_x = 15$ m/s y no cambia nunca. La vertical es $v_y$, que empieza valiendo 0 y crece hacia abajo.'
-  - error: Pensar que la velocidad horizontal alarga (o acorta) el tiempo de caída
-    explicacion: El tiempo de caída solo depende del movimiento vertical. Lanzado a 15 m/s o soltado sin más, tarda lo mismo, 2,02 s.
-  - error: Sumar 15 + 19,8 para obtener la velocidad final
-    explicacion: Las componentes son perpendiculares. Se combinan con Pitágoras, nunca se suman.
+  - error: 'Escriure $t^2 = 4,9 / (-20)$ en aïllar'
+    explicacion: 'El 4,9 passa dividint el 20, no a l’inrevés. A més, un nombre negatiu dins d’una arrel t’ha de fer sospitar: un temps al quadrat no pot ser negatiu.'
+  - error: 'Anomenar $v_y$ la component horitzontal'
+    explicacion: 'L’horitzontal és $v_x = 15$ m/s i no canvia mai. La vertical és $v_y$, que comença valent 0 i creix cap avall.'
+  - error: Pensar que la velocitat horitzontal allarga (o escurça) el temps de caiguda
+    explicacion: El temps de caiguda només depèn del moviment vertical. Llançat a 15 m/s o deixat anar sense més, triga el mateix, 2,02 s.
+  - error: Sumar 15 + 19,8 per obtenir la velocitat final
+    explicacion: Les components són perpendiculars. Es combinen amb Pitàgores, mai no se sumen.
 alternativas:
-  - titulo: 'Para comprobar: vᵧ sin pasar por el tiempo (no visto en clase)'
+  - titulo: 'Per comprovar: vᵧ sense passar pel temps (no vist a classe)'
     desarrollo: |
-      En un MRUA también se cumple $v_y^2 = v_{0y}^2 + 2\,g\,\Delta y$, una ecuación que no contiene el tiempo. Con $\Delta y = 0 - 20 = -20$ m:
+      En un MRUA també es compleix $v_y^2 = v_{0y}^2 + 2\,g\,\Delta y$, una equació que no conté el temps. Amb $\Delta y = 0 - 20 = -20$ m:
 
       $$v_y^2 = 0 + 2\cdot(-9,8)\cdot(-20) = 392 \;\Rightarrow\; |v_y| = 19,8\un{m/s}$$
 
-      Como sabemos que baja, $v_y = -19,8$ m/s. Sale lo mismo y no arrastras el redondeo del tiempo.
+      Com que sabem que baixa, $v_y = -19,8$ m/s. Surt el mateix i no arrossegues l’arrodoniment del temps.
 laboratorio: { v0: 15, angulo: 0, h0: 20 }

@@ -1,109 +1,109 @@
-titulo: Llega al doble de rápido
+titulo: Arriba el doble de ràpid
 tema: movimiento-parabolico
 orden: 123
 procedencia: original
 inspirado_en: [hoja-cooperativa-2026-10-28]
-nota_fuente: Ejercicio 3 del examen de práctica C. Amplía el problema 2 de la hoja cooperativa del 28/10 (la bola que cae de la mesa).
+nota_fuente: Exercici 3 de l’examen de pràctica C. Amplia el problema 2 del full cooperatiu del 28/10 (la bola que cau de la taula).
 coleccion: examen-parabolico-c
 dificultad: examen
 habilidades: [planteamiento, vectores, matematicas, multipaso]
-resumen: Como la bola de la hoja «al revés», pero la velocidad final no es un número sino una relación con v₀.
+resumen: Com la bola del full «a l’inrevés», però la velocitat final no és un nombre sinó una relació amb v₀.
 enunciado: |
-  Una bola sale horizontalmente de una mesa de **0,90 m** de altura y llega al suelo con una velocidad cuyo módulo es **el doble** que la velocidad con la que salió. Desprecia el rozamiento con el aire.
+  Una bola surt horitzontalment d’una taula de **0,90 m** d’altura i arriba a terra amb una velocitat el mòdul de la qual és **el doble** que la velocitat amb què va sortir. Menysprea el fregament amb l’aire.
 
-  a) ¿Cuánto tarda en caer y qué velocidad vertical tiene al llegar? b) ¿Con qué velocidad salió de la mesa? c) ¿A qué distancia cae y con qué ángulo llega al suelo?
+  a) Quant triga a caure i quina velocitat vertical té en arribar? b) Amb quina velocitat va sortir de la taula? c) A quina distància cau i amb quin angle arriba a terra?
 figura:
   tipo: triangulo
   vx: 2.4249
   vy: -4.2
   etiquetas: { vx: 'vₓ = v₀', vy: 'vᵧ', v: 'v = 2 v₀', angulo: 'α = ?' }
 datos:
-  - { simbolo: 'h', valor: '0,90\un{m}', significado: 'altura de la mesa' }
-  - { simbolo: '\cy{v_{0y}}', valor: '0', significado: 'sale rodando en horizontal' }
-  - { simbolo: 'v', valor: '2\,v_0', significado: 'módulo de la velocidad al llegar' }
-  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'hacia abajo' }
+  - { simbolo: 'h', valor: '0,90\un{m}', significado: 'altura de la taula' }
+  - { simbolo: '\cy{v_{0y}}', valor: '0', significado: 'surt rodolant en horitzontal' }
+  - { simbolo: 'v', valor: '2\,v_0', significado: 'mòdul de la velocitat en arribar' }
+  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'cap avall' }
 incognitas:
-  - 'El tiempo de caída y $v_y$ al llegar.'
-  - 'La velocidad de salida $v_0$.'
-  - 'La distancia y el ángulo de llegada.'
+  - 'El temps de caiguda i $v_y$ en arribar.'
+  - 'La velocitat de sortida $v_0$.'
+  - 'La distància i l’angle d’arribada.'
 interpretacion: |
-  En la hoja se conocían $v_0$ y $v$, y faltaba la altura. Aquí se conoce la altura, y $v_0$ y $v$ son incógnitas relacionadas: $v = 2\,v_0$. La altura da el tiempo y $v_y$; después, Pitágoras con $v = 2\,v_0$ da una ecuación con una sola incógnita.
+  Al full es coneixien $v_0$ i $v$, i faltava l’altura. Aquí es coneix l’altura, i $v_0$ i $v$ són incògnites relacionades: $v = 2\,v_0$. L’altura dona el temps i $v_y$; després, Pitàgores amb $v = 2\,v_0$ dona una equació amb una sola incògnita.
 conceptos:
-  - '$\cy{y} = h - 4,9\,t^2$ y $\cy{v_y} = -9,8\,t$.'
-  - 'Pitágoras: $v^2 = \cx{v_x}^2 + \cy{v_y}^2$, con $\cx{v_x} = v_0$.'
+  - '$\cy{y} = h - 4,9\,t^2$ i $\cy{v_y} = -9,8\,t$.'
+  - 'Pitàgores: $v^2 = \cx{v_x}^2 + \cy{v_y}^2$, amb $\cx{v_x} = v_0$.'
   - '$\cos\alpha = \dfrac{v_x}{v}$.'
 apartados:
   - id: a
-    enunciado: ¿Cuánto tarda en caer y qué velocidad vertical tiene al llegar?
+    enunciado: Quant triga a caure i quina velocitat vertical té en arribar?
     respuesta:
       tipo: numerica
       campos:
-        - { simbolo: 't', etiqueta: 'Tiempo de caída', unidad: s, valor: 0.4286 }
-        - { simbolo: '\cy{v_y}', etiqueta: 'Componente vertical al llegar', unidad: m/s, valor: -4.2 }
+        - { simbolo: 't', etiqueta: 'Temps de caiguda', unidad: s, valor: 0.4286 }
+        - { simbolo: '\cy{v_y}', etiqueta: 'Component vertical en arribar', unidad: m/s, valor: -4.2 }
     pistas:
-      - 'Empieza por lo que sí sabes: la altura. $0 = 0,90 - 4,9\,t^2$.'
+      - 'Comença pel que sí que saps: l’altura. $0 = 0,90 - 4,9\,t^2$.'
     pasos:
-      - titulo: Tiempo de caída
+      - titulo: Temps de caiguda
         desarrollo: |
           $$0 = 0,90 - 4,9\,t^2 \;\Rightarrow\; t = \sqrt{\frac{0,90}{4,9}} = 0,429\un{s}$$
-      - titulo: Velocidad vertical
+      - titulo: Velocitat vertical
         desarrollo: |
           $$\cy{v_y} = 0 - 9,8\cdot 0,429 = -4,20\un{m/s}$$
-    resultado: 'Tarda **0,429 s** y llega con $v_y =$ **−4,20 m/s**.'
+    resultado: 'Triga **0,429 s** i arriba amb $v_y =$ **−4,20 m/s**.'
   - id: b
-    enunciado: ¿Con qué velocidad salió de la mesa? ¿Con qué velocidad llega?
+    enunciado: Amb quina velocitat va sortir de la taula? Amb quina velocitat arriba?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 'v_0'
-          etiqueta: Velocidad de salida
+          etiqueta: Velocitat de sortida
           unidad: m/s
           valor: 2.425
           trampas:
-            - { valor: 2.1, explicacion: 'Has tomado $v_y = 2\,v_0$. El enunciado dice que el **módulo** de la velocidad final es el doble: $v = 2\,v_0$, y $v$ es la hipotenusa.' }
-            - { valor: 4.2, explicacion: 'Esa es $|v_y|$. La velocidad de salida es la componente horizontal.' }
-        - { simbolo: 'v', etiqueta: 'Módulo de la velocidad al llegar', unidad: m/s, valor: 4.850 }
+            - { valor: 2.1, explicacion: 'Has pres $v_y = 2\,v_0$. L’enunciat diu que el **mòdul** de la velocitat final és el doble: $v = 2\,v_0$, i $v$ és la hipotenusa.' }
+            - { valor: 4.2, explicacion: 'Aquesta és $|v_y|$. La velocitat de sortida és la component horitzontal.' }
+        - { simbolo: 'v', etiqueta: 'Mòdul de la velocitat en arribar', unidad: m/s, valor: 4.850 }
     pistas:
-      - 'Escribe Pitágoras al llegar con $v = 2\,v_0$ y $v_x = v_0$.'
+      - 'Escriu Pitàgores en arribar amb $v = 2\,v_0$ i $v_x = v_0$.'
       - '$(2\,v_0)^2 = v_0^2 + 4,20^2 \;\Rightarrow\; 3\,v_0^2 = 4,20^2$.'
     pasos:
-      - titulo: Pitágoras con la condición
-        piensa: '¿Qué lado del triángulo es $2\,v_0$ y qué lado es $v_0$?'
+      - titulo: Pitàgores amb la condició
+        piensa: 'Quin costat del triangle és $2\,v_0$ i quin costat és $v_0$?'
         desarrollo: |
           $$v^2 = \cx{v_x}^2 + \cy{v_y}^2 \;\Rightarrow\; (2\,v_0)^2 = v_0^2 + 4,20^2 \;\Rightarrow\; 4\,v_0^2 - v_0^2 = 17,64$$
 
           $$3\,v_0^2 = 17,64 \;\Rightarrow\; v_0 = \sqrt{5,88} = 2,42\un{m/s} \qquad v = 2\cdot 2,42 = 4,85\un{m/s}$$
-        porque: 'La velocidad final es la hipotenusa; $v_x = v_0$ (no cambia) y $|v_y| = 4,20$ m/s son los catetos.'
-    resultado: 'Sale a **2,42 m/s** y llega a **4,85 m/s**.'
+        porque: 'La velocitat final és la hipotenusa; $v_x = v_0$ (no canvia) i $|v_y| = 4,20$ m/s són els catets.'
+    resultado: 'Surt a **2,42 m/s** i arriba a **4,85 m/s**.'
   - id: c
-    enunciado: ¿A qué distancia cae? ¿Con qué ángulo bajo la horizontal llega al suelo?
+    enunciado: A quina distància cau? Amb quin angle sota l’horitzontal arriba a terra?
     respuesta:
       tipo: numerica
       campos:
-        - { simbolo: '\cx{x}', etiqueta: 'Distancia horizontal', unidad: m, valor: 1.039 }
+        - { simbolo: '\cx{x}', etiqueta: 'Distància horitzontal', unidad: m, valor: 1.039 }
         - simbolo: '\alpha'
-          etiqueta: Ángulo bajo la horizontal (sin signo)
+          etiqueta: Angle sota l’horitzontal (sense signe)
           unidad: '°'
           valor: 60
           trampas:
-            - { valor: 30, explicacion: 'Has calculado el ángulo con la vertical. Con la horizontal, $\cos\alpha = v_x/v = 1/2$.' }
+            - { valor: 30, explicacion: 'Has calculat l’angle amb la vertical. Amb l’horitzontal, $\cos\alpha = v_x/v = 1/2$.' }
     pistas:
       - '$x = v_0\,t$.'
-      - 'Para el ángulo no hace falta la calculadora: $\cos\alpha = \dfrac{v_0}{2\,v_0}$.'
+      - 'Per a l’angle no cal la calculadora: $\cos\alpha = \dfrac{v_0}{2\,v_0}$.'
     pasos:
-      - titulo: Distancia (MRU)
+      - titulo: Distància (MRU)
         desarrollo: |
           $$\cx{x} = 2,42\cdot 0,429 = 1,04\un{m}$$
-      - titulo: Ángulo
+      - titulo: Angle
         desarrollo: |
           $$\cos\alpha = \frac{\cx{v_x}}{v} = \frac{v_0}{2\,v_0} = \frac{1}{2} \;\Rightarrow\; \alpha = 60^\circ$$
-        porque: 'Comprobación con la tangente: $\tan\alpha = 4,20/2,42 = 1,73 = \tan 60^\circ$. ✓ El ángulo no depende de la altura: cualquier bola que llegue al doble de rápido de lo que sale lo hace a 60°.'
-    resultado: 'Cae a **1,04 m** y llega **60° por debajo** de la horizontal.'
+        porque: 'Comprovació amb la tangent: $\tan\alpha = 4,20/2,42 = 1,73 = \tan 60^\circ$. ✓ L’angle no depèn de l’altura: qualsevol bola que arribi el doble de ràpid del que surt ho fa a 60°.'
+    resultado: 'Cau a **1,04 m** i arriba **60° per sota** de l’horitzontal.'
 errores:
-  - error: 'Escribir vᵧ = 2 v₀'
-    explicacion: 'El doble es el **módulo** de la velocidad, que es la hipotenusa del triángulo, no la componente vertical.'
-  - error: 'Escribir 2 v₀² en lugar de (2 v₀)²'
-    explicacion: 'El cuadrado afecta también al 2: $(2\,v_0)^2 = 4\,v_0^2$.'
-  - error: 'Pensar que no se puede resolver porque «faltan datos»'
-    explicacion: 'La relación $v = 2\,v_0$ es un dato: sustituye a un número. Con la altura y esa relación hay suficiente.'
+  - error: 'Escriure vᵧ = 2 v₀'
+    explicacion: 'El doble és el **mòdul** de la velocitat, que és la hipotenusa del triangle, no la component vertical.'
+  - error: 'Escriure 2 v₀² en lloc de (2 v₀)²'
+    explicacion: 'El quadrat afecta també el 2: $(2\,v_0)^2 = 4\,v_0^2$.'
+  - error: 'Pensar que no es pot resoldre perquè «falten dades»'
+    explicacion: 'La relació $v = 2\,v_0$ és una dada: substitueix un nombre. Amb l’altura i aquesta relació n’hi ha prou.'
 laboratorio: { v0: 2.42, angulo: 0, h0: 0.9 }

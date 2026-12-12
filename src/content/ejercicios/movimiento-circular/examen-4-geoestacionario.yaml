@@ -1,115 +1,115 @@
-titulo: Un satélite geoestacionario
+titulo: Un satèl·lit geoestacionari
 tema: movimiento-circular
 orden: 101
 procedencia: original
 inspirado_en: [artur-sjo-parcial-circular]
-nota_fuente: Ejercicio 1 del examen de práctica B de MCU.
+nota_fuente: Exercici 1 de l’examen de pràctica B de MCU.
 coleccion: examen-circular-b
 dificultad: examen
 habilidades: [planteamiento, unidades, conceptual, multipaso]
-resumen: Un satélite que parece quieto en el cielo. Velocidad angular, altura, velocidad y aceleración, y por qué tiene que estar sobre el ecuador.
+resumen: Un satèl·lit que sembla quiet al cel. Velocitat angular, altura, velocitat i acceleració, i per què ha d’estar sobre l’equador.
 enunciado: |
-  Un satélite de comunicaciones es **geoestacionario**: visto desde la Tierra parece inmóvil en el cielo. Para ello describe una órbita circular de **42 164 km** de radio con el mismo periodo que la rotación terrestre, **86 164 s** (un día sidéreo). El radio de la Tierra es **6370 km**.
+  Un satèl·lit de comunicacions és **geoestacionari**: vist des de la Terra sembla immòbil al cel. Per això descriu una òrbita circular de **42 164 km** de radi amb el mateix període que la rotació terrestre, **86 164 s** (un dia sideri). El radi de la Terra és **6370 km**.
 figura:
   tipo: circular
   estilo: orbita
   radio: 'r = 42 164 km'
-  centro: 'Tierra'
+  centro: 'Terra'
   giro: 'T = 86 164 s'
   puntos:
-    - { angulo: 50, etiqueta: 'satélite', v: 'v', a: 'aₙ' }
+    - { angulo: 50, etiqueta: 'satèl·lit', v: 'v', a: 'aₙ' }
 datos:
-  - { simbolo: 'r', valor: '4,2164\cdot 10^{7}\un{m}', significado: 'radio de la órbita (desde el centro de la Tierra)' }
-  - { simbolo: 'T', valor: '86\,164\un{s}', significado: 'periodo: el de rotación de la Tierra' }
-  - { simbolo: 'R_T', valor: '6370\un{km}', significado: 'radio de la Tierra' }
+  - { simbolo: 'r', valor: '4,2164\cdot 10^{7}\un{m}', significado: 'radi de l’òrbita (des del centre de la Terra)' }
+  - { simbolo: 'T', valor: '86\,164\un{s}', significado: 'període: el de rotació de la Terra' }
+  - { simbolo: 'R_T', valor: '6370\un{km}', significado: 'radi de la Terra' }
 incognitas:
-  - La velocidad angular del satélite.
-  - Su altura sobre la superficie.
-  - Su velocidad y su aceleración.
+  - La velocitat angular del satèl·lit.
+  - La seva altura sobre la superfície.
+  - La seva velocitat i la seva acceleració.
 conceptos:
-  - 'Geoestacionario: misma $\cang{\omega}$ que la Tierra y mismo sentido de giro.'
+  - 'Geoestacionari: la mateixa $\cang{\omega}$ que la Terra i el mateix sentit de gir.'
   - '$h = r - R_T$'
-  - '$\clin{v} = \cang{\omega}r$ y $\cg{a_n} = \cang{\omega}^2 r$'
+  - '$\clin{v} = \cang{\omega}r$ i $\cg{a_n} = \cang{\omega}^2 r$'
 apartados:
   - id: a
-    enunciado: Calcula la velocidad angular del satélite y su altura sobre la superficie terrestre (en km).
+    enunciado: Calcula la velocitat angular del satèl·lit i la seva altura sobre la superfície terrestre (en km).
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cang{\omega}'
-          etiqueta: Velocidad angular
+          etiqueta: Velocitat angular
           unidad: rad/s
           valor: 7.2921e-5
           tolerancia_abs: 0.0000001
           trampas:
-            - { valor: 1.1606e-5, tolerancia: 0.01, explicacion: 'Eso es la frecuencia. Multiplica por $2\pi$.' }
+            - { valor: 1.1606e-5, tolerancia: 0.01, explicacion: 'Això és la freqüència. Multiplica per $2\pi$.' }
         - simbolo: 'h'
           etiqueta: Altura
           unidad: km
           valor: 35794
           trampas:
-            - { valor: 42164, explicacion: 'Ese es el radio de la órbita, medido desde el centro de la Tierra. La altura se mide desde la superficie.' }
-            - { valor: 48534, explicacion: 'Has sumado el radio terrestre. El radio de la órbita ya lo incluye: hay que restarlo.' }
+            - { valor: 42164, explicacion: 'Aquest és el radi de l’òrbita, mesurat des del centre de la Terra. L’altura es mesura des de la superfície.' }
+            - { valor: 48534, explicacion: 'Has sumat el radi terrestre. El radi de l’òrbita ja l’inclou: cal restar-lo.' }
     pistas:
-      - '$\omega = 2\pi/T$. Puedes escribirlo como 7.29e-5.'
-      - 'El radio de la órbita va del centro de la Tierra al satélite.'
+      - '$\omega = 2\pi/T$. Pots escriure-ho com 7.29e-5.'
+      - 'El radi de l’òrbita va del centre de la Terra al satèl·lit.'
     pasos:
-      - titulo: Velocidad angular
+      - titulo: Velocitat angular
         desarrollo: '$\cang{\omega} = \dfrac{2\pi}{86\,164} \approx 7,29\cdot 10^{-5}$ rad/s.'
-        porque: 'Es la misma que la de la Tierra: por eso el satélite acompaña siempre al mismo punto del ecuador.'
+        porque: 'És la mateixa que la de la Terra: per això el satèl·lit acompanya sempre el mateix punt de l’equador.'
       - titulo: Altura
         desarrollo: '$h = r - R_T = 42\,164 - 6370 = 35\,794$ km.'
-    resultado: '$\omega \approx$ **7,29·10⁻⁵ rad/s** y $h \approx$ **35 800 km**.'
+    resultado: '$\omega \approx$ **7,29·10⁻⁵ rad/s** i $h \approx$ **35 800 km**.'
   - id: b
-    enunciado: Calcula la velocidad del satélite (en km/s) y su aceleración normal.
+    enunciado: Calcula la velocitat del satèl·lit (en km/s) i la seva acceleració normal.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\clin{v}'
-          etiqueta: Velocidad
+          etiqueta: Velocitat
           unidad: km/s
           valor: 3.0747
           trampas:
-            - { valor: 2.610, explicacion: 'Has usado la altura en lugar del radio de la órbita.' }
-            - { valor: 0.4645, explicacion: 'Esa es la velocidad de un punto del ecuador. El satélite está mucho más lejos del eje.' }
+            - { valor: 2.610, explicacion: 'Has fet servir l’altura en lloc del radi de l’òrbita.' }
+            - { valor: 0.4645, explicacion: 'Aquesta és la velocitat d’un punt de l’equador. El satèl·lit és molt més lluny de l’eix.' }
         - simbolo: '\cg{a_n}'
-          etiqueta: Aceleración normal
+          etiqueta: Acceleració normal
           unidad: m/s²
           valor: 0.2242
           tolerancia_abs: 0.002
           trampas:
-            - { valor: 3074.7, explicacion: 'Esa es la velocidad en m/s. La aceleración es $\omega^2 r$.' }
-            - { valor: 0.000224, tolerancia: 0.05, explicacion: 'Has usado el radio en km. Para m/s², el radio va en metros.' }
+            - { valor: 3074.7, explicacion: 'Aquesta és la velocitat en m/s. L’acceleració és $\omega^2 r$.' }
+            - { valor: 0.000224, tolerancia: 0.05, explicacion: 'Has fet servir el radi en km. Per obtenir m/s², el radi va en metres.' }
     pistas:
-      - '$v = \omega r$ con $r$ en metros; luego pasa a km/s.'
+      - '$v = \omega r$ amb $r$ en metres; després passa a km/s.'
       - '$a_n = \omega^2 r$.'
     pasos:
-      - titulo: Velocidad
+      - titulo: Velocitat
         desarrollo: '$\clin{v} = 7,292\cdot 10^{-5}\cdot 4,2164\cdot 10^{7} \approx 3075$ m/s $\approx 3,07$ km/s.'
-      - titulo: Aceleración
+      - titulo: Acceleració
         desarrollo: '$\cg{a_n} = \cang{\omega}^2 r = (7,292\cdot 10^{-5})^2\cdot 4,2164\cdot 10^{7} \approx 0,224$ m/s².'
-        porque: 'Es la gravedad terrestre a esa distancia: unas 44 veces menor que en la superficie.'
-    resultado: '$v \approx$ **3,07 km/s** y $a_n \approx$ **0,224 m/s²**.'
+        porque: 'És la gravetat terrestre a aquesta distància: unes 44 vegades menor que a la superfície.'
+    resultado: '$v \approx$ **3,07 km/s** i $a_n \approx$ **0,224 m/s²**.'
   - id: c
-    enunciado: ¿Qué condición, además del periodo, tiene que cumplir la órbita para que el satélite parezca quieto?
+    enunciado: Quina condició, a més del període, ha de complir l’òrbita perquè el satèl·lit sembli quiet?
     respuesta:
       tipo: opciones
       opciones:
-        - texto: Ninguna más; basta con que tarde un día en dar la vuelta.
-          explicacion: 'Un satélite con ese periodo en una órbita inclinada subiría y bajaría en el cielo cada día.'
-        - texto: Tiene que girar sobre el plano del ecuador y en el mismo sentido que la Tierra.
+        - texto: Cap més; n’hi ha prou que trigui un dia a fer la volta.
+          explicacion: 'Un satèl·lit amb aquest període en una òrbita inclinada pujaria i baixaria al cel cada dia.'
+        - texto: Ha de girar sobre el pla de l’equador i en el mateix sentit que la Terra.
           correcta: true
-          explicacion: 'Solo así acompaña a un punto fijo de la superficie: misma $\omega$, mismo sentido y en el plano en que gira ese punto.'
-        - texto: Tiene que estar sobre uno de los polos.
-          explicacion: 'Sobre los polos no hay giro que acompañar: un punto del polo no describe ninguna circunferencia.'
+          explicacion: 'Només així acompanya un punt fix de la superfície: la mateixa $\omega$, el mateix sentit i en el pla en què gira aquest punt.'
+        - texto: Ha d’estar sobre un dels pols.
+          explicacion: 'Sobre els pols no hi ha gir que acompanyar: un punt del pol no descriu cap circumferència.'
     pistas:
-      - 'Un punto del ecuador gira en el plano del ecuador. ¿En qué plano tiene que girar el satélite para acompañarlo?'
+      - 'Un punt de l’equador gira en el pla de l’equador. En quin pla ha de girar el satèl·lit per acompanyar-lo?'
     pasos:
-      - titulo: Acompañar al ecuador
-        desarrollo: 'El satélite tiene que tener la misma $\omega$, el mismo sentido de giro y la misma circunferencia «en proyección» que un punto del ecuador: órbita ecuatorial, de oeste a este.'
-    resultado: '**Órbita ecuatorial, en el mismo sentido que la Tierra.**'
+      - titulo: Acompanyar l’equador
+        desarrollo: 'El satèl·lit ha de tenir la mateixa $\omega$, el mateix sentit de gir i la mateixa circumferència «en projecció» que un punt de l’equador: òrbita equatorial, d’oest a est.'
+    resultado: '**Òrbita equatorial, en el mateix sentit que la Terra.**'
 errores:
-  - error: Confundir radio de la órbita con altura
-    explicacion: 'Las órbitas se describen desde el centro de la Tierra. Para la altura sobre la superficie, resta el radio terrestre.'
-  - error: Usar 86 400 s sin pensar
-    explicacion: 'El día solar (86 400 s) incluye un pequeño giro extra por el movimiento alrededor del Sol. La rotación respecto a las estrellas dura 86 164 s. Con 86 400 s el resultado cambia menos del 0,3 %.'
+  - error: Confondre radi de l’òrbita amb altura
+    explicacion: 'Les òrbites es descriuen des del centre de la Terra. Per a l’altura sobre la superfície, resta el radi terrestre.'
+  - error: Fer servir 86 400 s sense pensar
+    explicacion: 'El dia solar (86 400 s) inclou un petit gir extra pel moviment al voltant del Sol. La rotació respecte a les estrelles dura 86 164 s. Amb 86 400 s el resultat canvia menys d’un 0,3 %.'

@@ -9,55 +9,55 @@
 # El orden de los bloques y de los temas es orientativo: cada centro elige el suyo.
 
 - id: cinematica
-  titulo: Cinemática
-  lema: Cómo se mueven las cosas
-  descripcion: Describir el movimiento sin preguntarse todavía por qué ocurre. Posición, velocidad y aceleración en línea recta, en el plano y en círculos.
+  titulo: Cinemàtica
+  lema: Com es mouen les coses
+  descripcion: Descriure el moviment sense preguntar-se encara per què passa. Posició, velocitat i acceleració en línia recta, en el pla i en cercles.
   nivel: nucleo
   orden: 1
   icono: cinematica
-  curriculo: Bloque «Cinemática» de 1.º (RD 243/2022 · Decret 171/2022)
+  curriculo: Bloc «Cinemàtica» de 1r (RD 243/2022 · Decret 171/2022)
 
 - id: dinamica
-  titulo: Dinámica
-  lema: Por qué se mueven
-  descripcion: Las fuerzas como causa de los cambios de movimiento. Leyes de Newton, rozamiento, planos inclinados, equilibrio, cantidad de movimiento e impulso.
+  titulo: Dinàmica
+  lema: Per què es mouen
+  descripcion: Les forces com a causa dels canvis de moviment. Lleis de Newton, fregament, plans inclinats, equilibri, quantitat de moviment i impuls.
   nivel: nucleo
   orden: 2
   icono: dinamica
-  curriculo: Bloque «Estática y dinámica» de 1.º (RD 243/2022 · Decret 171/2022)
+  curriculo: Bloc «Estàtica i dinàmica» de 1r (RD 243/2022 · Decret 171/2022)
 
 - id: energia
-  titulo: Trabajo y energía
-  lema: Lo que se conserva
-  descripcion: Trabajo, potencia y energía mecánica. Resolver problemas de movimiento sin seguirlo instante a instante, y primeras ideas de calor y temperatura.
+  titulo: Treball i energia
+  lema: El que es conserva
+  descripcion: Treball, potència i energia mecànica. Resoldre problemes de moviment sense seguir-lo instant a instant, i primeres idees de calor i temperatura.
   nivel: nucleo
   orden: 3
   icono: energia
-  curriculo: Bloque «Energía» de 1.º (RD 243/2022 · Decret 171/2022)
+  curriculo: Bloc «Energia» de 1r (RD 243/2022 · Decret 171/2022)
 
 - id: gravitacion
-  titulo: Gravitación
-  lema: De la manzana a los planetas
-  descripcion: Leyes de Kepler, ley de la gravitación universal y campo gravitatorio. La misma fuerza que hace caer un proyectil mantiene la Luna en su órbita.
+  titulo: Gravitació
+  lema: De la poma als planetes
+  descripcion: Lleis de Kepler, llei de la gravitació universal i camp gravitatori. La mateixa força que fa caure un projectil manté la Lluna a la seva òrbita.
   nivel: ampliacion
   orden: 4
   icono: gravitacion
-  curriculo: En el currículo vigente, «Campo gravitatorio» es de 2.º. Algunos centros introducen la gravitación universal en 1.º, dentro de dinámica.
+  curriculo: En el currículum vigent, «Camp gravitatori» és de 2n. Alguns centres introdueixen la gravitació universal a 1r, dins de dinàmica.
 
 - id: ondas
-  titulo: Oscilaciones y ondas
-  lema: Lo que va y vuelve
-  descripcion: Movimiento armónico simple en muelles y péndulos, y ondas que transportan energía sin transportar materia.
+  titulo: Oscil·lacions i ones
+  lema: El que va i torna
+  descripcion: Moviment harmònic simple en molles i pèndols, i ones que transporten energia sense transportar matèria.
   nivel: ampliacion
   orden: 5
   icono: ondas
-  curriculo: En el currículo vigente, «Vibraciones y ondas» es de 2.º. Con el currículo anterior, el movimiento armónico simple se estudiaba en 1.º.
+  curriculo: En el currículum vigent, «Vibracions i ones» és de 2n. Amb el currículum anterior, el moviment harmònic simple s’estudiava a 1r.
 
 - id: electricidad
-  titulo: Electricidad
-  lema: Cargas, campos y corrientes
-  descripcion: Carga eléctrica, ley de Coulomb, campo y potencial eléctrico, y circuitos de corriente continua.
+  titulo: Electricitat
+  lema: Càrregues, camps i corrents
+  descripcion: Càrrega elèctrica, llei de Coulomb, camp i potencial elèctric, i circuits de corrent continu.
   nivel: ampliacion
   orden: 6
   icono: electricidad
-  curriculo: En el currículo vigente, el campo eléctrico es de 2.º. Algunos centros ven en 1.º la ley de Coulomb o la energía y la potencia eléctricas.
+  curriculo: En el currículum vigent, el camp elèctric és de 2n. Alguns centres veuen a 1r la llei de Coulomb o l’energia i la potència elèctriques.

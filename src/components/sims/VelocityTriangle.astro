@@ -4,12 +4,12 @@ import Icon from '../ui/Icon.astro';
 
 <velocity-triangle class="sim wide" data-focus="tan">
 	<div class="sim-head">
-		<h4>La velocidad es la hipotenusa de un triángulo</h4>
-		<p class="muted">Lanzamiento a 20 m/s y 55°. Mueve el tiempo o pulsa reproducir.</p>
+		<h4>La velocitat és la hipotenusa d’un triangle</h4>
+		<p class="muted">Llançament a 20 m/s i 55°. Mou el temps o prem reprodueix.</p>
 	</div>
 	<div class="layout">
 		<div class="col">
-			<svg class="sim-svg vt-scene" role="img" aria-label="Trayectoria parabólica con el vector velocidad en un instante: es tangente a la curva y forma un triángulo rectángulo con sus componentes horizontal y vertical."></svg>
+			<svg class="sim-svg vt-scene" role="img" aria-label="Trajectòria parabòlica amb el vector velocitat en un instant: és tangent a la corba i forma un triangle rectangle amb les seves components horitzontal i vertical."></svg>
 			<div class="sim-readout num" aria-live="off">
 				<span data-out="t"></span>
 				<span data-out="vx"></span>
@@ -18,14 +18,14 @@ import Icon from '../ui/Icon.astro';
 			</div>
 		</div>
 		<div class="col">
-			<svg class="sim-svg vt-tri" role="img" aria-label="El triángulo de la velocidad ampliado: hipotenusa v, cateto contiguo vₓ y cateto opuesto vᵧ."></svg>
-			<div class="ratios num" role="group" aria-label="Razones trigonométricas">
+			<svg class="sim-svg vt-tri" role="img" aria-label="El triangle de la velocitat ampliat: hipotenusa v, catet contigu vₓ i catet oposat vᵧ."></svg>
+			<div class="ratios num" role="group" aria-label="Raons trigonomètriques">
 				<button type="button" class="ratio" data-r="cos" aria-pressed="false">
 					<span class="def">cos θ = <span class="q-x">vₓ</span> / v</span>
 					<span class="val" data-out="cos"></span>
 				</button>
 				<button type="button" class="ratio" data-r="sen" aria-pressed="false">
-					<span class="def">sen θ = <span class="q-y">vᵧ</span> / v</span>
+					<span class="def">sin θ = <span class="q-y">vᵧ</span> / v</span>
 					<span class="val" data-out="sen"></span>
 				</button>
 				<button type="button" class="ratio" data-r="tan" aria-pressed="true">
@@ -37,16 +37,16 @@ import Icon from '../ui/Icon.astro';
 	</div>
 	<p class="note" data-out="note" aria-live="polite"></p>
 	<div class="answers num">
-		<span><span class="tag">Ángulo</span> <span data-out="theta"></span></span>
-		<span><span class="tag">Módulo (Pitágoras)</span> <span data-out="v"></span></span>
+		<span><span class="tag">Angle</span> <span data-out="theta"></span></span>
+		<span><span class="tag">Mòdul (Pitàgores)</span> <span data-out="v"></span></span>
 	</div>
 	<div class="sim-controls">
 		<button type="button" class="btn btn-primary play" data-state="paused">
 			<span class="i-play"><Icon name="play" size={16} /></span><span class="i-pause"><Icon name="pause" size={16} /></span>
-			<span class="lbl">Reproducir</span>
+			<span class="lbl">Reprodueix</span>
 		</button>
 		<div class="param">
-			<label for="vt-t">Instante <i>t</i></label>
+			<label for="vt-t">Instant <i>t</i></label>
 			<input id="vt-t" type="range" min="0" step="0.01" value="0.35" />
 		</div>
 	</div>

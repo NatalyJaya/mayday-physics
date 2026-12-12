@@ -1,76 +1,76 @@
-titulo: ¿Qué pasa en el punto más alto?
+titulo: Què passa al punt més alt?
 tema: movimiento-parabolico
 orden: 1
 procedencia: original
 dificultad: basico
 habilidades: [conceptual]
-resumen: Dos preguntas de concepto sobre la velocidad y la aceleración en lo más alto de la trayectoria.
+resumen: Dues preguntes de concepte sobre la velocitat i l’acceleració al punt més alt de la trajectòria.
 enunciado: |
-  Un balón se chuta desde el suelo formando 50° con la horizontal. Sin rozamiento con el aire, piensa en el instante en que pasa por el **punto más alto** de su trayectoria.
+  Es xuta una pilota des de terra formant 50° amb l’horitzontal. Sense fregament amb l’aire, pensa en l’instant en què passa pel **punt més alt** de la seva trajectòria.
 figura:
   tipo: lanzamiento
   v0: 15
   angulo: 50
   etiquetas: { v0: 'v₀' }
 interpretacion: |
-  Para contestar no hace falta calcular nada: basta con pensar en cada eje por separado. ¿Qué le pasa a la velocidad horizontal durante el vuelo? ¿Y a la vertical? ¿Qué fuerza actúa sobre el balón en todo momento?
+  Per contestar no cal calcular res: n’hi ha prou de pensar en cada eix per separat. Què li passa a la velocitat horitzontal durant el vol? I a la vertical? Quina força actua sobre la pilota en tot moment?
 conceptos:
-  - 'En horizontal no hay aceleración: $\cx{v_x}$ es constante.'
-  - 'En vertical la aceleración es siempre $\cg{g} = -9,8$ m/s².'
-  - 'El punto más alto es donde $\cy{v_y}$ pasa de positiva a negativa.'
+  - 'En horitzontal no hi ha acceleració: $\cx{v_x}$ és constant.'
+  - 'En vertical l’acceleració és sempre $\cg{g} = -9,8$ m/s².'
+  - 'El punt més alt és on $\cy{v_y}$ passa de positiva a negativa.'
 apartados:
   - id: a
-    enunciado: ¿Cómo es la velocidad del balón en el punto más alto?
+    enunciado: Com és la velocitat de la pilota al punt més alt?
     respuesta:
       tipo: opciones
       opciones:
-        - texto: Es cero. El balón se detiene un instante antes de empezar a caer.
-          explicacion: 'Solo se anula la componente **vertical**. La horizontal sigue valiendo lo mismo que al salir, así que el balón sigue avanzando. Solo se detendría del todo si se lanzara en vertical.'
-        - texto: Es horizontal y vale lo mismo que la componente horizontal inicial.
+        - texto: És zero. La pilota s’atura un instant abans de començar a caure.
+          explicacion: 'Només s’anul·la la component **vertical**. L’horitzontal continua valent el mateix que en sortir, així que la pilota continua avançant. Només s’aturaria del tot si es llancés en vertical.'
+        - texto: És horitzontal i val el mateix que la component horitzontal inicial.
           correcta: true
-          explicacion: 'Arriba $v_y = 0$, así que solo queda $v_x$, que no ha cambiado desde el chut: $v_x = v_0\cos 50°$. Es el punto de la trayectoria donde el balón va más despacio, pero no está parado.'
-        - texto: Es vertical y apunta hacia abajo.
-          explicacion: 'Al revés: lo que desaparece en el punto más alto es precisamente la componente vertical. Justo después sí empieza a tener velocidad vertical hacia abajo.'
-        - texto: Es la misma que al salir, porque no hay rozamiento.
-          explicacion: 'Sin rozamiento se conserva la componente **horizontal**, no la velocidad completa. La vertical la va cambiando la gravedad.'
+          explicacion: 'A dalt $v_y = 0$, així que només queda $v_x$, que no ha canviat des del xut: $v_x = v_0\cos 50°$. És el punt de la trajectòria on la pilota va més a poc a poc, però no és aturada.'
+        - texto: És vertical i apunta cap avall.
+          explicacion: 'A l’inrevés: el que desapareix al punt més alt és precisament la component vertical. Just després sí que comença a tenir velocitat vertical cap avall.'
+        - texto: És la mateixa que en sortir, perquè no hi ha fregament.
+          explicacion: 'Sense fregament es conserva la component **horitzontal**, no la velocitat completa. La vertical la va canviant la gravetat.'
     pistas:
-      - Piensa por separado en cada componente. ¿Cambia la horizontal en algún momento del vuelo?
-      - ¿Qué significa que el balón «deje de subir»? ¿Qué componente de la velocidad vale cero entonces?
+      - Pensa per separat en cada component. Canvia l’horitzontal en algun moment del vol?
+      - Què vol dir que la pilota «deixi de pujar»? Quina component de la velocitat val zero llavors?
     pasos:
-      - titulo: Componente horizontal
-        desarrollo: 'No hay fuerzas horizontales, así que $\cx{v_x}$ vale lo mismo en todo el vuelo: $\cx{v_x} = v_0\cos 50°$.'
-      - titulo: Componente vertical
-        desarrollo: 'Antes del punto más alto $\cy{v_y} > 0$ (sube) y después $\cy{v_y} < 0$ (baja). Justo arriba, $\cy{v_y} = 0$.'
-      - titulo: Juntamos
-        desarrollo: 'La velocidad es $\vec v = (\cx{v_0\cos 50°},\ 0)$: horizontal y distinta de cero.'
-    resultado: 'En el punto más alto la velocidad es **horizontal** y vale $v_0\cos\alpha$. No es cero.'
+      - titulo: Component horitzontal
+        desarrollo: 'No hi ha forces horitzontals, així que $\cx{v_x}$ val el mateix en tot el vol: $\cx{v_x} = v_0\cos 50°$.'
+      - titulo: Component vertical
+        desarrollo: 'Abans del punt més alt $\cy{v_y} > 0$ (puja) i després $\cy{v_y} < 0$ (baixa). Just a dalt, $\cy{v_y} = 0$.'
+      - titulo: Ho ajuntem
+        desarrollo: 'La velocitat és $\vec v = (\cx{v_0\cos 50°},\ 0)$: horitzontal i diferent de zero.'
+    resultado: 'Al punt més alt la velocitat és **horitzontal** i val $v_0\cos\alpha$. No és zero.'
   - id: b
-    enunciado: ¿Y su aceleración en ese mismo instante?
+    enunciado: I la seva acceleració en aquest mateix instant?
     respuesta:
       tipo: opciones
       opciones:
-        - texto: Es cero, porque la velocidad vertical es cero.
-          explicacion: 'Velocidad cero no implica aceleración cero. Si la aceleración fuera cero justo arriba, la velocidad vertical se quedaría en cero… ¡y el balón no volvería a bajar!'
-        - texto: Vale 9,8 m/s² y apunta hacia abajo, igual que en todo el vuelo.
+        - texto: És zero, perquè la velocitat vertical és zero.
+          explicacion: 'Velocitat zero no implica acceleració zero. Si l’acceleració fos zero just a dalt, la velocitat vertical es quedaria en zero… i la pilota no tornaria a baixar!'
+        - texto: Val 9,8 m/s² i apunta cap avall, igual que en tot el vol.
           correcta: true
-          explicacion: 'La única fuerza es el peso, y está presente en todo momento. La aceleración es la misma al subir, arriba y al bajar.'
-        - texto: Vale 9,8 m/s² y apunta hacia arriba.
-          explicacion: 'La gravedad siempre tira hacia abajo. Al subir, el balón frena porque la aceleración se opone a su velocidad vertical, no porque la aceleración apunte hacia arriba.'
-        - texto: Es horizontal, en el sentido del movimiento.
-          explicacion: 'No hay nada que empuje al balón en horizontal; por eso su velocidad horizontal es constante.'
+          explicacion: 'L’única força és el pes, i és present en tot moment. L’acceleració és la mateixa en pujar, a dalt i en baixar.'
+        - texto: Val 9,8 m/s² i apunta cap amunt.
+          explicacion: 'La gravetat sempre estira cap avall. En pujar, la pilota frena perquè l’acceleració s’oposa a la seva velocitat vertical, no perquè l’acceleració apunti cap amunt.'
+        - texto: És horitzontal, en el sentit del moviment.
+          explicacion: 'No hi ha res que empenyi la pilota en horitzontal; per això la seva velocitat horitzontal és constant.'
     pistas:
-      - ¿Qué fuerzas actúan sobre el balón cuando ya está en el aire?
-      - Si la aceleración fuera cero justo arriba, ¿qué le pasaría a la velocidad vertical a partir de ese instante?
+      - Quines forces actuen sobre la pilota quan ja és a l’aire?
+      - Si l’acceleració fos zero just a dalt, què li passaria a la velocitat vertical a partir d’aquell instant?
     pasos:
-      - titulo: La única fuerza es el peso
-        desarrollo: 'Sin rozamiento, sobre el balón solo actúa su peso, que es constante y vertical hacia abajo. Por eso la aceleración es $\cg{g} = -9,8$ m/s² durante todo el vuelo.'
-      - titulo: Velocidad y aceleración son cosas distintas
-        desarrollo: 'La aceleración mide cuánto **cambia** la velocidad. Arriba $\cy{v_y} = 0$, pero un instante después vale $-0,98$ m/s (al cabo de 0,1 s): está cambiando, así que hay aceleración.'
-        porque: 'Que una magnitud valga cero en un instante no significa que no esté cambiando.'
-    resultado: 'La aceleración es **9,8 m/s² hacia abajo**, como en cualquier otro punto del vuelo.'
+      - titulo: L’única força és el pes
+        desarrollo: 'Sense fregament, sobre la pilota només actua el seu pes, que és constant i vertical cap avall. Per això l’acceleració és $\cg{g} = -9,8$ m/s² durant tot el vol.'
+      - titulo: Velocitat i acceleració són coses diferents
+        desarrollo: 'L’acceleració mesura quant **canvia** la velocitat. A dalt $\cy{v_y} = 0$, però un instant després val $-0,98$ m/s (al cap de 0,1 s): està canviant, així que hi ha acceleració.'
+        porque: 'Que una magnitud valgui zero en un instant no vol dir que no estigui canviant.'
+    resultado: 'L’acceleració és **9,8 m/s² cap avall**, com en qualsevol altre punt del vol.'
 errores:
-  - error: Creer que en lo más alto el objeto se para
-    explicacion: Solo se para la componente vertical. Mira el laboratorio con los vectores activados y verás que, arriba, la flecha de la velocidad es horizontal.
-  - error: Confundir velocidad nula con aceleración nula
-    explicacion: Es el error conceptual más frecuente en cinemática. Un objeto puede tener velocidad cero en un instante y estar acelerando, como una pelota lanzada hacia arriba en su punto más alto.
+  - error: Creure que al punt més alt l’objecte s’atura
+    explicacion: Només s’atura la component vertical. Mira el laboratori amb els vectors activats i veuràs que, a dalt, la fletxa de la velocitat és horitzontal.
+  - error: Confondre velocitat nul·la amb acceleració nul·la
+    explicacion: És l’error conceptual més freqüent en cinemàtica. Un objecte pot tenir velocitat zero en un instant i estar accelerant, com una pilota llançada cap amunt al seu punt més alt.
 laboratorio: { v0: 15, angulo: 50, h0: 0 }

@@ -1,124 +1,124 @@
 ---
 tema: movimiento-circular
 etapa: aplica
-titulo: Cómo se resuelve un problema de MCU
-descripcion: El método en cinco pasos, tres problemas típicos resueltos paso a paso, los errores más frecuentes y una guía rápida para saber qué fórmula usar en cada caso.
+titulo: Com es resol un problema de MCU
+descripcion: El mètode en cinc passos, tres problemes típics resolts pas a pas, els errors més freqüents i una guia ràpida per saber quina fórmula fer servir en cada cas.
 minutos: 35
 ---
 
-## El método, siempre el mismo
+## El mètode, sempre el mateix
 
-Los problemas de MCU son más cortos que los de lanzamientos, pero tienen sus trampas, casi todas de **unidades** y de **qué magnitud es común**. Este método las evita:
+Els problemes de MCU són més curts que els de llançaments, però tenen els seus paranys, gairebé tots d’**unitats** i de **quina magnitud és comuna**. Aquest mètode els evita:
 
-1. **Haz un dibujo**: la circunferencia, el centro, el radio y el sentido de giro. Si hay varias ruedas o varios móviles, dibújalos todos.
-2. **Pasa todos los datos al SI**: radio en metros (¡no el diámetro!), tiempos en segundos, ángulos en radianes y la velocidad angular en rad/s.
-3. **Busca lo que es común**: en un mismo objeto que gira, todos los puntos comparten $\omega$, $T$ y $f$; con una correa o cadena, la $v$ del borde; con dos móviles, el tiempo $t$.
-4. **Elige la fórmula** que conecta lo que sabes con lo que te piden (tienes una guía rápida al final de esta página) y despeja.
-5. **Comprueba** las unidades y el orden de magnitud: un ventilador no gira a 3 rpm y un coche en una rotonda no lleva una aceleración de 500 m/s².
+1. **Fes un dibuix**: la circumferència, el centre, el radi i el sentit de gir. Si hi ha diverses rodes o diversos mòbils, dibuixa’ls tots.
+2. **Passa totes les dades al SI**: radi en metres (no el diàmetre!), temps en segons, angles en radiants i la velocitat angular en rad/s.
+3. **Busca el que és comú**: en un mateix objecte que gira, tots els punts comparteixen $\omega$, $T$ i $f$; amb una corretja o cadena, la $v$ de la vora; amb dos mòbils, el temps $t$.
+4. **Tria la fórmula** que connecta el que saps amb el que et demanen (tens una guia ràpida al final d’aquesta pàgina) i aïlla.
+5. **Comprova** les unitats i l’ordre de magnitud: un ventilador no gira a 3 rpm i un cotxe en una rotonda no porta una acceleració de 500 m/s².
 
 <Callout tipo="idea">
-	El paso 3 es el que más problemas resuelve. Si te piden algo de un punto y los datos son de otro, pregúntate **qué tienen en común**.
+	El pas 3 és el que resol més problemes. Si et demanen alguna cosa d’un punt i les dades són d’un altre, pregunta’t **què tenen en comú**.
 </Callout>
 
-## Ejemplo 1: el aerogenerador
+## Exemple 1: l’aerogenerador
 
-El problema más típico: datos en rpm, y hay que sacar todas las magnitudes del movimiento.
+El problema més típic: dades en rpm, i cal treure totes les magnituds del moviment.
 
 <GuidedExample id="movimiento-circular/aerogenerador" n={1} />
 
-## Ejemplo 2: las marchas de una bicicleta
+## Exemple 2: les marxes d’una bicicleta
 
-Ahora el giro pasa de una rueda a otra: por la cadena (misma velocidad lineal) y por el eje (misma velocidad angular).
+Ara el gir passa d’una roda a una altra: per la cadena (mateixa velocitat lineal) i per l’eix (mateixa velocitat angular).
 
 <GuidedExample id="movimiento-circular/bicicleta-marchas" n={2} />
 
-## Ejemplo 3: ¿cuándo se juntan las agujas del reloj?
+## Exemple 3: quan s’ajunten les agulles del rellotge?
 
-Un problema de encuentro: dos móviles en la misma circunferencia, uno más rápido que otro.
+Un problema de trobada: dos mòbils a la mateixa circumferència, un més ràpid que l’altre.
 
 <GuidedExample id="movimiento-circular/agujas-reloj" n={3} />
 
-## Errores frecuentes y cómo evitarlos
+## Errors freqüents i com evitar-los
 
-Estos son los fallos que más se repiten en los exámenes de MCU. Repásalos antes de practicar.
+Aquests són els errors que més es repeteixen als exàmens de MCU. Repassa’ls abans de practicar.
 
-<Callout tipo="ojo" titulo="1. Usar las rpm sin pasarlas a rad/s">
-	Con $\omega = 300$ «rpm» en $v = \omega R$ sale una velocidad casi diez veces mayor que la real. **Antes de sustituir**, multiplica por $2\pi/60$. Comprobación rápida: 60 rpm son $2\pi \approx 6,28$ rad/s.
+<Callout tipo="ojo" titulo="1. Fer servir les rpm sense passar-les a rad/s">
+	Amb $\omega = 300$ «rpm» a $v = \omega R$ surt una velocitat gairebé deu vegades més gran que la real. **Abans de substituir**, multiplica per $2\pi/60$. Comprovació ràpida: 60 rpm són $2\pi \approx 6,28$ rad/s.
 </Callout>
 
-<Callout tipo="ojo" titulo="2. Usar el diámetro como radio">
-	«Una rueda de 60 cm» suele referirse al **diámetro**. El radio es 30 cm = 0,30 m. Con el diámetro, $v$ y $a_n$ salen el doble.
+<Callout tipo="ojo" titulo="2. Fer servir el diàmetre com a radi">
+	«Una roda de 60 cm» sol referir-se al **diàmetre**. El radi és 30 cm = 0,30 m. Amb el diàmetre, $v$ i $a_n$ surten el doble.
 </Callout>
 
-<Callout tipo="ojo" titulo="3. Ángulos en grados o en vueltas en s = φR">
-	$s = \varphi\,R$ solo funciona con $\varphi$ en **radianes**. Con «3 vueltas» o «90°» sale un número sin sentido. Pasa antes: 3 vueltas = $6\pi$ rad; 90° = $\pi/2$ rad.
+<Callout tipo="ojo" titulo="3. Angles en graus o en voltes a s = φR">
+	$s = \varphi\,R$ només funciona amb $\varphi$ en **radiants**. Amb «3 voltes» o «90°» surt un número sense sentit. Passa-ho abans: 3 voltes = $6\pi$ rad; 90° = $\pi/2$ rad.
 </Callout>
 
-<Callout tipo="ojo" titulo="4. Confundir periodo y frecuencia">
-	El periodo es **tiempo por vuelta** (s) y la frecuencia, **vueltas por tiempo** (Hz). Son inversos. Si una noria da 3 vueltas en 6 minutos, $T = 120$ s y $f = 1/120$ Hz, no al revés. Fíjate en las unidades del resultado.
+<Callout tipo="ojo" titulo="4. Confondre període i freqüència">
+	El període és **temps per volta** (s) i la freqüència, **voltes per temps** (Hz). Són inversos. Si una sínia fa 3 voltes en 6 minuts, $T = 120$ s i $f = 1/120$ Hz, no al revés. Fixa’t en les unitats del resultat.
 </Callout>
 
-<Callout tipo="ojo" titulo="5. Decir que en un MCU no hay aceleración">
-	Es la pregunta conceptual más típica. «Uniforme» se refiere a la **rapidez**. La velocidad cambia de **dirección**, así que hay **aceleración normal**, hacia el centro: $a_n = v^2/R$. Lo que vale cero es la aceleración **tangencial**.
+<Callout tipo="ojo" titulo="5. Dir que en un MCU no hi ha acceleració">
+	És la pregunta conceptual més típica. «Uniforme» es refereix a la **rapidesa**. La velocitat canvia de **direcció**, així que hi ha **acceleració normal**, cap al centre: $a_n = v^2/R$. El que val zero és l’acceleració **tangencial**.
 </Callout>
 
-<Callout tipo="ojo" titulo="6. Dibujar la aceleración hacia fuera o tangente">
-	La aceleración normal apunta **hacia el centro**, perpendicular a la velocidad. La sensación de «ser empujado hacia fuera» en una curva es tu inercia, no una aceleración hacia fuera.
+<Callout tipo="ojo" titulo="6. Dibuixar l’acceleració cap enfora o tangent">
+	L’acceleració normal apunta **cap al centre**, perpendicular a la velocitat. La sensació de «ser empès cap enfora» en una corba és la teva inèrcia, no una acceleració cap enfora.
 </Callout>
 
-<Callout tipo="ojo" titulo="7. Confundir correa y mismo eje">
-	**Correa, cadena o engranajes**: misma $v$ en el borde, $\omega_1 R_1 = \omega_2 R_2$, y la rueda **pequeña gira más**. **Mismo eje**: misma $\omega$, y el borde de la rueda **grande va más rápido**. Pregúntate qué une a las dos ruedas.
+<Callout tipo="ojo" titulo="7. Confondre corretja i mateix eix">
+	**Corretja, cadena o engranatges**: mateixa $v$ a la vora, $\omega_1 R_1 = \omega_2 R_2$, i la roda **petita gira més**. **Mateix eix**: mateixa $\omega$, i la vora de la roda **gran va més ràpid**. Pregunta’t què uneix les dues rodes.
 </Callout>
 
-<Callout tipo="ojo" titulo="8. Radio de una órbita medido desde el suelo">
-	Un satélite «a 400 km de altura» describe una circunferencia de radio $R_{\text{Tierra}} + 400$ km, porque gira alrededor del **centro** de la Tierra. Y pasa los kilómetros a metros.
+<Callout tipo="ojo" titulo="8. Radi d’una òrbita mesurat des de terra">
+	Un satèl·lit «a 400 km d’altura» descriu una circumferència de radi $R_{\text{Terra}} + 400$ km, perquè gira al voltant del **centre** de la Terra. I passa els quilòmetres a metres.
 </Callout>
 
-<Callout tipo="ojo" titulo="9. Olvidar el cuadrado de a_n, o ponerlo donde no va">
-	$a_n = v^2/R = \omega^2 R$. Un error muy común es escribir $a_n = \omega R^2$ o $v/R$. Truco: comprueba las unidades. $\omega^2 R$ da (1/s²)·m = m/s² ✓; $\omega R^2$ daría m²/s ✗.
+<Callout tipo="ojo" titulo="9. Oblidar el quadrat d’a_n, o posar-lo on no va">
+	$a_n = v^2/R = \omega^2 R$. Un error molt comú és escriure $a_n = \omega R^2$ o $v/R$. Truc: comprova les unitats. $\omega^2 R$ dona (1/s²)·m = m/s² ✓; $\omega R^2$ donaria m²/s ✗.
 </Callout>
 
-<Callout tipo="ojo" titulo="10. Encuentros: igualar ángulos sin sumar las vueltas">
-	Si dos corredores salen juntos en el mismo sentido, $\omega_1 t = \omega_2 t$ solo da $t = 0$. El primer encuentro es cuando el rápido le ha sacado **una vuelta**: $\omega_1 t = \omega_2 t + 2\pi$. En sentidos contrarios, **suman** una vuelta entre los dos.
+<Callout tipo="ojo" titulo="10. Trobades: igualar angles sense sumar les voltes">
+	Si dos corredors surten junts en el mateix sentit, $\omega_1 t = \omega_2 t$ només dona $t = 0$. La primera trobada és quan el ràpid li ha tret **una volta**: $\omega_1 t = \omega_2 t + 2\pi$. En sentits contraris, **sumen** una volta entre tots dos.
 </Callout>
 
-<Callout tipo="ojo" titulo="11. Redondear demasiado pronto o arrastrar π mal">
-	Trabaja con $\pi$ hasta el final cuando puedas ($\omega = 40\pi$ rad/s) o con al menos tres cifras significativas. Redondear $2\pi/60$ a 0,1 da un error del 5 % que se convierte en un 10 % en $a_n$.
+<Callout tipo="ojo" titulo="11. Arrodonir massa aviat o arrossegar π malament">
+	Treballa amb $\pi$ fins al final quan puguis ($\omega = 40\pi$ rad/s) o amb almenys tres xifres significatives. Arrodonir $2\pi/60$ a 0,1 dona un error del 5 % que es converteix en un 10 % a $a_n$.
 </Callout>
 
-## Guía rápida: ¿qué fórmula uso?
+## Guia ràpida: quina fórmula faig servir?
 
-| Si te dan… | Y te piden… | Usa… |
+| Si et donen… | I et demanen… | Fes servir… |
 | --- | --- | --- |
-| rpm, vueltas en un tiempo o el periodo | $\omega$ (rad/s) | $\omega = \text{rpm}\cdot\dfrac{2\pi}{60}$ · $\omega = \dfrac{2\pi\,N}{t}$ · $\omega = \dfrac{2\pi}{T}$ |
+| rpm, voltes en un temps o el període | $\omega$ (rad/s) | $\omega = \text{rpm}\cdot\dfrac{2\pi}{60}$ · $\omega = \dfrac{2\pi\,N}{t}$ · $\omega = \dfrac{2\pi}{T}$ |
 | $\omega$ | $T$ o $f$ | $T = \dfrac{2\pi}{\omega}$ · $f = \dfrac{1}{T}$ |
-| $\omega$ (o $T$) y $R$ | Velocidad lineal | $v = \omega R = \dfrac{2\pi R}{T}$ |
-| $v$ y $R$ | Velocidad angular | $\omega = \dfrac{v}{R}$ |
-| $v$ y $R$ | Aceleración | $a_n = \dfrac{v^2}{R}$ |
-| $\omega$ y $R$ | Aceleración | $a_n = \omega^2 R$ |
-| Un tiempo $t$ | Ángulo o vueltas | $\varphi = \omega t$ · $N = \dfrac{\varphi}{2\pi}$ |
-| Un ángulo (en rad) | Distancia recorrida | $s = \varphi R$ |
-| La velocidad de un vehículo | Giro de sus ruedas | $\omega = \dfrac{v}{R_{\text{rueda}}}$ |
-| Dos ruedas con correa, cadena o engranajes | La otra $\omega$ | $\omega_1 R_1 = \omega_2 R_2$ · $\omega_1 z_1 = \omega_2 z_2$ |
-| Dos ruedas en el mismo eje | La otra $v$ | misma $\omega$ · $v_2 = \omega R_2$ |
-| Dos móviles en la misma circunferencia | Cuándo se encuentran | $\varphi_1 = \varphi_2 + 2\pi k$ |
-| Una aceleración máxima permitida | Velocidad máxima | $v = \sqrt{a_n\,R}$ · $\omega = \sqrt{a_n/R}$ |
+| $\omega$ (o $T$) i $R$ | Velocitat lineal | $v = \omega R = \dfrac{2\pi R}{T}$ |
+| $v$ i $R$ | Velocitat angular | $\omega = \dfrac{v}{R}$ |
+| $v$ i $R$ | Acceleració | $a_n = \dfrac{v^2}{R}$ |
+| $\omega$ i $R$ | Acceleració | $a_n = \omega^2 R$ |
+| Un temps $t$ | Angle o voltes | $\varphi = \omega t$ · $N = \dfrac{\varphi}{2\pi}$ |
+| Un angle (en rad) | Distància recorreguda | $s = \varphi R$ |
+| La velocitat d’un vehicle | Gir de les seves rodes | $\omega = \dfrac{v}{R_{\text{roda}}}$ |
+| Dues rodes amb corretja, cadena o engranatges | L’altra $\omega$ | $\omega_1 R_1 = \omega_2 R_2$ · $\omega_1 z_1 = \omega_2 z_2$ |
+| Dues rodes al mateix eix | L’altra $v$ | mateixa $\omega$ · $v_2 = \omega R_2$ |
+| Dos mòbils a la mateixa circumferència | Quan es troben | $\varphi_1 = \varphi_2 + 2\pi k$ |
+| Una acceleració màxima permesa | Velocitat màxima | $v = \sqrt{a_n\,R}$ · $\omega = \sqrt{a_n/R}$ |
 
-<Callout tipo="analogia" titulo="Trucos para no perderte">
-	- **Palabras clave**: «rpm», «vueltas por minuto» o «revoluciones» → hay que pasar a rad/s. «Diámetro» → divide entre 2. «Altura» de un satélite → suma el radio de la Tierra.
-	- **¿Mismo objeto?** → misma $\omega$. **¿Correa o cadena?** → misma $v$. **¿Dos móviles?** → mismo $t$.
-	- **Estima antes de calcular**: un punto del ecuador va a unos 1670 km/h; una lavadora centrifugando, a unos 30 m/s; un coche en una rotonda, con unos pocos m/s² de aceleración.
-	- **Proporciones**: si duplicas $\omega$, $v$ se duplica y $a_n$ se cuadruplica; si duplicas $R$ con la misma $\omega$, $v$ y $a_n$ se duplican.
+<Callout tipo="analogia" titulo="Trucs per no perdre’t">
+	- **Paraules clau**: «rpm», «voltes per minut» o «revolucions» → cal passar a rad/s. «Diàmetre» → divideix entre 2. «Altura» d’un satèl·lit → suma el radi de la Terra.
+	- **Mateix objecte?** → mateixa $\omega$. **Corretja o cadena?** → mateixa $v$. **Dos mòbils?** → mateix $t$.
+	- **Estima abans de calcular**: un punt de l’equador va a uns 1670 km/h; una rentadora centrifugant, a uns 30 m/s; un cotxe en una rotonda, amb uns pocs m/s² d’acceleració.
+	- **Proporcions**: si duplices $\omega$, $v$ es duplica i $a_n$ es quadruplica; si duplices $R$ amb la mateixa $\omega$, $v$ i $a_n$ es dupliquen.
 </Callout>
 
-## Antes de pasar a practicar
+## Abans de passar a practicar
 
-Repasa esta lista. Si la tienes clara, estás preparado para la etapa 6:
+Repassa aquesta llista. Si la tens clara, estàs preparat per a l’etapa 6:
 
-- **Radio en metros** y nunca el diámetro.
-- **rpm → rad/s** multiplicando por $2\pi/60$; **vueltas → rad** multiplicando por $2\pi$.
-- $T$ y $f$ son **inversos**; $\omega = 2\pi/T = 2\pi f$.
-- $s = \varphi R$ y $v = \omega R$, siempre en **radianes**.
-- Hay **aceleración** aunque la rapidez sea constante: $a_n = v^2/R = \omega^2 R$, **hacia el centro**.
-- Mismo objeto → misma $\omega$; correa o cadena → misma $v$.
-- En los encuentros, el más rápido **saca una vuelta** al lento (mismo sentido) o **entre los dos completan una vuelta** (sentidos contrarios).
+- **Radi en metres** i mai el diàmetre.
+- **rpm → rad/s** multiplicant per $2\pi/60$; **voltes → rad** multiplicant per $2\pi$.
+- $T$ i $f$ són **inversos**; $\omega = 2\pi/T = 2\pi f$.
+- $s = \varphi R$ i $v = \omega R$, sempre en **radiants**.
+- Hi ha **acceleració** encara que la rapidesa sigui constant: $a_n = v^2/R = \omega^2 R$, **cap al centre**.
+- Mateix objecte → mateixa $\omega$; corretja o cadena → mateixa $v$.
+- A les trobades, el més ràpid **treu una volta** al lent (mateix sentit) o **entre tots dos completen una volta** (sentits contraris).

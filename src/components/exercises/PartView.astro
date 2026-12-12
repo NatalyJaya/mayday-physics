@@ -43,7 +43,7 @@ const spec = r.tipo === 'numerica' ? r.campos.map((c) => c.spec) : r.tipo === 'o
 		{
 			r.tipo === 'opciones' && (
 				<fieldset class="options">
-					<legend class="visually-hidden">Elige una opción</legend>
+					<legend class="visually-hidden">Tria una opció</legend>
 					{r.opciones.map((o, i) => (
 						<label class="opt" data-i={i}>
 							<input type="radio" name={`${exId}-${part.id}`} value={i} />
@@ -56,13 +56,13 @@ const spec = r.tipo === 'numerica' ? r.campos.map((c) => c.spec) : r.tipo === 'o
 		{
 			r.tipo === 'abierta' && (
 				<p class="open-note">
-					<Icon name="pencil" size={16} /> Resuélvelo en tu cuaderno. Después compáralo con la solución.
+					<Icon name="pencil" size={16} /> Resol-lo al teu quadern. Després compara’l amb la solució.
 					{r.criterio && <span set:html={` ${r.criterio}`} />}
 				</p>
 			)
 		}
 		<div class="actions">
-			{r.tipo !== 'abierta' && <button class="btn btn-primary btn-sm check" type="submit"><Icon name="check" size={16} /> Comprobar</button>}
+			{r.tipo !== 'abierta' && <button class="btn btn-primary btn-sm check" type="submit"><Icon name="check" size={16} /> Comprova</button>}
 			{
 				part.pistas.length > 0 && (
 					<button class="btn btn-sm hint-btn" type="button" data-total={part.pistas.length}>
@@ -70,7 +70,7 @@ const spec = r.tipo === 'numerica' ? r.campos.map((c) => c.spec) : r.tipo === 'o
 					</button>
 				)
 			}
-			<button class="btn btn-ghost btn-sm sol-btn" type="button"><Icon name="eye" size={16} /> Ver la solución</button>
+			<button class="btn btn-ghost btn-sm sol-btn" type="button"><Icon name="eye" size={16} /> Mostra la solució</button>
 		</div>
 	</form>
 
@@ -84,12 +84,12 @@ const spec = r.tipo === 'numerica' ? r.campos.map((c) => c.spec) : r.tipo === 'o
 
 	<div class="nudge" hidden>
 		<p>
-			<strong>¿Lo has intentado ya?</strong> Equivocarse y corregirse es lo que más ayuda a aprender. Si te has
-			atascado, prueba antes con una pista.
+			<strong>Ja ho has intentat?</strong> Equivocar-se i corregir-se és el que més ajuda a aprendre. Si t’has
+			encallat, prova abans amb una pista.
 		</p>
 		<div class="actions">
-			{part.pistas.length > 0 && <button class="btn btn-sm nudge-hint" type="button"><Icon name="bulb" size={16} /> Dame una pista</button>}
-			<button class="btn btn-ghost btn-sm nudge-go" type="button">Ver la solución igualmente</button>
+			{part.pistas.length > 0 && <button class="btn btn-sm nudge-hint" type="button"><Icon name="bulb" size={16} /> Dona’m una pista</button>}
+			<button class="btn btn-ghost btn-sm nudge-go" type="button">Mostra la solució igualment</button>
 		</div>
 	</div>
 
@@ -106,8 +106,8 @@ const spec = r.tipo === 'numerica' ? r.campos.map((c) => c.spec) : r.tipo === 'o
 		)
 	}
 
-	<section class="solution" hidden aria-label="Solución paso a paso">
-		<p class="sol-title">Solución paso a paso</p>
+	<section class="solution" hidden aria-label="Solució pas a pas">
+		<p class="sol-title">Solució pas a pas</p>
 		<ol class="steps">
 			{
 				part.pasos.map((s, i) => (
@@ -116,7 +116,7 @@ const spec = r.tipo === 'numerica' ? r.campos.map((c) => c.spec) : r.tipo === 'o
 						<div class="step-work" set:html={s.desarrollo} />
 						{s.porque && (
 							<p class="step-why">
-								<strong>Por qué este paso:</strong> <span set:html={s.porque} />
+								<strong>Per què aquest pas:</strong> <span set:html={s.porque} />
 							</p>
 						)}
 					</li>
@@ -127,22 +127,22 @@ const spec = r.tipo === 'numerica' ? r.campos.map((c) => c.spec) : r.tipo === 'o
 			{
 				part.pasos.length > 1 && (
 					<>
-						<button class="btn btn-sm next-step" type="button">Siguiente paso <Icon name="arrow-right" size={16} /></button>
-						<button class="btn btn-ghost btn-sm all-steps" type="button">Ver todos los pasos</button>
+						<button class="btn btn-sm next-step" type="button">Pas següent <Icon name="arrow-right" size={16} /></button>
+						<button class="btn btn-ghost btn-sm all-steps" type="button">Mostra tots els passos</button>
 					</>
 				)
 			}
 		</div>
 		<div class="result" hidden={part.pasos.length > 1}>
-			<p class="result-k">Resultado</p>
+			<p class="result-k">Resultat</p>
 			<div set:html={part.resultado} />
 		</div>
 		{
 			r.tipo === 'abierta' && (
 				<div class="self" hidden={part.pasos.length > 1}>
-					<span>¿Te había salido igual?</span>
+					<span>T’havia sortit igual?</span>
 					<button class="btn btn-sm self-yes" type="button"><Icon name="check" size={16} /> Sí</button>
-					<button class="btn btn-ghost btn-sm self-no" type="button">No del todo</button>
+					<button class="btn btn-ghost btn-sm self-no" type="button">No del tot</button>
 				</div>
 			)
 		}

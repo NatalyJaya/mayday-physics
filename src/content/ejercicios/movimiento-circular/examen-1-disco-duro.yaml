@@ -1,15 +1,15 @@
-titulo: El disco duro de 7200 rpm
+titulo: El disc dur de 7200 rpm
 tema: movimiento-circular
 orden: 101
 procedencia: original
 inspirado_en: [superprof-mcu, uv-bosch-repaso-circular]
-nota_fuente: Ejercicio 1 del examen de práctica A de MCU.
+nota_fuente: Exercici 1 de l’examen de pràctica A de MCU.
 coleccion: examen-circular-a
 dificultad: examen
 habilidades: [unidades, planteamiento, multipaso, conceptual]
-resumen: Los platos de un disco duro giran a 7200 rpm. Magnitudes angulares y lineales en dos pistas, aceleración en «g» y una pregunta de interpretación.
+resumen: Els plats d’un disc dur giren a 7200 rpm. Magnituds angulars i lineals en dues pistes, acceleració en «g» i una pregunta d’interpretació.
 enunciado: |
-  Los platos de un disco duro giran a **7200 rpm** con movimiento circular uniforme. El cabezal de lectura puede situarse sobre la pista exterior, a **4,5 cm** del eje, o sobre la interior, a **1,5 cm**.
+  Els plats d’un disc dur giren a **7200 rpm** amb moviment circular uniforme. El capçal de lectura es pot situar sobre la pista exterior, a **4,5 cm** de l’eix, o sobre la interior, a **1,5 cm**.
 figura:
   tipo: circular
   estilo: disco
@@ -19,48 +19,48 @@ figura:
     - { angulo: 30, etiqueta: 'pista exterior', v: 'v_ext' }
     - { angulo: 210, r: 0.333, etiqueta: 'interior', v: 'v_int' }
 datos:
-  - { simbolo: '\cang{\omega}', valor: '7200\un{rpm}', significado: 'velocidad de giro de los platos' }
-  - { simbolo: 'R_{\text{ext}}', valor: '0,045\un{m}', significado: 'radio de la pista exterior' }
-  - { simbolo: 'R_{\text{int}}', valor: '0,015\un{m}', significado: 'radio de la pista interior' }
-  - { simbolo: 'g', valor: '9,8\un{m/s^2}', significado: 'para expresar la aceleración en «g»' }
+  - { simbolo: '\cang{\omega}', valor: '7200\un{rpm}', significado: 'velocitat de gir dels plats' }
+  - { simbolo: 'R_{\text{ext}}', valor: '0,045\un{m}', significado: 'radi de la pista exterior' }
+  - { simbolo: 'R_{\text{int}}', valor: '0,015\un{m}', significado: 'radi de la pista interior' }
+  - { simbolo: 'g', valor: '9,8\un{m/s^2}', significado: 'per expressar l’acceleració en «g»' }
 incognitas:
-  - Velocidad angular y periodo.
-  - Velocidad lineal en cada pista.
-  - Aceleración normal en la pista exterior.
-  - Tiempo que tarda un punto del borde en recorrer 1 km.
+  - Velocitat angular i període.
+  - Velocitat lineal a cada pista.
+  - Acceleració normal a la pista exterior.
+  - Temps que triga un punt de la vora a recórrer 1 km.
 conceptos:
   - '$\cang{\omega} = \text{rpm}\cdot 2\pi/60$; $T = 2\pi/\cang{\omega}$'
   - '$\clin{v} = \cang{\omega}R$; $\cg{a_n} = \cang{\omega}^2R$'
 apartados:
   - id: a
-    enunciado: Calcula la velocidad angular en rad/s y el periodo.
+    enunciado: Calcula la velocitat angular en rad/s i el període.
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cang{\omega}'
-          etiqueta: Velocidad angular
+          etiqueta: Velocitat angular
           unidad: rad/s
           valor: 753.98
           trampas:
-            - { valor: 120, explicacion: 'Eso son vueltas por segundo. Multiplica por $2\pi$.' }
-            - { valor: 45239, explicacion: 'Te falta dividir entre 60: eso son rad/min.' }
+            - { valor: 120, explicacion: 'Això són voltes per segon. Multiplica per $2\pi$.' }
+            - { valor: 45239, explicacion: 'Et falta dividir entre 60: això són rad/min.' }
         - simbolo: 'T'
-          etiqueta: Periodo
+          etiqueta: Període
           unidad: s
           valor: 0.008333
           tolerancia_abs: 0.00005
           trampas:
-            - { valor: 120, explicacion: 'Esa es la frecuencia. El periodo es su inverso.' }
+            - { valor: 120, explicacion: 'Aquesta és la freqüència. El període és la seva inversa.' }
     pistas:
-      - '7200 rpm = 120 vueltas por segundo.'
+      - '7200 rpm = 120 voltes per segon.'
     pasos:
-      - titulo: Velocidad angular
+      - titulo: Velocitat angular
         desarrollo: '$\cang{\omega} = 7200\cdot\dfrac{2\pi}{60} = 240\pi \approx 754$ rad/s.'
-      - titulo: Periodo
+      - titulo: Període
         desarrollo: '$T = \dfrac{1}{120} \approx 8,33\cdot 10^{-3}$ s (8,3 ms).'
-    resultado: '$\omega = 240\pi \approx$ **754 rad/s** y $T \approx$ **8,33 ms**.'
+    resultado: '$\omega = 240\pi \approx$ **754 rad/s** i $T \approx$ **8,33 ms**.'
   - id: b
-    enunciado: Calcula la velocidad lineal de un punto de la pista exterior y de uno de la pista interior.
+    enunciado: Calcula la velocitat lineal d’un punt de la pista exterior i d’un de la pista interior.
     respuesta:
       tipo: numerica
       campos:
@@ -69,32 +69,32 @@ apartados:
           unidad: m/s
           valor: 33.93
           trampas:
-            - { valor: 3393, explicacion: 'Has usado el radio en centímetros.' }
+            - { valor: 3393, explicacion: 'Has fet servir el radi en centímetres.' }
         - simbolo: '\clin{v_{\text{int}}}'
           etiqueta: Pista interior
           unidad: m/s
           valor: 11.31
           trampas:
-            - { valor: 33.93, explicacion: 'Las dos pistas comparten $\omega$, no $v$.' }
+            - { valor: 33.93, explicacion: 'Les dues pistes comparteixen $\omega$, no $v$.' }
     pistas:
-      - 'Misma $\omega$ para todo el plato; $v = \omega R$ con cada radio en metros.'
+      - 'La mateixa $\omega$ per a tot el plat; $v = \omega R$ amb cada radi en metres.'
     pasos:
-      - titulo: Velocidades
+      - titulo: Velocitats
         desarrollo: |
           $$\clin{v_{\text{ext}}} = 240\pi\cdot 0,045 \approx 33,9\un{m/s} \qquad \clin{v_{\text{int}}} = 240\pi\cdot 0,015 \approx 11,3\un{m/s}$$
-        porque: 'La pista exterior está al triple de distancia del eje: va al triple de velocidad.'
-    resultado: '$v_{\text{ext}} \approx$ **33,9 m/s** (122 km/h) y $v_{\text{int}} \approx$ **11,3 m/s**.'
+        porque: 'La pista exterior és al triple de distància de l’eix: va al triple de velocitat.'
+    resultado: '$v_{\text{ext}} \approx$ **33,9 m/s** (122 km/h) i $v_{\text{int}} \approx$ **11,3 m/s**.'
   - id: c
-    enunciado: Calcula la aceleración normal de un punto de la pista exterior y exprésala en «g».
+    enunciado: Calcula l’acceleració normal d’un punt de la pista exterior i expressa-la en «g».
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\cg{a_n}'
-          etiqueta: Aceleración normal
+          etiqueta: Acceleració normal
           unidad: m/s²
           valor: 25582
           trampas:
-            - { valor: 33.93, explicacion: 'Esa es la velocidad. La aceleración es $\omega^2 R$.' }
+            - { valor: 33.93, explicacion: 'Aquesta és la velocitat. L’acceleració és $\omega^2 R$.' }
         - simbolo: '\cg{a_n}/g'
           etiqueta: En «g»
           unidad: ''
@@ -102,47 +102,47 @@ apartados:
     pistas:
       - '$a_n = \omega^2 R$ o $v^2/R$.'
     pasos:
-      - titulo: Aceleración
-        desarrollo: '$\cg{a_n} = (240\pi)^2\cdot 0,045 \approx 2,56\cdot 10^4$ m/s², unas **2600 g**.'
-        porque: 'Por eso los platos tienen que estar perfectamente equilibrados: cualquier desequilibrio con esas aceleraciones haría vibrar todo el disco.'
+      - titulo: Acceleració
+        desarrollo: '$\cg{a_n} = (240\pi)^2\cdot 0,045 \approx 2,56\cdot 10^4$ m/s², unes **2600 g**.'
+        porque: 'Per això els plats han d’estar perfectament equilibrats: qualsevol desequilibri amb aquestes acceleracions faria vibrar tot el disc.'
     resultado: '$a_n \approx$ **2,56·10⁴ m/s² ≈ 2610 g**.'
   - id: d
-    enunciado: ¿Cuánto tarda un punto del borde exterior en recorrer 1 km?
+    enunciado: Quant triga un punt de la vora exterior a recórrer 1 km?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 't'
-          etiqueta: Tiempo
+          etiqueta: Temps
           unidad: s
           valor: 29.47
           trampas:
-            - { valor: 88.42, explicacion: 'Has usado la velocidad de la pista interior.' }
+            - { valor: 88.42, explicacion: 'Has fet servir la velocitat de la pista interior.' }
     pistas:
-      - 'La rapidez es constante: $t = s/v$.'
+      - 'La rapidesa és constant: $t = s/v$.'
     pasos:
-      - titulo: Como un MRU sobre la trayectoria
+      - titulo: Com un MRU sobre la trajectòria
         desarrollo: '$t = \dfrac{1000}{33,93} \approx 29,5$ s.'
     resultado: '**29,5 s**.'
   - id: e
-    enunciado: 'Los bits están grabados con la misma separación en todas las pistas. ¿Bajo qué pista pasan más bits por segundo por el cabezal?'
+    enunciado: 'Els bits estan gravats amb la mateixa separació a totes les pistes. Sota quina pista passen més bits per segon pel capçal?'
     respuesta:
       tipo: opciones
       opciones:
-        - texto: Bajo las dos igual, porque el disco gira a las mismas rpm.
-          explicacion: 'Las rpm son iguales, pero en cada vuelta la pista exterior es más larga y lleva más bits.'
-        - texto: Bajo la exterior, porque pasa más longitud de pista por segundo.
+        - texto: Sota totes dues igual, perquè el disc gira a les mateixes rpm.
+          explicacion: 'Les rpm són iguals, però a cada volta la pista exterior és més llarga i porta més bits.'
+        - texto: Sota l’exterior, perquè passa més longitud de pista per segon.
           correcta: true
-          explicacion: 'Pasan bits a razón de $v$ (metros por segundo) entre la separación entre bits. La exterior va al triple de velocidad: triple de bits por segundo.'
-        - texto: Bajo la interior, porque da las vueltas más rápido.
-          explicacion: 'Todas las pistas tardan lo mismo en dar una vuelta.'
+          explicacion: 'Passen bits a raó de $v$ (metres per segon) entre la separació entre bits. L’exterior va al triple de velocitat: el triple de bits per segon.'
+        - texto: Sota la interior, perquè fa les voltes més ràpid.
+          explicacion: 'Totes les pistes triguen el mateix a fer una volta.'
     pistas:
-      - 'Bits por segundo = (metros de pista por segundo) / (metros por bit).'
+      - 'Bits per segon = (metres de pista per segon) / (metres per bit).'
     pasos:
-      - titulo: Interpretación
-        desarrollo: 'Con la misma separación entre bits, los bits por segundo son proporcionales a $v = \omega R$. Por eso los datos de las pistas exteriores se leen más rápido.'
-    resultado: '**Bajo la exterior**, tres veces más que bajo la interior.'
+      - titulo: Interpretació
+        desarrollo: 'Amb la mateixa separació entre bits, els bits per segon són proporcionals a $v = \omega R$. Per això les dades de les pistes exteriors es llegeixen més ràpid.'
+    resultado: '**Sota l’exterior**, tres vegades més que sota la interior.'
 errores:
-  - error: Usar el radio en centímetros
-    explicacion: 'Con $R = 4,5$ las velocidades salen 100 veces mayores. Pasa siempre los radios a metros.'
-  - error: Pensar que todas las pistas van igual de rápido
-    explicacion: 'Comparten las rpm, pero no la velocidad lineal.'
+  - error: Fer servir el radi en centímetres
+    explicacion: 'Amb $R = 4,5$ les velocitats surten 100 vegades més grans. Passa sempre els radis a metres.'
+  - error: Pensar que totes les pistes van igual de ràpid
+    explicacion: 'Comparteixen les rpm, però no la velocitat lineal.'

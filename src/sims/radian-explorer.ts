@@ -76,7 +76,7 @@ class RadianExplorer extends HTMLElement {
 		out('R', `${fmtTrim(this.R, 1)} cm`);
 		out('s', `${fmt(s)} cm`);
 		out('phi', `φ = s / R = ${fmt(s)} / ${fmtTrim(this.R, 1)} = ${fmt(phi, 3)} rad`);
-		out('conv', `${fmtTrim(this.deg, 0)}° · π/180 = ${fmt(phi, 3)} rad  ·  ${fmt(this.deg / 360, 3)} vueltas`);
+		out('conv', `${fmtTrim(this.deg, 0)}° · π/180 = ${fmt(phi, 3)} rad  ·  ${fmt(this.deg / 360, 3)} voltes`);
 		(this.querySelector('input[data-k="deg"]') as HTMLInputElement).value = String(this.deg);
 	}
 }

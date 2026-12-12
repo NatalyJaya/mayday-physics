@@ -7,249 +7,249 @@
 
 - id: mru
   bloque: cinematica
-  titulo: Movimiento rectilíneo uniforme
+  titulo: Moviment rectilini uniforme
   sigla: MRU
   estado: proximamente
   orden: 1
-  resumen: Velocidad constante en línea recta. Gráficas posición–tiempo y problemas de encuentro entre dos móviles.
+  resumen: Velocitat constant en línia recta. Gràfiques posició–temps i problemes de trobada entre dos mòbils.
   aprenderas:
-    - Posición, desplazamiento y velocidad (y por qué puede ser negativa)
-    - La ecuación x = x₀ + v·(t − t₀) cuando un móvil sale más tarde
-    - Gráficas x–t y v–t
-    - Cuándo y dónde se cruzan dos coches
+    - Posició, desplaçament i velocitat (i per què pot ser negativa)
+    - L’equació x = x₀ + v·(t − t₀) quan un mòbil surt més tard
+    - Gràfiques x–t i v–t
+    - Quan i on es creuen dos cotxes
 
 - id: mrua
   bloque: cinematica
-  titulo: Movimiento rectilíneo uniformemente acelerado
+  titulo: Moviment rectilini uniformement accelerat
   sigla: MRUA
   estado: proximamente
   orden: 2
-  resumen: Cuando la velocidad cambia siempre al mismo ritmo. Incluye la caída libre y el lanzamiento vertical.
+  resumen: Quan la velocitat canvia sempre al mateix ritme. Inclou la caiguda lliure i el llançament vertical.
   aprenderas:
-    - Qué es la aceleración y qué significa su signo
-    - Las ecuaciones de la velocidad y de la posición
-    - Caída libre y lanzamiento vertical con g = −9,8 m/s²
-    - Gráficas v–t (rectas) y x–t (parábolas)
+    - Què és l’acceleració i què vol dir el seu signe
+    - Les equacions de la velocitat i de la posició
+    - Caiguda lliure i llançament vertical amb g = −9,8 m/s²
+    - Gràfiques v–t (rectes) i x–t (paràboles)
   requisitos: [mru]
 
 - id: movimiento-parabolico
   bloque: cinematica
-  titulo: Movimiento parabólico
+  titulo: Moviment parabòlic
   estado: disponible
   orden: 3
-  resumen: Lanzamientos horizontales y oblicuos. Un MRU en horizontal y una caída libre en vertical, a la vez.
-  esencia: Un lanzamiento son dos movimientos sencillos a la vez. En horizontal, velocidad constante; en vertical, la misma caída libre de siempre. Lo único que los une es el tiempo.
+  resumen: Llançaments horitzontals i oblics. Un MRU en horitzontal i una caiguda lliure en vertical, alhora.
+  esencia: Un llançament són dos moviments senzills alhora. En horitzontal, velocitat constant; en vertical, la mateixa caiguda lliure de sempre. L’única cosa que els uneix és el temps.
   aprenderas:
-    - Por qué el movimiento horizontal y el vertical son independientes
-    - Descomponer la velocidad inicial con seno y coseno
-    - Tiempo de vuelo, altura máxima y alcance
-    - Lanzamientos desde el suelo y desde una altura
+    - Per què el moviment horitzontal i el vertical són independents
+    - Descompondre la velocitat inicial amb sinus i cosinus
+    - Temps de vol, altura màxima i abast
+    - Llançaments des de terra i des d’una altura
   requisitos: [mru, mrua]
-  antes: 'Este tema junta dos movimientos que ya conoces:'
-  repaso: repaso-exprés-mru-y-mrua
+  antes: 'Aquest tema ajunta dos moviments que ja coneixes:'
+  repaso: repàs-exprés-mru-i-mrua
   esquema: descomposicion
   mapa:
-    - { pregunta: '¿Cuándo llega al suelo?', condicion: '\cy{y} = 0', da: 'el tiempo de vuelo (descarta t = 0 o la raíz negativa)' }
-    - { pregunta: '¿Dónde cae? (alcance)', condicion: '\cx{x}(t_{\text{vuelo}})', da: 'sustituye el tiempo de vuelo en el eje X' }
-    - { pregunta: '¿Qué altura máxima alcanza?', condicion: '\cy{v_y} = 0', da: 'el tiempo de subida; luego sustitúyelo en y' }
-    - { pregunta: '¿Con qué velocidad llega?', condicion: 'v = \sqrt{\cx{v_x}^2 + \cy{v_y}^2}', da: 'cada componente en el instante del impacto' }
-    - { pregunta: '¿Supera un obstáculo a distancia d?', condicion: '\cx{x} = d', da: 'el instante en que llega allí; luego su altura y' }
-    - { pregunta: '¿Está subiendo o bajando?', condicion: '\text{signo de } \cy{v_y}', da: 'positivo: sube · negativo: baja' }
+    - { pregunta: 'Quan arriba a terra?', condicion: '\cy{y} = 0', da: 'el temps de vol (descarta t = 0 o l’arrel negativa)' }
+    - { pregunta: 'On cau? (abast)', condicion: '\cx{x}(t_{\text{vol}})', da: 'substitueix el temps de vol a l’eix X' }
+    - { pregunta: 'Quina altura màxima assoleix?', condicion: '\cy{v_y} = 0', da: 'el temps de pujada; després substitueix-lo a y' }
+    - { pregunta: 'Amb quina velocitat arriba?', condicion: 'v = \sqrt{\cx{v_x}^2 + \cy{v_y}^2}', da: 'cada component a l’instant de l’impacte' }
+    - { pregunta: 'Supera un obstacle a distància d?', condicion: '\cx{x} = d', da: 'l’instant en què hi arriba; després la seva altura y' }
+    - { pregunta: 'Està pujant o baixant?', condicion: '\text{signe de } \cy{v_y}', da: 'positiu: puja · negatiu: baixa' }
 
 - id: movimiento-circular
   bloque: cinematica
-  titulo: Movimiento circular uniforme
+  titulo: Moviment circular uniforme
   sigla: MCU
   estado: disponible
   orden: 4
-  resumen: Giros a ritmo constante. Radianes, velocidad angular, periodo y frecuencia, y por qué hay aceleración aunque la rapidez no cambie.
-  esencia: En un MCU el objeto barre ángulos iguales en tiempos iguales. Su rapidez no cambia, pero la dirección de su velocidad sí, y eso exige una aceleración que apunta siempre al centro.
+  resumen: Girs a ritme constant. Radiants, velocitat angular, període i freqüència, i per què hi ha acceleració encara que la rapidesa no canviï.
+  esencia: En un MCU l’objecte escombra angles iguals en temps iguals. La seva rapidesa no canvia, però la direcció de la seva velocitat sí, i això exigeix una acceleració que apunta sempre al centre.
   aprenderas:
-    - Medir ángulos en radianes y pasar de vueltas y rpm a rad/s
-    - Velocidad angular, periodo y frecuencia, y cómo se relacionan
-    - La relación entre lo angular y lo lineal, s = φ·R y v = ω·R
-    - La aceleración normal (centrípeta), aₙ = v²/R = ω²·R
-    - Encuentros, engranajes y correas, y los giros de la Tierra y los satélites
+    - Mesurar angles en radiants i passar de voltes i rpm a rad/s
+    - Velocitat angular, període i freqüència, i com es relacionen
+    - La relació entre l’angular i el lineal, s = φ·R i v = ω·R
+    - L’acceleració normal (centrípeta), aₙ = v²/R = ω²·R
+    - Trobades, engranatges i corretges, i els girs de la Terra i dels satèl·lits
   requisitos: [mru]
-  antes: 'El MCU es un «MRU sobre una circunferencia». Te conviene tener fresco:'
-  repaso: repaso-exprés-del-mru-a-los-ángulos
+  antes: 'El MCU és un «MRU sobre una circumferència». Et convé tenir fresc:'
+  repaso: repàs-exprés-del-mru-als-angles
   esquema: circular
   mapa:
-    - { pregunta: '¿Te dan rpm, vueltas o el periodo?', condicion: '\cang{\omega} = \dfrac{2\pi}{T} = 2\pi f', da: 'la velocidad angular en rad/s (rpm · 2π/60)' }
-    - { pregunta: '¿Cuánto tarda en dar una vuelta?', condicion: 'T = \dfrac{2\pi}{\cang{\omega}}', da: 'el periodo; la frecuencia es f = 1/T' }
-    - { pregunta: '¿Cuántas vueltas da en un tiempo t?', condicion: '\cang{\varphi} = \cang{\omega}\,t', da: 'el ángulo en rad; divide entre 2π' }
-    - { pregunta: '¿Qué distancia recorre?', condicion: '\clin{s} = \cang{\varphi}\,R', da: 'el arco (φ en radianes, R en metros)' }
-    - { pregunta: '¿A qué velocidad va un punto?', condicion: '\clin{v} = \cang{\omega}\,R', da: 'la velocidad lineal, tangente a la trayectoria' }
-    - { pregunta: '¿Qué aceleración tiene?', condicion: '\cg{a_n} = \dfrac{\clin{v}^2}{R} = \cang{\omega}^2 R', da: 'la aceleración normal, hacia el centro' }
-    - { pregunta: '¿Cuándo se encuentran dos móviles?', condicion: '\cang{\varphi_1} = \cang{\varphi_2} + 2\pi k', da: 'el instante del encuentro (k vueltas de diferencia)' }
-    - { pregunta: '¿Correa, cadena o engranajes?', condicion: '\cang{\omega_1} R_1 = \cang{\omega_2} R_2', da: 'la velocidad angular de la otra rueda (mismo eje: misma ω)' }
+    - { pregunta: 'Et donen rpm, voltes o el període?', condicion: '\cang{\omega} = \dfrac{2\pi}{T} = 2\pi f', da: 'la velocitat angular en rad/s (rpm · 2π/60)' }
+    - { pregunta: 'Quant triga a fer una volta?', condicion: 'T = \dfrac{2\pi}{\cang{\omega}}', da: 'el període; la freqüència és f = 1/T' }
+    - { pregunta: 'Quantes voltes fa en un temps t?', condicion: '\cang{\varphi} = \cang{\omega}\,t', da: 'l’angle en rad; divideix entre 2π' }
+    - { pregunta: 'Quina distància recorre?', condicion: '\clin{s} = \cang{\varphi}\,R', da: 'l’arc (φ en radiants, R en metres)' }
+    - { pregunta: 'A quina velocitat va un punt?', condicion: '\clin{v} = \cang{\omega}\,R', da: 'la velocitat lineal, tangent a la trajectòria' }
+    - { pregunta: 'Quina acceleració té?', condicion: '\cg{a_n} = \dfrac{\clin{v}^2}{R} = \cang{\omega}^2 R', da: 'l’acceleració normal, cap al centre' }
+    - { pregunta: 'Quan es troben dos mòbils?', condicion: '\cang{\varphi_1} = \cang{\varphi_2} + 2\pi k', da: 'l’instant de la trobada (k voltes de diferència)' }
+    - { pregunta: 'Corretja, cadena o engranatges?', condicion: '\cang{\omega_1} R_1 = \cang{\omega_2} R_2', da: 'la velocitat angular de l’altra roda (mateix eix: mateixa ω)' }
 
 # ─── Dinámica ─────────────────────────────────────────────────────────────
 
 - id: leyes-de-newton
   bloque: dinamica
-  titulo: Leyes de Newton
+  titulo: Lleis de Newton
   estado: proximamente
   orden: 1
-  resumen: Inercia, F = m·a y acción–reacción. Qué hace realmente una fuerza.
+  resumen: Inèrcia, F = m·a i acció–reacció. Què fa realment una força.
   aprenderas:
-    - Por qué no hace falta una fuerza para mantener un movimiento
-    - La segunda ley como relación entre fuerza resultante y aceleración
-    - Parejas de acción y reacción
+    - Per què no cal una força per mantenir un moviment
+    - La segona llei com a relació entre força resultant i acceleració
+    - Parelles d’acció i reacció
 
 - id: fuerzas
   bloque: dinamica
-  titulo: Fuerzas habituales y planos inclinados
+  titulo: Forces habituals i plans inclinats
   estado: proximamente
   orden: 2
-  resumen: Peso, normal, rozamiento y tensión. Diagramas de fuerzas, planos inclinados y cuerpos enlazados.
+  resumen: Pes, normal, fregament i tensió. Diagrames de forces, plans inclinats i cossos enllaçats.
   aprenderas:
-    - Dibujar el diagrama de fuerzas de un cuerpo
-    - Rozamiento estático y dinámico
-    - Planos inclinados y poleas
+    - Dibuixar el diagrama de forces d’un cos
+    - Fregament estàtic i dinàmic
+    - Plans inclinats i politges
   requisitos: [leyes-de-newton]
 
 - id: dinamica-circular
   bloque: dinamica
-  titulo: Dinámica del movimiento circular
+  titulo: Dinàmica del moviment circular
   estado: proximamente
   orden: 3
-  resumen: Qué fuerza obliga a un cuerpo a girar. Curvas, peraltes y la fuerza centrípeta.
+  resumen: Quina força obliga un cos a girar. Corbes, peralts i la força centrípeta.
   aprenderas:
-    - La fuerza centrípeta no es una fuerza nueva
-    - Curvas con y sin peralte
+    - La força centrípeta no és una força nova
+    - Corbes amb peralt i sense
   requisitos: [movimiento-circular, fuerzas]
 
 - id: momento-lineal
   bloque: dinamica
-  titulo: Cantidad de movimiento e impulso
+  titulo: Quantitat de moviment i impuls
   estado: proximamente
   orden: 4
-  resumen: El momento lineal, el impulso de una fuerza y su conservación en choques y explosiones.
+  resumen: El moment lineal, l’impuls d’una força i la seva conservació en xocs i explosions.
   aprenderas:
-    - Momento lineal p = m·v
-    - Impulso y por qué los airbags funcionan
-    - Conservación en choques y explosiones
+    - Moment lineal p = m·v
+    - Impuls i per què funcionen els coixins de seguretat
+    - Conservació en xocs i explosions
   requisitos: [leyes-de-newton]
 
 - id: estatica
   bloque: dinamica
-  titulo: Estática y momento de una fuerza
+  titulo: Estàtica i moment d’una força
   estado: proximamente
   orden: 5
-  resumen: Cuándo un cuerpo está en equilibrio. Momento de una fuerza, palancas y sólido rígido.
+  resumen: Quan un cos està en equilibri. Moment d’una força, palanques i sòlid rígid.
   aprenderas:
-    - Condiciones de equilibrio
-    - Momento de una fuerza respecto a un punto
+    - Condicions d’equilibri
+    - Moment d’una força respecte a un punt
   requisitos: [fuerzas]
 
 # ─── Trabajo y energía ────────────────────────────────────────────────────
 
 - id: trabajo-potencia
   bloque: energia
-  titulo: Trabajo y potencia
+  titulo: Treball i potència
   estado: proximamente
   orden: 1
-  resumen: Cuándo una fuerza «trabaja» y lo rápido que lo hace. Rendimiento de máquinas.
+  resumen: Quan una força «treballa» i com de ràpid ho fa. Rendiment de màquines.
   aprenderas:
-    - Trabajo de una fuerza constante
-    - Potencia y rendimiento
+    - Treball d’una força constant
+    - Potència i rendiment
 
 - id: energia-mecanica
   bloque: energia
-  titulo: Energía cinética y potencial
+  titulo: Energia cinètica i potencial
   estado: proximamente
   orden: 2
-  resumen: La energía del movimiento y la de la posición. Teorema de las fuerzas vivas.
+  resumen: L’energia del moviment i la de la posició. Teorema de les forces vives.
   aprenderas:
-    - Energía cinética y teorema del trabajo y la energía
-    - Energía potencial gravitatoria y elástica
+    - Energia cinètica i teorema del treball i l’energia
+    - Energia potencial gravitatòria i elàstica
   requisitos: [trabajo-potencia]
 
 - id: conservacion-energia
   bloque: energia
-  titulo: Conservación de la energía
+  titulo: Conservació de l’energia
   estado: proximamente
   orden: 3
-  resumen: Sistemas conservativos y no conservativos. Resolver un lanzamiento con energía en una sola línea.
+  resumen: Sistemes conservatius i no conservatius. Resoldre un llançament amb energia en una sola línia.
   aprenderas:
-    - Conservación de la energía mecánica
-    - Qué pasa con la energía cuando hay rozamiento
+    - Conservació de l’energia mecànica
+    - Què passa amb l’energia quan hi ha fregament
   requisitos: [energia-mecanica]
 
 - id: termodinamica
   bloque: energia
-  titulo: Calor y temperatura
+  titulo: Calor i temperatura
   estado: proximamente
   orden: 4
-  resumen: Variables termodinámicas, transferencias de energía y el primer principio.
+  resumen: Variables termodinàmiques, transferències d’energia i el primer principi.
   aprenderas:
-    - Diferencia entre calor y temperatura
-    - Primer principio de la termodinámica
+    - Diferència entre calor i temperatura
+    - Primer principi de la termodinàmica
 
 # ─── Ampliación ───────────────────────────────────────────────────────────
 
 - id: gravitacion-universal
   bloque: gravitacion
-  titulo: Leyes de Kepler y gravitación universal
+  titulo: Lleis de Kepler i gravitació universal
   estado: proximamente
   orden: 1
-  resumen: Cómo se mueven los planetas y la ley que lo explica todo con una sola fórmula.
+  resumen: Com es mouen els planetes i la llei que ho explica tot amb una sola fórmula.
   aprenderas:
-    - Las tres leyes de Kepler
-    - Ley de la gravitación universal
+    - Les tres lleis de Kepler
+    - Llei de la gravitació universal
   requisitos: [dinamica-circular]
 
 - id: campo-gravitatorio
   bloque: gravitacion
-  titulo: Campo gravitatorio
+  titulo: Camp gravitatori
   estado: proximamente
   orden: 2
-  resumen: La gravedad como una propiedad del espacio alrededor de una masa. Por qué g vale 9,8 m/s².
+  resumen: La gravetat com una propietat de l’espai al voltant d’una massa. Per què g val 9,8 m/s².
   aprenderas:
-    - Intensidad del campo gravitatorio
-    - Energía potencial gravitatoria a gran escala
+    - Intensitat del camp gravitatori
+    - Energia potencial gravitatòria a gran escala
   requisitos: [gravitacion-universal]
 
 - id: mas
   bloque: ondas
-  titulo: Movimiento armónico simple
-  sigla: MAS
+  titulo: Moviment harmònic simple
+  sigla: MHS
   estado: proximamente
   orden: 1
-  resumen: Muelles y péndulos. El movimiento que se repite y su relación con el movimiento circular.
+  resumen: Molles i pèndols. El moviment que es repeteix i la seva relació amb el moviment circular.
   aprenderas:
-    - Amplitud, periodo, frecuencia y fase
-    - Muelles y péndulo simple
+    - Amplitud, període, freqüència i fase
+    - Molles i pèndol simple
 
 - id: ondas-mecanicas
   bloque: ondas
-  titulo: Ondas
+  titulo: Ones
   estado: proximamente
   orden: 2
-  resumen: Perturbaciones que viajan. Longitud de onda, frecuencia y velocidad de propagación.
+  resumen: Pertorbacions que viatgen. Longitud d’ona, freqüència i velocitat de propagació.
   aprenderas:
-    - Ondas transversales y longitudinales
-    - La relación v = λ·f
+    - Ones transversals i longitudinals
+    - La relació v = λ·f
   requisitos: [mas]
 
 - id: campo-electrico
   bloque: electricidad
-  titulo: Ley de Coulomb y campo eléctrico
+  titulo: Llei de Coulomb i camp elèctric
   estado: proximamente
   orden: 1
-  resumen: Fuerzas entre cargas y la idea de campo eléctrico.
+  resumen: Forces entre càrregues i la idea de camp elèctric.
   aprenderas:
-    - Ley de Coulomb
-    - Campo y potencial eléctrico
+    - Llei de Coulomb
+    - Camp i potencial elèctric
 
 - id: corriente-electrica
   bloque: electricidad
-  titulo: Corriente y circuitos
+  titulo: Corrent i circuits
   estado: proximamente
   orden: 2
-  resumen: Intensidad, tensión y resistencia. Ley de Ohm, energía y potencia en circuitos.
+  resumen: Intensitat, tensió i resistència. Llei d’Ohm, energia i potència en circuits.
   aprenderas:
-    - Ley de Ohm
-    - Asociación de resistencias
-    - Energía y potencia eléctricas
+    - Llei d’Ohm
+    - Associació de resistències
+    - Energia i potència elèctriques

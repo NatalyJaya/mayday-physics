@@ -112,8 +112,8 @@ class AngleExplorer extends HTMLElement {
 		}
 		el('line', { x1: pl, x2: W - pr, y1: H - pb, y2: H - pb, class: 'axis' }, svg);
 		el('line', { x1: pl, x2: pl, y1: pt, y2: H - pb, class: 'axis' }, svg);
-		el('text', { x: W - pr, y: H - 4, class: 'tick', 'text-anchor': 'end' }, svg).textContent = 'ángulo α';
-		el('text', { x: pl + 4, y: pt + 2, class: 'tick' }, svg).textContent = 'alcance (m)';
+		el('text', { x: W - pr, y: H - 4, class: 'tick', 'text-anchor': 'end' }, svg).textContent = 'angle α';
+		el('text', { x: pl + 4, y: pt + 2, class: 'tick' }, svg).textContent = 'abast (m)';
 		const pts: [number, number][] = [];
 		for (let d = 0; d <= 90; d += 1) pts.push([X(d), Y(levelRange(this.v0, d, G))]);
 		el('path', { d: polyline(pts), class: 'curve' }, svg);
@@ -123,7 +123,7 @@ class AngleExplorer extends HTMLElement {
 		el('line', { x1: X(this.a), x2: X(b), y1: Y(R), y2: Y(R), class: 'comp-guide' }, svg);
 		el('circle', { cx: X(b), cy: Y(R), r: 6, class: 'mark-comp' }, svg);
 		el('circle', { cx: X(this.a), cy: Y(R), r: 6.5, class: 'mark-main' }, svg);
-		el('text', { x: X(45), y: Y(Rmax) - 6, class: 'tick', 'text-anchor': 'middle' }, svg).textContent = `máx. ${fmt(Rmax, 1)} m`;
+		el('text', { x: X(45), y: Y(Rmax) - 6, class: 'tick', 'text-anchor': 'middle' }, svg).textContent = `màx. ${fmt(Rmax, 1)} m`;
 	}
 }
 

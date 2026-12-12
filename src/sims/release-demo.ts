@@ -35,7 +35,7 @@ class ReleaseDemo extends HTMLElement {
 			this.released = { a: this.phi, t: 0 };
 			btn.disabled = true;
 			if (!this.clock.playing) this.clock.play();
-			this.say(`Soltada en φ = ${fmtTrim(((this.phi % (2 * Math.PI)) * 180) / Math.PI, 0)}°. Sigue recta, tangente a la circunferencia.`);
+			this.say(`Deixada anar a φ = ${fmtTrim(((this.phi % (2 * Math.PI)) * 180) / Math.PI, 0)}°. Segueix recta, tangent a la circumferència.`);
 		});
 		this.querySelector('.reset')!.addEventListener('click', () => {
 			this.released = null;
@@ -70,7 +70,7 @@ class ReleaseDemo extends HTMLElement {
 		clear(this.dyn);
 		el('circle', { cx: CX, cy: CY, r: RP, class: 'mc-ghost' }, this.dyn);
 		el('circle', { cx: CX, cy: CY, r: 6, class: 'mc-center' }, this.dyn);
-		el('text', { x: CX, y: CY + 26, class: 'tick', 'text-anchor': 'middle' }, this.dyn).textContent = 'mano';
+		el('text', { x: CX, y: CY + 26, class: 'tick', 'text-anchor': 'middle' }, this.dyn).textContent = 'mà';
 		const vpx = OMEGA * RP; // px/s
 		if (!this.released) {
 			const P = polar(CX, CY, RP, this.phi);

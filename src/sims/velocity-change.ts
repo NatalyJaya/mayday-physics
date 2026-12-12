@@ -81,7 +81,7 @@ class VelocityChange extends HTMLElement {
 		el('text', { x: M.x + 10, y: M.y + Math.min(dv * PXV, RP - 10) / 2 + 12, class: 'lbl-a' }, this.dyn).textContent = 'Δv';
 
 		// Triángulo: v₁ y v₂ desde el mismo origen; Δv = v₂ − v₁ une sus puntas
-		el('text', { x: TX, y: 40, class: 'label', 'text-anchor': 'middle' }, this.dyn).textContent = 'Los dos vectores, desde un mismo punto';
+		el('text', { x: TX, y: 40, class: 'label', 'text-anchor': 'middle' }, this.dyn).textContent = 'Els dos vectors, des d’un mateix punt';
 		el('circle', { cx: TX, cy: TY, r: 4, class: 'mc-center' }, this.dyn);
 		const e1 = { x: TX + t1.x * L, y: TY + t1.y * L },
 			e2 = { x: TX + t2.x * L, y: TY + t2.y * L };
@@ -97,7 +97,7 @@ class VelocityChange extends HTMLElement {
 		const an = normalAccel(OMEGA, R);
 		const out = (k: string, txt: string) => (this.querySelector(`[data-out="${k}"]`)!.textContent = txt);
 		out('dphi', `${fmtTrim(this.dphiDeg, 0)}° (Δt = ${fmt(dt, 3)} s)`);
-		out('dv', `|Δv| = ${fmt(dv)} m/s, aunque |v₁| = |v₂| = ${fmtTrim(v, 1)} m/s`);
+		out('dv', `|Δv| = ${fmt(dv)} m/s, encara que |v₁| = |v₂| = ${fmtTrim(v, 1)} m/s`);
 		out('am', `|Δv| / Δt = ${fmt(dv)} / ${fmt(dt, 3)} = ${fmt(am)} m/s²`);
 		out('an', `v²/R = ${fmtTrim(v, 1)}² / ${fmtTrim(R, 1)} = ${fmt(an)} m/s²  (${fmtTrim((am / an) * 100, 1)} %)`);
 	}

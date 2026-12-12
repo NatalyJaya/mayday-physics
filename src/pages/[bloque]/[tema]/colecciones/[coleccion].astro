@@ -40,8 +40,8 @@ const groups = await Promise.all(
 	})),
 );
 const total = groups.reduce((n, g) => n + 1 + g.variants.length, 0);
-const fecha = new Date(col.data.fecha).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
-const LEVEL = ['Más fácil', 'Un paso más', 'Reto'];
+const fecha = new Date(col.data.fecha).toLocaleDateString('ca-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+const LEVEL = ['Més fàcil', 'Un pas més', 'Repte'];
 const exam = col.data.tipo === 'examen';
 const review = col.data.tipo === 'repaso';
 const base = col.data.basada_en ? await getEntry('colecciones', col.data.basada_en) : undefined;
@@ -54,19 +54,19 @@ const siblings = exam ? (await getCollections(topic.id)).filter((c) => c.data.ti
 			items={[
 				{ label: block?.data.titulo ?? '', href: blockUrl(topic.data.bloque.id) },
 				{ label: topic.data.titulo, href: topicUrl(topic) },
-				{ label: '6. Práctica', href: stageUrl(topic, 'practica') },
+				{ label: '6. Pràctica', href: stageUrl(topic, 'practica') },
 				{ label: col.data.corto },
 			]}
 		/>
 		{
 			exam ? (
 				<p class="eyebrow">
-					<Icon name="clock" size={14} /> Examen de práctica{col.data.minutos && ` · ${col.data.minutos} min`}
+					<Icon name="clock" size={14} /> Examen de pràctica{col.data.minutos && ` · ${col.data.minutos} min`}
 				</p>
 			) : review ? (
-				<p class="eyebrow"><Icon name="book" size={14} /> Review · hoja de repaso</p>
+				<p class="eyebrow"><Icon name="book" size={14} /> Review · full de repàs</p>
 			) : (
-				<p class="eyebrow"><Icon name="layers" size={14} /> Colección de clase · {fecha}</p>
+				<p class="eyebrow"><Icon name="layers" size={14} /> Col·lecció de classe · {fecha}</p>
 			)
 		}
 		<h1>{col.data.titulo}</h1>
@@ -74,28 +74,28 @@ const siblings = exam ? (await getCollections(topic.id)).filter((c) => c.data.ti
 		{
 			exam ? (
 				<p class="muted count">
-					{groups.length} ejercicios de nivel examen
+					{groups.length} exercicis de nivell d’examen
 					{base && (
 						<>
-							{' '}basados en la <a href={collectionUrl(topic, base.id)}>{base.data.titulo.charAt(0).toLowerCase() + base.data.titulo.slice(1)}</a>
+							{' '}basats en el <a href={collectionUrl(topic, base.id)}>{base.data.titulo.charAt(0).toLowerCase() + base.data.titulo.slice(1)}</a>
 						</>
 					)}
-					. Cada uno tiene pistas y la solución explicada, pero intenta resolverlo entero antes de mirarlas.
+					. Cadascun té pistes i la solució explicada, però intenta resoldre’l sencer abans de mirar-les.
 				</p>
 			) : review ? (
 				<p class="muted count">
-					{groups.length} ejercicios. Cada uno tiene casillas para tus respuestas, pistas y la solución paso a paso.
+					{groups.length} exercicis. Cadascun té caselles per a les teves respostes, pistes i la solució pas a pas.
 				</p>
 			) : (
 				<p class="muted count">
-					{groups.length} problemas y {total - groups.length} variantes. Empieza por el problema; cuando lo entiendas, haz sus variantes en orden.
+					{groups.length} problemes i {total - groups.length} variants. Comença pel problema; quan l’entenguis, fes-ne les variants en ordre.
 				</p>
 			)
 		}
 		{
 			(exam || review) && col.data.instrucciones.length > 0 && (
 				<div class="card rules">
-					<strong>Antes de empezar</strong>
+					<strong>Abans de començar</strong>
 					<ul>
 						{col.data.instrucciones.map((i) => (
 							<li>{i}</li>
@@ -106,7 +106,7 @@ const siblings = exam ? (await getCollections(topic.id)).filter((c) => c.data.ti
 		}
 		{
 			siblings.length > 1 && (
-				<nav class="siblings" aria-label="Otros exámenes">
+				<nav class="siblings" aria-label="Altres exàmens">
 					{siblings.map((c) =>
 						c.id === col.id ? (
 							<span class="sib current" aria-current="page">{c.data.corto}</span>
@@ -128,26 +128,26 @@ const siblings = exam ? (await getCollections(topic.id)).filter((c) => c.data.ti
 							<span class="n">{exam || review ? i + 1 : `P${i + 1}`}</span>
 							<span class="body">
 								<span class="solved-mark">
-									<Icon name="check" size={14} /> Resuelto
+									<Icon name="check" size={14} /> Resolt
 								</span>
 								<strong class="t">{g.main.data.titulo}</strong>
 								<span class="r">{g.main.data.resumen}</span>
 								<ExerciseMeta ex={g.main.data} compact />
 								{g.main.data.visual.length > 0 && (
 									<span class="hasvis">
-										<Icon name="eye" size={14} /> Con explicación en dibujos
+										<Icon name="eye" size={14} /> Amb explicació en dibuixos
 									</span>
 								)}
 							</span>
 							<Icon name="arrow-right" />
 						</a>
 						{g.variants.length > 0 && (
-							<ol class="vars" aria-label={`Variantes de ${g.main.data.titulo}`}>
+							<ol class="vars" aria-label={`Variants de ${g.main.data.titulo}`}>
 								{g.variants.map((v, j) => (
 									<li>
 										<a class="card" href={exerciseUrl(topic, v)} data-solved-id={v.id}>
 											<span class="lvl">
-												V{j + 1} · {LEVEL[j] ?? 'Variante'}
+												V{j + 1} · {LEVEL[j] ?? 'Variant'}
 												<span class="solved-mark">
 													<Icon name="check" size={13} />
 												</span>
@@ -165,7 +165,7 @@ const siblings = exam ? (await getCollections(topic.id)).filter((c) => c.data.ti
 		</ol>
 		{source && <p class="src muted"><Icon name="quote" size={14} /> {source.data.autor}.</p>}
 		<p class="back">
-			<a href={stageUrl(topic, 'practica')}><Icon name="arrow-left" size={16} /> Todos los ejercicios del tema</a>
+			<a href={stageUrl(topic, 'practica')}><Icon name="arrow-left" size={16} /> Tots els exercicis del tema</a>
 		</p>
 	</div>
 </BaseLayout>

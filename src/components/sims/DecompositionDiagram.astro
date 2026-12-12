@@ -46,11 +46,11 @@ const data = JSON.stringify({ T, s, padL, padT, Hpx, v0, angle, axisX, ground })
 
 <figure class:list={['decomp', { compact }]} data-anim={animate ? data : undefined}>
 	<svg viewBox={`0 0 ${W} ${Ht}`} role="img" aria-labelledby={`${uid}-t ${uid}-d`}>
-		<title id={`${uid}-t`}>Un lanzamiento visto como dos movimientos</title>
+		<title id={`${uid}-t`}>Un llançament vist com dos moviments</title>
 		<desc id={`${uid}-d`}>
-			Posiciones de un proyectil a intervalos de tiempo iguales. Sus proyecciones sobre el suelo están igual de
-			separadas: movimiento uniforme. Sus proyecciones sobre el eje vertical se juntan arriba y se separan abajo:
-			movimiento acelerado.
+			Posicions d’un projectil a intervals de temps iguals. Les seves projeccions sobre el terra estan igual de
+			separades: moviment uniforme. Les seves projeccions sobre l’eix vertical s’ajunten a dalt i se separen a baix:
+			moviment accelerat.
 		</desc>
 		<!-- ejes -->
 		<line x1={axisX} y1={ground} x2={W - padR + 8} y2={ground} class="axis"></line>
@@ -88,11 +88,11 @@ const data = JSON.stringify({ T, s, padL, padT, Hpx, v0, angle, axisX, ground })
 			<figcaption>
 				<p class="key">
 					<i class="sw sw-x" />
-					<span><strong>Sombra en el suelo</strong>: avanza lo mismo en cada intervalo. Es un <strong>MRU</strong>.</span>
+					<span><strong>Ombra a terra</strong>: avança el mateix a cada interval. És un <strong>MRU</strong>.</span>
 				</p>
 				<p class="key">
 					<i class="sw sw-y" />
-					<span><strong>Sombra en la vertical</strong>: sube frenando y baja acelerando. Es un <strong>MRUA</strong>.</span>
+					<span><strong>Ombra a la vertical</strong>: puja frenant i baixa accelerant. És un <strong>MRUA</strong>.</span>
 				</p>
 			</figcaption>
 		)

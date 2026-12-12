@@ -1,108 +1,108 @@
-titulo: Diseñar una rotonda
+titulo: Dissenyar una rotonda
 tema: movimiento-circular
 orden: 102
 procedencia: original
 inspirado_en: [superprof-mcu]
-nota_fuente: Ejercicio 2 del examen de práctica B de MCU. Pregunta competencial.
+nota_fuente: Exercici 2 de l’examen de pràctica B de MCU. Pregunta competencial.
 coleccion: examen-circular-b
 dificultad: examen
 habilidades: [planteamiento, matematicas, conceptual]
-resumen: Un criterio de seguridad limita la aceleración a 0,5 g. Velocidad máxima en una rotonda y radio mínimo para una curva rápida.
+resumen: Un criteri de seguretat limita l’acceleració a 0,5 g. Velocitat màxima en una rotonda i radi mínim per a una corba ràpida.
 enunciado: |
-  Un equipo de ingeniería de carreteras usa un criterio sencillo: para que los coches no derrapen con el suelo mojado, la aceleración normal en una curva no debe superar **4,9 m/s²** (la mitad de $g$).
+  Un equip d’enginyeria de carreteres fa servir un criteri senzill: perquè els cotxes no derrapin amb el terra mullat, l’acceleració normal en una corba no ha de superar **4,9 m/s²** (la meitat de $g$).
 figura:
   tipo: circular
   estilo: pista
   radio: 'R = 30 m'
   puntos:
-    - { angulo: 120, etiqueta: 'coche', v: 'v_max = ?', a: 'aₙ ≤ 4,9 m/s²' }
+    - { angulo: 120, etiqueta: 'cotxe', v: 'v_max = ?', a: 'aₙ ≤ 4,9 m/s²' }
 datos:
-  - { simbolo: '\cg{a_{\text{max}}}', valor: '4,9\un{m/s^2}', significado: 'aceleración normal máxima admitida' }
+  - { simbolo: '\cg{a_{\text{max}}}', valor: '4,9\un{m/s^2}', significado: 'acceleració normal màxima admesa' }
 incognitas:
-  - La velocidad máxima en una rotonda de 30 m de radio.
-  - El tiempo que tarda en darle la vuelta a esa velocidad.
-  - El radio mínimo de una curva para ir a 72 km/h.
-  - Qué pasa con el radio si se duplica la velocidad.
+  - La velocitat màxima en una rotonda de 30 m de radi.
+  - El temps que triga a fer-hi la volta a aquesta velocitat.
+  - El radi mínim d’una corba per anar a 72 km/h.
+  - Què passa amb el radi si es duplica la velocitat.
 conceptos:
   - '$\cg{a_n} = \dfrac{\clin{v}^2}{R} \le \cg{a_{\text{max}}}$'
-  - '$\clin{v_{\text{max}}} = \sqrt{\cg{a_{\text{max}}}R}$ y $R_{\text{min}} = \dfrac{\clin{v}^2}{\cg{a_{\text{max}}}}$'
+  - '$\clin{v_{\text{max}}} = \sqrt{\cg{a_{\text{max}}}R}$ i $R_{\text{min}} = \dfrac{\clin{v}^2}{\cg{a_{\text{max}}}}$'
 apartados:
   - id: a
-    enunciado: ¿Cuál es la velocidad máxima recomendada en una rotonda de 30 m de radio? Dala en m/s y en km/h. ¿Cuánto tarda un coche en darle la vuelta completa a esa velocidad?
+    enunciado: Quina és la velocitat màxima recomanada en una rotonda de 30 m de radi? Dona-la en m/s i en km/h. Quant triga un cotxe a fer-hi la volta completa a aquesta velocitat?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: '\clin{v_{\text{max}}}'
-          etiqueta: Velocidad máxima
+          etiqueta: Velocitat màxima
           unidad: m/s
           valor: 12.12
           trampas:
-            - { valor: 147, explicacion: 'Eso es $v^2$. Falta la raíz cuadrada.' }
-            - { valor: 0.1633, explicacion: 'Has dividido $a/R$: eso es $\omega^2$. La velocidad lineal es $\sqrt{aR}$.' }
+            - { valor: 147, explicacion: 'Això és $v^2$. Falta l’arrel quadrada.' }
+            - { valor: 0.1633, explicacion: 'Has dividit $a/R$: això és $\omega^2$. La velocitat lineal és $\sqrt{aR}$.' }
         - simbolo: '\clin{v_{\text{max}}}'
-          etiqueta: Velocidad máxima
+          etiqueta: Velocitat màxima
           unidad: km/h
           valor: 43.65
           trampas:
-            - { valor: 3.368, explicacion: 'Para pasar de m/s a km/h se multiplica por 3,6.' }
+            - { valor: 3.368, explicacion: 'Per passar de m/s a km/h es multiplica per 3,6.' }
         - simbolo: 'T'
-          etiqueta: Tiempo de una vuelta
+          etiqueta: Temps d’una volta
           unidad: s
           valor: 15.55
           trampas:
-            - { valor: 2.474, explicacion: 'Has dividido $R/v$. Una vuelta son $2\pi R$.' }
+            - { valor: 2.474, explicacion: 'Has dividit $R/v$. Una volta són $2\pi R$.' }
     pistas:
-      - 'Despeja $v$ de $a_n = v^2/R$.'
+      - 'Aïlla $v$ de $a_n = v^2/R$.'
       - '$T = 2\pi R/v$.'
     pasos:
-      - titulo: Velocidad máxima
+      - titulo: Velocitat màxima
         desarrollo: |
           $$\clin{v_{\text{max}}} = \sqrt{\cg{a_{\text{max}}}\,R} = \sqrt{4,9\cdot 30} \approx 12,1\un{m/s} \approx 43,6\un{km/h}$$
-        porque: 'Por eso las rotondas urbanas suelen señalizarse a 40 km/h.'
-      - titulo: Periodo
+        porque: 'Per això les rotondes urbanes se solen senyalitzar a 40 km/h.'
+      - titulo: Període
         desarrollo: '$T = \dfrac{2\pi\cdot 30}{12,12} \approx 15,5$ s.'
-    resultado: '$v_{\text{max}} \approx$ **12,1 m/s ≈ 44 km/h** y $T \approx$ **15,5 s**.'
+    resultado: '$v_{\text{max}} \approx$ **12,1 m/s ≈ 44 km/h** i $T \approx$ **15,5 s**.'
   - id: b
-    enunciado: En una carretera se quiere poder tomar una curva a 72 km/h. ¿Qué radio mínimo debe tener?
+    enunciado: En una carretera es vol poder prendre una corba a 72 km/h. Quin radi mínim ha de tenir?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 'R_{\text{min}}'
-          etiqueta: Radio mínimo
+          etiqueta: Radi mínim
           unidad: m
           valor: 81.63
           trampas:
-            - { valor: 1058, explicacion: 'Has usado 72 km/h sin pasar a m/s.' }
-            - { valor: 4.08, explicacion: 'Has usado $v$ sin elevar al cuadrado.' }
+            - { valor: 1058, explicacion: 'Has fet servir 72 km/h sense passar a m/s.' }
+            - { valor: 4.08, explicacion: 'Has fet servir $v$ sense elevar-la al quadrat.' }
     pistas:
       - '72 km/h = 20 m/s.'
-      - 'Despeja $R$ de $a_n = v^2/R$.'
+      - 'Aïlla $R$ de $a_n = v^2/R$.'
     pasos:
-      - titulo: Radio mínimo
+      - titulo: Radi mínim
         desarrollo: |
           $$R_{\text{min}} = \frac{\clin{v}^2}{\cg{a_{\text{max}}}} = \frac{20^2}{4,9} \approx 81,6\un{m}$$
-        porque: 'Con un radio menor, la aceleración necesaria superaría el límite: es una curva **mínima**, no máxima.'
+        porque: 'Amb un radi menor, l’acceleració necessària superaria el límit: és un radi **mínim**, no màxim.'
     resultado: '$R_{\text{min}} \approx$ **82 m**.'
   - id: c
-    enunciado: 'Si se quisiera tomar la curva al doble de velocidad (144 km/h), ¿cómo debería ser el radio?'
+    enunciado: 'Si es volgués prendre la corba al doble de velocitat (144 km/h), com hauria de ser el radi?'
     respuesta:
       tipo: opciones
       opciones:
-        - texto: El doble, unos 163 m.
-          explicacion: 'Con $R = v^2/a$, el radio depende del **cuadrado** de la velocidad.'
-        - texto: Cuatro veces mayor, unos 327 m.
+        - texto: El doble, uns 163 m.
+          explicacion: 'Amb $R = v^2/a$, el radi depèn del **quadrat** de la velocitat.'
+        - texto: Quatre vegades més gran, uns 327 m.
           correcta: true
-          explicacion: '$(2v)^2 = 4v^2$: el radio mínimo se multiplica por 4. Por eso las curvas de autopista son tan abiertas.'
-        - texto: La mitad, porque a más velocidad la curva se toma antes.
-          explicacion: 'A más velocidad hace falta más radio, no menos, para no superar la aceleración permitida.'
+          explicacion: '$(2v)^2 = 4v^2$: el radi mínim es multiplica per 4. Per això les corbes d’autopista són tan obertes.'
+        - texto: La meitat, perquè a més velocitat la corba es pren abans.
+          explicacion: 'A més velocitat cal més radi, no menys, per no superar l’acceleració permesa.'
     pistas:
-      - '¿Cómo depende $R_{\text{min}}$ de $v$?'
+      - 'Com depèn $R_{\text{min}}$ de $v$?'
     pasos:
-      - titulo: Dependencia cuadrática
-        desarrollo: '$R_{\text{min}}\propto v^2$: doble de velocidad, cuádruple de radio.'
-    resultado: '**Cuatro veces mayor.**'
+      - titulo: Dependència quadràtica
+        desarrollo: '$R_{\text{min}}\propto v^2$: el doble de velocitat, el quàdruple de radi.'
+    resultado: '**Quatre vegades més gran.**'
 errores:
-  - error: Pensar que la relación entre velocidad y radio es lineal
-    explicacion: '$a_n = v^2/R$: la velocidad va al cuadrado. Duplicar la velocidad cuadruplica la aceleración en la misma curva.'
-  - error: Olvidar la raíz al despejar la velocidad
-    explicacion: 'Una velocidad de 147 m/s (530 km/h) en una rotonda es un aviso claro de que falta la raíz.'
+  - error: Pensar que la relació entre velocitat i radi és lineal
+    explicacion: '$a_n = v^2/R$: la velocitat va al quadrat. Duplicar la velocitat quadruplica l’acceleració a la mateixa corba.'
+  - error: Oblidar l’arrel en aïllar la velocitat
+    explicacion: 'Una velocitat de 147 m/s (530 km/h) en una rotonda és un avís clar que falta l’arrel.'

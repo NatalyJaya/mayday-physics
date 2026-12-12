@@ -1,13 +1,13 @@
-titulo: Ayuda humanitaria desde un avión
+titulo: Ajuda humanitària des d’un avió
 tema: movimiento-parabolico
 orden: 1
 procedencia: original
 inspirado_en: [ermengol-estiu-2026]
 dificultad: intermedio
 habilidades: [unidades, planteamiento, vectores, conceptual]
-resumen: Un avión suelta un paquete. Cambio de unidades, dónde soltarlo y con qué velocidad llega al suelo.
+resumen: Un avió deixa anar un paquet. Canvi d’unitats, on deixar-lo anar i amb quina velocitat arriba a terra.
 enunciado: |
-  Un avión vuela horizontalmente a **500 m** de altura y a **360 km/h**. Tiene que dejar caer un paquete de ayuda sobre un campamento. Desprecia el rozamiento con el aire (el paracaídas se abre muy cerca del suelo).
+  Un avió vola horitzontalment a **500 m** d’altura i a **360 km/h**. Ha de deixar caure un paquet d’ajuda sobre un campament. Menysprea el fregament amb l’aire (el paracaigudes s’obre molt a prop de terra).
 figura:
   tipo: lanzamiento
   v0: 100
@@ -16,108 +16,108 @@ figura:
   soporte: avion
   etiquetas: { v0: 'v = 360 km/h', alcance: 'd = ?' }
 datos:
-  - { simbolo: 'y_0', valor: '500\un{m}', significado: 'altura del avión' }
-  - { simbolo: '\cx{v_{0x}}', valor: '360\un{km/h}', significado: 'el paquete sale con la velocidad del avión' }
-  - { simbolo: '\cy{v_{0y}}', valor: '0', significado: 'el avión vuela en horizontal' }
-  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'hacia abajo' }
+  - { simbolo: 'y_0', valor: '500\un{m}', significado: 'altura de l’avió' }
+  - { simbolo: '\cx{v_{0x}}', valor: '360\un{km/h}', significado: 'el paquet surt amb la velocitat de l’avió' }
+  - { simbolo: '\cy{v_{0y}}', valor: '0', significado: 'l’avió vola en horitzontal' }
+  - { simbolo: '\cg{g}', valor: '-9,8\un{m/s^2}', significado: 'cap avall' }
 incognitas:
-  - La velocidad del avión en m/s.
-  - El tiempo que tarda el paquete en llegar al suelo.
-  - A qué distancia horizontal del campamento hay que soltarlo.
-  - Con qué velocidad llega al suelo.
+  - La velocitat de l’avió en m/s.
+  - El temps que triga el paquet a arribar a terra.
+  - A quina distància horitzontal del campament cal deixar-lo anar.
+  - Amb quina velocitat arriba a terra.
 interpretacion: |
-  Al soltarlo, el paquete **no cae en vertical**. Lleva la misma velocidad horizontal que el avión, así que es un **lanzamiento horizontal** a 360 km/h desde 500 m. Por eso hay que soltarlo antes de pasar por encima del campamento.
+  En deixar-lo anar, el paquet **no cau en vertical**. Porta la mateixa velocitat horitzontal que l’avió, així que és un **llançament horitzontal** a 360 km/h des de 500 m. Per això cal deixar-lo anar abans de passar per sobre del campament.
 conceptos:
-  - 'De km/h a m/s se divide entre 3,6.'
-  - '$\cx{x} = \cx{v_{0x}}\,t$ e $\cy{y} = 500 - 4,9\,t^2$.'
+  - 'De km/h a m/s es divideix entre 3,6.'
+  - '$\cx{x} = \cx{v_{0x}}\,t$ i $\cy{y} = 500 - 4,9\,t^2$.'
 apartados:
   - id: a
-    enunciado: ¿A cuántos m/s vuela el avión?
+    enunciado: A quants m/s vola l’avió?
     respuesta:
       tipo: numerica
       campos:
         - simbolo: 'v'
-          etiqueta: Velocidad del avión
+          etiqueta: Velocitat de l’avió
           unidad: m/s
           valor: 100
           trampas:
-            - { valor: 1296, explicacion: 'Has multiplicado por 3,6. De km/h a m/s se **divide**: un m/s es más que un km/h.' }
+            - { valor: 1296, explicacion: 'Has multiplicat per 3,6. De km/h a m/s es **divideix**: un m/s és més que un km/h.' }
     pistas:
-      - '1 km = 1000 m y 1 h = 3600 s.'
+      - '1 km = 1000 m i 1 h = 3600 s.'
     pasos:
-      - titulo: Factores de conversión
+      - titulo: Factors de conversió
         desarrollo: |
           $$360\ \frac{\text{km}}{\text{h}}\cdot\frac{1000\ \text{m}}{1\ \text{km}}\cdot\frac{1\ \text{h}}{3600\ \text{s}} = 100\un{m/s}$$
-        porque: 'Cada factor vale 1 (es lo mismo arriba y abajo), así que no cambia la velocidad, solo sus unidades.'
+        porque: 'Cada factor val 1 (és el mateix a dalt i a baix), així que no canvia la velocitat, només les seves unitats.'
     resultado: '360 km/h = **100 m/s**.'
   - id: b
-    enunciado: ¿Cuánto tarda el paquete en llegar al suelo? ¿A qué distancia horizontal del campamento hay que soltarlo?
+    enunciado: Quant triga el paquet a arribar a terra? A quina distància horitzontal del campament cal deixar-lo anar?
     respuesta:
       tipo: numerica
       campos:
-        - { simbolo: 't', etiqueta: 'Tiempo de caída', unidad: s, valor: 10.10 }
+        - { simbolo: 't', etiqueta: 'Temps de caiguda', unidad: s, valor: 10.10 }
         - simbolo: '\cx{d}'
-          etiqueta: Distancia horizontal antes del campamento
+          etiqueta: Distància horitzontal abans del campament
           unidad: m
           valor: 1010
           trampas:
-            - { valor: 3636, explicacion: 'Has usado 360 sin pasarlo a m/s. Con el tiempo en segundos, la velocidad tiene que ir en m/s.' }
+            - { valor: 3636, explicacion: 'Has fet servir 360 sense passar-lo a m/s. Amb el temps en segons, la velocitat ha d’anar en m/s.' }
     pistas:
-      - El tiempo de caída solo depende de la altura.
-      - 'Mientras cae, el paquete avanza en horizontal a 100 m/s.'
+      - El temps de caiguda només depèn de l’altura.
+      - 'Mentre cau, el paquet avança en horitzontal a 100 m/s.'
     pasos:
-      - titulo: Tiempo de caída
+      - titulo: Temps de caiguda
         desarrollo: |
           $$0 = 500 - 4,9\,t^2 \;\Rightarrow\; t = \sqrt{\frac{500}{4,9}} = 10,1\un{s}$$
-      - titulo: Distancia horizontal
+      - titulo: Distància horitzontal
         desarrollo: |
           $$\cx{d} = 100\cdot 10,1 = 1010\un{m} \approx 1,0\un{km}$$
-        porque: Es lo que avanza en horizontal durante la caída. El piloto tiene que soltarlo un kilómetro antes de llegar.
-    resultado: 'Tarda **10,1 s** y hay que soltarlo unos **1010 m** antes del campamento.'
+        porque: És el que avança en horitzontal durant la caiguda. El pilot l’ha de deixar anar un quilòmetre abans d’arribar-hi.
+    resultado: 'Triga **10,1 s** i cal deixar-lo anar uns **1010 m** abans del campament.'
   - id: c
-    enunciado: ¿Con qué velocidad llega el paquete al suelo y qué ángulo forma con la horizontal?
+    enunciado: Amb quina velocitat arriba el paquet a terra i quin angle forma amb l’horitzontal?
     respuesta:
       tipo: numerica
       campos:
-        - { simbolo: '\cy{v_y}', etiqueta: 'Componente vertical', unidad: m/s, valor: -98.99 }
+        - { simbolo: '\cy{v_y}', etiqueta: 'Component vertical', unidad: m/s, valor: -98.99 }
         - simbolo: 'v'
-          etiqueta: Módulo
+          etiqueta: Mòdul
           unidad: m/s
           valor: 140.7
           trampas:
-            - { valor: 198.99, tolerancia: 0.01, explicacion: 'Has sumado las componentes. Son perpendiculares: se combinan con Pitágoras.' }
-        - { simbolo: '\theta', etiqueta: 'Ángulo bajo la horizontal', unidad: '°', valor: 44.71 }
+            - { valor: 198.99, tolerancia: 0.01, explicacion: 'Has sumat les components. Són perpendiculars: es combinen amb Pitàgores.' }
+        - { simbolo: '\theta', etiqueta: 'Angle sota l’horitzontal', unidad: '°', valor: 44.71 }
     pistas:
-      - '$v_x$ sigue siendo 100 m/s. $v_y = -9,8\,t$.'
+      - '$v_x$ continua sent 100 m/s. $v_y = -9,8\,t$.'
     pasos:
-      - titulo: Componentes al llegar
+      - titulo: Components en arribar
         desarrollo: |
           $$\cx{v_x} = 100\un{m/s} \qquad \cy{v_y} = -9,8\cdot 10,10 = -99,0\un{m/s}$$
-      - titulo: Módulo y ángulo
+      - titulo: Mòdul i angle
         desarrollo: |
           $$v = \sqrt{100^2 + 99,0^2} = 140,7\un{m/s} \qquad \tan\theta = \frac{99,0}{100} \;\Rightarrow\; \theta = 44,7^\circ$$
-    resultado: 'Llega a **141 m/s** (unos 507 km/h) formando **44,7°** bajo la horizontal. Sin paracaídas sería un desastre.'
+    resultado: 'Arriba a **141 m/s** (uns 507 km/h) formant **44,7°** sota l’horitzontal. Sense paracaigudes seria un desastre.'
   - id: d
-    enunciado: Si el avión sigue volando igual, ¿dónde está cuando el paquete toca el suelo?
+    enunciado: Si l’avió continua volant igual, on és quan el paquet toca a terra?
     respuesta:
       tipo: opciones
       opciones:
-        - texto: Justo encima del paquete.
+        - texto: Just a sobre del paquet.
           correcta: true
-          explicacion: 'El paquete y el avión tienen la misma velocidad horizontal (100 m/s) y la mantienen, así que avanzan exactamente igual. Visto desde el avión, el paquete cae en vertical bajo él.'
-        - texto: Por detrás del paquete, porque el paquete sale lanzado hacia delante.
-          explicacion: 'El paquete no sale más rápido que el avión: lleva su misma velocidad horizontal, ni más ni menos.'
-        - texto: Muy por delante del paquete, porque el paquete se va frenando.
-          explicacion: 'En la realidad el aire frena el paquete y se queda algo atrás. Pero sin rozamiento, que es nuestro modelo, nada frena su movimiento horizontal.'
+          explicacion: 'El paquet i l’avió tenen la mateixa velocitat horitzontal (100 m/s) i la mantenen, així que avancen exactament igual. Vist des de l’avió, el paquet cau en vertical sota seu.'
+        - texto: Per darrere del paquet, perquè el paquet surt llançat cap endavant.
+          explicacion: 'El paquet no surt més ràpid que l’avió: porta la mateixa velocitat horitzontal, ni més ni menys.'
+        - texto: Molt per davant del paquet, perquè el paquet es va frenant.
+          explicacion: 'En la realitat l’aire frena el paquet i es queda una mica enrere. Però sense fregament, que és el nostre model, res no frena el seu moviment horitzontal.'
     pistas:
-      - Compara la velocidad horizontal del avión y la del paquete durante la caída.
+      - Compara la velocitat horitzontal de l’avió i la del paquet durant la caiguda.
     pasos:
-      - titulo: Misma velocidad horizontal
-        desarrollo: 'Los dos avanzan $100\cdot 10,1 = 1010$ m durante la caída: el avión está justo encima.'
-    resultado: '**Justo encima.** En el modelo sin rozamiento, el paquete siempre está en la vertical del avión.'
+      - titulo: La mateixa velocitat horitzontal
+        desarrollo: 'Tots dos avancen $100\cdot 10,1 = 1010$ m durant la caiguda: l’avió és just a sobre.'
+    resultado: '**Just a sobre.** En el model sense fregament, el paquet sempre és a la vertical de l’avió.'
 errores:
-  - error: Pensar que el paquete cae en vertical en cuanto se suelta
-    explicacion: El paquete conserva la velocidad horizontal que tenía en el avión. Es la misma idea que la pelota que cae dentro de un tren.
-  - error: Mezclar km/h con segundos
-    explicacion: 'Con $g$ en m/s², todo tiene que estar en el SI. Pasa las velocidades a m/s antes de empezar.'
+  - error: Pensar que el paquet cau en vertical tan bon punt es deixa anar
+    explicacion: El paquet conserva la velocitat horitzontal que tenia a l’avió. És la mateixa idea que la pilota que cau dins d’un tren.
+  - error: Barrejar km/h amb segons
+    explicacion: 'Amb $g$ en m/s², tot ha d’estar en el SI. Passa les velocitats a m/s abans de començar.'
 laboratorio: { v0: 100, angulo: 0, h0: 500 }
