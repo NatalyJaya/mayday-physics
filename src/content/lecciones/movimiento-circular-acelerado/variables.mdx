@@ -1,0 +1,208 @@
+---
+tema: movimiento-circular-acelerado
+etapa: variables
+titulo: Les magnituds del MCUA
+descripcion: Acceleració angular, velocitat angular inicial i final, angle i voltes, acceleració tangencial, normal i total. Què mesura cadascuna, en quines unitats, quin signe té i què és constant.
+minutos: 20
+---
+
+## Repàs exprés: del MRUA als angles
+
+El MCUA és un MRUA «enrotllat» en una circumferència. Totes les equacions tenen la mateixa forma; només cal canviar cada magnitud lineal per la seva germana angular:
+
+| | MRUA (en línia recta) | MCUA (a la circumferència) |
+| --- | --- | --- |
+| Posició | $x$ (m) | $\cang{\varphi}$ (rad) |
+| Velocitat | $v$ (m/s) | $\cang{\omega}$ (rad/s) |
+| Acceleració | $a$ (m/s²), constant | $\cang{\alpha}$ (rad/s²), constant |
+| Velocitat en un instant | $v = v_0 + a\,t$ | $\cang{\omega} = \cang{\omega_0} + \cang{\alpha}\,t$ |
+| Posició en un instant | $x = x_0 + v_0\,t + \tfrac12 a\,t^2$ | $\cang{\varphi} = \cang{\varphi_0} + \cang{\omega_0}\,t + \tfrac12\cang{\alpha}\,t^2$ |
+| Sense el temps | $v^2 = v_0^2 + 2a\,\Delta x$ | $\cang{\omega}^2 = \cang{\omega_0}^2 + 2\cang{\alpha}\,\Delta\cang{\varphi}$ |
+| Gràfica velocitat–temps | Recta de pendent $a$ | Recta de pendent $\cang{\alpha}$ |
+| Gràfica posició–temps | Paràbola | Paràbola |
+
+<Callout tipo="repaso" titulo="El que cal tenir fresc del MCU">
+	- Angles en **radiants**: 1 volta = $2\pi$ rad = 360°.
+	- **rpm → rad/s**: multiplica per $2\pi/60$. (60 rpm = 1 volta/s = $2\pi$ rad/s.)
+	- **Del gir a l’avanç**: $\clin{s} = \cang{\varphi}\,R$ i $\clin{v} = \cang{\omega}\,R$, amb angles en radiants.
+	- **Acceleració normal**: $\cg{a_n} = \clin{v}^2/R = \cang{\omega}^2 R$, cap al centre.
+
+	Tot això continua valent al MCUA **en cada instant**, amb la $\omega$ d’aquell instant.
+</Callout>
+
+## La magnitud nova: l’acceleració angular
+
+<VariableGrid>
+	<Variable
+		simbolo="\alpha"
+		nombre="Acceleració angular"
+		unidad="rad/s²"
+		eje="x"
+		mide="Quant canvia la velocitat angular **cada segon**: $\alpha = \dfrac{\Delta\omega}{\Delta t} = \dfrac{\omega - \omega_0}{t}$. Al MCUA és **constant**."
+		cambia="Com més gran, més de pressa arrenca (o es frena) el gir. Si $\alpha = 0$, el moviment és un MCU."
+		relacion="Una $\alpha$ de 5 rad/s² vol dir que $\omega$ puja 5 rad/s cada segon. Les unitats: (rad/s)/s = rad/s²."
+	/>
+	<Variable
+		simbolo="\omega_0"
+		nombre="Velocitat angular inicial"
+		unidad="rad/s"
+		eje="x"
+		mide="La velocitat angular a l’instant en què comences a comptar el temps ($t = 0$)."
+		cambia="«Parteix del repòs», «arrenca», «estava quiet» → $\omega_0 = 0$."
+		relacion="Sovint ve en **rpm**: passa-la a rad/s abans de fer res."
+	/>
+	<Variable
+		simbolo="\omega"
+		nombre="Velocitat angular (en un instant)"
+		unidad="rad/s"
+		eje="x"
+		mide="La velocitat angular en un instant $t$ concret. Al MCUA **canvia** a cada instant."
+		cambia="Creix (o decreix) linealment amb el temps."
+		relacion="$\cang{\omega} = \cang{\omega_0} + \cang{\alpha}\,t$. «S’atura» → $\omega = 0$."
+	/>
+</VariableGrid>
+
+### El signe de α
+
+Com al MRUA, el signe de l’acceleració **no** diu si el gir va cap a un costat o cap a l’altre, sinó si el ritme de gir **augmenta o disminueix**, comparat amb el sentit de gir:
+
+| Situació | Signes | Què passa |
+| --- | --- | --- |
+| Arrenca o accelera | $\omega$ i $\alpha$ **del mateix signe** | Gira cada vegada més de pressa |
+| Es frena | $\omega$ i $\alpha$ **de signe contrari** | Gira cada vegada més a poc a poc |
+| Gira a ritme constant (MCU) | $\alpha = 0$ | El ritme no canvia |
+
+<Callout tipo="ojo" titulo="Una frenada té α negativa">
+	Si prens com a positiu el sentit en què gira, una **frenada** té $\alpha < 0$. És el que surt sol de $\alpha = (\omega - \omega_0)/t$ quan $\omega < \omega_0$. Molts enunciats demanen el **mòdul** de l’acceleració angular: aleshores dona el valor sense signe, però **fes servir el signe als càlculs**.
+</Callout>
+
+<Predict
+	pregunta="Un CD gira a 50 rad/s i, en 10 s, baixa a 20 rad/s. Quant val la seva acceleració angular?"
+	opciones={[
+		{ texto: '$+3$ rad/s²', explicacion: 'El valor és 3, però la velocitat angular **disminueix**: l’acceleració té el signe contrari al del gir.' },
+		{ texto: '$-3$ rad/s²', correcta: true, explicacion: '$\\alpha = (20 - 50)/10 = -3$ rad/s². El signe menys diu que el gir es frena.' },
+		{ texto: '$-7$ rad/s²', explicacion: 'Has sumat les velocitats o les has dividit malament. És la **diferència** de velocitats angulars entre el temps.' },
+	]}
+/>
+
+## Quant ha girat: angle i voltes
+
+<VariableGrid>
+	<Variable
+		simbolo="\Delta\varphi"
+		nombre="Angle girat"
+		unidad="rad"
+		eje="x"
+		mide="L’angle total que ha escombrat el radi entre dos instants. Si l’objecte fa diverses voltes, les compta totes (pot ser molt més que $2\pi$)."
+		cambia="Ja no creix el mateix cada segon: si accelera, cada segon escombra més angle."
+		relacion="$\Delta\cang{\varphi} = \cang{\omega_0}\,t + \tfrac12\cang{\alpha}\,t^2 = \dfrac{\omega_0 + \omega}{2}\,t$"
+	/>
+	<Variable
+		simbolo="N"
+		nombre="Nombre de voltes"
+		unidad="(sense unitats)"
+		mide="Quantes voltes completes (i fraccions) fa en un interval."
+		cambia="El que pregunten moltes vegades: «quantes voltes fa abans de parar-se?»."
+		relacion="$N = \dfrac{\Delta\varphi}{2\pi}$, amb $\Delta\varphi$ en radiants."
+	/>
+	<Variable
+		simbolo="s"
+		nombre="Arc recorregut"
+		unidad="m"
+		eje="y"
+		mide="La distància recorreguda sobre la circumferència. En una roda que no patina, és el que avança el vehicle."
+		cambia="Proporcional a l’angle i al radi."
+		relacion="$\clin{s} = \Delta\cang{\varphi}\cdot R$"
+	/>
+</VariableGrid>
+
+<Callout tipo="ojo" titulo="El període i la freqüència deixen de tenir sentit">
+	Al MCU, el període era el temps d’una volta, sempre el mateix. Al MCUA **cada volta dura un temps diferent** (cada vegada menys, si accelera). Per això al MCUA **no** es parla de període ni de freqüència, tret de la freqüència **en un instant** ($f = \omega/2\pi$), per exemple quan diuen «arriba a 3000 rpm».
+</Callout>
+
+## Les tres acceleracions
+
+Aquí és on el MCUA s’allunya del MCU. Ara un punt de la circumferència té **dues** acceleracions perpendiculars.
+
+<VariableGrid>
+	<Variable
+		simbolo="a_t"
+		nombre="Acceleració tangencial"
+		unidad="m/s²"
+		eje="g"
+		tipo="vector"
+		mide="Com de pressa canvia el **mòdul** de la velocitat lineal: $a_t = \dfrac{\Delta v}{\Delta t}$. Va **al llarg de la tangent**: a favor de $\vec v$ si accelera, en contra si frena."
+		cambia="Al MCUA és **constant** (mòdul). Creix amb el radi: a la vora d’una roda és més gran que a prop de l’eix."
+		relacion="$\cg{a_t} = \cang{\alpha}\,R$. És la «$a$» del MRUA del punt que recorre la circumferència."
+	/>
+	<Variable
+		simbolo="a_n"
+		nombre="Acceleració normal (o centrípeta)"
+		unidad="m/s²"
+		eje="g"
+		tipo="vector"
+		mide="Com de pressa canvia la **direcció** de la velocitat. Apunta **cap al centre**, perpendicular a la velocitat."
+		cambia="Al MCUA **no** és constant: depèn de la velocitat angular de cada instant i creix amb el **quadrat** de $\omega$."
+		relacion="$\cg{a_n} = \cang{\omega}^2 R = \dfrac{\clin{v}^2}{R}$, amb la $\omega$ (o la $v$) **d’aquell instant**."
+	/>
+	<Variable
+		simbolo="a"
+		nombre="Acceleració total"
+		unidad="m/s²"
+		tipo="vector"
+		mide="L’acceleració «de debò» del punt: la suma vectorial $\vec a = \vec a_t + \vec a_n$."
+		cambia="Com que $a_t$ i $a_n$ són perpendiculars, el seu mòdul surt de Pitàgores. La seva direcció s’inclina cap endavant (accelera) o cap enrere (frena)."
+		relacion="$a = \sqrt{\cg{a_t}^2 + \cg{a_n}^2}$ · l’angle amb el radi: $\operatorname{tg}\theta = \dfrac{|a_t|}{a_n}$"
+	/>
+</VariableGrid>
+
+<Callout tipo="idea" titulo="Dues components perpendiculars, com als llançaments">
+	És la mateixa idea que descompondre la velocitat d’un projectil en $v_x$ i $v_y$: dues components perpendiculars i el mòdul amb Pitàgores. Aquí les dues direccions no són «horitzontal i vertical», sinó **tangent** (la del moviment) i **normal** (cap al centre), i giren amb el punt.
+</Callout>
+
+<Predict
+	pregunta="Una roda arrenca des del repòs amb α constant. Just a l’instant $t = 0$, quina acceleració té un punt de la vora?"
+	opciones={[
+		{ texto: 'Cap, perquè la roda encara està quieta.', explicacion: 'Que estigui quieta vol dir que $v = 0$, no que $a = 0$. Si no tingués acceleració, no començaria a girar mai.' },
+		{ texto: 'Només la tangencial, $a_t = \\alpha R$.', correcta: true, explicacion: 'A $t = 0$, $\\omega = 0$, així que $a_n = \\omega^2 R = 0$. Però $a_t = \\alpha R$ ja hi és des del primer instant: és el que la posa en marxa. Al principi, l’acceleració total és tangent.' },
+		{ texto: 'Només la normal, cap al centre.', explicacion: 'La normal depèn de $\\omega^2$, i a $t = 0$ val zero. Amb el temps, sí que acabarà dominant.' },
+	]}
+/>
+
+## Què és constant i què no
+
+| Magnitud | Al MCU | Al MCUA |
+| --- | --- | --- |
+| Radi $R$ | Constant | Constant |
+| Acceleració angular $\cang{\alpha}$ | 0 | **Constant** (≠ 0) |
+| Velocitat angular $\cang{\omega}$ | Constant | Canvia: $\omega_0 + \alpha t$ |
+| Velocitat lineal $\clin{v}$ (mòdul) | Constant | Canvia: $\omega R$ |
+| Acceleració tangencial $\cg{a_t}$ | 0 | **Constant** (mòdul): $\alpha R$ |
+| Acceleració normal $\cg{a_n}$ | Constant (mòdul) | Canvia: $\omega^2 R$ |
+| Acceleració total | $= a_n$, cap al centre | $\sqrt{a_t^2 + a_n^2}$, inclinada |
+| Període i freqüència | Tenen sentit | Només «en un instant» |
+
+## Punts del mateix objecte
+
+Com al MCU, tots els punts d’un mateix objecte que gira fan les voltes **alhora**:
+
+| Magnitud | Igual per a tots els punts del sòlid? |
+| --- | --- |
+| $\cang{\varphi}$, $\cang{\omega}$, $\cang{\alpha}$, voltes, temps d’arrencada | **Sí** |
+| $\clin{s} = \varphi R$, $\clin{v} = \omega R$ | No: proporcionals a $R$ |
+| $\cg{a_t} = \alpha R$, $\cg{a_n} = \omega^2 R$ i la total | No: proporcionals a $R$ |
+
+<Callout tipo="idea" titulo="L’angle de l’acceleració total no depèn del radi">
+	Com que $a_t = \alpha R$ i $a_n = \omega^2 R$ són **totes dues** proporcionals a $R$, el quocient $a_t/a_n = \alpha/\omega^2$ és el mateix per a tots els punts del disc. En un mateix instant, l’acceleració total de tots els punts forma **el mateix angle** amb el radi.
+</Callout>
+
+## Tot en unitats del SI
+
+| Si et donen… | Passa-ho a… | Com |
+| --- | --- | --- |
+| rpm (inicials o finals) | rad/s | $\cdot\,2\pi/60$ |
+| Voltes («para després de 50 voltes») | rad | $\cdot\,2\pi$ |
+| Velocitat d’un vehicle en km/h | m/s, i després $\omega = v/R$ | $\div\,3,6$ |
+| Acceleració d’un vehicle (m/s²) | $\alpha$ de les rodes | $\alpha = a_t/R$ |
+| Radi en cm, o el **diàmetre** | m (i el radi) | $R = D/2$ |
+| «rpm per segon» (rara però surt) | rad/s² | $\cdot\,2\pi/60$ |

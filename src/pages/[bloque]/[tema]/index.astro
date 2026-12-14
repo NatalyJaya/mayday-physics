@@ -5,6 +5,7 @@ import Breadcrumbs from '../../../components/layout/Breadcrumbs.astro';
 import MethodStrip from '../../../components/syllabus/MethodStrip.astro';
 import DecompositionDiagram from '../../../components/sims/DecompositionDiagram.astro';
 import CircleDiagram from '../../../components/sims/CircleDiagram.astro';
+import AccelDiagram from '../../../components/sims/AccelDiagram.astro';
 import Icon from '../../../components/ui/Icon.astro';
 import { blockUrl, collectionUrl, getCollections, getExercises, getLessons, getTopics, isAvailable, stageUrl } from '../../../lib/content';
 import { DIFFICULTIES, DIFFICULTY_IDS } from '../../../lib/taxonomy';
@@ -54,7 +55,7 @@ const map = await Promise.all(topic.data.mapa.map(async (m) => ({ q: m.pregunta,
 				</div>
 			</div>
 			<div class="card figure">
-				{topic.data.esquema === 'circular' ? <CircleDiagram animate /> : <DecompositionDiagram animate />}
+				{topic.data.esquema === 'circular' ? <CircleDiagram animate /> : topic.data.esquema === 'acelerado' ? <AccelDiagram animate /> : <DecompositionDiagram animate />}
 			</div>
 		</div>
 	</section>

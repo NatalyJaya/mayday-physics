@@ -1,0 +1,83 @@
+titulo: La broca del trepant
+tema: movimiento-circular-acelerado
+orden: 31
+procedencia: original
+inspirado_en: [uv-bosch-mcua, artur-sjo-parcial-circular-25-26]
+coleccion: examen-mcua-a
+dificultad: examen
+habilidades: [unidades, multipaso, vectores]
+resumen: 'Una broca de 8 mm passa del repòs a 2400 rpm en 0,5 s. α, voltes, acceleracions a mig camí i una pregunta de raonar sobre la direcció de l’acceleració.'
+enunciado: |
+  La broca d’un trepant té **8 mm de diàmetre**. En prémer el gallet, passa **del repòs a 2400 rpm en 0,5 s**, amb acceleració angular constant.
+
+  a) Calcula l’acceleració angular i les voltes que fa la broca mentre arrenca.
+
+  b) Calcula les acceleracions tangencial, normal i total d’un punt de la superfície de la broca a $t = 0,25$ s.
+
+  c) Raona cap a on apunta l’acceleració total d’aquest punt a $t = 0,25$ s.
+figura:
+  tipo: circular
+  estilo: disco
+  radio: 'D = 8 mm'
+  giro: '0 → 2400 rpm en 0,5 s'
+  puntos:
+    - { angulo: 45, at: 'aₜ', a: 'aₙ', atotal: 'a' }
+datos:
+  - { simbolo: 'R', valor: '4\un{mm} = 0,004\un{m}', significado: 'radi de la broca' }
+  - { simbolo: '\cang{\omega_0}', valor: '0', significado: 'parteix del repòs' }
+  - { simbolo: '\cang{\omega}', valor: '2400\un{rpm}', significado: 'velocitat angular final' }
+  - { simbolo: 't', valor: '0,5\un{s}', significado: 'durada de l’arrencada' }
+incognitas:
+  - α i les voltes durant l’arrencada.
+  - $a_t$, $a_n$ i $a$ a $t = 0,25$ s.
+  - La direcció de l’acceleració total.
+conceptos:
+  - '$\cang{\alpha} = \omega/t$; $\Delta\cang{\varphi} = \tfrac12\cang{\alpha}t^2$'
+  - '$\cg{a_t} = \cang{\alpha}R$, $\cg{a_n} = \cang{\omega}^2R$, $a = \sqrt{a_t^2 + a_n^2}$'
+apartados:
+  - id: a
+    enunciado: Calcula l’acceleració angular i les voltes que fa la broca mentre arrenca.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\alpha}', etiqueta: Acceleració angular, unidad: rad/s², valor: 502.7, trampas: [{ valor: 4800, explicacion: 'Has dividit les rpm entre el temps. Passa abans a rad/s: 2400 rpm = $80\pi$ rad/s.' }] }
+        - { simbolo: 'N', etiqueta: Voltes, unidad: voltes, valor: 10, trampas: [{ valor: 20, explicacion: 'Això seria a 40 voltes/s tota l’estona. Des del repòs, la meitat.' }] }
+    pasos:
+      - titulo: α
+        desarrollo: |
+          $$\cang{\omega} = 2400\cdot\frac{2\pi}{60} = 80\pi \approx 251,3\un{rad/s} \qquad \cang{\alpha} = \frac{80\pi}{0,5} = 160\pi \approx 502,7\un{rad/s^2}$$
+      - titulo: Voltes
+        desarrollo: |
+          $$\Delta\cang{\varphi} = \tfrac12\cdot 160\pi\cdot 0,5^2 = 20\pi\un{rad} \qquad N = \frac{20\pi}{2\pi} = 10\ \text{voltes}$$
+    resultado: '$\alpha = 160\pi \approx$ **503 rad/s²**; **10 voltes**.'
+  - id: b
+    enunciado: 'Calcula les acceleracions tangencial, normal i total d’un punt de la superfície de la broca a $t = 0,25$ s.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cg{a_t}', etiqueta: Acceleració tangencial, unidad: m/s², valor: 2.011, trampas: [{ valor: 4.021, explicacion: 'Has fet servir el diàmetre com a radi.' }] }
+        - { simbolo: '\cg{a_n}', etiqueta: Acceleració normal, unidad: m/s², valor: 63.17, trampas: [{ valor: 252.7, explicacion: 'Has fet servir la velocitat angular final. A 0,25 s la broca gira a la meitat: $40\pi$ rad/s.' }] }
+        - { simbolo: 'a', etiqueta: Acceleració total, unidad: m/s², valor: 63.20 }
+    pasos:
+      - titulo: Velocitat angular a 0,25 s
+        desarrollo: '$\cang{\omega} = 160\pi\cdot 0,25 = 40\pi \approx 125,7$ rad/s.'
+      - titulo: Components i total
+        desarrollo: |
+          $$\cg{a_t} = 160\pi\cdot 0,004 \approx 2,01\un{m/s^2} \qquad \cg{a_n} = (40\pi)^2\cdot 0,004 \approx 63,2\un{m/s^2} \qquad a = \sqrt{2,01^2 + 63,2^2} \approx 63,2\un{m/s^2}$$
+    resultado: '$a_t \approx$ **2,01 m/s²**, $a_n \approx$ **63,2 m/s²** i $a \approx$ **63,2 m/s²**.'
+  - id: c
+    enunciado: 'Cap a on apunta l’acceleració total del punt a $t = 0,25$ s?'
+    respuesta:
+      tipo: opciones
+      opciones:
+        - { texto: 'Exactament cap a l’eix, perquè és un moviment circular.', explicacion: 'Només seria així si $a_t = 0$ (MCU). Aquí la broca encara accelera.' }
+        - { texto: 'Gairebé cap a l’eix, inclinada uns 2° cap endavant.', correcta: true, explicacion: '$\operatorname{tg}\theta = a_t/a_n = 2,01/63,2 \approx 0,032$, $\theta \approx 1,8°$. Domina la normal, però hi ha una petita component cap endavant.' }
+        - { texto: 'Tangent, en el sentit del gir.', explicacion: 'Això només passa a $t = 0$, quan $a_n = 0$.' }
+        - { texto: 'A 45° entre la tangent i el radi.', explicacion: 'Això passa quan $a_t = a_n$, a $t = 1/\sqrt\alpha \approx 0,045$ s.' }
+    pasos:
+      - titulo: Angle amb el radi
+        desarrollo: '$\operatorname{tg}\theta = \dfrac{a_t}{a_n} = \dfrac{2,01}{63,2} \Rightarrow \theta \approx 1,8°$, inclinada cap al sentit del gir.'
+    resultado: '**Gairebé cap a l’eix**, inclinada uns 1,8° cap endavant.'
+errores:
+  - error: Mil·límetres sense convertir
+    explicacion: '4 mm = 0,004 m. Amb mil·límetres, les acceleracions surten 1000 vegades més grans.'

@@ -1,0 +1,62 @@
+titulo: La moto que accelera i frena
+tema: movimiento-circular-acelerado
+orden: 313
+procedencia: original
+nota_fuente: 'Variant difícil de l’exercici 2 del full «Exercicis moviment circular». Afegeix l’acceleració total en un instant intermedi i una frenada definida per la distància, no pel temps.'
+coleccion: review-mcua-joan-oro
+variante_de: review-2-cotxe-rodes
+dificultad: avanzado
+habilidades: [unidades, planteamiento, multipaso, vectores]
+resumen: Rodes de 32 cm, de 0 a 72 km/h en 8 s; acceleració total al primer segon; frenada en 40 m.
+enunciado: |
+  Una moto amb rodes de **32 cm de radi** passa de **0 a 72 km/h en 8 s**. Després frena uniformement i **s’atura en 40 m**.
+
+  Calcula les acceleracions tangencial i angular de l’arrencada, les voltes que fa cada roda en aquests 8 s, l’acceleració total d’un punt de la vora a $t = 1$ s, i l’acceleració angular i el temps de la frenada.
+datos:
+  - { simbolo: 'R', valor: '0,32\un{m}', significado: 'radi' }
+  - { simbolo: '\clin{v}', valor: '72\un{km/h} = 20\un{m/s}', significado: 'velocitat màxima' }
+  - { simbolo: 't_1', valor: '8\un{s}', significado: 'temps d’arrencada' }
+  - { simbolo: 's_2', valor: '40\un{m}', significado: 'distància de frenada' }
+conceptos:
+  - '$\cang{\alpha} = \cg{a_t}/R$ i $\cang{\omega}^2 = \cang{\omega_0}^2 + 2\cang{\alpha}\Delta\varphi$'
+  - '$a = \sqrt{\cg{a_t}^2 + \cg{a_n}^2}$'
+apartados:
+  - id: a
+    enunciado: Acceleració tangencial i angular de l’arrencada, i voltes en 8 s.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cg{a_t}', etiqueta: Acceleració tangencial, unidad: m/s², valor: 2.5 }
+        - { simbolo: '\cang{\alpha}', etiqueta: Acceleració angular, unidad: rad/s², valor: 7.813 }
+        - { simbolo: 'N', etiqueta: Voltes, unidad: voltes, valor: 39.79, trampas: [{ valor: 250, explicacion: 'Això són radiants.' }] }
+    pasos:
+      - titulo: Arrencada
+        desarrollo: '$\cg{a_t} = 20/8 = 2,5$ m/s²; $\cang{\alpha} = 2,5/0,32 \approx 7,81$ rad/s²; $\Delta\cang{\varphi} = \tfrac12\cdot 7,81\cdot 64 = 250$ rad $\approx 39,8$ voltes.'
+    resultado: '$a_t = 2,5$ m/s², $\alpha \approx 7,81$ rad/s², **39,8 voltes**.'
+  - id: b
+    enunciado: 'Acceleració normal i total d’un punt de la vora a $t = 1$ s.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cg{a_n}', etiqueta: Acceleració normal, unidad: m/s², valor: 19.53 }
+        - { simbolo: 'a', etiqueta: Acceleració total, unidad: m/s², valor: 19.69, trampas: [{ valor: 22.03, explicacion: 'Has sumat els mòduls. Són perpendiculars: Pitàgores.' }] }
+    pasos:
+      - titulo: Components a 1 s
+        desarrollo: |
+          $$\cang{\omega}(1) = 7,81\un{rad/s} \qquad \cg{a_n} = 7,81^2\cdot 0,32 \approx 19,5\un{m/s^2} \qquad a = \sqrt{2,5^2 + 19,5^2} \approx 19,7\un{m/s^2}$$
+        porque: 'Ja al primer segon l’acceleració normal domina: $a_n$ creix amb $t^2$ i $a_t$ no canvia.'
+    resultado: '$a_n \approx$ **19,5 m/s²** i $a \approx$ **19,7 m/s²**.'
+  - id: c
+    enunciado: Acceleració angular de la frenada i temps que dura.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\alpha_2}', etiqueta: Acceleració angular de frenada, unidad: rad/s², valor: -15.63, trampas: [{ valor: -31.25, explicacion: 'T’has deixat el 2 de $2\alpha\Delta\varphi$.' }] }
+        - { simbolo: 't_2', etiqueta: Temps de frenada, unidad: s, valor: 4, trampas: [{ valor: 2, explicacion: '40 m a 20 m/s són 2 s, però va frenant: la velocitat mitjana és 10 m/s.' }] }
+    pasos:
+      - titulo: Angle de frenada
+        desarrollo: '$\Delta\cang{\varphi_2} = s/R = 40/0,32 = 125$ rad; $\cang{\omega_0} = 20/0,32 = 62,5$ rad/s.'
+      - titulo: α sense temps i després el temps
+        desarrollo: |
+          $$\cang{\alpha_2} = -\frac{62,5^2}{2\cdot 125} \approx -15,6\un{rad/s^2} \qquad t_2 = \frac{62,5}{15,625} = 4\un{s}$$
+    resultado: '$\alpha_2 \approx$ **−15,6 rad/s²** i $t_2 =$ **4 s**.'

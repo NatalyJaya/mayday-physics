@@ -1,0 +1,98 @@
+titulo: Persecució a la pista de cotxes
+tema: movimiento-circular-acelerado
+orden: 33
+procedencia: original
+inspirado_en: [joan-oro-circular, yoquieroaprobar-encuentros]
+coleccion: examen-mcua-a
+dificultad: examen
+habilidades: [planteamiento, matematicas, multipaso]
+resumen: 'Un cotxet en MCU porta un quart de volta d’avantatge a un altre que arrenca des del repòs. Màxima distància, instant de la trobada i acceleració del perseguidor.'
+enunciado: |
+  En una pista circular de **2 m** de radi, el cotxet B gira a velocitat angular constant de **0,8 rad/s**. Quan B passa per un punt situat **un quart de volta** per davant del cotxet A, aquest arrenca des del repòs, en el mateix sentit, amb una acceleració angular de **0,4 rad/s²**.
+
+  a) En quin instant és màxima la distància (angular) entre tots dos? Quant val?
+
+  b) Quan atrapa A a B? Quantes voltes ha fet A?
+
+  c) Quines velocitats lineals tenen en aquell moment? Quina és l’acceleració total d’A?
+datos:
+  - { simbolo: 'R', valor: '2\un{m}', significado: 'radi de la pista' }
+  - { simbolo: '\cang{\omega_B}', valor: '0,8\un{rad/s}', significado: 'B en MCU' }
+  - { simbolo: '\cang{\varphi_{0B}}', valor: '\pi/2\un{rad}', significado: 'avantatge inicial de B' }
+  - { simbolo: '\cang{\alpha_A}', valor: '0,4\un{rad/s^2}', significado: 'A arrenca des del repòs, des de $\varphi_{0A} = 0$' }
+incognitas:
+  - L’instant i el valor de la separació màxima.
+  - L’instant de la trobada i l’angle girat per A.
+  - Les velocitats lineals i l’acceleració total d’A a la trobada.
+representacion:
+  titulo: Representació gràfica del moviment
+  texto: 'La recta és B (MCU) i la paràbola, A (MCUA). La separació vertical entre les dues és la distància angular; es troben on es tallen.'
+  figura:
+    tipo: grafica
+    titulo: Posició angular dels dos cotxets
+    x: { simbolo: 't', unidad: 's', min: 0, max: 6 }
+    y: { simbolo: 'φ', unidad: 'rad', min: 0, max: 7.5 }
+    series:
+      - { etiqueta: 'B (MCU)', eje: y, puntos: [[0, 1.571], [6, 6.371]] }
+      - { etiqueta: 'A (MCUA)', eje: x, puntos: [[0, 0], [1, 0.2], [2, 0.8], [3, 1.8], [4, 3.2], [5, 5.0], [5.443, 5.925], [6, 7.2]] }
+interpretacion: |
+  Al principi B va més ràpid i la distància **augmenta**; A accelera, i quan les dues velocitats angulars són iguals la distància és **màxima**. A partir d’aquí, A retalla fins a atrapar B. La trobada és una **equació de segon grau**.
+conceptos:
+  - '$\cang{\varphi_A} = \tfrac12\cang{\alpha_A}t^2$ i $\cang{\varphi_B} = \tfrac{\pi}{2} + \cang{\omega_B}t$'
+  - 'Separació màxima quan $\cang{\omega_A} = \cang{\omega_B}$'
+  - 'Trobada: $\cang{\varphi_A} = \cang{\varphi_B}$'
+apartados:
+  - id: a
+    enunciado: En quin instant és màxima la distància angular entre tots dos? Quant val?
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: 't', etiqueta: Instant, unidad: s, valor: 2 }
+        - { simbolo: '\Delta\varphi_{\max}', etiqueta: Separació màxima, unidad: rad, valor: 2.371, trampas: [{ valor: 0.8, explicacion: 'Has oblidat l’avantatge inicial de $\pi/2$.' }] }
+    pistas:
+      - 'Mentre B vagi més ràpid que A, la distància creix.'
+    pasos:
+      - titulo: Velocitats iguals
+        desarrollo: '$\cang{\omega_A} = 0,4\,t = 0,8 \Rightarrow t = 2$ s.'
+        porque: 'Abans, B s’escapa ($\omega_B > \omega_A$); després, A retalla.'
+      - titulo: Separació
+        desarrollo: |
+          $$\Delta\varphi = \varphi_B - \varphi_A = \tfrac{\pi}{2} + 0,8\cdot 2 - 0,2\cdot 2^2 \approx 2,37\un{rad}$$
+    resultado: 'A **$t = 2$ s**, amb **2,37 rad** de separació.'
+  - id: b
+    enunciado: Quan atrapa A a B? Quin angle ha girat A, i quantes voltes són?
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: 't', etiqueta: Instant de la trobada, unidad: s, valor: 5.443, trampas: [{ valor: 4, explicacion: 'Has oblidat l’avantatge inicial: aquesta seria la trobada si sortissin junts.' }] }
+        - { simbolo: '\cang{\varphi_A}', etiqueta: Angle girat per A, unidad: rad, valor: 5.925 }
+        - { simbolo: 'N_A', etiqueta: Voltes d’A, unidad: voltes, valor: 0.943 }
+    pistas:
+      - '$0,2\,t^2 = \tfrac{\pi}{2} + 0,8\,t$. Ordena i fes servir la fórmula de segon grau.'
+    pasos:
+      - titulo: Iguala posicions
+        desarrollo: |
+          $$0,2\,t^2 - 0,8\,t - \tfrac{\pi}{2} = 0 \ \Rightarrow\ t = \frac{0,8 + \sqrt{0,64 + 4\cdot 0,2\cdot \pi/2}}{0,4} \approx 5,44\un{s}$$
+        porque: 'L’altra arrel és negativa: no té sentit físic.'
+      - titulo: Angle i voltes
+        desarrollo: '$\cang{\varphi_A} = 0,2\cdot 5,44^2 \approx 5,93$ rad, unes **0,94 voltes**.'
+    resultado: 'A **$t \approx 5,44$ s**, quan A ha girat **5,93 rad** (0,94 voltes).'
+  - id: c
+    enunciado: 'Quines velocitats lineals tenen en aquell moment? Quina acceleració total té A?'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\clin{v_A}', etiqueta: Velocitat d’A, unidad: m/s, valor: 4.354 }
+        - { simbolo: '\clin{v_B}', etiqueta: Velocitat de B, unidad: m/s, valor: 1.6 }
+        - { simbolo: 'a_A', etiqueta: Acceleració total d’A, unidad: m/s², valor: 9.514, trampas: [{ valor: 10.28, explicacion: 'Has sumat $a_t + a_n$. Són perpendiculars.' }] }
+    pasos:
+      - titulo: Velocitats
+        desarrollo: '$\cang{\omega_A} = 0,4\cdot 5,44 \approx 2,18$ rad/s; $v_A = 2,18\cdot 2 \approx 4,35$ m/s. $v_B = 0,8\cdot 2 = 1,6$ m/s.'
+      - titulo: Acceleració d’A
+        desarrollo: |
+          $$\cg{a_t} = 0,4\cdot 2 = 0,8\un{m/s^2} \quad \cg{a_n} = 2,18^2\cdot 2 \approx 9,48\un{m/s^2} \quad a = \sqrt{0,8^2 + 9,48^2} \approx 9,51\un{m/s^2}$$
+    resultado: '$v_A \approx$ **4,35 m/s**, $v_B =$ **1,6 m/s**; $a_A \approx$ **9,51 m/s²**.'
+laboratorio: { radio: 2, omega: 0, alfa: 0.4 }
+errores:
+  - error: Pensar que la distància sempre disminueix
+    explicacion: 'Mentre $\omega_A < \omega_B$, B s’allunya. La separació és màxima quan les velocitats angulars són iguals.'

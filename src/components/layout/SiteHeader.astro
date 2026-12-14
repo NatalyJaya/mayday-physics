@@ -8,7 +8,8 @@ const path = stripBase(Astro.url.pathname);
 const links = [
 	{ href: withBase('/#temario'), label: 'Temari', active: path === '/' },
 	{ href: withBase('/cinematica/movimiento-parabolico/'), label: 'Moviment parabòlic', active: path.startsWith('/cinematica/movimiento-parabolico') },
-	{ href: withBase('/cinematica/movimiento-circular/'), label: 'MCU', active: path.startsWith('/cinematica/movimiento-circular') },
+	{ href: withBase('/cinematica/movimiento-circular/'), label: 'MCU', active: path.startsWith('/cinematica/movimiento-circular/') },
+	{ href: withBase('/cinematica/movimiento-circular-acelerado/'), label: 'MCUA', active: path.startsWith('/cinematica/movimiento-circular-acelerado') },
 	{ href: withBase('/fuentes/'), label: 'Fonts', active: path.startsWith('/fuentes') },
 ];
 ---

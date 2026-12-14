@@ -1,0 +1,64 @@
+titulo: La galleda del pou
+tema: movimiento-circular-acelerado
+orden: 14
+procedencia: original
+inspirado_en: [superprof-mcua]
+dificultad: intermedio
+habilidades: [planteamiento, conceptual, multipaso]
+resumen: Una galleda baixa des del repòs amb a = 2 m/s² desenrotllant una corda d’un torn de 10 cm. Acceleració angular, gir i voltes del torn.
+enunciado: |
+  Una galleda penja d’una corda enrotllada en un torn (un cilindre) de **10 cm** de radi. Es deixa anar des del repòs i baixa amb una acceleració constant de **2 m/s²**, desenrotllant la corda sense que rellisqui.
+figura:
+  tipo: circular
+  estilo: rueda
+  radio: 'R = 10 cm'
+  giro: 'α = ?'
+  sentido: horario
+  puntos:
+    - { angulo: 0, etiqueta: 'corda', v: 'v', at: 'aₜ = 2 m/s²' }
+datos:
+  - { simbolo: 'R', valor: '0,10\un{m}', significado: 'radi del torn' }
+  - { simbolo: 'a', valor: '2\un{m/s^2}', significado: 'acceleració de la galleda = acceleració tangencial de la vora del torn' }
+  - { simbolo: '\clin{v_0},\ \cang{\omega_0}', valor: '0', significado: 'parteix del repòs' }
+incognitas:
+  - L’acceleració angular del torn.
+  - 'Als 3 s: la velocitat de la galleda, la velocitat angular del torn, la corda desenrotllada i les voltes.'
+interpretacion: |
+  La galleda fa un **MRUA** en vertical; el torn, un **MCUA**. Com que la corda no rellisca, **la corda, la galleda i la vora del torn** van igual: $v = \omega R$, $a = a_t = \alpha R$ i la corda desenrotllada és l’arc $s = \Delta\varphi R$.
+conceptos:
+  - '$\cg{a_t} = \cang{\alpha}\,R$, $\clin{v} = \cang{\omega}\,R$, $\clin{s} = \Delta\cang{\varphi}\,R$'
+  - 'MRUA de la galleda: $v = a\,t$, $s = \tfrac12 a\,t^2$'
+apartados:
+  - id: a
+    enunciado: Calcula l’acceleració angular del torn.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\alpha}', etiqueta: Acceleració angular, unidad: rad/s², valor: 20, trampas: [{ valor: 0.2, explicacion: 'Has multiplicat per $R$. Per passar del lineal a l’angular, es divideix: $\alpha = a_t/R$.' }] }
+    pasos:
+      - titulo: Del lineal a l’angular
+        desarrollo: |
+          $$\cang{\alpha} = \frac{\cg{a_t}}{R} = \frac{2}{0,10} = 20\un{rad/s^2}$$
+        porque: 'La corda no rellisca: l’acceleració de la galleda és la tangencial de la vora del torn.'
+    resultado: '$\alpha =$ **20 rad/s²**.'
+  - id: b
+    enunciado: 'Als 3 s, calcula la velocitat de la galleda, la velocitat angular del torn, la corda desenrotllada i les voltes del torn.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\clin{v}', etiqueta: Velocitat de la galleda, unidad: m/s, valor: 6 }
+        - { simbolo: '\cang{\omega}', etiqueta: Velocitat angular del torn, unidad: rad/s, valor: 60 }
+        - { simbolo: '\clin{s}', etiqueta: Corda desenrotllada, unidad: m, valor: 9, trampas: [{ valor: 18, explicacion: 'Has fet $a\,t^2$ sense el ½.' }] }
+        - { simbolo: 'N', etiqueta: Voltes del torn, unidad: voltes, valor: 14.32, trampas: [{ valor: 90, explicacion: 'Això és l’angle en radiants.' }] }
+    pasos:
+      - titulo: La galleda (MRUA)
+        desarrollo: |
+          $$\clin{v} = a\,t = 2\cdot 3 = 6\un{m/s} \qquad \clin{s} = \tfrac12\,a\,t^2 = \tfrac12\cdot 2\cdot 9 = 9\un{m}$$
+      - titulo: El torn (MCUA)
+        desarrollo: |
+          $$\cang{\omega} = \cang{\alpha}\,t = 60\un{rad/s} \qquad \Delta\cang{\varphi} = \frac{\clin{s}}{R} = \frac{9}{0,10} = 90\un{rad} \qquad N = \frac{90}{2\pi} \approx 14,3$$
+        porque: 'Comprovació: $v = \omega R = 60\cdot 0,1 = 6$ m/s ✓ i $\tfrac12\alpha t^2 = 90$ rad ✓.'
+    resultado: '$v =$ **6 m/s**, $\omega =$ **60 rad/s**, **9 m** de corda i unes **14,3 voltes**.'
+errores:
+  - error: Multiplicar per R per passar del lineal a l’angular
+    explicacion: '$v = \omega R$ → $\omega = v/R$. Del lineal a l’angular es **divideix** pel radi.'

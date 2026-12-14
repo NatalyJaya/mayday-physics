@@ -1,0 +1,77 @@
+titulo: Un MCU i un MCUA que es retroben
+tema: movimiento-circular-acelerado
+orden: 321
+procedencia: alumno
+fuente: joan-oro-circular
+nota_fuente: 'Exercici 3 del full «Exercicis moviment circular» (INS Joan Oró). Resultat del full: 4 s i 8 rad; 4 m/s i 8 m/s.'
+coleccion: review-mcua-joan-oro
+dificultad: intermedio
+habilidades: [planteamiento, multipaso, graficas]
+resumen: Un mòbil amb MCU de 2 rad/s i un altre que arrenca amb α = 1 rad/s² surten junts. Quan i on es retroben, i amb quina velocitat lineal (R = 2 m)?
+enunciado: |
+  Dos mòbils parteixen simultàniament des del mateix punt i en el mateix sentit recorrent una trajectòria circular. El primer porta un **MCU amb una velocitat angular de 2 rad/s** i el segon fa un recorregut amb una **acceleració angular constant de valor 1 rad/s²**.
+
+  a. Quant temps tardaran a reunir-se de nou i quin angle hauran descrit en aquest instant?
+
+  b. Si la circumferència sobre la qual es mouen els mòbils és de **2 m de radi**, quina velocitat lineal té cada un dels mòbils en aquest moment?
+representacion:
+  titulo: Representació gràfica del moviment
+  texto: 'L’angle del mòbil 1 creix en línia recta; el del mòbil 2 (que surt del repòs), en paràbola. Al principi el 1 s’avança; la paràbola l’atrapa on es tallen les dues corbes.'
+  figura:
+    tipo: grafica
+    titulo: Angle girat per cada mòbil
+    x: { simbolo: 't', unidad: 's', min: 0, max: 5 }
+    y: { simbolo: 'φ', unidad: 'rad', min: 0, max: 13 }
+    series:
+      - { etiqueta: '1 (MCU)', eje: x, puntos: [[0, 0], [5, 10]] }
+      - { etiqueta: '2 (MCUA)', eje: g, puntos: [[0, 0], [0.5, 0.125], [1, 0.5], [1.5, 1.125], [2, 2], [2.5, 3.125], [3, 4.5], [3.5, 6.125], [4, 8], [4.5, 10.125], [5, 12.5]] }
+datos:
+  - { simbolo: '\cang{\omega_1}', valor: '2\un{rad/s}', significado: 'mòbil 1 (MCU)' }
+  - { simbolo: '\cang{\alpha_2}', valor: '1\un{rad/s^2}', significado: 'mòbil 2 (MCUA des del repòs)' }
+  - { simbolo: 'R', valor: '2\un{m}', significado: 'radi (apartat b)' }
+incognitas:
+  - El temps i l’angle de la trobada.
+  - La velocitat lineal de cada mòbil en aquell moment.
+conceptos:
+  - '$\cang{\varphi_1} = \cang{\omega_1}t$ i $\cang{\varphi_2} = \tfrac12\cang{\alpha_2}t^2$'
+  - 'Mateix sentit i mateix punt de sortida: es troben quan $\varphi_1 = \varphi_2$.'
+  - '$\clin{v} = \cang{\omega}R$'
+apartados:
+  - id: a
+    enunciado: Quant temps tardaran a reunir-se de nou i quin angle hauran descrit?
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: 't', etiqueta: Temps de trobada, unidad: s, valor: 4, trampas: [{ valor: 2, explicacion: 'Als 2 s el mòbil 2 té la mateixa ω que l’1, però encara va per darrere. És quan la distància entre tots dos és màxima.' }] }
+        - { simbolo: '\cang{\varphi}', etiqueta: Angle descrit, unidad: rad, valor: 8 }
+    pistas:
+      - 'Iguala $2t = \tfrac12 t^2$. La solució $t = 0$ és la sortida.'
+    pasos:
+      - titulo: Equació de cada mòbil
+        desarrollo: '$\cang{\varphi_1} = 2t$; $\cang{\varphi_2} = \tfrac12\cdot 1\cdot t^2 = 0,5\,t^2$.'
+      - titulo: Iguala
+        desarrollo: |
+          $$2t = 0,5\,t^2 \;\Rightarrow\; t\,(0,5\,t - 2) = 0 \;\Rightarrow\; t = 4\un{s}$$
+        porque: 'Treure factor comú $t$ dona les dues solucions: $t = 0$ (surten junts) i $t = 4$ s (es retroben).'
+      - titulo: Angle
+        desarrollo: '$\cang{\varphi} = 2\cdot 4 = 8$ rad ($\approx 1,27$ voltes).'
+    resultado: '$t =$ **4 s**, $\varphi =$ **8 rad**.'
+  - id: b
+    enunciado: Amb R = 2 m, quina velocitat lineal té cada mòbil en aquest moment?
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\clin{v_1}', etiqueta: Velocitat del mòbil 1, unidad: m/s, valor: 4 }
+        - { simbolo: '\clin{v_2}', etiqueta: Velocitat del mòbil 2, unidad: m/s, valor: 8, trampas: [{ valor: 2, explicacion: 'Has multiplicat α per R. Necessites la velocitat angular als 4 s, $\omega_2 = \alpha t = 4$ rad/s.' }] }
+    pasos:
+      - titulo: Velocitats angulars als 4 s
+        desarrollo: '$\cang{\omega_1} = 2$ rad/s; $\cang{\omega_2} = 1\cdot 4 = 4$ rad/s.'
+      - titulo: Velocitats lineals
+        desarrollo: '$\clin{v_1} = 2\cdot 2 = 4$ m/s; $\clin{v_2} = 4\cdot 2 = 8$ m/s.'
+        porque: 'Quan el MCUA atrapa el MCU partint del repòs, sempre hi arriba amb el doble de velocitat: la mitjana del 2 ha de ser igual a la constant del 1.'
+    resultado: '$v_1 =$ **4 m/s** i $v_2 =$ **8 m/s**.'
+errores:
+  - error: Donar t = 0 com a resposta
+    explicacion: 'És l’instant de sortida. Es demana la trobada següent.'
+  - error: Confondre «mateixa ω» amb «es troben»
+    explicacion: 'Tenir la mateixa velocitat angular no vol dir estar al mateix lloc.'

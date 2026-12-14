@@ -1,0 +1,74 @@
+titulo: Una hèlix que s’atura en 150 voltes
+tema: movimiento-circular-acelerado
+orden: 12
+procedencia: original
+inspirado_en: [uv-bosch-mcua]
+dificultad: intermedio
+habilidades: [unidades, planteamiento, multipaso]
+resumen: Una hèlix de 40 cm que gira a 600 rpm s’atura després de 150 voltes. α sense temps, temps de parada i acceleracions de la punta als 10 s.
+enunciado: |
+  L’hèlix d’una avioneta, de **40 cm** de radi, gira a **600 rpm** quan s’apaga el motor. Es frena uniformement i **s’atura després de fer 150 voltes**.
+figura:
+  tipo: circular
+  estilo: rueda
+  radio: 'R = 40 cm'
+  giro: '600 rpm → 0 en 150 voltes'
+  puntos:
+    - { angulo: 60, etiqueta: 'punta', v: 'v', at: 'aₜ', a: 'aₙ', frena: true }
+datos:
+  - { simbolo: 'R', valor: '0,40\un{m}', significado: 'longitud de la pala' }
+  - { simbolo: '\cang{\omega_0}', valor: '600\un{rpm}', significado: 'velocitat angular quan es comença a frenar' }
+  - { simbolo: '\Delta\cang{\varphi}', valor: '150\ \text{voltes}', significado: 'angle fins a parar' }
+incognitas:
+  - L’acceleració angular i el temps de parada.
+  - Les acceleracions tangencial, normal i total de la punta als 10 s de frenar.
+conceptos:
+  - '$\cang{\omega}^2 = \cang{\omega_0}^2 + 2\cang{\alpha}\,\Delta\cang{\varphi}$'
+  - '$t_p = -\omega_0/\alpha$'
+  - '$\cg{a_t} = \cang{\alpha}R$, $\cg{a_n} = \cang{\omega}^2R$'
+apartados:
+  - id: a
+    enunciado: Calcula l’acceleració angular i el temps que triga a aturar-se.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\alpha}', etiqueta: Acceleració angular, unidad: rad/s², valor: -2.094, trampas: [{ valor: -1200, explicacion: 'Has operat amb rpm i voltes. Passa-les a rad/s i rad.' }, { valor: -4.189, explicacion: 'Has oblidat el 2 de $2\alpha\Delta\varphi$.' }] }
+        - { simbolo: 't_p', etiqueta: Temps de parada, unidad: s, valor: 30, trampas: [{ valor: 15, explicacion: 'Has suposat que girava tota l’estona a 600 rpm (10 voltes/s). Frenant, la mitjana és la meitat.' }] }
+    pistas:
+      - '$\omega_0 = 20\pi$ rad/s i $\Delta\varphi = 300\pi$ rad.'
+      - 'No hi ha temps a l’enunciat: equació sense temps.'
+    pasos:
+      - titulo: Al SI
+        desarrollo: |
+          $$\cang{\omega_0} = 600\cdot\frac{2\pi}{60} = 20\pi\un{rad/s} \qquad \Delta\cang{\varphi} = 150\cdot 2\pi = 300\pi\un{rad}$$
+      - titulo: Acceleració angular
+        desarrollo: |
+          $$0 = (20\pi)^2 + 2\,\cang{\alpha}\cdot 300\pi \ \Rightarrow\ \cang{\alpha} = -\frac{400\pi^2}{600\pi} = -\frac{2\pi}{3} \approx -2,09\un{rad/s^2}$$
+        porque: 'Equació sense temps amb $\omega = 0$.'
+      - titulo: Temps de parada
+        desarrollo: |
+          $$t_p = -\frac{\cang{\omega_0}}{\cang{\alpha}} = \frac{20\pi}{2\pi/3} = 30\un{s}$$
+        porque: 'Comprovació: $\tfrac{20\pi}{2}\cdot 30 = 300\pi$ rad = 150 voltes. ✓'
+    resultado: '$\alpha \approx$ **−2,09 rad/s²** i s’atura en **30 s**.'
+  - id: b
+    enunciado: 'Calcula les acceleracions tangencial, normal i total de la punta de l’hèlix als 10 s de començar a frenar.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cg{a_t}', etiqueta: Acceleració tangencial, unidad: m/s², valor: -0.8378 }
+        - { simbolo: '\cg{a_n}', etiqueta: Acceleració normal, unidad: m/s², valor: 701.8, trampas: [{ valor: 1579, explicacion: 'Has fet servir $\omega_0$. Als 10 s, $\omega = 20\pi - \tfrac{2\pi}{3}\cdot 10 = \tfrac{40\pi}{3}$ rad/s.' }] }
+        - { simbolo: 'a', etiqueta: Acceleració total, unidad: m/s², valor: 701.8 }
+    pistas:
+      - 'Primer, $\omega(10)$.'
+    pasos:
+      - titulo: Velocitat angular als 10 s
+        desarrollo: |
+          $$\cang{\omega}(10) = 20\pi - \frac{2\pi}{3}\cdot 10 = \frac{40\pi}{3} \approx 41,9\un{rad/s}$$
+      - titulo: Components i total
+        desarrollo: |
+          $$\cg{a_t} = -\frac{2\pi}{3}\cdot 0,40 \approx -0,838\un{m/s^2} \qquad \cg{a_n} = 41,9^2\cdot 0,40 \approx 702\un{m/s^2} \qquad a \approx 702\un{m/s^2}$$
+        porque: '$a_t$ va en contra de la velocitat. La normal és tan gran que la total gairebé coincideix amb ella.'
+    resultado: '$a_t \approx$ **−0,84 m/s²**, $a_n \approx$ **702 m/s²** i $a \approx$ **702 m/s²**.'
+errores:
+  - error: Calcular el temps com si l’hèlix no es frenés
+    explicacion: '150 voltes a 10 voltes/s serien 15 s. Com que es frena, triga el doble.'

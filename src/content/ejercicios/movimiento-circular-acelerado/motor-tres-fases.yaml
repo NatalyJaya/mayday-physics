@@ -1,0 +1,87 @@
+titulo: Un motor en tres fases
+tema: movimiento-circular-acelerado
+orden: 21
+procedencia: original
+inspirado_en: [uv-bosch-mcua, artur-sjo-parcial-circular]
+dificultad: avanzado
+habilidades: [graficas, multipaso, planteamiento]
+resumen: 'Un motor arrenca fins a 3000 rpm en 10 s, gira 20 s a ritme constant i s’atura en 5 s. Acceleracions de cada fase, voltes totals i velocitat angular mitjana.'
+enunciado: |
+  El motor d’una polidora arrenca des del repòs i arriba a **3000 rpm en 10 s**; es manté **20 s** a aquest ritme i, quan l’apagues, s’atura uniformement en **5 s**.
+datos:
+  - { simbolo: '\cang{\omega_{\max}}', valor: '3000\un{rpm}', significado: 'velocitat angular de funcionament' }
+  - { simbolo: 't_1,\ t_2,\ t_3', valor: '10\un{s},\ 20\un{s},\ 5\un{s}', significado: 'durada de cada fase' }
+incognitas:
+  - L’acceleració angular de la primera i de la tercera fase.
+  - Les voltes de cada fase i les totals.
+  - La velocitat angular mitjana de tot el procés.
+representacion:
+  titulo: Representació gràfica del moviment
+  texto: 'Tres trams rectes: pujada (MCUA), tram horitzontal (MCU) i baixada (MCUA que frena). Les voltes de cada fase són l’àrea sota cada tram.'
+  figura:
+    tipo: grafica
+    titulo: Velocitat angular del motor
+    x: { simbolo: 't', unidad: 's', min: 0, max: 36 }
+    y: { simbolo: 'ω', unidad: 'rad/s', min: 0, max: 350 }
+    series:
+      - { etiqueta: 'ω(t)', eje: x, puntos: [[0, 0], [10, 314.16], [30, 314.16], [35, 0]] }
+interpretacion: |
+  Un moviment amb **tres fases**: MCUA que arrenca, MCU i MCUA que frena. Cada fase té les seves equacions, i la velocitat angular final d’una fase és la inicial de la següent. L’angle total és la suma dels angles de cada fase (l’àrea total sota la gràfica).
+conceptos:
+  - '$\cang{\alpha} = \Delta\omega/\Delta t$ a cada fase'
+  - '$\Delta\cang{\varphi} = \dfrac{\omega_0 + \omega}{2}\,t$ (MCUA) i $\Delta\cang{\varphi} = \omega\,t$ (MCU)'
+  - 'Velocitat angular mitjana: $\bar\omega = \Delta\varphi_{\text{total}}/t_{\text{total}}$'
+apartados:
+  - id: a
+    enunciado: Calcula l’acceleració angular de la primera fase i la de la tercera.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\alpha_1}', etiqueta: Acceleració angular (arrencada), unidad: rad/s², valor: 31.42, trampas: [{ valor: 300, explicacion: 'Passa les rpm a rad/s abans de dividir.' }] }
+        - { simbolo: '\cang{\alpha_3}', etiqueta: Acceleració angular (frenada), unidad: rad/s², valor: -62.83 }
+    pasos:
+      - titulo: Velocitat angular de funcionament
+        desarrollo: |
+          $$\cang{\omega_{\max}} = 3000\cdot\frac{2\pi}{60} = 100\pi \approx 314,2\un{rad/s}$$
+      - titulo: Les dues acceleracions
+        desarrollo: |
+          $$\cang{\alpha_1} = \frac{100\pi}{10} = 10\pi \approx 31,4\un{rad/s^2} \qquad \cang{\alpha_3} = \frac{0 - 100\pi}{5} = -20\pi \approx -62,8\un{rad/s^2}$$
+        porque: 'La frenada és el doble de ràpida que l’arrencada (5 s davant de 10 s): $|\alpha_3| = 2\alpha_1$.'
+    resultado: '$\alpha_1 \approx$ **31,4 rad/s²** i $\alpha_3 \approx$ **−62,8 rad/s²**.'
+  - id: b
+    enunciado: Quantes voltes fa el motor en cada fase? I en total?
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: 'N_1', etiqueta: Voltes de l’arrencada, unidad: voltes, valor: 250, trampas: [{ valor: 500, explicacion: 'Has fet 50 voltes/s · 10 s, com si arrenqués ja a 3000 rpm.' }] }
+        - { simbolo: 'N_2', etiqueta: Voltes a ritme constant, unidad: voltes, valor: 1000 }
+        - { simbolo: 'N_3', etiqueta: Voltes de la frenada, unidad: voltes, valor: 125 }
+        - { simbolo: 'N', etiqueta: Voltes totals, unidad: voltes, valor: 1375, trampas: [{ valor: 1750, explicacion: 'Has comptat les tres fases a 3000 rpm. A l’arrencada i a la frenada, la mitjana és la meitat.' }] }
+    pistas:
+      - '3000 rpm són 50 voltes/s. A l’arrencada i a la frenada, la mitjana és 25 voltes/s.'
+    pasos:
+      - titulo: Cada fase
+        desarrollo: |
+          $$N_1 = \frac{0 + 50}{2}\cdot 10 = 250 \qquad N_2 = 50\cdot 20 = 1000 \qquad N_3 = \frac{50 + 0}{2}\cdot 5 = 125$$
+        porque: 'Treballar directament en voltes/s és vàlid per comptar voltes, perquè només és un canvi d’unitat ($2\pi$ rad = 1 volta). En radiants: $500\pi$, $2000\pi$ i $250\pi$ rad.'
+      - titulo: Total
+        desarrollo: '$N = 250 + 1000 + 125 = 1375$ voltes.'
+    resultado: '**250**, **1000** i **125** voltes: **1375** en total.'
+  - id: c
+    enunciado: 'Quina és la velocitat angular mitjana de tot el procés (en rpm)? Per què no és 3000 rpm?'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\bar{\omega}', etiqueta: Velocitat angular mitjana, unidad: rpm, valor: 2357, trampas: [{ valor: 1500, explicacion: 'Això és la mitjana de 0 i 3000. La mitjana de tot el procés és l’angle total entre el temps total.' }] }
+    pasos:
+      - titulo: Angle total entre temps total
+        desarrollo: |
+          $$\bar\omega = \frac{1375\ \text{voltes}}{35\ \text{s}} \approx 39,3\ \text{voltes/s} = 39,3\cdot 60 \approx 2357\un{rpm}$$
+        porque: 'Durant l’arrencada i la frenada el motor gira per sota de 3000 rpm: la mitjana queda per sota.'
+    resultado: 'Uns **2357 rpm**.'
+errores:
+  - error: Fer servir la mateixa α per a tot el procés
+    explicacion: 'Cada fase té la seva: positiva, zero i negativa.'
+alternativas:
+  - titulo: Amb l’àrea de la gràfica
+    desarrollo: 'L’àrea sota la gràfica $\omega$–$t$ és un trapezi de bases 35 s i 20 s i altura $100\pi$: $\tfrac{35 + 20}{2}\cdot 100\pi = 2750\pi$ rad = 1375 voltes.'

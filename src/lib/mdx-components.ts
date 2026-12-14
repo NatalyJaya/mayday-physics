@@ -22,6 +22,10 @@ import BeltTransmission from '../components/sims/BeltTransmission.astro';
 import ReleaseDemo from '../components/sims/ReleaseDemo.astro';
 import CircleDiagram from '../components/sims/CircleDiagram.astro';
 import MeetingDiagram from '../components/sims/MeetingDiagram.astro';
+import AcceleratedLab from '../components/sims/AcceleratedLab.astro';
+import AccelDiagram from '../components/sims/AccelDiagram.astro';
+import AccelCases from '../components/sims/AccelCases.astro';
+import OmegaAreaGraph from '../components/sims/OmegaAreaGraph.astro';
 import GuidedExample from '../components/exercises/GuidedExample.astro';
 
 export const lessonComponents = {
@@ -47,5 +51,9 @@ export const lessonComponents = {
 	ReleaseDemo,
 	CircleDiagram,
 	MeetingDiagram,
+	AcceleratedLab,
+	AccelDiagram,
+	AccelCases,
+	OmegaAreaGraph,
 	GuidedExample,
 };

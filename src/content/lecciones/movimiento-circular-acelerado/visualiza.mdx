@@ -1,0 +1,114 @@
+---
+tema: movimiento-circular-acelerado
+etapa: visualiza
+titulo: Laboratori de girs que s’acceleren
+descripcion: Canvia el radi, la velocitat angular inicial i l’acceleració angular. Mira com creixen (o s’encongeixen) la velocitat i l’acceleració normal mentre la tangencial no canvia, i comprova les equacions amb les gràfiques ω–t i φ–t.
+minutos: 25
+---
+
+## Com fer servir el laboratori
+
+- Fixa el **radi** $R$, la **velocitat angular inicial** $\omega_0$ i l’**acceleració angular** $\alpha$ (negativa per frenar). També pots partir d’una de les situacions dels botons.
+- Prem **Gira**, o avança a salts de **0,5 s**.
+- Activa o desactiva el que es dibuixa: la velocitat (taronja), l’acceleració tangencial (verd discontinu), la normal (verd), la total (negre) i les **posicions cada 0,5 s**.
+- A la dreta tens els valors i **les fórmules amb els teus números**; a sota, les gràfiques $\omega$–$t$ i $\varphi$–$t$, amb un MCU de la mateixa $\omega_0$ en gris per comparar.
+
+Perquè les fletxes càpiguen, la simulació s’atura quan arriba a $\omega = 2$ rad/s, o quan el gir es frena del tot.
+
+<AcceleratedLab id="laboratorio" leerUrl radio={3} omega={0} alfa={0.25} />
+
+## Experiments guiats
+
+Abans de cada experiment, **escriu la teva predicció**. Després, comprova-la.
+
+### 1. Arrencar des del repòs
+
+<Predict
+	pregunta="Amb $R = 3$ m, $\omega_0 = 0$ i $\alpha = 0,25$ rad/s², quina acceleració té el punt just quan arrenca ($t = 0$)?"
+	opciones={[
+		{ texto: 'Cap: encara està quiet.', explicacion: 'Si no tingués acceleració, no començaria a moure’s. Està quiet ($v = 0$), però ja té acceleració.' },
+		{ texto: '0,75 m/s², tangent a la circumferència.', correcta: true, explicacion: '$a_t = \\alpha R = 0,25\\cdot 3 = 0,75$ m/s². Com que $\\omega = 0$, $a_n = 0$: l’acceleració total és purament tangencial.' },
+		{ texto: '0,75 m/s², cap al centre.', explicacion: 'Cap al centre apunta $a_n = \\omega^2 R$, i a $t = 0$ val zero.' },
+	]}
+/>
+
+**Fes això.** Prem *Arrenca des del repòs* i avança a salts de 0,5 s amb el botó.
+
+**Observa.** Al principi només hi ha la fletxa verda discontínua, **tangent**. A cada salt, la velocitat (taronja) creix el mateix, i la fletxa verda contínua, cap al centre, apareix i **creix cada vegada més de pressa**. La fletxa negra, la total, va girant des de la tangent cap al centre.
+
+**Per què.** $a_t = \alpha R$ és constant; $v = \alpha R\,t$ creix linealment; $a_n = \omega^2 R = \alpha^2 R\,t^2$ creix amb el **quadrat** del temps.
+
+### 2. Les marques es separen
+
+**Fes això.** Amb la mateixa situació, activa *Posició cada 0,5 s* i deixa’l girar fins al final.
+
+**Observa.** Les marques estan cada vegada més separades. Si compares la distància entre les primeres, veuràs que creixen com 1, 3, 5, 7…
+
+**Per què.** L’angle girat és $\tfrac12\alpha t^2$. Entre $t = 0$ i $t = 0,5$ s, entre $0,5$ i $1$ s, entre $1$ i $1,5$ s… els angles valen $\tfrac12\alpha(0,5)^2\cdot(1, 3, 5, \dots)$. És la mateixa sèrie de nombres senars que les marques d’una pilota que cau.
+
+### 3. Llegir les gràfiques
+
+<Predict
+	pregunta="Amb $\omega_0 = 0,5$ rad/s i $\alpha = 0,2$ rad/s², quant val $\omega$ als 5 s, i quin angle ha girat?"
+	opciones={[
+		{ texto: '$\\omega = 1,5$ rad/s i $\\varphi = 5$ rad', correcta: true, explicacion: '$\\omega = 0,5 + 0,2\\cdot 5 = 1,5$ rad/s. L’angle és l’àrea sota la recta: $\\tfrac{0,5 + 1,5}{2}\\cdot 5 = 5$ rad, o bé $0,5\\cdot 5 + \\tfrac12\\cdot 0,2\\cdot 25 = 5$ rad.' },
+		{ texto: '$\\omega = 1,5$ rad/s i $\\varphi = 7,5$ rad', explicacion: 'Això seria girar tota l’estona a 1,5 rad/s. Al principi anava a 0,5 rad/s: cal la velocitat **mitjana**.' },
+		{ texto: '$\\omega = 1$ rad/s i $\\varphi = 2,5$ rad', explicacion: 'Has oblidat la velocitat inicial a l’equació de la velocitat angular.' },
+	]}
+/>
+
+**Fes això.** Prem *Accelera* (són aquests valors) i deixa’l girar fins a $t = 5$ s. Passa el ratolí per sobre de les gràfiques.
+
+**Observa.** La gràfica $\omega$–$t$ és una **recta** que comença a 0,5 i té pendent 0,2. La gràfica $\varphi$–$t$ és una **paràbola** que se separa de la recta grisa (el MCU amb la mateixa $\omega_0$) cada vegada més.
+
+**Per què.** El pendent de $\omega$–$t$ és $\alpha$. La diferència entre la paràbola i la recta grisa és justament el terme $\tfrac12\alpha t^2$: l’angle «de més» que guanya per accelerar.
+
+### 4. Frenar fins a parar
+
+<Predict
+	pregunta="Amb $\omega_0 = 1,5$ rad/s i $\alpha = -0,3$ rad/s², quant triga a parar-se i quantes voltes fa?"
+	opciones={[
+		{ texto: '5 s i unes 0,6 voltes', correcta: true, explicacion: '$t_p = -\\omega_0/\\alpha = 1,5/0,3 = 5$ s. L’angle és $\\tfrac{\\omega_0}{2}\\,t_p = 0,75\\cdot 5 = 3,75$ rad, és a dir, $3,75/2\\pi \\approx 0,60$ voltes.' },
+		{ texto: '5 s i 1,2 voltes', explicacion: 'Això seria girar tota l’estona a 1,5 rad/s. Com que es frena uniformement, la mitjana és la meitat.' },
+		{ texto: '0,2 s', explicacion: 'Has dividit al revés. El temps és la velocitat angular entre l’acceleració angular: $1,5/0,3$.' },
+	]}
+/>
+
+**Fes això.** Prem *Frena fins a parar* i gira.
+
+**Observa.** Ara la fletxa verda discontínua apunta **en contra** de la velocitat. Les marques s’apropen cada vegada més. La fletxa negra, la total, s’inclina **cap enrere**. Al final la velocitat i l’acceleració normal desapareixen, però la tangencial no: és el fre, que manté el disc quiet. La gràfica $\varphi$–$t$ arriba al seu **vèrtex** just quan s’atura.
+
+**Per què.** $\alpha$ i $\omega$ tenen signe contrari: $\omega$ baixa fins a zero. Al vèrtex de la paràbola el pendent és zero, és a dir, $\omega = 0$.
+
+### 5. Més radi, mateix gir
+
+**Fes això.** Torna a *Arrenca des del repòs* i compara $R = 2$ m amb $R = 4$ m, aturant a $t = 4$ s.
+
+**Observa.** La velocitat angular i les voltes són **les mateixes**, però totes les fletxes del punt de $R = 4$ m mesuren **el doble**. L’angle de la fletxa negra amb el radi, en canvi, **no canvia**.
+
+**Per què.** $\omega$, $\varphi$ i $\alpha$ no depenen del radi. $v = \omega R$, $a_t = \alpha R$ i $a_n = \omega^2 R$ són proporcionals al radi, i per això el seu quocient, que fixa l’angle de l’acceleració total, és el mateix.
+
+### 6. Quan les dues acceleracions són iguals
+
+<Predict
+	pregunta="Amb $\omega_0 = 0$ i $\alpha = 0,25$ rad/s², en quin instant l’acceleració total forma 45° amb el radi?"
+	opciones={[
+		{ texto: 'A $t = 2$ s', correcta: true, explicacion: 'Cal que $a_t = a_n$, és a dir, $\\alpha R = \\omega^2 R$, o $\\omega = \\sqrt{\\alpha} = 0,5$ rad/s. Com que $\\omega = \\alpha t$, $t = 0,5/0,25 = 2$ s. I no depèn del radi!' },
+		{ texto: 'A $t = 4$ s', explicacion: 'A $t = 4$ s, $\\omega = 1$ rad/s i $a_n = 1\\cdot R$, que és quatre vegades $a_t = 0,25\\,R$.' },
+		{ texto: 'Depèn del radi.', explicacion: 'Totes dues components són proporcionals a $R$: el radi es simplifica.' },
+	]}
+/>
+
+**Fes això.** Amb aquests valors, avança fins a $t = 2$ s i mira l’últim valor de la llista de la dreta: l’angle de l’acceleració total amb el radi.
+
+**Observa.** Marca **45°**. Les dues fletxes verdes tenen la mateixa longitud i la negra és la diagonal del quadrat. Abans de 2 s domina la tangencial; després, la normal.
+
+## Del MCUA al MCU i a l’inrevés
+
+**Fes això.** Prem *MCU (α = 0)*.
+
+**Observa.** Desapareix la fletxa tangencial, la total coincideix amb la normal (cap al centre), les marques queden igual de separades i la gràfica $\omega$–$t$ és horitzontal. Has tornat al **MCU**: és el cas particular del MCUA amb $\alpha = 0$.
+
+<Callout tipo="idea">
+	Quan resolguis un problema que hi càpiga ($R$ fins a 5 m, $\omega_0$ fins a 2 rad/s, $\alpha$ entre −1 i 1 rad/s²), pots obrir-lo al laboratori amb les seves dades per **veure** si el teu resultat té sentit. Els exercicis de l’etapa 6 que hi caben tenen un enllaç que el carrega directament.
+</Callout>

@@ -1,0 +1,103 @@
+titulo: Llegir l’equació del moviment
+tema: movimiento-circular-acelerado
+orden: 3
+procedencia: original
+inspirado_en: [artur-sjo-parcial-circular-25-26]
+dificultad: basico
+habilidades: [matematicas, conceptual]
+resumen: 'Un disc de 50 cm segueix φ = 2 + 4t + 1,5t². Identifica φ₀, ω₀ i α, i calcula la velocitat angular, l’angle girat i les acceleracions als 5 s.'
+enunciado: |
+  Un punt de la vora d’un disc de **50 cm de radi** es mou segons l’equació (en unitats del SI):
+  $$\cang{\varphi}(t) = 2 + 4\,t + 1,5\,t^2$$
+datos:
+  - { simbolo: '\cang{\varphi}(t)', valor: '2 + 4t + 1,5t^2', significado: 'posició angular, en rad, amb $t$ en s' }
+  - { simbolo: 'R', valor: '0,50\un{m}', significado: 'radi del disc' }
+incognitas:
+  - La posició angular inicial, la velocitat angular inicial i l’acceleració angular.
+  - La velocitat angular als 5 s i l’angle girat en els primers 5 s.
+  - Les acceleracions tangencial i normal del punt als 5 s.
+interpretacion: |
+  L’equació té un terme en $t^2$: és un **MCUA**. Comparant-la amb l’equació general $\varphi = \varphi_0 + \omega_0 t + \tfrac12\alpha t^2$ es llegeixen les tres constants. Compte amb el **½**: el coeficient de $t^2$ és la **meitat** de $\alpha$.
+conceptos:
+  - '$\cang{\varphi} = \cang{\varphi_0} + \cang{\omega_0}\,t + \tfrac12\cang{\alpha}\,t^2$ (comparar coeficients)'
+  - '$\cang{\omega} = \cang{\omega_0} + \cang{\alpha}\,t$'
+  - '$\cg{a_t} = \cang{\alpha}\,R$ i $\cg{a_n} = \cang{\omega}^2 R$'
+apartados:
+  - id: a
+    enunciado: 'Quant valen $\varphi_0$, $\omega_0$ i $\alpha$?'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\varphi_0}', etiqueta: Posició angular inicial, unidad: rad, valor: 2 }
+        - { simbolo: '\cang{\omega_0}', etiqueta: Velocitat angular inicial, unidad: rad/s, valor: 4 }
+        - simbolo: '\cang{\alpha}'
+          etiqueta: Acceleració angular
+          unidad: rad/s²
+          valor: 3
+          trampas:
+            - { valor: 1.5, explicacion: 'El coeficient de $t^2$ és $\tfrac12\alpha$, no $\alpha$. Per tant, $\alpha = 2\cdot 1,5$.' }
+    pistas:
+      - 'Escriu l’equació general a sota de la teva i compara terme a terme.'
+    pasos:
+      - titulo: Compara terme a terme
+        piensa: Quin terme de l’equació general correspon a cada número?
+        desarrollo: |
+          $$\begin{aligned} \cang{\varphi} &= \cang{\varphi_0} + \cang{\omega_0}\,t + \tfrac12\,\cang{\alpha}\,t^2 \\ \cang{\varphi} &= 2 + 4\,t + 1,5\,t^2 \end{aligned}$$
+
+          $\varphi_0 = 2$ rad, $\omega_0 = 4$ rad/s i $\tfrac12\alpha = 1,5 \Rightarrow \alpha = 3$ rad/s².
+        porque: 'Dues expressions polinòmiques iguals per a qualsevol $t$ han de tenir els mateixos coeficients.'
+    resultado: '$\varphi_0 =$ **2 rad**, $\omega_0 =$ **4 rad/s** i $\alpha =$ **3 rad/s²**.'
+  - id: b
+    enunciado: 'Calcula la velocitat angular als 5 s i l’angle que ha girat (i les voltes) entre $t = 0$ i $t = 5$ s.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega}(5)'
+          etiqueta: Velocitat angular a 5 s
+          unidad: rad/s
+          valor: 19
+          trampas:
+            - { valor: 11.5, explicacion: 'Has fet servir $\alpha = 1,5$. L’acceleració angular és el doble del coeficient de $t^2$.' }
+        - simbolo: '\Delta\cang{\varphi}'
+          etiqueta: Angle girat
+          unidad: rad
+          valor: 57.5
+          trampas:
+            - { valor: 59.5, explicacion: 'Això és la **posició** $\varphi(5)$. L’angle **girat** és $\varphi(5) - \varphi(0)$: resta els 2 rad inicials.' }
+        - { simbolo: 'N', etiqueta: Voltes, unidad: voltes, valor: 9.151 }
+    pistas:
+      - 'L’angle girat és la diferència de posicions: $\varphi(5) - \varphi(0)$.'
+    pasos:
+      - titulo: Velocitat angular
+        desarrollo: |
+          $$\cang{\omega}(5) = 4 + 3\cdot 5 = 19\un{rad/s}$$
+        porque: 'També és la derivada de $\varphi(t)$: $4 + 3t$.'
+      - titulo: Angle girat
+        desarrollo: |
+          $$\Delta\cang{\varphi} = \varphi(5) - \varphi(0) = (2 + 20 + 37,5) - 2 = 57,5\un{rad} \qquad N = \frac{57,5}{2\pi} \approx 9,15$$
+        porque: 'La posició inicial no és zero: per saber quant ha **girat**, cal restar-la.'
+    resultado: '$\omega(5) =$ **19 rad/s**; ha girat **57,5 rad** (unes **9,15 voltes**).'
+  - id: c
+    enunciado: 'Calcula l’acceleració tangencial i la normal del punt als 5 s.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cg{a_t}', etiqueta: Acceleració tangencial, unidad: m/s², valor: 1.5, trampas: [{ valor: 3, explicacion: 'Això és $\alpha$. La tangencial és $\alpha R = 3\cdot 0,5$.' }] }
+        - simbolo: '\cg{a_n}'
+          etiqueta: Acceleració normal
+          unidad: m/s²
+          valor: 180.5
+          trampas:
+            - { valor: 8, explicacion: 'Has fet servir $\omega_0$. A $t = 5$ s la velocitat angular és 19 rad/s.' }
+            - { valor: 9.5, explicacion: 'Això és la velocitat lineal ($\omega R$). Falta elevar $\omega$ al quadrat.' }
+    pasos:
+      - titulo: Les dues components
+        desarrollo: |
+          $$\cg{a_t} = \cang{\alpha}\,R = 3\cdot 0,5 = 1,5\un{m/s^2} \qquad \cg{a_n} = \cang{\omega}^2 R = 19^2\cdot 0,5 = 180,5\un{m/s^2}$$
+        porque: '$a_t$ és la mateixa en tot moment; $a_n$, amb la $\omega$ dels 5 s.'
+    resultado: '$a_t =$ **1,5 m/s²** i $a_n =$ **180,5 m/s²**.'
+errores:
+  - error: Llegir α directament del coeficient de t²
+    explicacion: 'És l’error més freqüent amb les equacions donades. El coeficient de $t^2$ és $\alpha/2$.'
+  - error: Confondre posició i angle girat
+    explicacion: 'Si $\varphi_0 \neq 0$, l’angle girat és $\varphi - \varphi_0$.'

@@ -1,0 +1,167 @@
+---
+// Laboratori del moviment circular uniformement accelerat. Lógica en src/sims/accelerated-lab.ts.
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+	id?: string;
+	/** Radio inicial (m), entre 0,5 y 5. */
+	radio?: number;
+	/** Velocidad angular inicial (rad/s), entre 0 y 2. */
+	omega?: number;
+	/** Aceleración angular (rad/s²), entre −1 y 1. */
+	alfa?: number;
+	/** Lee ?R=&w=&al= de la URL (para abrir ejercicios en el laboratorio). */
+	leerUrl?: boolean;
+}
+const { id = 'laboratorio', radio = 3, omega = 0.2, alfa = 0.25, leerUrl = false } = Astro.props;
+const toggles = [
+	{ k: 'v', label: 'Velocitat v' },
+	{ k: 'at', label: 'Acceleració tangencial aₜ' },
+	{ k: 'an', label: 'Acceleració normal aₙ' },
+	{ k: 'a', label: 'Acceleració total a' },
+	{ k: 'strobe', label: 'Posició cada 0,5 s' },
+	{ k: 'arc', label: 'Angle i arc recorreguts' },
+];
+const presets = [
+	{ label: 'Arrenca des del repòs', v: '0,0.25' },
+	{ label: 'Accelera', v: '0.5,0.2' },
+	{ label: 'MCU (α = 0)', v: '1,0' },
+	{ label: 'Frena fins a parar', v: '1.5,-0.3' },
+];
+const params = [
+	{ k: 'R', label: 'Radi <i>R</i> (m)', min: 0.5, max: 5, step: 0.1, aria: 'Radi (m)' },
+	{ k: 'w0', label: 'Velocitat angular inicial <i>ω₀</i> (rad/s)', min: 0, max: 2, step: 0.05, aria: 'Velocitat angular inicial (rad/s)' },
+	{ k: 'al', label: 'Acceleració angular <i>α</i> (rad/s²)', min: -1, max: 1, step: 0.05, aria: 'Acceleració angular (rad/s²)' },
+];
+---
+
+<accelerated-lab id={id} class="sim wide mc-lab" data-r={radio} data-w={omega} data-al={alfa} data-url={leerUrl ? '' : undefined}>
+	<div class="sim-head">
+		<h4>Laboratori de moviment circular uniformement accelerat</h4>
+		<p class="muted">Tot a la mateixa escala: els cercles grisos són cada metre. Les marques buides són la posició cada 0,5 s.</p>
+	</div>
+	<div class="mc-layout">
+		<div>
+			<svg class="sim-svg" viewBox="0 0 560 560" role="img" aria-label="Un punt gira cada vegada més de pressa (o més a poc a poc). La velocitat és tangent; l’acceleració tangencial va al llarg de la tangent, la normal apunta al centre i la total és la seva suma."></svg>
+			<div class="sim-controls">
+				<button type="button" class="btn btn-primary mc-play" data-state="paused">
+					<span class="i-play"><Icon name="play" size={16} /></span><span class="i-pause"><Icon name="pause" size={16} /></span>
+					<span>Gira</span>
+				</button>
+				<button type="button" class="btn btn-sm mc-step" title="Avança 0,5 s"><Icon name="step" size={16} /> 0,5 s</button>
+				<button type="button" class="btn btn-ghost btn-sm mc-reset" aria-label="Torna a t = 0"><Icon name="reset" size={16} /></button>
+				<label class="speed">
+					Ritme
+					<select aria-label="Ritme de l’animació">
+						<option value="0.5">× 0,5</option>
+						<option value="1" selected>× 1 (real)</option>
+						<option value="2">× 2</option>
+					</select>
+				</label>
+			</div>
+			<div class="presets" role="group" aria-label="Situacions de partida">
+				{presets.map((p) => <button type="button" class="btn btn-sm btn-ghost" data-preset={p.v}>{p.label}</button>)}
+			</div>
+		</div>
+		<div class="mc-panel">
+			{
+				params.map((p) => (
+					<div class="mc-param">
+						<label for={`${id}-${p.k}`} set:html={p.label} />
+						<div class="row">
+							<input id={`${id}-${p.k}`} type="range" data-k={p.k} min={p.min} max={p.max} step={p.step} />
+							<input type="number" data-k={p.k} min={p.min} max={p.max} step={p.step} inputmode="decimal" aria-label={p.aria} />
+						</div>
+					</div>
+				))
+			}
+			<div class="mc-toggles" role="group" aria-label="Què es dibuixa">
+				{
+					toggles.map((t) => (
+						<label>
+							<input type="checkbox" data-t={t.k} /> {t.label}
+						</label>
+					))
+				}
+			</div>
+			<p class="mc-note" data-out="state"></p>
+			<dl>
+				<div><dt>Temps</dt><dd data-out="t"></dd></div>
+				<div class="w"><dt>Velocitat angular (canvia)</dt><dd data-out="w"></dd></div>
+				<div class="w"><dt>Angle recorregut</dt><dd data-out="phi"></dd></div>
+				<div class="l"><dt>Velocitat lineal (tangent)</dt><dd data-out="v"></dd></div>
+				<div class="a"><dt>Acceleració tangencial (canvia la rapidesa)</dt><dd data-out="at"></dd></div>
+				<div class="a"><dt>Acceleració normal (canvia la direcció)</dt><dd data-out="an"></dd></div>
+				<div><dt>Acceleració total</dt><dd data-out="a"></dd></div>
+			</dl>
+			<p class="mc-note num" data-out="cap" hidden></p>
+		</div>
+	</div>
+	<div class="plots">
+		<div><p class="plot-t">Velocitat angular: una recta de pendent α</p><div data-plot="w"></div></div>
+		<div><p class="plot-t">Angle recorregut: una paràbola</p><div data-plot="phi"></div></div>
+	</div>
+	<p class="muted plot-n">La línia grisa de cada gràfica és un MCU amb la mateixa ω₀, per comparar.</p>
+</accelerated-lab>
+
+<style>
+	.row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 5.2rem;
+		gap: 0.6rem;
+		align-items: center;
+	}
+	.row input[type='number'] {
+		width: 100%;
+		padding: 0.3rem 0.45rem;
+		border: 1px solid var(--line-strong);
+		border-radius: 8px;
+		background: var(--surface);
+		color: var(--ink);
+		font: inherit;
+	}
+	.speed {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: 0.9rem;
+		color: var(--ink-2);
+	}
+	.speed select {
+		font: inherit;
+		padding: 0.25rem 0.4rem;
+		border-radius: 8px;
+		border: 1px solid var(--line-strong);
+		background: var(--surface);
+		color: var(--ink);
+	}
+	.presets {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin-top: 0.5rem;
+	}
+	.plots {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 1rem;
+		margin-top: 1rem;
+	}
+	.plot-t {
+		margin: 0 0 0.2rem;
+		font-size: 0.88rem;
+		font-weight: 600;
+		color: var(--ink-2);
+	}
+	.plot-n {
+		font-size: 0.85rem;
+		margin: 0.3rem 0 0;
+	}
+	.mc-lab {
+		scroll-margin-top: 80px;
+	}
+</style>
+
+<script>
+	import '../../sims/accelerated-lab';
+</script>

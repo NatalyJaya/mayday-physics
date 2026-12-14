@@ -6,6 +6,7 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../../components/layout/Breadcrumbs.astro';
 import ExerciseMeta from '../../../../components/exercises/ExerciseMeta.astro';
 import Icon from '../../../../components/ui/Icon.astro';
+import { DIFFICULTIES, type DifficultyId } from '../../../../lib/taxonomy';
 import {
 	blockUrl,
 	collectionUrl,
@@ -42,6 +43,11 @@ const groups = await Promise.all(
 const total = groups.reduce((n, g) => n + 1 + g.variants.length, 0);
 const fecha = new Date(col.data.fecha).toLocaleDateString('ca-ES', { day: 'numeric', month: 'long', year: 'numeric' });
 const LEVEL = ['Més fàcil', 'Un pas més', 'Repte'];
+// En los «Review», cada variante se etiqueta según su dificultad frente al ejercicio del full.
+const reviewLevel = (main: DifficultyId, variant: DifficultyId) => {
+	const d = DIFFICULTIES[variant].nivel - DIFFICULTIES[main].nivel;
+	return d < 0 ? 'Més fàcil' : d > 0 ? 'Més difícil' : 'Variant';
+};
 const exam = col.data.tipo === 'examen';
 const review = col.data.tipo === 'repaso';
 const base = col.data.basada_en ? await getEntry('colecciones', col.data.basada_en) : undefined;
@@ -84,7 +90,8 @@ const siblings = exam ? (await getCollections(topic.id)).filter((c) => c.data.ti
 				</p>
 			) : review ? (
 				<p class="muted count">
-					{groups.length} exercicis. Cadascun té caselles per a les teves respostes, pistes i la solució pas a pas.
+					{groups.length === 1 ? '1 exercici' : `${groups.length} exercicis`}
+					{total > groups.length && ` i ${total - groups.length} variants`}. Cadascun té caselles per a les teves respostes, pistes i la solució pas a pas.
 				</p>
 			) : (
 				<p class="muted count">
@@ -147,7 +154,7 @@ const siblings = exam ? (await getCollections(topic.id)).filter((c) => c.data.ti
 									<li>
 										<a class="card" href={exerciseUrl(topic, v)} data-solved-id={v.id}>
 											<span class="lvl">
-												V{j + 1} · {LEVEL[j] ?? 'Variant'}
+												V{j + 1} · {review ? reviewLevel(g.main.data.dificultad, v.data.dificultad) : (LEVEL[j] ?? 'Variant')}
 												<span class="solved-mark">
 													<Icon name="check" size={13} />
 												</span>

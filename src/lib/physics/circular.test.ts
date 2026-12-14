@@ -19,6 +19,7 @@ import {
 	rpmToRad,
 	velocityAt,
 } from './circular';
+import * as M from './circular';
 
 describe('conversiones', () => {
 	it('60 rpm es una vuelta por segundo: 2π rad/s', () => {
@@ -108,5 +109,53 @@ describe('encuentros', () => {
 describe('transmisión', () => {
 	it('correa: el radio pequeño gira más deprisa', () => {
 		expect(linkedOmega(10, 0.3, 0.1)).toBeCloseTo(30, 12);
+	});
+});
+
+
+describe('MCUA', () => {
+	it('CD de 2500 rpm que para en 15 s (full de classe): α, voltes i ω a 10 s', () => {
+		const w0 = rpmToRad(2500),
+			a = M.alphaFromOmegas(w0, 0, 15);
+		expect(a).toBeCloseTo(-17.45, 2);
+		expect(M.radToTurns(M.angleAtAccel(0, w0, a, 15))).toBeCloseTo(312.5, 1);
+		expect(M.omegaAtAccel(w0, a, 10)).toBeCloseTo(87.27, 2);
+		expect(M.stopTime(w0, a)).toBeCloseTo(15, 10);
+		expect(M.stopAngle(w0, a)).toBeCloseTo(M.angleAtAccel(0, w0, a, 15), 8);
+	});
+	it('ω² = ω₀² + 2αΔφ concorda amb les equacions amb el temps', () => {
+		const w0 = 3,
+			a = 1.2,
+			t = 4;
+		const dphi = M.angleAtAccel(0, w0, a, t);
+		expect(M.omegaAfterAngle(w0, a, dphi)).toBeCloseTo(M.omegaAtAccel(w0, a, t), 10);
+		expect(M.alphaFromAngle(w0, M.omegaAtAccel(w0, a, t), dphi)).toBeCloseTo(a, 10);
+		expect(M.angleFromMeanOmega(w0, M.omegaAtAccel(w0, a, t), t)).toBeCloseTo(dphi, 10);
+	});
+	it('hèlix de 300 rpm que para després de 100 voltes: α = −π/4 i 40 s', () => {
+		const w0 = rpmToRad(300),
+			a = M.alphaFromAngle(w0, 0, M.turnsToRad(100));
+		expect(a).toBeCloseTo(-Math.PI / 4, 10);
+		expect(M.stopTime(w0, a)).toBeCloseTo(40, 10);
+	});
+	it('acceleració tangencial, total i angle', () => {
+		expect(M.tangentialAccel(2, 0.5)).toBe(1);
+		expect(M.totalAccel(3, 4)).toBe(5);
+		expect(M.accelAngleToRadiusDeg(1, 1)).toBeCloseTo(45, 10);
+		expect(M.accelAngleToRadiusDeg(-1, 1)).toBeCloseTo(45, 10);
+	});
+	it('temps per girar un angle des del repòs', () => {
+		expect(M.timeToSweep(0, 2, 100)).toBeCloseTo(10, 10);
+		expect(M.timeToSweep(2, 0, 10)).toBeCloseTo(5, 10);
+	});
+	it('trobada MCU–MCUA del full de classe: 4 s i 8 rad', () => {
+		const t = M.meetingTimeAccel({ w0: 0, alpha: 1 }, { w0: 2 }, 0);
+		expect(t).toBeCloseTo(4, 10);
+		expect(M.angleAtAccel(0, 0, 1, t)).toBeCloseTo(8, 10);
+	});
+	it('el que accelera dobla el de MCU', () => {
+		// 0,75t² − 3t = 2π
+		const t = M.meetingTimeAccel({ w0: 0, alpha: 1.5 }, { w0: 3 }, M.TAU);
+		expect(0.75 * t * t - 3 * t).toBeCloseTo(M.TAU, 8);
 	});
 });

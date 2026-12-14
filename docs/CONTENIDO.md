@@ -40,7 +40,7 @@ Campos opcionales de la portada del tema (en `temas.yaml`):
 | --- | --- |
 | `antes` | Texto de «Antes de empezar» (por defecto, «Para este tema te conviene repasar:») |
 | `repaso` | Ancla de la sección de repaso dentro de la lección de variables; si falta, no se muestra el enlace |
-| `esquema` | Dibujo de la cabecera: `descomposicion` (parabólico) o `circular` (MCU) |
+| `esquema` | Dibujo de la cabecera: `descomposicion` (parabólico), `circular` (MCU) o `acelerado` (MCUA) |
 | `mapa` | «¿Qué fórmula uso?»: lista de `{ pregunta, condicion, da }`, con `condicion` en LaTeX |
 
 ## Escribir lecciones (MDX)
@@ -65,6 +65,8 @@ Componentes disponibles sin importar nada (están registrados en `src/lib/mdx-co
 | `<GuidedExample id="tema/archivo" n={1} />` | Muestra un ejercicio como ejemplo guiado |
 | `<ProjectileLab />`, `<IndependenceDemo />`, `<VectorDecomposition />`, `<AngleExplorer />`, `<DecompositionDiagram />` | Simulaciones del movimiento parabólico |
 | `<CircularLab id="laboratorio" leerUrl radio={3} omega={1} />` | Laboratorio del MCU (R, ω, vectores, arco, estroboscopio, segundo móvil, sentido) |
+| `<AcceleratedLab id="laboratorio" leerUrl radio={3} omega={0} alfa={0.25} />` | Laboratorio del MCUA (R, ω₀, α, vectores v, aₜ, aₙ y a, estroboscopio, gráficas ω–t y φ–t, presets) |
+| `<AccelDiagram animate modo="arranca \| frena" />`, `<AccelCases />`, `<OmegaAreaGraph w0 w t titulo />` | Diagrama del MCUA (cabecera), comparación acelera/MCU/frena y área bajo la gráfica ω–t |
 | `<RadianExplorer />`, `<VelocityChange />`, `<BeltTransmission />`, `<ReleaseDemo />`, `<CircleDiagram />` | Radianes, cambio de velocidad (de dónde sale aₙ), transmisiones, soltar la cuerda y el diagrama de la cabecera |
 
 ## Escribir ejercicios (YAML)
@@ -95,11 +97,11 @@ Tipos de respuesta:
 - `triangulo`: triángulo de velocidades (`vx`, `vy` y etiquetas; `?` marca una incógnita).
 - `flujo`: el método en pasos encadenados, cada uno con su eje (`x`, `y`, `t`, `v` o `c` para un cálculo; en MCU, `w` angular, `l` lineal y `a` aceleración).
 - `grafica`: gráfica magnitud–tiempo.
-- `circular`: circunferencia con `estilo` (`disco`, `rueda`, `pista`, `orbita`, `reloj`), `sentido`, etiquetas de `radio`, `centro` y `giro`, `puntos` (ángulo en grados, `r` como fracción del radio, vectores `v` y `a`, `aguja`) y un `arco` recorrido con su ángulo y su longitud.
+- `circular`: circunferencia con `estilo` (`disco`, `rueda`, `pista`, `orbita`, `reloj`), `sentido`, etiquetas de `radio`, `centro` y `giro`, `puntos` (ángulo en grados, `r` como fracción del radio, vectores `v` y `a`, en MCUA `at` (con `frena: true` apunta hacia atrás) y `atotal`, `aguja`) y un `arco` recorrido con su ángulo y su longitud.
 - `encuentro`: dos móviles en una circunferencia (`a` y `b`, cada uno con `nombre`, `omega` con signo y `phi0` en grados), con `tiempo` y `nota` opcionales. Dibuja la salida, el ángulo que barre cada uno y el punto de encuentro, calculados con el modelo. En las lecciones: `<MeetingDiagram casos={[…]} />`.
 - `transmision`: de 2 a 3 ruedas (`r` en cualquier unidad, solo importan las proporciones) unidas a la anterior por `correa`, `engranaje` o `eje`, con una `nota` debajo de cada una.
 
-**Laboratorio** (`laboratorio`): abre el ejercicio en el simulador del tema. Lanzamientos: `{ v0, angulo, h0 }`. MCU: `{ radio, omega }`, en m y rad/s, dentro del rango del simulador (R de 0,5 a 5 m y ω de 0,2 a 3 rad/s). Si los datos reales quedan fuera, no lo pongas.
+**Laboratorio** (`laboratorio`): abre el ejercicio en el simulador del tema. Lanzamientos: `{ v0, angulo, h0 }`. MCU: `{ radio, omega }`, en m y rad/s, dentro del rango del simulador (R de 0,5 a 5 m y ω de 0,2 a 3 rad/s). MCUA: `{ radio, omega, alfa }` (R de 0,5 a 5 m, ω₀ de 0 a 2 rad/s y α de −1 a 1 rad/s²). Si los datos reales quedan fuera, no lo pongas.
 
 **Colecciones y variantes**: `coleccion: <id>` (definida en `colecciones.yaml`) añade la etiqueta y lo incluye en la página de la colección. `variante_de: <archivo>` lo agrupa bajo su problema principal y crea los enlaces entre ambos. Ejemplo completo: `moto-rampas.yaml`.
 

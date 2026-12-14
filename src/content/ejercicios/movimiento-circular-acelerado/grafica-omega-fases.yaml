@@ -1,0 +1,67 @@
+titulo: Una gràfica ω–t en tres fases
+tema: movimiento-circular-acelerado
+orden: 11
+procedencia: original
+inspirado_en: [artur-sjo-parcial-circular]
+dificultad: intermedio
+habilidades: [graficas, multipaso]
+resumen: 'Un tambor accelera, gira a ritme constant i frena. Llegeix α a cada tram i calcula les voltes totals amb les àrees.'
+enunciado: |
+  La gràfica mostra la velocitat angular d’un tambor de rentadora durant 10 s: primer accelera, després gira a ritme constant i finalment frena fins a aturar-se.
+figura:
+  tipo: grafica
+  titulo: Velocitat angular del tambor
+  x: { simbolo: 't', unidad: 's', min: 0, max: 10 }
+  y: { simbolo: 'ω', unidad: 'rad/s', min: 0, max: 12 }
+  series:
+    - { etiqueta: 'ω(t)', eje: x, puntos: [[0, 2], [4, 10], [8, 10], [10, 0]] }
+datos:
+  - { simbolo: '\cang{\omega}(0)', valor: '2\un{rad/s}', significado: 'es llegeix a la gràfica' }
+  - { simbolo: '\cang{\omega}(4) = \cang{\omega}(8)', valor: '10\un{rad/s}', significado: 'es llegeix a la gràfica' }
+  - { simbolo: '\cang{\omega}(10)', valor: '0', significado: 'el tambor s’atura' }
+incognitas:
+  - El tipus de moviment i l’acceleració angular a cada tram.
+  - L’angle girat a cada tram i les voltes totals.
+interpretacion: |
+  Cada tram recte és un moviment amb $\alpha$ constant: **MCUA** si la recta puja o baixa, **MCU** si és horitzontal. El **pendent** de cada tram és $\alpha$ i l’**àrea** sota cada tram és l’angle girat.
+conceptos:
+  - 'Pendent de la gràfica $\omega$–$t$: $\cang{\alpha} = \dfrac{\Delta\omega}{\Delta t}$'
+  - 'Àrea sota la gràfica: $\Delta\cang{\varphi}$'
+apartados:
+  - id: a
+    enunciado: 'Calcula l’acceleració angular del primer tram (0–4 s) i la del tercer (8–10 s).'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\alpha_1}', etiqueta: Acceleració angular (0–4 s), unidad: rad/s², valor: 2, trampas: [{ valor: 2.5, explicacion: 'Has dividit 10 entre 4. El tambor no parteix del repòs: $\Delta\omega = 10 - 2 = 8$ rad/s.' }] }
+        - { simbolo: '\cang{\alpha_3}', etiqueta: Acceleració angular (8–10 s), unidad: rad/s², valor: -5 }
+    pistas:
+      - 'El pendent és $\Delta\omega/\Delta t$ de cada tram.'
+    pasos:
+      - titulo: Pendents
+        desarrollo: |
+          $$\cang{\alpha_1} = \frac{10 - 2}{4 - 0} = 2\un{rad/s^2} \qquad \cang{\alpha_2} = 0 \qquad \cang{\alpha_3} = \frac{0 - 10}{10 - 8} = -5\un{rad/s^2}$$
+        porque: 'Primer tram: MCUA que s’accelera. Segon: MCU. Tercer: MCUA que es frena (pendent negatiu).'
+    resultado: '$\alpha_1 =$ **2 rad/s²**, $\alpha_2 = 0$ (MCU) i $\alpha_3 =$ **−5 rad/s²**.'
+  - id: b
+    enunciado: Quin angle gira el tambor en total? Quantes voltes fa?
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\Delta\cang{\varphi}', etiqueta: Angle total, unidad: rad, valor: 74, trampas: [{ valor: 100, explicacion: 'Has multiplicat 10 rad/s per 10 s, com si hagués girat sempre al màxim.' }, { valor: 66, explicacion: 'Al primer tram has oblidat el rectangle de sota ($2\cdot 4 = 8$ rad): no parteix del repòs.' }] }
+        - { simbolo: 'N', etiqueta: Voltes, unidad: voltes, valor: 11.78 }
+    pistas:
+      - 'Primer tram: un trapezi. Segon: un rectangle. Tercer: un triangle.'
+    pasos:
+      - titulo: Àrea de cada tram
+        desarrollo: |
+          $$\Delta\varphi_1 = \frac{2 + 10}{2}\cdot 4 = 24\un{rad} \qquad \Delta\varphi_2 = 10\cdot 4 = 40\un{rad} \qquad \Delta\varphi_3 = \frac{10 + 0}{2}\cdot 2 = 10\un{rad}$$
+        porque: 'L’àrea sota la gràfica $\omega$–$t$ és l’angle girat. Les mateixes xifres surten de $\omega_0 t + \tfrac12\alpha t^2$ a cada tram.'
+      - titulo: Total
+        desarrollo: |
+          $$\Delta\cang{\varphi} = 24 + 40 + 10 = 74\un{rad} \qquad N = \frac{74}{2\pi} \approx 11,8\ \text{voltes}$$
+        porque: 'Els angles de cada fase se sumen perquè el tambor gira sempre en el mateix sentit.'
+    resultado: 'Gira **74 rad**, unes **11,8 voltes**.'
+errores:
+  - error: Agafar el valor de la gràfica com a pendent
+    explicacion: 'L’altura de la gràfica és $\omega$; el pendent és $\alpha$; l’àrea és $\Delta\varphi$.'

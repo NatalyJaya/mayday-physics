@@ -115,3 +115,73 @@ export const linkedOmega = (w1: number, R1: number, R2: number) => (w1 * R1) / R
 
 /** Ruedas en el mismo eje: misma ω; la velocidad lineal es proporcional al radio. */
 export const sameAxleSpeed = (w: number, R: number) => w * R;
+
+// ─── Movimiento circular uniformemente acelerado (MCUA) ──────────────────
+// La aceleración angular α es constante. Las ecuaciones son las del MRUA
+// con magnitudes angulares: ω = ω₀ + αt, φ = φ₀ + ω₀t + ½αt²,
+// ω² = ω₀² + 2αΔφ. α < 0 con ω₀ > 0 significa que el giro se frena.
+
+/** Velocidad angular en el instante t: ω = ω₀ + α·t. */
+export const omegaAtAccel = (w0: number, alpha: number, t: number) => w0 + alpha * t;
+
+/** Posición angular en el instante t: φ = φ₀ + ω₀·t + ½·α·t². */
+export const angleAtAccel = (phi0: number, w0: number, alpha: number, t: number) => phi0 + w0 * t + 0.5 * alpha * t * t;
+
+/** Aceleración angular a partir de dos velocidades angulares y el tiempo: α = Δω/Δt. */
+export const alphaFromOmegas = (w0: number, w: number, t: number) => (w - w0) / t;
+
+/** Aceleración angular sin el tiempo: ω² = ω₀² + 2αΔφ → α = (ω² − ω₀²)/(2Δφ). */
+export const alphaFromAngle = (w0: number, w: number, dphi: number) => (w * w - w0 * w0) / (2 * dphi);
+
+/** Velocidad angular después de girar Δφ: ω = √(ω₀² + 2αΔφ). */
+export const omegaAfterAngle = (w0: number, alpha: number, dphi: number) => Math.sqrt(w0 * w0 + 2 * alpha * dphi);
+
+/** Ángulo girado con la velocidad angular media: Δφ = (ω₀ + ω)/2 · t (área bajo la gráfica ω–t). */
+export const angleFromMeanOmega = (w0: number, w: number, t: number) => ((w0 + w) / 2) * t;
+
+/** Tiempo que tarda en pararse un giro que frena (α < 0): t = −ω₀/α. */
+export const stopTime = (w0: number, alpha: number) => -w0 / alpha;
+
+/** Ángulo girado hasta pararse (α < 0): Δφ = −ω₀²/(2α). */
+export const stopAngle = (w0: number, alpha: number) => (-w0 * w0) / (2 * alpha);
+
+/** Aceleración tangencial: a_t = α·R. Cambia el módulo de la velocidad. */
+export const tangentialAccel = (alpha: number, R: number) => alpha * R;
+
+/** Módulo de la aceleración total: a = √(a_t² + aₙ²). */
+export const totalAccel = (at: number, an: number) => Math.hypot(at, an);
+
+/** Ángulo (en grados) entre la aceleración total y el radio (la dirección de aₙ): tg θ = |a_t|/aₙ. */
+export const accelAngleToRadiusDeg = (at: number, an: number) => (Math.atan2(Math.abs(at), an) * 180) / Math.PI;
+
+/** Menor raíz positiva de a·t² + b·t + c = 0 (Infinity si no hay ninguna). */
+export function firstPositiveRoot(a: number, b: number, c: number) {
+	if (Math.abs(a) < 1e-14) {
+		const t = -c / b;
+		return t > 1e-12 ? t : Number.POSITIVE_INFINITY;
+	}
+	const d = b * b - 4 * a * c;
+	if (d < 0) return Number.POSITIVE_INFINITY;
+	const r = [(-b - Math.sqrt(d)) / (2 * a), (-b + Math.sqrt(d)) / (2 * a)].filter((t) => t > 1e-12).sort((x, y) => x - y);
+	return r[0] ?? Number.POSITIVE_INFINITY;
+}
+
+/** Instante en que el móvil ha girado Δφ (con ω₀ y α): ½αt² + ω₀t − Δφ = 0. */
+export const timeToSweep = (w0: number, alpha: number, dphi: number) => firstPositiveRoot(0.5 * alpha, w0, -dphi);
+
+/**
+ * Encuentro de dos móviles en la misma circunferencia, con ω y α con signo
+ * (antihorario +). Instante (t > 0) en que el primero ha girado exactamente
+ * `gap` rad más que el segundo: (φ₀₁ − φ₀₂) + Δω₀·t + ½Δα·t² = gap.
+ * Para «se juntan» usa gap = 2πk (k voltes de diferència) o 0 si salen separados.
+ */
+export function meetingTimeAccel(
+	m1: { phi0?: number; w0: number; alpha?: number },
+	m2: { phi0?: number; w0: number; alpha?: number },
+	gap: number,
+) {
+	const a = 0.5 * ((m1.alpha ?? 0) - (m2.alpha ?? 0));
+	const b = m1.w0 - m2.w0;
+	const c = (m1.phi0 ?? 0) - (m2.phi0 ?? 0) - gap;
+	return firstPositiveRoot(a, b, c);
+}

@@ -1,0 +1,88 @@
+titulo: Accelerar dins d’una rotonda
+tema: movimiento-circular-acelerado
+orden: 23
+procedencia: original
+inspirado_en: [artur-sjo-parcial-circular]
+dificultad: avanzado
+habilidades: [planteamiento, vectores, multipaso, unidades]
+resumen: 'Un cotxe entra en una rotonda de 25 m a 18 km/h i accelera amb aₜ = 1 m/s². Si els pneumàtics aguanten 6 m/s², a quina velocitat i on comença a derrapar?'
+enunciado: |
+  Un cotxe entra en una rotonda de **25 m** de radi a **18 km/h** i, dins la rotonda, accelera amb una acceleració tangencial constant d’**1 m/s²**. Els pneumàtics només poden proporcionar una acceleració total de **6 m/s²**: si se supera, el cotxe derrapa.
+figura:
+  tipo: circular
+  estilo: pista
+  radio: 'R = 25 m'
+  giro: 'aₜ = 1 m/s²'
+  puntos:
+    - { angulo: 200, etiqueta: 'entrada', v: 'v₀ = 18 km/h' }
+    - { angulo: 340, etiqueta: 'derrapa?', at: 'aₜ', a: 'aₙ', atotal: 'a = 6 m/s²' }
+datos:
+  - { simbolo: 'R', valor: '25\un{m}', significado: 'radi de la rotonda' }
+  - { simbolo: '\clin{v_0}', valor: '18\un{km/h} = 5\un{m/s}', significado: 'velocitat d’entrada' }
+  - { simbolo: '\cg{a_t}', valor: '1\un{m/s^2}', significado: 'acceleració tangencial (constant)' }
+  - { simbolo: 'a_{\max}', valor: '6\un{m/s^2}', significado: 'acceleració total màxima dels pneumàtics' }
+incognitas:
+  - L’acceleració total en entrar a la rotonda.
+  - La velocitat a la qual comença a derrapar.
+  - El temps, la distància i l’angle recorreguts dins la rotonda fins llavors.
+interpretacion: |
+  El cotxe fa un **MCUA**: la rapidesa creix uniformement i la trajectòria és un arc de circumferència. Com que $a_n = v^2/R$ creix amb la velocitat, l’acceleració total acaba arribant al límit dels pneumàtics.
+
+  Aquí convé treballar **en lineal** ($v$, $a_t$, $s$): són les equacions del MRUA sobre l’arc. L’angle surt al final amb $\varphi = s/R$.
+conceptos:
+  - '$\cg{a_n} = \clin{v}^2/R$ i $a = \sqrt{a_t^2 + a_n^2}$'
+  - '$\clin{v} = \clin{v_0} + a_t\,t$ i $\clin{v}^2 = \clin{v_0}^2 + 2\,a_t\,\clin{s}$'
+  - '$\Delta\cang{\varphi} = \clin{s}/R$'
+apartados:
+  - id: a
+    enunciado: Calcula l’acceleració normal i l’acceleració total del cotxe just quan entra a la rotonda.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cg{a_n}', etiqueta: Acceleració normal, unidad: m/s², valor: 1, trampas: [{ valor: 12.96, explicacion: 'Has fet servir 18 km/h sense passar a m/s.' }] }
+        - { simbolo: 'a', etiqueta: Acceleració total, unidad: m/s², valor: 1.414 }
+    pasos:
+      - titulo: Components
+        desarrollo: |
+          $$\cg{a_n} = \frac{5^2}{25} = 1\un{m/s^2} \qquad a = \sqrt{1^2 + 1^2} \approx 1,41\un{m/s^2}$$
+    resultado: '$a_n =$ **1 m/s²** i $a \approx$ **1,41 m/s²**: lluny del límit.'
+  - id: b
+    enunciado: A quina velocitat comença a derrapar? Dona-la en m/s i en km/h.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\clin{v}', etiqueta: Velocitat límit, unidad: m/s, valor: 12.16, tolerancia: 0.005, trampas: [{ valor: 12.25, tolerancia: 0.002, explicacion: 'Has imposat $a_n = 6$ m/s². El límit és per a la total: $a_n = \sqrt{36 - 1}$.' }] }
+        - { simbolo: '\clin{v}', etiqueta: Velocitat límit, unidad: km/h, valor: 43.78 }
+    pistas:
+      - '$a_n = \sqrt{a_{\max}^2 - a_t^2}$ i després $v = \sqrt{a_n R}$.'
+    pasos:
+      - titulo: Acceleració normal màxima
+        desarrollo: |
+          $$\cg{a_n} = \sqrt{6^2 - 1^2} = \sqrt{35} \approx 5,92\un{m/s^2}$$
+      - titulo: Velocitat
+        desarrollo: |
+          $$\clin{v} = \sqrt{\cg{a_n}\,R} = \sqrt{5,92\cdot 25} \approx 12,16\un{m/s} \approx 43,8\un{km/h}$$
+        porque: 'Si no accelerés ($a_t = 0$), el límit seria $\sqrt{6\cdot 25} = 12,25$ m/s: accelerar en plena corba redueix (una mica) la velocitat màxima segura.'
+    resultado: 'A **12,2 m/s**, uns **43,8 km/h**.'
+  - id: c
+    enunciado: 'Quant de temps passa des que entra fins que derrapa? Quina distància recorre i quin angle de la rotonda (en graus) ha fet?'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: 't', etiqueta: Temps, unidad: s, valor: 7.162 }
+        - { simbolo: '\clin{s}', etiqueta: Distància, unidad: m, valor: 61.45 }
+        - { simbolo: '\Delta\cang{\varphi}', etiqueta: Angle, unidad: '°', valor: 140.8, trampas: [{ valor: 2.458, explicacion: 'Això són radiants. Et demanen graus: multiplica per $180/\pi$.' }] }
+    pasos:
+      - titulo: Temps i distància (MRUA sobre l’arc)
+        desarrollo: |
+          $$t = \frac{12,16 - 5}{1} \approx 7,16\un{s} \qquad \clin{s} = \frac{v^2 - v_0^2}{2\,a_t} = \frac{147,9 - 25}{2} \approx 61,5\un{m}$$
+      - titulo: Angle
+        desarrollo: |
+          $$\Delta\cang{\varphi} = \frac{\clin{s}}{R} = \frac{61,5}{25} \approx 2,46\un{rad} \approx 141°$$
+        porque: 'No arriba a fer mitja rotonda abans de derrapar.'
+    resultado: '**7,16 s**, **61,5 m** i uns **141°** de rotonda.'
+errores:
+  - error: Imposar el límit a la normal
+    explicacion: 'Els pneumàtics han de proporcionar tota l’acceleració, la tangencial i la normal.'
+  - error: Usar 18 km/h sense convertir
+    explicacion: 'A $a_n = v^2/R$ l’error es multiplica per $3,6^2 \approx 13$.'

@@ -1,0 +1,106 @@
+titulo: Les rodes d’un cotxe que accelera
+tema: movimiento-circular-acelerado
+orden: 311
+procedencia: alumno
+fuente: joan-oro-circular
+nota_fuente: 'Exercici 2 del full «Exercicis moviment circular» (INS Joan Oró). Resultat del full: 5,55 m/s²; 18,52 rad/s (sic: són rad/s²); 36,84 voltes; 55,56 rad/s; 2572 m/s².'
+coleccion: review-mcua-joan-oro
+dificultad: intermedio
+habilidades: [unidades, planteamiento, multipaso]
+resumen: Rodes de 30 cm, de 0 a 100 km/h en 5 s. Acceleració tangencial i angular, voltes, ω als 3 s i acceleració normal als 5 s.
+enunciado: |
+  Un cotxe amb unes rodes de **30 cm de radi** accelera des de **0 fins a 100 km/h en 5 s**. Calcula:
+
+  a. El mòdul de l’acceleració tangencial.
+
+  b. El mòdul de l’acceleració angular.
+
+  c. Les voltes que dona en aquest temps.
+
+  d. El mòdul de la velocitat angular per a $t = 3$ s.
+
+  e. El mòdul de l’acceleració normal per a $t = 5$ s.
+representacion:
+  titulo: Representació gràfica del moviment
+  texto: 'La roda no llisca: un punt de la vora va tan ràpid (respecte de l’eix) com el cotxe. Per això l’acceleració tangencial de la vora és la del cotxe.'
+  figura:
+    tipo: circular
+    estilo: rueda
+    radio: 'R = 30 cm'
+    giro: '0 → 100 km/h en 5 s'
+    puntos:
+      - { angulo: 60, v: 'v', at: 'aₜ', a: 'aₙ', atotal: 'a' }
+datos:
+  - { simbolo: 'R', valor: '30\un{cm} = 0,30\un{m}', significado: 'radi de la roda' }
+  - { simbolo: '\clin{v_0}', valor: '0', significado: 'parteix del repòs' }
+  - { simbolo: '\clin{v}', valor: '100\un{km/h} = 27,78\un{m/s}', significado: 'velocitat final' }
+  - { simbolo: 't', valor: '5\un{s}', significado: 'temps' }
+incognitas:
+  - $a_t$ i $\alpha$.
+  - Les voltes en 5 s.
+  - $\omega(3)$ i $a_n(5)$.
+conceptos:
+  - '$\cg{a_t} = \dfrac{\Delta v}{\Delta t}$ i $\cang{\alpha} = \dfrac{\cg{a_t}}{R}$'
+  - '$\Delta\cang{\varphi} = \tfrac12\cang{\alpha}t^2$ (des del repòs)'
+  - '$\cg{a_n} = \cang{\omega}^2R$'
+apartados:
+  - id: a
+    enunciado: El mòdul de l’acceleració tangencial.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cg{a_t}', etiqueta: Acceleració tangencial, unidad: m/s², valor: 5.556, trampas: [{ valor: 20, explicacion: 'Has dividit els km/h entre els segons. Passa abans a m/s.' }] }
+    pistas:
+      - '100 km/h ÷ 3,6 = 27,78 m/s.'
+    pasos:
+      - titulo: Com en el MRUA
+        desarrollo: '$\cg{a_t} = \dfrac{27,78 - 0}{5} \approx 5,56$ m/s².'
+        porque: 'L’acceleració tangencial canvia el mòdul de la velocitat, exactament com l’acceleració del MRUA.'
+    resultado: '$a_t \approx$ **5,56 m/s²**.'
+  - id: b
+    enunciado: El mòdul de l’acceleració angular.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\alpha}', etiqueta: Acceleració angular, unidad: rad/s², valor: 18.52, trampas: [{ valor: 1.667, explicacion: 'Has multiplicat per R en lloc de dividir-hi.' }, { valor: 0.1852, explicacion: 'Has fet servir el radi en cm. Passa’l a metres.' }] }
+    pasos:
+      - titulo: De lineal a angular
+        desarrollo: '$\cang{\alpha} = \dfrac{\cg{a_t}}{R} = \dfrac{5,556}{0,30} \approx 18,52$ rad/s².'
+    resultado: '$\alpha \approx$ **18,52 rad/s²** (el full posa rad/s per error).'
+  - id: c
+    enunciado: Les voltes que dona en aquest temps.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: 'N', etiqueta: Voltes, unidad: voltes, valor: 36.84, trampas: [{ valor: 231.5, explicacion: 'Això són radiants. Divideix entre $2\pi$.' }, { valor: 73.68, explicacion: 'T’has deixat el ½ de $\tfrac12\alpha t^2$.' }] }
+    pasos:
+      - titulo: Angle girat i voltes
+        desarrollo: |
+          $$\Delta\cang{\varphi} = \tfrac12\cdot 18,52\cdot 5^2 \approx 231,5\un{rad} \qquad N = \frac{231,5}{2\pi} \approx 36,84\ \text{voltes}$$
+        porque: 'Comprovació lineal: el cotxe recorre $\tfrac12\cdot 5,556\cdot 25 = 69,4$ m, i cada volta avança $2\pi\cdot 0,30 = 1,885$ m: 36,8 voltes.'
+    resultado: '**36,84 voltes**.'
+  - id: d
+    enunciado: 'El mòdul de la velocitat angular per a $t = 3$ s.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\omega}(3)', etiqueta: Velocitat angular a 3 s, unidad: rad/s, valor: 55.56 }
+    pasos:
+      - titulo: Des del repòs
+        desarrollo: '$\cang{\omega} = 0 + 18,52\cdot 3 \approx 55,56$ rad/s.'
+    resultado: '$\omega(3) \approx$ **55,56 rad/s**.'
+  - id: e
+    enunciado: 'El mòdul de l’acceleració normal per a $t = 5$ s.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cg{a_n}(5)', etiqueta: Acceleració normal a 5 s, unidad: m/s², valor: 2572, trampas: [{ valor: 0, tolerancia_abs: 1, explicacion: 'L’acceleració normal no és zero: la roda gira, i cada vegada més ràpid.' }] }
+    pasos:
+      - titulo: ω als 5 s i acceleració normal
+        desarrollo: |
+          $$\cang{\omega}(5) = 18,52\cdot 5 = 92,59\un{rad/s} \qquad \cg{a_n} = \cang{\omega}^2R = 92,59^2\cdot 0,30 \approx 2572\un{m/s^2}$$
+        porque: 'També $a_n = v^2/R = 27,78^2/0,30$. És enorme comparada amb $a_t$: més de 260 g a la vora del pneumàtic.'
+    resultado: '$a_n(5) \approx$ **2572 m/s²**.'
+errores:
+  - error: Unitats barrejades
+    explicacion: 'km/h → m/s i cm → m abans de res.'

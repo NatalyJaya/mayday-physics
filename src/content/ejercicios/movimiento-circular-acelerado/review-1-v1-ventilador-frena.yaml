@@ -1,0 +1,49 @@
+titulo: El ventilador que s’atura
+tema: movimiento-circular-acelerado
+orden: 302
+procedencia: original
+nota_fuente: Variant fàcil de l’exercici 1 del full «Exercicis moviment circular». Mateix plantejament amb nombres rodons.
+coleccion: review-mcua-joan-oro
+variante_de: review-1-cd-frena
+dificultad: basico
+habilidades: [unidades, planteamiento]
+resumen: Un ventilador a 1200 rpm s’atura en 10 s. α, voltes i ω als 4 s.
+enunciado: |
+  Un ventilador gira a **1200 rpm**. Quan l’apagues, s’atura uniformement en **10 s**. Calcula l’acceleració angular, les voltes que fa fins a parar i la velocitat angular als 4 s.
+datos:
+  - { simbolo: '\cang{\omega_0}', valor: '1200\un{rpm}', significado: 'velocitat angular inicial' }
+  - { simbolo: 't', valor: '10\un{s}', significado: 'temps de parada' }
+conceptos:
+  - '$\cang{\alpha} = \dfrac{\omega - \omega_0}{t}$, $\Delta\cang{\varphi} = \dfrac{\omega_0 + \omega}{2}t$, $\cang{\omega} = \cang{\omega_0} + \cang{\alpha}t$'
+apartados:
+  - id: a
+    enunciado: Calcula la velocitat angular inicial en rad/s i l’acceleració angular.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\omega_0}', etiqueta: Velocitat angular inicial, unidad: rad/s, valor: 125.7 }
+        - { simbolo: '\cang{\alpha}', etiqueta: Acceleració angular, unidad: rad/s², valor: -12.57, trampas: [{ valor: -120, explicacion: 'Has dividit les rpm entre el temps.' }] }
+    pasos:
+      - titulo: rpm a rad/s i α
+        desarrollo: '$\cang{\omega_0} = 1200\cdot\dfrac{2\pi}{60} = 40\pi \approx 125,7$ rad/s; $\cang{\alpha} = \dfrac{0 - 40\pi}{10} = -4\pi \approx -12,6$ rad/s².'
+    resultado: '$\omega_0 \approx 125,7$ rad/s i $\alpha \approx$ **−12,6 rad/s²**.'
+  - id: b
+    enunciado: Quantes voltes fa fins a parar-se?
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: 'N', etiqueta: Voltes, unidad: voltes, valor: 100, trampas: [{ valor: 200, explicacion: 'Això és a 20 voltes/s tota l’estona. La mitjana és la meitat.' }] }
+    pasos:
+      - titulo: Amb la velocitat mitjana
+        desarrollo: '1200 rpm = 20 voltes/s. Mitjana: 10 voltes/s. En 10 s: **100 voltes** ($200\pi$ rad).'
+    resultado: '**100 voltes**.'
+  - id: c
+    enunciado: Quina velocitat angular té als 4 s?
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\omega}(4)', etiqueta: Velocitat angular a 4 s, unidad: rad/s, valor: 75.40 }
+    pasos:
+      - titulo: Velocitat angular
+        desarrollo: '$\cang{\omega} = 40\pi - 4\pi\cdot 4 = 24\pi \approx 75,4$ rad/s.'
+    resultado: '$\omega(4) \approx$ **75,4 rad/s**.'

@@ -1,0 +1,139 @@
+---
+// Esquema del MCUA (portada del tema y lecciones): un punto que arranca
+// desde el reposo (o frena hasta pararse) con sus cuatro vectores: v
+// (tangente, cada vez más larga o más corta), a_t (a lo largo de la
+// tangente, constante), aₙ (hacia el centro, crece con ω²) y la total.
+// Las marcas son las posiciones a intervalos iguales de tiempo.
+interface Props {
+	animate?: boolean;
+	/** arranca: desde el reposo, cada vez más deprisa · frena: desde ω₀ hasta pararse. */
+	modo?: 'arranca' | 'frena';
+}
+const { animate = false, modo = 'arranca' } = Astro.props;
+const label =
+	modo === 'frena'
+		? 'Moviment circular que es frena: les posicions a intervals iguals de temps estan cada vegada més juntes. L’acceleració tangencial apunta en contra de la velocitat.'
+		: 'Moviment circular que s’accelera: les posicions a intervals iguals de temps estan cada vegada més separades. L’acceleració tangencial apunta a favor de la velocitat, la normal cap al centre i la total és la seva suma.';
+---
+
+<accel-diagram class="cd" data-animate={animate ? '' : undefined} data-modo={modo}>
+	<svg class="sim-svg" viewBox="0 0 420 360" role="img" aria-label={label}>
+		<circle cx="210" cy="180" r="120" class="mc-disc"></circle>
+		<g class="dyn"></g>
+	</svg>
+	<ul class="legend" aria-label="Llegenda">
+		<li><i class="sw sw-y"></i> v (tangent)</li>
+		<li><i class="sw sw-g sw-dash"></i> aₜ (canvia la rapidesa)</li>
+		<li><i class="sw sw-g"></i> aₙ (canvia la direcció)</li>
+		<li><i class="sw sw-v"></i> a (total)</li>
+	</ul>
+</accel-diagram>
+
+<style>
+	.legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 1rem;
+		list-style: none;
+		padding: 0;
+		margin: 0.4rem 0 0;
+		font-size: 0.85rem;
+		color: var(--ink-2);
+	}
+	.sw-dash {
+		background: repeating-linear-gradient(90deg, var(--q-g) 0 5px, transparent 5px 8px);
+	}
+</style>
+
+<script>
+	import { Clock, arrow, clear, el, prefersReducedMotion, updateArrow } from '../../sims/core/svg';
+	import { polar } from '../../sims/core/circle';
+
+	const CX = 210,
+		CY = 180,
+		R = 120;
+	// Unidades del dibujo: R = 1, así que a_t = α y aₙ = ω².
+	const ALPHA = 0.9; // rad/s²
+	const T_END = 2.4; // s: dura el arranque (o la frenada)
+	const DT = 0.3; // s entre marcas
+	const PX_V = 34,
+		PX_A = 34;
+
+	class AccelDiagramEl extends HTMLElement {
+		private t = 0.9;
+		private hold = 0;
+		private frena = false;
+		private clock = new Clock((dt) => {
+			if (this.t >= T_END) {
+				// Pausa al final y vuelve a empezar.
+				this.hold += dt;
+				if (this.hold > 1.4) (this.t = 0), (this.hold = 0);
+			} else this.t = Math.min(T_END, this.t + dt * 0.8);
+			this.render();
+		});
+		private dyn!: SVGGElement;
+		private ar!: Record<'v' | 'at' | 'an' | 'a', SVGGElement>;
+
+		connectedCallback() {
+			if (this.dataset.ready) return;
+			this.dataset.ready = '1';
+			this.frena = this.dataset.modo === 'frena';
+			this.t = this.frena ? 0.9 : 1.5;
+			this.dyn = this.querySelector('.dyn')!;
+			const g = el('g', {}, this.querySelector('svg')!);
+			this.ar = { an: arrow(g, 'a-g'), at: arrow(g, 'a-g a-gt'), a: arrow(g, 'a-v'), v: arrow(g, 'a-vy') };
+			this.render();
+			if (this.dataset.animate !== undefined && !prefersReducedMotion()) this.clock.play();
+		}
+
+		disconnectedCallback() {
+			this.clock.pause();
+		}
+
+		// Velocidad angular y ángulo: arranca desde 0 o frena desde α·T_END hasta 0.
+		private w(t: number) {
+			return this.frena ? ALPHA * (T_END - t) : ALPHA * t;
+		}
+		private phi(t: number) {
+			return this.frena ? ALPHA * T_END * t - 0.5 * ALPHA * t * t : 0.5 * ALPHA * t * t;
+		}
+
+		private render() {
+			const t = this.t;
+			const p = this.phi(t) + 0.15,
+				w = this.w(t);
+			clear(this.dyn);
+			for (let i = 0; i * DT <= t + 1e-9; i++) {
+				const m = polar(CX, CY, R, this.phi(i * DT) + 0.15);
+				el('circle', { cx: m.x, cy: m.y, r: 4.5, class: 'mc-strobe' }, this.dyn);
+			}
+			el('circle', { cx: CX, cy: CY, r: 4, class: 'mc-center' }, this.dyn);
+			const P = polar(CX, CY, R, p);
+			el('line', { x1: CX, y1: CY, x2: P.x, y2: P.y, class: 'mc-radius' }, this.dyn);
+			const tx = -Math.sin(p),
+				ty = -Math.cos(p),
+				ux = -Math.cos(p),
+				uy = Math.sin(p);
+			const s = this.frena ? -1 : 1;
+			const vL = w * PX_V,
+				atL = s * ALPHA * PX_A,
+				anL = w * w * PX_A;
+			updateArrow(this.ar.v, P.x, P.y, P.x + tx * vL, P.y + ty * vL, 12);
+			updateArrow(this.ar.at, P.x, P.y, P.x + tx * atL, P.y + ty * atL, 10);
+			updateArrow(this.ar.an, P.x, P.y, P.x + ux * anL, P.y + uy * anL, 10);
+			updateArrow(this.ar.a, P.x, P.y, P.x + tx * atL + ux * anL, P.y + ty * atL + uy * anL, 12);
+			el('circle', { cx: P.x, cy: P.y, r: 9, class: 'mc-ball' }, this.dyn);
+			const lab = (txt: string, x: number, y: number, cls: string) =>
+				(el('text', { x, y: y + 5, class: cls, 'text-anchor': 'middle' }, this.dyn).textContent = txt);
+			if (vL > 16) lab('v', P.x + tx * (vL + 15), P.y + ty * (vL + 15), 'lbl-s');
+			lab('aₜ', P.x + tx * (atL + s * 14) - ux * 16, P.y + ty * (atL + s * 14) - uy * 16, 'lbl-a');
+			if (anL > 20) lab('aₙ', P.x + ux * anL * 0.5 - tx * s * 16, P.y + uy * anL * 0.5 - ty * s * 16, 'lbl-a');
+			const ax = tx * atL + ux * anL,
+				ay = ty * atL + uy * anL,
+				L = Math.hypot(ax, ay) || 1;
+			lab('a', P.x + ax * (1 + 16 / L), P.y + ay * (1 + 16 / L), 'lbl-v');
+			lab(`ω = ${(w).toFixed(2).replace('.', ',')} rad/s`, CX, 345, 'lbl-w');
+		}
+	}
+	customElements.define('accel-diagram', AccelDiagramEl);
+</script>

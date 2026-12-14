@@ -1,0 +1,74 @@
+titulo: Qüestions de teoria de MCUA
+tema: movimiento-circular-acelerado
+orden: 34
+procedencia: original
+inspirado_en: [fisiquimicamente-circular, artur-sjo-parcial-circular]
+coleccion: examen-mcua-a
+dificultad: examen
+habilidades: [conceptual, graficas, vectores]
+resumen: 'Cinc qüestions de raonar de les que surten als exàmens: signe de α, gràfiques, què és constant, el punt que s’atura i les dues components de l’acceleració.'
+enunciado: |
+  Contesta cada qüestió i **justifica-la** en una o dues línies.
+conceptos:
+  - '$\cang{\omega} = \cang{\omega_0} + \cang{\alpha}t$ i $\cang{\varphi} = \cang{\varphi_0} + \cang{\omega_0}t + \tfrac12\cang{\alpha}t^2$'
+  - '$\cg{a_t} = \cang{\alpha}R$ (canvia la rapidesa) i $\cg{a_n} = \cang{\omega}^2R$ (canvia la direcció)'
+apartados:
+  - id: a
+    enunciado: 'Un disc gira amb $\omega_0 = -6$ rad/s (sentit horari) i $\alpha = +2$ rad/s². Què li passa durant els primers 3 s?'
+    respuesta:
+      tipo: opciones
+      opciones:
+        - { texto: 'S’accelera, perquè α és positiva.', explicacion: 'El signe de $\alpha$ sol no diu si accelera: cal comparar-lo amb el de $\omega$.' }
+        - { texto: 'Es frena i s’atura a t = 3 s.', correcta: true, explicacion: '$\omega$ i $\alpha$ tenen signes contraris: es frena. $\omega = -6 + 2t = 0$ a $t = 3$ s.' }
+        - { texto: 'Gira a ritme constant.', explicacion: 'Amb $\alpha \neq 0$ el ritme canvia.' }
+    pasos:
+      - { titulo: Raonament, desarrollo: 'Signes contraris de $\omega$ i $\alpha$ → el mòdul de $\omega$ disminueix. $|\omega| = 6 - 2t$ arriba a zero a $t = 3$ s.' }
+    resultado: '**Es frena** i s’atura a $t = 3$ s.'
+  - id: b
+    enunciado: 'Quina de les gràfiques correspon a un MCUA que es frena (amb ω > 0)?'
+    respuesta:
+      tipo: opciones
+      opciones:
+        - { texto: 'φ–t: una recta de pendent negatiu.', explicacion: 'Una recta a $\varphi$–$t$ és un MCU (i girant en sentit negatiu).' }
+        - { texto: 'ω–t: una recta de pendent negatiu, i φ–t: una paràbola oberta cap avall.', correcta: true, explicacion: 'El pendent de $\omega$–$t$ és $\alpha < 0$. A $\varphi$–$t$, el terme $\tfrac12\alpha t^2$ amb $\alpha < 0$ fa una paràbola cap avall; al vèrtex, $\omega = 0$.' }
+        - { texto: 'ω–t: una recta horitzontal.', explicacion: 'Això és un MCU ($\alpha = 0$).' }
+    pasos:
+      - { titulo: Raonament, desarrollo: 'Pendent de $\omega$–$t$ = $\alpha$. Curvatura de $\varphi$–$t$: el signe de $\alpha$.' }
+    resultado: '$\omega$–$t$ **recta decreixent** i $\varphi$–$t$ **paràbola cap avall**.'
+  - id: c
+    enunciado: 'En un MCUA, quina d’aquestes magnituds d’un punt de la vora és constant?'
+    respuesta:
+      tipo: opciones
+      opciones:
+        - { texto: 'L’acceleració normal.', explicacion: 'Depèn de $\omega^2$, que canvia.' }
+        - { texto: 'El mòdul de l’acceleració tangencial.', correcta: true, explicacion: '$a_t = \alpha R$, amb $\alpha$ i $R$ constants. La seva direcció, però, gira amb el punt.' }
+        - { texto: 'L’acceleració total.', explicacion: 'Inclou $a_n$, que canvia.' }
+        - { texto: 'La velocitat lineal.', explicacion: '$v = \omega R$ canvia amb $\omega$.' }
+    pasos:
+      - { titulo: Raonament, desarrollo: '$\alpha$ constant i $R$ constant → $|a_t|$ constant. Tota la resta depèn de $\omega$.' }
+    resultado: 'El **mòdul d’$a_t$**.'
+  - id: d
+    enunciado: 'Una roda que es frena s’acaba d’aturar en aquest instant (el fre continua aplicat). Quina acceleració té un punt de la vora just en aquest instant, segons el model del MCUA?'
+    respuesta:
+      tipo: opciones
+      opciones:
+        - { texto: 'Zero, perquè està quiet.', explicacion: 'Que $v = 0$ no vol dir $a = 0$: en el model, $\alpha$ continua sent la mateixa fins a aquest instant.' }
+        - { texto: 'Només tangencial: aₙ = 0 perquè ω = 0.', correcta: true, explicacion: 'Amb $\omega = 0$, $a_n = \omega^2 R = 0$. La tangencial, $\alpha R$, no depèn de $\omega$. (Un instant després, el fre el manté quiet i el model deixa de valer.)' }
+        - { texto: 'Només normal.', explicacion: 'La normal depèn de $\omega^2$, que val zero.' }
+    pasos:
+      - { titulo: Raonament, desarrollo: '$a_n = \omega^2R = 0$ i $a_t = \alpha R \neq 0$. És el mateix que passa a l’instant en què arrenca des del repòs.' }
+    resultado: '**Només tangencial**.'
+  - id: e
+    enunciado: 'Un motor arrenca des del repòs i, en un temps t, fa N voltes. Si l’acceleració angular fos el doble, quantes voltes faria en el mateix temps?'
+    respuesta:
+      tipo: opciones
+      opciones:
+        - { texto: 'N', explicacion: 'Les voltes depenen de $\alpha$.' }
+        - { texto: '2N', correcta: true, explicacion: 'Des del repòs, $\Delta\varphi = \tfrac12\alpha t^2$: proporcional a $\alpha$.' }
+        - { texto: '4N', explicacion: 'El quadrat va al temps, no a $\alpha$. Amb el doble de **temps** sí que serien 4N.' }
+    pasos:
+      - { titulo: Raonament, desarrollo: '$\Delta\varphi = \tfrac12\alpha t^2$. Amb $2\alpha$ i el mateix $t$, el doble.' }
+    resultado: '**2N** voltes.'
+errores:
+  - error: 'Pensar que α > 0 vol dir sempre «accelera»'
+    explicacion: 'Depèn del sentit de gir. S’accelera si $\omega$ i $\alpha$ tenen el mateix signe.'

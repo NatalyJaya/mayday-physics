@@ -1,0 +1,150 @@
+titulo: Un corredor que surt més tard
+tema: movimiento-circular
+orden: 303
+procedencia: original
+nota_fuente: Variant difícil de l’exercici 4 del full «Exercicis moviment circular». Afegeix una sortida retardada, una dada lineal i la segona trobada.
+coleccion: review-circular-joan-oro
+variante_de: review-4-moviles-sentidos-opuestos
+dificultad: avanzado
+habilidades: [planteamiento, multipaso, unidades]
+resumen: Un mòbil surt 30 s més tard i en sentit contrari, i se’n coneix la velocitat lineal. On es troben la primera vegada i quan es tornen a trobar?
+enunciado: |
+  En una pista circular de **30 m de radi**, el mòbil A surt d’un punt P i fa una volta cada **3 min**. **30 s més tard**, el mòbil B surt del mateix punt P en **sentit contrari**, amb una rapidesa constant de **2 m/s**.
+figura:
+  tipo: circular
+  estilo: pista
+  radio: 'R = 30 m'
+  puntos:
+    - { angulo: 0, etiqueta: 'P (sortida)' }
+    - { angulo: 60, etiqueta: 'A als 30 s', v: 'v_A' }
+    - { angulo: 163, etiqueta: 'trobada?' }
+  arco: { desde: 0, hasta: 60, angulo: 'π/3 rad' }
+datos:
+  - { simbolo: 'R', valor: '30\un{m}', significado: 'radi de la pista' }
+  - { simbolo: 'T_A', valor: '3\un{min} = 180\un{s}', significado: 'període del mòbil A' }
+  - { simbolo: '\clin{v_B}', valor: '2\un{m/s}', significado: 'rapidesa del mòbil B' }
+  - { simbolo: 't_0', valor: '30\un{s}', significado: 'retard de B respecte d’A' }
+incognitas:
+  - La velocitat angular de cada mòbil i on és A quan surt B.
+  - El temps i el punt de la primera trobada.
+  - Quan es tornen a trobar.
+conceptos:
+  - '$\cang{\omega} = \dfrac{2\pi}{T}$ i $\cang{\omega} = \dfrac{\clin{v}}{R}$'
+  - 'Rellotge únic: comptem $t$ des que surt A. Per a B, el temps que porta girant és $t - 30$.'
+  - 'Sentits oposats: es troben quan $\cang{\varphi_A} + \cang{\varphi_B} = 2\pi$.'
+  - '$\clin{s} = \cang{\varphi}\,R$'
+apartados:
+  - id: a
+    enunciado: Calcula la velocitat angular de cada mòbil i l’angle que ha descrit A quan surt B.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega_A}'
+          etiqueta: Velocitat angular d’A
+          unidad: rad/s
+          valor: 0.034907
+          tolerancia_abs: 0.0003
+          trampas:
+            - { valor: 2.0944, explicacion: 'Has fet servir el període en minuts. En el SI: 180 s.' }
+        - simbolo: '\cang{\omega_B}'
+          etiqueta: Velocitat angular de B
+          unidad: rad/s
+          valor: 0.066667
+          tolerancia_abs: 0.0005
+          trampas:
+            - { valor: 60, explicacion: 'Has multiplicat $v$ pel radi. És al revés: $\omega = v/R$.' }
+        - simbolo: '\cang{\varphi_A(30)}'
+          etiqueta: Angle d’A quan surt B
+          unidad: rad
+          valor: 1.0472
+          trampas:
+            - { valor: 60, explicacion: 'Això són graus. En radiants: $\pi/3 \approx 1,05$ rad.' }
+    pistas:
+      - 'Per a A tens el període; per a B, la velocitat lineal i el radi.'
+      - 'En 30 s, A ha fet $30/180 = 1/6$ de volta.'
+    pasos:
+      - titulo: Velocitat angular d’A
+        desarrollo: |
+          $$\cang{\omega_A} = \frac{2\pi}{180} = \frac{\pi}{90} \approx 0,0349\un{rad/s}$$
+      - titulo: Velocitat angular de B
+        desarrollo: |
+          $$\cang{\omega_B} = \frac{\clin{v_B}}{R} = \frac{2}{30} = \frac{1}{15} \approx 0,0667\un{rad/s}$$
+        porque: 'De $v = \omega R$. B va gairebé el doble de ràpid que A.'
+      - titulo: On és A quan surt B
+        desarrollo: |
+          $$\cang{\varphi_A(30)} = \frac{\pi}{90}\cdot 30 = \frac{\pi}{3} \approx 1,05\un{rad} \;(60^\circ)$$
+        porque: 'Aquest avantatge és el que fa diferent el problema: quan B arrenca, ja només els queden $2\pi - \pi/3$ rad per cobrir entre tots dos.'
+    resultado: '$\omega_A = \pi/90 \approx$ **0,0349 rad/s**, $\omega_B = 1/15 \approx$ **0,0667 rad/s**, i quan surt B, A ja ha girat **π/3 ≈ 1,05 rad**.'
+  - id: b
+    enunciado: 'Quan es troben per primera vegada (compta el temps des que surt A)? A quin angle i a quina distància de P, mesurada sobre la pista en el sentit d’A?'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 't_1'
+          etiqueta: Instant de la primera trobada
+          unidad: s
+          valor: 81.55
+          trampas:
+            - { valor: 61.86, explicacion: 'Has fet com si sortissin alhora. B surt 30 s més tard: el temps que porta girant és $t - 30$.' }
+            - { valor: 51.55, explicacion: 'Aquest és el temps que porta B en marxa. Et demanen l’instant comptat des que surt A: suma-hi 30 s.' }
+            - { valor: 260.8, tolerancia: 0.02, explicacion: 'Has restat les velocitats angulars. En sentits oposats se sumen.' }
+        - simbolo: '\cang{\varphi_A}'
+          etiqueta: Angle des de P (sentit d’A)
+          unidad: rad
+          valor: 2.847
+        - simbolo: '\clin{s_A}'
+          etiqueta: Distància des de P (sentit d’A)
+          unidad: m
+          valor: 85.4
+    pistas:
+      - 'Escriu $\varphi_A = \omega_A\,t$ i $\varphi_B = \omega_B\,(t - 30)$.'
+      - 'Condició: $\varphi_A + \varphi_B = 2\pi$. Després, $s = \varphi R$.'
+    pasos:
+      - titulo: Equacions amb un sol rellotge
+        desarrollo: |
+          $$\cang{\varphi_A} = \frac{\pi}{90}\,t \qquad \cang{\varphi_B} = \frac{1}{15}\,(t - 30) \quad (t \ge 30\un{s})$$
+        porque: 'Fem servir el mateix $t$ per als dos. B no es mou fins a $t = 30$ s, i des de llavors porta $t - 30$ segons girant.'
+      - titulo: Condició de trobada
+        desarrollo: |
+          $$\frac{\pi}{90}\,t + \frac{1}{15}\,(t - 30) = 2\pi \;\Rightarrow\; (0,03491 + 0,06667)\,t = 2\pi + 2$$
+          $$t_1 = \frac{8,283}{0,10157} \approx 81,5\un{s}$$
+        porque: 'El terme $\tfrac{1}{15}\cdot 30 = 2$ passa a l’altre costat sumant: és com si a B li toqués recórrer 2 rad més.'
+      - titulo: Punt de trobada
+        desarrollo: |
+          $$\cang{\varphi_A} = \frac{\pi}{90}\cdot 81,55 \approx 2,85\un{rad}\;(\approx 163^\circ) \qquad \clin{s_A} = \cang{\varphi_A}\,R = 2,85\cdot 30 \approx 85,4\un{m}$$
+      - titulo: Comprovació amb B
+        desarrollo: 'B ha recorregut $2\cdot(81,55 - 30) = 103,1$ m. I $85,4 + 103,1 = 188,5$ m $= 2\pi\cdot 30$: la pista sencera. ✔'
+    resultado: 'Es troben a $t_1 \approx$ **81,5 s**, a **2,85 rad** (≈ 163°) de P en el sentit d’A, és a dir, a **85,4 m** de P sobre la pista.'
+  - id: c
+    enunciado: Quan es tornen a trobar per segona vegada?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 't_2'
+          etiqueta: Instant de la segona trobada
+          unidad: s
+          valor: 143.4
+          trampas:
+            - { valor: 163.1, explicacion: 'Has doblat $t_1$. Però el retard de B només compta una vegada: des de la primera trobada ja surten «alhora».' }
+            - { valor: 61.86, explicacion: 'Aquest és el temps **entre** trobades. Suma’l a $t_1$ per tenir l’instant.' }
+    pistas:
+      - 'Al punt de trobada tots dos són al mateix lloc al mateix temps: és com una sortida nova i simultània.'
+      - 'Per tornar-se a trobar, entre tots dos han de fer una altra volta sencera.'
+    pasos:
+      - titulo: Temps entre trobades
+        desarrollo: |
+          $$\Delta t = \frac{2\pi}{\cang{\omega_A} + \cang{\omega_B}} = \frac{2\pi}{0,10157} \approx 61,9\un{s}$$
+        porque: 'Des de la primera trobada ja no hi ha retard: tots dos surten del mateix punt alhora i en sentits oposats.'
+      - titulo: Instant de la segona trobada
+        desarrollo: '$t_2 = t_1 + \Delta t = 81,55 + 61,86 \approx 143,4$ s.'
+    resultado: 'Es tornen a trobar a $t_2 \approx$ **143,4 s** des que va sortir A (i després, cada 61,9 s).'
+errores:
+  - error: Fer servir el mateix temps per als dos sense tenir en compte el retard
+    explicacion: 'Si escrius $\varphi_B = \omega_B\,t$, suposes que B ha sortit amb A. Amb un rellotge únic, B porta $t - 30$ segons girant.'
+  - error: Barrejar angles i distàncies
+    explicacion: 'La condició $\varphi_A + \varphi_B = 2\pi$ va en radiants. Si treballes amb metres, la condició és $s_A + s_B = 2\pi R$.'
+  - error: Pensar que el temps entre trobades torna a incloure el retard
+    explicacion: 'El retard només afecta la primera trobada. Després, el ritme d’acostament és sempre $\omega_A + \omega_B$.'
+alternativas:
+  - titulo: Amb distàncies sobre la pista
+    desarrollo: 'A va a $v_A = \omega_A R = \pi/3 \approx 1,047$ m/s. Quan surt B, A ja ha fet $1,047\cdot 30 = 31,4$ m i en queden $188,5 - 31,4 = 157,1$ m per tancar la volta. S’acosten a $1,047 + 2 = 3,047$ m/s, així que triguen $157,1/3,047 = 51,55$ s més: $t_1 = 30 + 51,55 = 81,55$ s.'

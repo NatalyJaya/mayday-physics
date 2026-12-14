@@ -1,0 +1,82 @@
+titulo: El tocadiscs arrenca
+tema: movimiento-circular-acelerado
+orden: 4
+procedencia: original
+inspirado_en: [superprof-mcua]
+dificultad: basico
+habilidades: [unidades, matematicas]
+resumen: Un disc de vinil passa del repòs a 45 rpm en 2 s. Acceleració angular, voltes, i acceleració tangencial i velocitat de la vora.
+enunciado: |
+  Un tocadiscs fa girar un disc de **30 cm de diàmetre**. Quan l’engegues, el disc passa **del repòs a 45 rpm en 2 s**, amb acceleració angular constant.
+figura:
+  tipo: circular
+  estilo: disco
+  radio: 'D = 30 cm'
+  giro: '0 → 45 rpm en 2 s'
+  sentido: horario
+  puntos:
+    - { angulo: 30, etiqueta: 'vora', v: 'v', at: 'aₜ' }
+datos:
+  - { simbolo: 'R', valor: '15\un{cm} = 0,15\un{m}', significado: 'radi = la meitat del diàmetre' }
+  - { simbolo: '\cang{\omega_0}', valor: '0', significado: 'parteix del repòs' }
+  - { simbolo: '\cang{\omega}', valor: '45\un{rpm}', significado: 'velocitat angular de funcionament' }
+  - { simbolo: 't', valor: '2\un{s}', significado: 'durada de l’arrencada' }
+incognitas:
+  - La velocitat angular final en rad/s i l’acceleració angular.
+  - Les voltes que fa durant l’arrencada.
+  - L’acceleració tangencial i la velocitat final d’un punt de la vora.
+conceptos:
+  - '$\cang{\omega} = \text{rpm}\cdot\dfrac{2\pi}{60}$ i $\cang{\alpha} = \dfrac{\omega - \omega_0}{t}$'
+  - '$\Delta\cang{\varphi} = \tfrac12\cang{\alpha}\,t^2$ (des del repòs)'
+  - '$\cg{a_t} = \cang{\alpha}\,R$ i $\clin{v} = \cang{\omega}\,R$'
+apartados:
+  - id: a
+    enunciado: Calcula la velocitat angular final en rad/s i l’acceleració angular.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\omega}', etiqueta: Velocitat angular final, unidad: rad/s, valor: 4.712, trampas: [{ valor: 0.75, explicacion: 'Això són voltes per segon. Multiplica per $2\pi$.' }] }
+        - { simbolo: '\cang{\alpha}', etiqueta: Acceleració angular, unidad: rad/s², valor: 2.356, trampas: [{ valor: 22.5, explicacion: 'Has dividit les rpm entre el temps. Passa abans a rad/s.' }] }
+    pasos:
+      - titulo: rpm a rad/s i α
+        desarrollo: |
+          $$\cang{\omega} = 45\cdot\frac{2\pi}{60} = 1,5\pi \approx 4,71\un{rad/s} \qquad \cang{\alpha} = \frac{1,5\pi}{2} = 0,75\pi \approx 2,36\un{rad/s^2}$$
+        porque: 'Des del repòs, $\alpha = \omega/t$.'
+    resultado: '$\omega = 1,5\pi \approx$ **4,71 rad/s** i $\alpha \approx$ **2,36 rad/s²**.'
+  - id: b
+    enunciado: Quantes voltes fa el disc mentre arrenca?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 'N'
+          etiqueta: Voltes
+          unidad: voltes
+          valor: 0.75
+          tolerancia_abs: 0.005
+          trampas:
+            - { valor: 1.5, explicacion: 'Això seria girar 2 s a 45 rpm. Des del repòs, la meitat.' }
+            - { valor: 4.712, explicacion: 'Això és l’angle en radiants.' }
+    pasos:
+      - titulo: Angle i voltes
+        desarrollo: |
+          $$\Delta\cang{\varphi} = \tfrac12\cdot 0,75\pi\cdot 2^2 = 1,5\pi\un{rad} \qquad N = \frac{1,5\pi}{2\pi} = 0,75\ \text{voltes}$$
+        porque: 'No arriba ni a fer una volta: tres quarts.'
+    resultado: 'Fa **0,75 voltes** (tres quarts de volta).'
+  - id: c
+    enunciado: 'Calcula l’acceleració tangencial d’un punt de la vora durant l’arrencada i la seva velocitat quan el disc ja gira a 45 rpm.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cg{a_t}', etiqueta: Acceleració tangencial, unidad: m/s², valor: 0.3534, tolerancia_abs: 0.003, trampas: [{ valor: 0.7069, explicacion: 'Has fet servir el diàmetre com a radi. $R = 15$ cm.' }] }
+        - { simbolo: '\clin{v}', etiqueta: Velocitat de la vora, unidad: m/s, valor: 0.7069, tolerancia_abs: 0.005, trampas: [{ valor: 1.414, explicacion: 'Has fet servir el diàmetre com a radi.' }] }
+    pistas:
+      - 'El radi és la meitat del diàmetre: 0,15 m.'
+    pasos:
+      - titulo: Del gir a la vora
+        desarrollo: |
+          $$\cg{a_t} = \cang{\alpha}\,R = 0,75\pi\cdot 0,15 \approx 0,353\un{m/s^2} \qquad \clin{v} = \cang{\omega}\,R = 1,5\pi\cdot 0,15 \approx 0,707\un{m/s}$$
+        porque: 'Comprovació en lineal: la vora passa de 0 a 0,707 m/s en 2 s, $a_t = 0,707/2 = 0,353$ m/s². ✓'
+    resultado: '$a_t \approx$ **0,353 m/s²** i $v \approx$ **0,707 m/s**.'
+errores:
+  - error: Fer servir el diàmetre
+    explicacion: '«Un disc de 30 cm» és el diàmetre. Totes les magnituds lineals sortirien el doble.'

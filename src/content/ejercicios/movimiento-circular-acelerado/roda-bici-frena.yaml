@@ -1,0 +1,107 @@
+titulo: La roda de la bici es frena
+tema: movimiento-circular-acelerado
+orden: 2
+procedencia: original
+inspirado_en: [superprof-mcua]
+dificultad: basico
+habilidades: [planteamiento, conceptual]
+resumen: Una roda de bici que gira a 20 rad/s s’atura uniformement en 10 s. Acceleració angular, voltes, distància de frenada i ω als 4 s.
+enunciado: |
+  Una bicicleta té rodes de **35 cm** de radi. Les rodes giren a **20 rad/s** quan el ciclista comença a frenar, i la bici s’atura uniformement en **10 s**. Les rodes no patinen.
+figura:
+  tipo: circular
+  estilo: rueda
+  radio: 'R = 35 cm'
+  giro: '20 rad/s → 0 en 10 s'
+  sentido: horario
+  puntos:
+    - { angulo: 70, v: 'v', at: 'aₜ', frena: true }
+datos:
+  - { simbolo: 'R', valor: '0,35\un{m}', significado: 'radi de la roda' }
+  - { simbolo: '\cang{\omega_0}', valor: '20\un{rad/s}', significado: 'velocitat angular quan comença a frenar' }
+  - { simbolo: '\cang{\omega}', valor: '0', significado: '«s’atura»' }
+  - { simbolo: 't', valor: '10\un{s}', significado: 'temps de frenada' }
+incognitas:
+  - L’acceleració angular de les rodes.
+  - Les voltes que fan i la distància que recorre la bici mentre frena.
+  - La velocitat angular als 4 s de frenar.
+interpretacion: |
+  Les rodes es frenen uniformement fins a parar: **MCUA** amb $\alpha < 0$. Com que no patinen, el que avança la bici és l’arc que «desenrotlla» la roda: $s = \Delta\varphi\,R$.
+conceptos:
+  - '$\cang{\alpha} = \dfrac{\omega - \omega_0}{t}$'
+  - '$\Delta\cang{\varphi} = \dfrac{\omega_0 + \omega}{2}\,t$'
+  - '$\clin{s} = \Delta\cang{\varphi}\,R$'
+apartados:
+  - id: a
+    enunciado: Calcula l’acceleració angular de les rodes.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\alpha}'
+          etiqueta: Acceleració angular
+          unidad: rad/s²
+          valor: -2
+          trampas:
+            - { valor: -0.7, explicacion: 'Això és l’acceleració tangencial ($\alpha R$), en m/s². L’angular no depèn del radi.' }
+    pistas:
+      - '«S’atura» vol dir $\omega = 0$.'
+    pasos:
+      - titulo: Acceleració angular
+        desarrollo: |
+          $$\cang{\alpha} = \frac{0 - 20}{10} = -2\un{rad/s^2}$$
+        porque: 'Negativa: la velocitat angular baixa 2 rad/s cada segon.'
+    resultado: '$\alpha =$ **−2 rad/s²**.'
+  - id: b
+    enunciado: Quantes voltes fan les rodes mentre frenen? Quina distància recorre la bici?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 'N'
+          etiqueta: Voltes
+          unidad: voltes
+          valor: 15.92
+          trampas:
+            - { valor: 31.83, explicacion: 'Això seria girar 10 s a 20 rad/s. Com que es frena, la mitjana és la meitat.' }
+            - { valor: 100, explicacion: 'Això són radiants. Divideix entre $2\pi$.' }
+        - simbolo: '\clin{s}'
+          etiqueta: Distància de frenada
+          unidad: m
+          valor: 35
+          trampas:
+            - { valor: 5.57, explicacion: 'Has multiplicat les voltes pel radi. Cal multiplicar els **radiants** pel radi (o les voltes per $2\pi R$).' }
+    pistas:
+      - 'Fes servir la velocitat angular mitjana.'
+      - 'Si la roda no patina, $s = \Delta\varphi\cdot R$ (amb $\Delta\varphi$ en radiants).'
+    pasos:
+      - titulo: Angle i voltes
+        desarrollo: |
+          $$\Delta\cang{\varphi} = \frac{20 + 0}{2}\cdot 10 = 100\un{rad} \qquad N = \frac{100}{2\pi} \approx 15,9\ \text{voltes}$$
+        porque: 'També: $20\cdot 10 + \tfrac12(-2)\cdot 10^2 = 100$ rad.'
+      - titulo: Distància
+        desarrollo: |
+          $$\clin{s} = \Delta\cang{\varphi}\,R = 100\cdot 0,35 = 35\un{m}$$
+        porque: 'Cada radiant que gira la roda, la bici avança un radi (0,35 m). Comprovació en lineal: $v_0 = 20\cdot 0,35 = 7$ m/s; $s = \tfrac{7}{2}\cdot 10 = 35$ m. ✓'
+    resultado: 'Fan unes **15,9 voltes** i la bici recorre **35 m**.'
+  - id: c
+    enunciado: 'Quina velocitat angular tenen les rodes als 4 s de començar a frenar?'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega}(4)'
+          etiqueta: Velocitat angular a 4 s
+          unidad: rad/s
+          valor: 12
+          trampas:
+            - { valor: 28, explicacion: 'Has sumat $2\cdot 4$ en lloc de restar-lo: $\alpha$ és negativa.' }
+            - { valor: 8, explicacion: 'Això és el que ha perdut. La que li queda és $20 - 8$.' }
+    pasos:
+      - titulo: Velocitat angular en un instant
+        desarrollo: |
+          $$\cang{\omega} = \cang{\omega_0} + \cang{\alpha}\,t = 20 - 2\cdot 4 = 12\un{rad/s}$$
+        porque: 'La velocitat angular baixa linealment amb el temps.'
+    resultado: '$\omega(4) =$ **12 rad/s**.'
+errores:
+  - error: Posar α positiva
+    explicacion: 'La roda es frena: $\alpha$ té el signe contrari a $\omega$.'
+  - error: Multiplicar voltes per R
+    explicacion: '$s = \varphi R$ és amb radiants. Amb voltes, cada volta són $2\pi R$.'

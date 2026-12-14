@@ -1,0 +1,108 @@
+---
+// Tres casos, uno al lado del otro: el giro se acelera, es uniforme (MCU) o
+// se frena. En cada uno, la velocidad (tangente), la aceleración
+// tangencial (a favor, nula o en contra de v), la normal (hacia el centro)
+// y la total. Estático: se genera al compilar.
+const W = 220,
+	H = 230,
+	cx = 110,
+	cy = 112,
+	R = 70;
+const ang = (50 * Math.PI) / 180;
+const P = { x: cx + R * Math.cos(ang), y: cy - R * Math.sin(ang) };
+const t = { x: -Math.sin(ang), y: -Math.cos(ang) }; // tangente (antihorario), en SVG
+const u = { x: -Math.cos(ang), y: Math.sin(ang) }; // hacia el centro, en SVG
+const head = (x1: number, y1: number, x2: number, y2: number, h = 9) => {
+	const L = Math.hypot(x2 - x1, y2 - y1) || 1;
+	const ux = (x2 - x1) / L,
+		uy = (y2 - y1) / L;
+	const bx = x2 - ux * h,
+		by = y2 - uy * h;
+	return `M${x2.toFixed(1)} ${y2.toFixed(1)}L${(bx - uy * h * 0.5).toFixed(1)} ${(by + ux * h * 0.5).toFixed(1)}L${(bx + uy * h * 0.5).toFixed(1)} ${(by - ux * h * 0.5).toFixed(1)}Z`;
+};
+const vec = (dx: number, dy: number) => ({ x2: P.x + dx, y2: P.y + dy, d: head(P.x, P.y, P.x + dx, P.y + dy) });
+const an = 44,
+	atL = 34;
+const cases = [
+	{ titulo: 'S’accelera (α > 0)', nota: 'aₜ a favor de v: la rapidesa augmenta.', s: 1, v: 58 },
+	{ titulo: 'MCU (α = 0)', nota: 'aₜ = 0: només hi ha aₙ, cap al centre.', s: 0, v: 50 },
+	{ titulo: 'Es frena (α < 0)', nota: 'aₜ en contra de v: la rapidesa disminueix.', s: -1, v: 42 },
+].map((c) => ({
+	...c,
+	vv: vec(t.x * c.v, t.y * c.v),
+	at: c.s ? vec(t.x * c.s * atL, t.y * c.s * atL) : null,
+	an: vec(u.x * an, u.y * an),
+	a: vec(t.x * c.s * atL + u.x * an, t.y * c.s * atL + u.y * an),
+}));
+---
+
+<figure class="accel-cases sim">
+	<div class="grid">
+		{
+			cases.map((c) => (
+				<div class="case">
+					<svg class="sim-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${c.titulo}. ${c.nota}`}>
+						<circle cx={cx} cy={cy} r={R} class="mc-path" />
+						<circle cx={cx} cy={cy} r="3.5" class="mc-center" />
+						<line x1={cx} y1={cy} x2={P.x} y2={P.y} class="mc-radius" />
+						<g class="arrow a-g">
+							<line x1={P.x} y1={P.y} x2={c.an.x2} y2={c.an.y2} />
+							<path d={c.an.d} />
+						</g>
+						{c.at && (
+							<g class="arrow a-g a-gt">
+								<line x1={P.x} y1={P.y} x2={c.at.x2} y2={c.at.y2} />
+								<path d={c.at.d} />
+							</g>
+						)}
+						<g class="arrow a-vy">
+							<line x1={P.x} y1={P.y} x2={c.vv.x2} y2={c.vv.y2} />
+							<path d={c.vv.d} />
+						</g>
+						{c.s !== 0 && (
+							<g class="arrow a-v">
+								<line x1={P.x} y1={P.y} x2={c.a.x2} y2={c.a.y2} />
+								<path d={c.a.d} />
+							</g>
+						)}
+						<circle cx={P.x} cy={P.y} r="7" class="mc-ball" />
+						<text x={c.vv.x2 + t.x * 12} y={c.vv.y2 + t.y * 12 + 5} class="lbl-s" text-anchor="middle">v</text>
+						<text x={P.x + u.x * an * 0.55 + t.x * 14} y={P.y + u.y * an * 0.55 + t.y * 14 + 5} class="lbl-a" text-anchor="middle">aₙ</text>
+						{c.at && <text x={c.at.x2 - u.x * 14} y={c.at.y2 - u.y * 14 + 5} class="lbl-a" text-anchor="middle">aₜ</text>}
+						{c.s !== 0 && <text x={c.a.x2 + (c.a.x2 - P.x) * 0.25} y={c.a.y2 + (c.a.y2 - P.y) * 0.25 + 5} class="lbl-v" text-anchor="middle">a</text>}
+					</svg>
+					<p class="t">{c.titulo}</p>
+					<p class="n">{c.nota}</p>
+				</div>
+			))
+		}
+	</div>
+	<figcaption class="muted">El punt gira en sentit antihorari. La velocitat és sempre tangent i aₙ apunta sempre al centre; el que canvia d’un cas a l’altre és aₜ i, amb ella, cap a on apunta l’acceleració total.</figcaption>
+</figure>
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+		gap: 0.8rem;
+	}
+	.case {
+		background: var(--surface-2);
+		border-radius: 12px;
+		padding: 0.5rem 0.6rem 0.7rem;
+		text-align: center;
+	}
+	.t {
+		margin: 0.2rem 0 0.1rem;
+		font-weight: 700;
+	}
+	.n {
+		margin: 0;
+		font-size: 0.88rem;
+		color: var(--ink-2);
+	}
+	figcaption {
+		margin-top: 0.6rem;
+		font-size: 0.88rem;
+	}
+</style>

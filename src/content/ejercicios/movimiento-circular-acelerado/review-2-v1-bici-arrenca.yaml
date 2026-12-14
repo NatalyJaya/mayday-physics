@@ -1,0 +1,42 @@
+titulo: La bici que arrenca
+tema: movimiento-circular-acelerado
+orden: 312
+procedencia: original
+nota_fuente: Variant fàcil de l’exercici 2 del full «Exercicis moviment circular». Mateixa estructura amb nombres més petits.
+coleccion: review-mcua-joan-oro
+variante_de: review-2-cotxe-rodes
+dificultad: basico
+habilidades: [unidades, planteamiento]
+resumen: Rodes de 35 cm, de 0 a 18 km/h en 10 s. a_t, α, voltes i ω final.
+enunciado: |
+  Una ciclista amb rodes de **35 cm de radi** passa de **0 a 18 km/h en 10 s**. Calcula l’acceleració tangencial, l’acceleració angular de les rodes, les voltes que fan i la seva velocitat angular als 10 s.
+datos:
+  - { simbolo: 'R', valor: '0,35\un{m}', significado: 'radi' }
+  - { simbolo: '\clin{v}', valor: '18\un{km/h} = 5\un{m/s}', significado: 'velocitat final' }
+  - { simbolo: 't', valor: '10\un{s}', significado: 'temps' }
+conceptos:
+  - '$\cg{a_t} = \Delta v/\Delta t$, $\cang{\alpha} = \cg{a_t}/R$, $\Delta\cang{\varphi} = \tfrac12\cang{\alpha}t^2$, $\cang{\omega} = \cang{\alpha}t$'
+apartados:
+  - id: a
+    enunciado: Calcula l’acceleració tangencial i l’angular.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cg{a_t}', etiqueta: Acceleració tangencial, unidad: m/s², valor: 0.5, trampas: [{ valor: 1.8, explicacion: 'Has deixat la velocitat en km/h.' }] }
+        - { simbolo: '\cang{\alpha}', etiqueta: Acceleració angular, unidad: rad/s², valor: 1.429, trampas: [{ valor: 0.175, explicacion: 'Has multiplicat per R en lloc de dividir.' }] }
+    pasos:
+      - titulo: Lineal i angular
+        desarrollo: '$\cg{a_t} = 5/10 = 0,5$ m/s²; $\cang{\alpha} = 0,5/0,35 \approx 1,43$ rad/s².'
+    resultado: '$a_t = 0,5$ m/s² i $\alpha \approx 1,43$ rad/s².'
+  - id: b
+    enunciado: Quantes voltes fan les rodes i quina ω tenen als 10 s?
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: 'N', etiqueta: Voltes, unidad: voltes, valor: 11.37, trampas: [{ valor: 71.43, explicacion: 'Això són radiants.' }] }
+        - { simbolo: '\cang{\omega}', etiqueta: Velocitat angular final, unidad: rad/s, valor: 14.29 }
+    pasos:
+      - titulo: Angle i ω
+        desarrollo: '$\Delta\cang{\varphi} = \tfrac12\cdot 1,429\cdot 100 \approx 71,4$ rad $\to$ 11,4 voltes. $\cang{\omega} = v/R = 5/0,35 \approx 14,3$ rad/s.'
+        porque: 'Comprovació: la bici avança 25 m i cada volta són $2\pi\cdot 0,35 = 2,20$ m.'
+    resultado: '**11,4 voltes** i $\omega \approx$ **14,3 rad/s**.'

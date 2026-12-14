@@ -1,0 +1,67 @@
+titulo: Quan arriba a una acceleració normal?
+tema: movimiento-circular-acelerado
+orden: 13
+procedencia: original
+inspirado_en: [uv-bosch-mcua]
+dificultad: intermedio
+habilidades: [planteamiento, multipaso]
+resumen: Un disc d’1 m de diàmetre arrenca amb α = 4 rad/s². Quan arriba a 60 rad/s, quantes voltes ha fet i en quin instant l’acceleració normal de la vora val 800 m/s².
+enunciado: |
+  Un disc d’**1 m de diàmetre** arrenca des del repòs amb una acceleració angular constant de **4 rad/s²**.
+figura:
+  tipo: circular
+  estilo: disco
+  radio: 'R = 0,5 m'
+  giro: 'α = 4 rad/s²'
+  puntos:
+    - { angulo: 30, etiqueta: 'vora', at: 'aₜ', a: 'aₙ = ?' }
+datos:
+  - { simbolo: 'R', valor: '0,5\un{m}', significado: 'radi (la meitat del diàmetre)' }
+  - { simbolo: '\cang{\omega_0}', valor: '0', significado: 'arrenca des del repòs' }
+  - { simbolo: '\cang{\alpha}', valor: '4\un{rad/s^2}', significado: 'acceleració angular' }
+incognitas:
+  - En quin instant la velocitat angular és de 60 rad/s, i quantes voltes ha fet fins llavors.
+  - En quin instant l’acceleració normal d’un punt de la vora val 800 m/s².
+interpretacion: |
+  És un problema **«al revés»**: et donen el valor d’una magnitud i et demanen **quan** s’hi arriba. Primer tradueix el valor que et donen a una **velocitat angular**, i després fes servir $\omega = \omega_0 + \alpha t$.
+conceptos:
+  - '$\cang{\omega} = \cang{\alpha}\,t$ (des del repòs)'
+  - '$\Delta\cang{\varphi} = \tfrac12\cang{\alpha}\,t^2$'
+  - '$\cg{a_n} = \cang{\omega}^2 R \Rightarrow \cang{\omega} = \sqrt{a_n/R}$'
+apartados:
+  - id: a
+    enunciado: En quin instant el disc gira a 60 rad/s? Quantes voltes ha fet fins llavors?
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: 't', etiqueta: Instant, unidad: s, valor: 15, trampas: [{ valor: 240, explicacion: 'Has multiplicat en lloc de dividir: $t = \omega/\alpha$.' }] }
+        - { simbolo: 'N', etiqueta: Voltes, unidad: voltes, valor: 71.62, trampas: [{ valor: 143.2, explicacion: 'Has fet $\omega\,t/2\pi$, com si hagués girat sempre a 60 rad/s.' }, { valor: 450, explicacion: 'Això és l’angle en radiants.' }] }
+    pasos:
+      - titulo: Temps
+        desarrollo: |
+          $$60 = 0 + 4\,t \ \Rightarrow\ t = 15\un{s}$$
+      - titulo: Voltes
+        desarrollo: |
+          $$\Delta\cang{\varphi} = \tfrac12\cdot 4\cdot 15^2 = 450\un{rad} \qquad N = \frac{450}{2\pi} \approx 71,6\ \text{voltes}$$
+    resultado: 'Als **15 s**, després d’unes **71,6 voltes**.'
+  - id: b
+    enunciado: 'En quin instant l’acceleració normal d’un punt de la vora és de 800 m/s²?'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: 't', etiqueta: Instant, unidad: s, valor: 10, trampas: [{ valor: 7.071, explicacion: 'Has fet servir $R = 1$ m. El radi és la meitat del diàmetre.' }, { valor: 400, explicacion: 'Has igualat $\omega R$ (o $\alpha t R$) a 800: la normal va amb $\omega^2$.' }] }
+    pistas:
+      - 'Aïlla $\omega$ de $a_n = \omega^2 R$.'
+    pasos:
+      - titulo: Quina ω cal
+        piensa: Quina velocitat angular dona $a_n = 800$ m/s² amb $R = 0,5$ m?
+        desarrollo: |
+          $$\cang{\omega} = \sqrt{\frac{\cg{a_n}}{R}} = \sqrt{\frac{800}{0,5}} = 40\un{rad/s}$$
+        porque: 'Primer tradueix la condició a una velocitat angular.'
+      - titulo: Quan s’hi arriba
+        desarrollo: |
+          $$t = \frac{\cang{\omega}}{\cang{\alpha}} = \frac{40}{4} = 10\un{s}$$
+    resultado: 'Als **10 s**.'
+errores:
+  - error: Fer servir el diàmetre com a radi
+    explicacion: 'Amb $R = 1$ m, $\omega = \sqrt{800}$ i el temps surt 7,07 s.'

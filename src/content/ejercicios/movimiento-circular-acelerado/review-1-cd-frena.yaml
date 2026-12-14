@@ -1,0 +1,83 @@
+titulo: El CD-ROM que s’atura
+tema: movimiento-circular-acelerado
+orden: 301
+procedencia: alumno
+fuente: joan-oro-circular
+nota_fuente: 'Exercici 1 del full «Exercicis moviment circular» (INS Joan Oró). Resultat del full: −17,45 rad/s²; 312,56 voltes; 87,3 rad/s. El full dona l’acceleració angular amb signe encara que demana el mòdul; les caselles accepten tots dos.'
+coleccion: review-mcua-joan-oro
+dificultad: basico
+habilidades: [unidades, planteamiento]
+resumen: Un CD-ROM de 6 cm a 2500 rpm s’atura en 15 s. Acceleració angular, voltes fins a parar i ω als 10 s.
+enunciado: |
+  Un CD-ROM de **6 cm de radi** gira a una velocitat de **2500 rpm**. Si tarda **15 segons** a parar-se, calcula:
+
+  a. El mòdul de l’acceleració angular.
+
+  b. Les voltes que dona abans de parar-se.
+
+  c. El mòdul de la velocitat angular en $t = 10$ s.
+representacion:
+  titulo: Representació gràfica del moviment
+  texto: 'La velocitat angular baixa en línia recta fins a zero. L’àrea del triangle és l’angle girat fins a parar.'
+  figura:
+    tipo: grafica
+    titulo: Velocitat angular del CD
+    x: { simbolo: 't', unidad: 's', min: 0, max: 16 }
+    y: { simbolo: 'ω', unidad: 'rad/s', min: 0, max: 280 }
+    series:
+      - { etiqueta: 'ω(t)', eje: x, puntos: [[0, 261.8], [15, 0]] }
+datos:
+  - { simbolo: 'R', valor: '6\un{cm} = 0,06\un{m}', significado: 'radi (no cal per a cap apartat!)' }
+  - { simbolo: '\cang{\omega_0}', valor: '2500\un{rpm}', significado: 'velocitat angular inicial' }
+  - { simbolo: '\cang{\omega}', valor: '0', significado: 'es para' }
+  - { simbolo: 't', valor: '15\un{s}', significado: 'temps de parada' }
+incognitas:
+  - El mòdul de α.
+  - Les voltes fins a parar.
+  - $\omega(10)$.
+conceptos:
+  - '$\cang{\alpha} = \dfrac{\omega - \omega_0}{t}$'
+  - '$\Delta\cang{\varphi} = \dfrac{\omega_0 + \omega}{2}\,t$'
+  - '$\cang{\omega} = \cang{\omega_0} + \cang{\alpha}\,t$'
+apartados:
+  - id: a
+    enunciado: El mòdul de l’acceleració angular.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '|\cang{\alpha}|', etiqueta: Mòdul de l’acceleració angular, unidad: rad/s², valor: 17.45, trampas: [{ valor: 166.7, explicacion: 'Has dividit les rpm entre els segons. Passa abans a rad/s.' }] }
+    pistas:
+      - '2500 rpm · $2\pi/60$ = 261,8 rad/s.'
+    pasos:
+      - titulo: rpm a rad/s
+        desarrollo: '$\cang{\omega_0} = 2500\cdot\dfrac{2\pi}{60} \approx 261,8$ rad/s.'
+      - titulo: Acceleració angular
+        desarrollo: |
+          $$\cang{\alpha} = \frac{0 - 261,8}{15} \approx -17,45\un{rad/s^2} \qquad |\cang{\alpha}| = 17,45\un{rad/s^2}$$
+        porque: 'Negativa perquè es frena. El mòdul és el valor sense signe.'
+    resultado: '$|\alpha| \approx$ **17,45 rad/s²** ($\alpha = -17,45$ rad/s²).'
+  - id: b
+    enunciado: Les voltes que dona abans de parar-se.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: 'N', etiqueta: Voltes, unidad: voltes, valor: 312.5, trampas: [{ valor: 625, explicacion: 'Això seria girar 15 s a 2500 rpm. Frenant, la mitjana és la meitat.' }, { valor: 1963, explicacion: 'Això són radiants.' }] }
+    pasos:
+      - titulo: Angle i voltes
+        desarrollo: |
+          $$\Delta\cang{\varphi} = \frac{261,8 + 0}{2}\cdot 15 \approx 1963,5\un{rad} \qquad N = \frac{1963,5}{2\pi} \approx 312,5\ \text{voltes}$$
+        porque: 'En voltes directament: 2500 rpm = 41,67 voltes/s; mitjana 20,83 voltes/s; per 15 s, 312,5 voltes.'
+    resultado: 'Unes **312,5 voltes** (el full: 312,56).'
+  - id: c
+    enunciado: 'El mòdul de la velocitat angular en $t = 10$ s.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\omega}(10)', etiqueta: Velocitat angular a 10 s, unidad: rad/s, valor: 87.27, trampas: [{ valor: 436.3, explicacion: 'Has sumat $17,45\cdot 10$ en lloc de restar-lo.' }, { valor: 174.5, explicacion: 'Això és el que ha perdut en 10 s, no el que li queda.' }] }
+    pasos:
+      - titulo: Velocitat angular
+        desarrollo: '$\cang{\omega} = 261,8 - 17,45\cdot 10 \approx 87,3$ rad/s.'
+    resultado: '$\omega(10) \approx$ **87,3 rad/s**.'
+errores:
+  - error: Fer servir el radi
+    explicacion: 'Cap apartat demana magnituds lineals: el radi és una dada que sobra.'

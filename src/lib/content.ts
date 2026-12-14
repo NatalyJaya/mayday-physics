@@ -21,11 +21,11 @@ export const exerciseUrl = (t: Topic, e: ExerciseEntry) => `${stageUrl(t, 'pract
 export const collectionUrl = (t: Topic, id: string) => `${topicUrl(t)}colecciones/${id}/`;
 export const labUrl = (
 	t: Topic,
-	p: { v0: number; angulo: number; h0?: number; g?: number } | { radio: number; omega: number },
+	p: { v0: number; angulo: number; h0?: number; g?: number } | { radio: number; omega: number; alfa?: number },
 ) => {
 	const q =
 		'radio' in p
-			? new URLSearchParams({ R: String(p.radio), w: String(p.omega) })
+			? new URLSearchParams({ R: String(p.radio), w: String(p.omega), ...(p.alfa !== undefined ? { al: String(p.alfa) } : {}) })
 			: new URLSearchParams({ v0: String(p.v0), a: String(p.angulo), h0: String(p.h0 ?? 0), g: String(p.g ?? 9.8) });
 	return `${stageUrl(t, 'visualiza')}?${q}#laboratorio`;
 };

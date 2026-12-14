@@ -36,6 +36,7 @@ for (const topic of readdirSync(join(ROOT, 'ejercicios'))) {
 const deg = (r: number) => (r * 180) / Math.PI;
 const mp = 'movimiento-parabolico';
 const mc = 'movimiento-circular';
+const mca = 'movimiento-circular-acelerado';
 const expected: Record<string, number[]> = {
 	[`${mp}/ventana-20m`]: (() => {
 		const l = { v0: 15, angleDeg: 0, h0: 20 };
@@ -399,9 +400,200 @@ const expected: Record<string, number[]> = {
 			r = 42164e3;
 		return [w, 42164 - 6370, C.linearSpeed(w, r) / 1000, C.normalAccel(w, r)];
 	})(),
+	[`${mc}/review-4-moviles-sentidos-opuestos`]: (() => {
+		const w1 = C.omegaFromPeriod(2 * 3600 + 4 * 60),
+			w2 = 0.1134 / 60,
+			t = C.meetingTime(w1, 0, -w2, 0);
+		return [w1, w2, t, w1 * t, w2 * t];
+	})(),
+	[`${mc}/review-4-v1-encuentro-facil`]: (() => {
+		const wA = C.omegaFromPeriod(20),
+			wB = C.omegaFromPeriod(30),
+			t = C.meetingTime(wA, 0, -wB, 0);
+		return [wA, wB, t, wA * t, wB * t];
+	})(),
+	[`${mc}/review-4-v2-encuentro-dificil`]: (() => {
+		const wA = C.omegaFromPeriod(180),
+			wB = 2 / 30,
+			phiA0 = C.angleAt(0, wA, 30),
+			// Desde que sale B (t = 30 s): A en φ = π/3 y B en 0, en sentido contrario.
+			t1 = 30 + C.meetingTime(wA, phiA0, -wB, 0),
+			t2 = 30 + C.meetingTime(wA, phiA0, -wB, 0, 2);
+		return [wA, wB, phiA0, t1, wA * t1, C.arcLength(wA * t1, 30), t2];
+	})(),
 	[`${mc}/examen-5-rotonda-diseno`]: (() => {
 		const v = Math.sqrt(4.9 * 30);
 		return [v, v * 3.6, C.periodFromOmega(v / 30), C.kmhToMs(72) ** 2 / 4.9];
+	})(),
+	// ─── MCUA ───
+	[`${mca}/ventilador-arrenca`]: (() => {
+		const w = C.rpmToRad(1200),
+			al = C.alphaFromOmegas(0, w, 4),
+			R = 0.2,
+			an = C.normalAccel(w, R),
+			at = C.tangentialAccel(al, R);
+		// aₜ = aₙ ⇒ α = (αt)² ⇒ t = 1/√α
+		return [al, C.radToTurns(C.angleFromMeanOmega(0, w, 4)), C.linearSpeed(w, R), at, an, C.totalAccel(at, an), 1 / Math.sqrt(al)];
+	})(),
+	[`${mca}/rentadora-frena`]: (() => {
+		const w0 = C.rpmToRad(1200),
+			al = C.alphaFromAngle(w0, 0, C.turnsToRad(50)),
+			w2 = C.omegaAtAccel(w0, al, 2),
+			at = C.tangentialAccel(al, 0.25),
+			an = C.normalAccel(w2, 0.25);
+		return [al, C.stopTime(w0, al), w2, at, an, C.totalAccel(at, an)];
+	})(),
+	[`${mca}/sinia-arrenca`]: (() => {
+		const R = 20,
+			w = 3 / R,
+			al = C.alphaFromOmegas(0, w, 30),
+			at = C.tangentialAccel(al, R),
+			an = C.normalAccel(C.omegaAtAccel(0, al, 10), R),
+			phi30 = C.angleAtAccel(0, 0, al, 30);
+		return [w, al, at, an, C.totalAccel(at, an), C.accelAngleToRadiusDeg(at, an), 30 + (C.TAU - phi30) / w];
+	})(),
+	[`${mca}/motor-canvi-regim`]: (() => {
+		const w0 = C.rpmToRad(600),
+			w = C.rpmToRad(1800);
+		return [w0, w, C.alphaFromOmegas(w0, w, 8), C.radToTurns(C.angleFromMeanOmega(w0, w, 8))];
+	})(),
+	[`${mca}/roda-bici-frena`]: (() => {
+		const al = C.alphaFromOmegas(20, 0, 10),
+			dphi = C.angleFromMeanOmega(20, 0, 10);
+		return [al, C.radToTurns(dphi), C.arcLength(dphi, 0.35), C.omegaAtAccel(20, al, 4)];
+	})(),
+	[`${mca}/equacio-moviment`]: (() => {
+		const w5 = C.omegaAtAccel(4, 3, 5),
+			dphi = C.angleAtAccel(0, 4, 3, 5);
+		return [2, 4, 3, w5, dphi, C.radToTurns(dphi), C.tangentialAccel(3, 0.5), C.normalAccel(w5, 0.5)];
+	})(),
+	[`${mca}/tocadiscs`]: (() => {
+		const w = C.rpmToRad(45),
+			al = C.alphaFromOmegas(0, w, 2);
+		return [w, al, C.radToTurns(C.angleFromMeanOmega(0, w, 2)), C.tangentialAccel(al, 0.15), C.linearSpeed(w, 0.15)];
+	})(),
+	[`${mca}/grafica-omega-fases`]: (() => {
+		const dphi = C.angleFromMeanOmega(2, 10, 4) + 10 * 4 + C.angleFromMeanOmega(10, 0, 2);
+		return [C.alphaFromOmegas(2, 10, 4), C.alphaFromOmegas(10, 0, 2), dphi, C.radToTurns(dphi)];
+	})(),
+	[`${mca}/helice-frena-voltes`]: (() => {
+		const w0 = C.rpmToRad(600),
+			al = C.alphaFromAngle(w0, 0, C.turnsToRad(150)),
+			at = C.tangentialAccel(al, 0.4),
+			an = C.normalAccel(C.omegaAtAccel(w0, al, 10), 0.4);
+		return [al, C.stopTime(w0, al), at, an, C.totalAccel(at, an)];
+	})(),
+	[`${mca}/disc-instant-an`]: (() => {
+		const t = 60 / 4;
+		return [t, C.radToTurns(C.angleAtAccel(0, 0, 4, t)), Math.sqrt(800 / 0.5) / 4];
+	})(),
+	[`${mca}/politja-galleda`]: (() => {
+		const al = 2 / 0.1,
+			w = C.omegaAtAccel(0, al, 3);
+		return [al, C.linearSpeed(w, 0.1), w, 0.5 * 2 * 9, C.radToTurns(C.angleAtAccel(0, 0, al, 3))];
+	})(),
+	[`${mca}/motor-tres-fases`]: (() => {
+		const w = C.rpmToRad(3000),
+			p1 = C.angleFromMeanOmega(0, w, 10),
+			p2 = w * 20,
+			p3 = C.angleFromMeanOmega(w, 0, 5);
+		return [C.alphaFromOmegas(0, w, 10), C.alphaFromOmegas(w, 0, 5), C.radToTurns(p1), C.radToTurns(p2), C.radToTurns(p3), C.radToTurns(p1 + p2 + p3), C.radToRpm((p1 + p2 + p3) / 35)];
+	})(),
+	[`${mca}/atraccio-fira`]: (() => {
+		const R = 4,
+			al = 0.25,
+			at = C.tangentialAccel(al, R),
+			t1 = Math.sqrt(at / R) / al,
+			w3 = Math.sqrt(Math.sqrt(9 - at ** 2) / R),
+			t3 = w3 / al;
+		return [at, t1, C.totalAccel(at, at), C.accelAngleToRadiusDeg(at, at), t3, C.linearSpeed(w3, R)];
+	})(),
+	[`${mca}/cotxe-rotonda-accelera`]: (() => {
+		const R = 25,
+			v0 = C.kmhToMs(18),
+			an0 = C.normalAccelFromV(v0, R),
+			v = Math.sqrt(Math.sqrt(36 - 1) * R),
+			s = (v ** 2 - v0 ** 2) / 2;
+		return [an0, C.totalAccel(1, an0), v, v * 3.6, v - v0, s, C.radToDeg(s / R)];
+	})(),
+	[`${mca}/examen-1-trepant`]: (() => {
+		const w = C.rpmToRad(2400),
+			al = C.alphaFromOmegas(0, w, 0.5),
+			R = 0.004,
+			at = C.tangentialAccel(al, R),
+			an = C.normalAccel(C.omegaAtAccel(0, al, 0.25), R);
+		return [al, C.radToTurns(C.angleFromMeanOmega(0, w, 0.5)), at, an, C.totalAccel(at, an)];
+	})(),
+	[`${mca}/examen-2-centrifugadora-protocol`]: (() => {
+		const an = 3000 * 9.8,
+			R = 0.12,
+			w = Math.sqrt(an / R),
+			af = C.alphaFromAngle(w, 0, C.turnsToRad(60)),
+			at = C.tangentialAccel(-af, R);
+		return [w, C.radToRpm(w), w / 20, -af, C.stopTime(w, af), at, an / at];
+	})(),
+	[`${mca}/examen-3-persecucio`]: (() => {
+		const A = { w0: 0, alpha: 0.4 },
+			B = { phi0: Math.PI / 2, w0: 0.8 },
+			tm = 0.8 / 0.4,
+			gapMax = C.angleAt(Math.PI / 2, 0.8, tm) - C.angleAtAccel(0, 0, 0.4, tm),
+			t = C.meetingTimeAccel(A, B, 0),
+			phiA = C.angleAtAccel(0, 0, 0.4, t),
+			wA = C.omegaAtAccel(0, 0.4, t);
+		return [tm, gapMax, t, phiA, C.radToTurns(phiA), C.linearSpeed(wA, 2), C.linearSpeed(0.8, 2), C.totalAccel(C.tangentialAccel(0.4, 2), C.normalAccel(wA, 2))];
+	})(),
+	[`${mca}/review-1-cd-frena`]: (() => {
+		const w0 = C.rpmToRad(2500),
+			al = C.alphaFromOmegas(w0, 0, 15);
+		return [-al, C.radToTurns(C.angleFromMeanOmega(w0, 0, 15)), C.omegaAtAccel(w0, al, 10)];
+	})(),
+	[`${mca}/review-1-v1-ventilador-frena`]: (() => {
+		const w0 = C.rpmToRad(1200),
+			al = C.alphaFromOmegas(w0, 0, 10);
+		return [w0, al, C.radToTurns(C.angleFromMeanOmega(w0, 0, 10)), C.omegaAtAccel(w0, al, 4)];
+	})(),
+	[`${mca}/review-1-v2-disc-dur-voltes`]: (() => {
+		const w0 = C.rpmToRad(7200),
+			al = C.alphaFromAngle(w0, 0, C.turnsToRad(600)),
+			tp = C.stopTime(w0, al),
+			at = C.tangentialAccel(al, 0.045),
+			an = C.normalAccel(C.omegaAtAccel(w0, al, tp / 2), 0.045);
+		return [al, tp, at, an, C.totalAccel(at, an), 0];
+	})(),
+	[`${mca}/review-2-cotxe-rodes`]: (() => {
+		const v = C.kmhToMs(100),
+			at = v / 5,
+			al = at / 0.3;
+		return [at, al, C.radToTurns(C.angleAtAccel(0, 0, al, 5)), C.omegaAtAccel(0, al, 3), C.normalAccel(C.omegaAtAccel(0, al, 5), 0.3)];
+	})(),
+	[`${mca}/review-2-v1-bici-arrenca`]: (() => {
+		const at = C.kmhToMs(18) / 10,
+			al = at / 0.35;
+		return [at, al, C.radToTurns(C.angleAtAccel(0, 0, al, 10)), C.omegaAtAccel(0, al, 10)];
+	})(),
+	[`${mca}/review-2-v2-moto-accelera-frena`]: (() => {
+		const R = 0.32,
+			v = C.kmhToMs(72),
+			at = v / 8,
+			al = at / R,
+			an = C.normalAccel(C.omegaAtAccel(0, al, 1), R),
+			al2 = C.alphaFromAngle(v / R, 0, 40 / R);
+		return [at, al, C.radToTurns(C.angleAtAccel(0, 0, al, 8)), an, C.totalAccel(at, an), al2, C.stopTime(v / R, al2)];
+	})(),
+	[`${mca}/review-3-mcu-mcua-trobada`]: (() => {
+		const t = C.meetingTimeAccel({ w0: 0, alpha: 1 }, { w0: 2 }, 0);
+		return [t, 2 * t, C.linearSpeed(2, 2), C.linearSpeed(C.omegaAtAccel(0, 1, t), 2)];
+	})(),
+	[`${mca}/review-3-v1-trobada-facil`]: (() => {
+		const t = C.meetingTimeAccel({ w0: 0, alpha: 0.5 }, { w0: 1 }, 0);
+		return [t, t, C.linearSpeed(1, 3), C.linearSpeed(C.omegaAtAccel(0, 0.5, t), 3)];
+	})(),
+	[`${mca}/review-3-v2-trobada-dificil`]: (() => {
+		const B = { w0: 0, alpha: 1.5 },
+			A = { w0: 3 },
+			t = C.meetingTimeAccel(B, A, 0),
+			tm = 3 / 1.5;
+		return [t, C.radToTurns(3 * t), C.linearSpeed(3, 5), C.linearSpeed(C.omegaAtAccel(0, 1.5, t), 5), tm, 3 * tm - C.angleAtAccel(0, 0, 1.5, tm), C.meetingTimeAccel(B, A, C.TAU)];
 	})(),
 };
 

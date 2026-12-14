@@ -1,0 +1,72 @@
+titulo: El disc dur que s’atura en 600 voltes
+tema: movimiento-circular-acelerado
+orden: 303
+procedencia: original
+nota_fuente: 'Variant difícil de l’exercici 1 del full «Exercicis moviment circular». En lloc del temps, l’enunciat dona les voltes fins a parar, i a més es demanen les acceleracions d’un punt i una pregunta trampa sobre un instant posterior a la parada.'
+coleccion: review-mcua-joan-oro
+variante_de: review-1-cd-frena
+dificultad: avanzado
+habilidades: [unidades, planteamiento, multipaso, vectores]
+resumen: Un disc dur de 4,5 cm a 7200 rpm s’atura després de 600 voltes. α sense temps, temps de parada, acceleracions de la vora a mig camí i ω als 12 s.
+enunciado: |
+  Els discos d’un disc dur, de **4,5 cm de radi**, giren a **7200 rpm**. En apagar l’ordinador es frenen uniformement i **s’aturen després de 600 voltes**.
+
+  Calcula l’acceleració angular, el temps de parada, les acceleracions tangencial, normal i total d’un punt de la vora a **mig temps de frenada**, i la velocitat angular als **12 s** d’apagar-lo.
+figura:
+  tipo: circular
+  estilo: disco
+  radio: 'R = 4,5 cm'
+  giro: '7200 rpm → 0 en 600 voltes'
+  puntos:
+    - { angulo: 35, at: 'aₜ', a: 'aₙ', atotal: 'a', frena: true }
+datos:
+  - { simbolo: 'R', valor: '0,045\un{m}', significado: 'radi' }
+  - { simbolo: '\cang{\omega_0}', valor: '7200\un{rpm}', significado: 'velocitat angular inicial' }
+  - { simbolo: '\Delta\cang{\varphi}', valor: '600\ \text{voltes}', significado: 'angle fins a parar' }
+conceptos:
+  - '$\cang{\omega}^2 = \cang{\omega_0}^2 + 2\cang{\alpha}\Delta\cang{\varphi}$'
+  - '$\cg{a_t} = \cang{\alpha}R$, $\cg{a_n} = \cang{\omega}^2R$'
+  - 'Un cop aturat, $\omega = 0$.'
+apartados:
+  - id: a
+    enunciado: Calcula l’acceleració angular i el temps de parada.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\alpha}', etiqueta: Acceleració angular, unidad: rad/s², valor: -75.40, trampas: [{ valor: -150.8, explicacion: 'Has oblidat el 2 de $2\alpha\Delta\varphi$.' }] }
+        - { simbolo: 't_p', etiqueta: Temps de parada, unidad: s, valor: 10, trampas: [{ valor: 5, explicacion: '600 voltes a 120 voltes/s són 5 s, però es frena: triga el doble.' }] }
+    pasos:
+      - titulo: Al SI
+        desarrollo: '$\cang{\omega_0} = 240\pi \approx 754$ rad/s; $\Delta\cang{\varphi} = 1200\pi \approx 3770$ rad.'
+      - titulo: α i temps
+        desarrollo: |
+          $$\cang{\alpha} = -\frac{(240\pi)^2}{2\cdot 1200\pi} = -24\pi \approx -75,4\un{rad/s^2} \qquad t_p = \frac{240\pi}{24\pi} = 10\un{s}$$
+    resultado: '$\alpha \approx$ **−75,4 rad/s²** i $t_p =$ **10 s**.'
+  - id: b
+    enunciado: 'Calcula les acceleracions tangencial, normal i total d’un punt de la vora als 5 s.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cg{a_t}', etiqueta: Acceleració tangencial, unidad: m/s², valor: -3.393 }
+        - { simbolo: '\cg{a_n}', etiqueta: Acceleració normal, unidad: m/s², valor: 6396, trampas: [{ valor: 25582, explicacion: 'Has fet servir $\omega_0$. Als 5 s, $\omega = 120\pi$ rad/s.' }] }
+        - { simbolo: 'a', etiqueta: Acceleració total, unidad: m/s², valor: 6396 }
+    pasos:
+      - titulo: ω als 5 s i components
+        desarrollo: |
+          $$\cang{\omega}(5) = 240\pi - 24\pi\cdot 5 = 120\pi \quad \cg{a_t} = -24\pi\cdot 0,045 \approx -3,39\un{m/s^2} \quad \cg{a_n} = (120\pi)^2\cdot 0,045 \approx 6396\un{m/s^2}$$
+        porque: 'A mig temps la velocitat angular és la meitat, i l’acceleració normal, la quarta part de la inicial.'
+    resultado: '$a_t \approx$ **−3,39 m/s²**, $a_n \approx$ **6396 m/s²**, $a \approx$ **6396 m/s²**.'
+  - id: c
+    enunciado: Quina velocitat angular té el disc als 12 s d’apagar l’ordinador?
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\omega}(12)', etiqueta: Velocitat angular a 12 s, unidad: rad/s, valor: 0, tolerancia_abs: 0.05, trampas: [{ valor: -150.8, explicacion: 'Has aplicat $\omega_0 + \alpha t$ més enllà de l’instant de parada. Als 10 s el disc ja està quiet, i el fre no el fa girar al revés.' }] }
+    pasos:
+      - titulo: Compara amb el temps de parada
+        desarrollo: '$12\ \text{s} > t_p = 10$ s: el disc ja està aturat. $\omega(12) = 0$.'
+        porque: 'Les equacions del MCUA només valen mentre dura la frenada.'
+    resultado: '$\omega(12) =$ **0**: ja està aturat.'
+errores:
+  - error: Passar-se de l’instant de parada
+    explicacion: 'Calcula sempre primer $t_p$ i compara.'

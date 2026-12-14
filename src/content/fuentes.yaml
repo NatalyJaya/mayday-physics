@@ -75,6 +75,14 @@
   consultado: '2026-11-25'
   uso: Els set exercicis de la col·lecció «Review», amb els enunciats tal com apareixen al full i els seus resultats. Les pistes, les solucions pas a pas i els errors freqüents són nous.
 
+- id: joan-oro-circular
+  tipo: alumno
+  titulo: Exercicis moviment circular (Física, 1r de Batxillerat)
+  autor: INS Joan Oró (Lleida). Full d’exercicis de l’alumne, resolt per Nataly Jaya
+  licencia: Material privat de classe, utilitzat amb permís
+  consultado: '2026-12-12'
+  uso: 'L’exercici 4 (el de MCU) a la col·lecció «Review» de moviment circular, i els exercicis 1, 2 i 3 (de MCUA) a la col·lecció «Review» de MCUA, amb l’enunciat tal com apareix al full i el seu resultat. Les pistes, la solució pas a pas, els errors freqüents i les variants fàcil i difícil són nous.'
+
 # ─── Movimiento circular uniforme (consultado el 10 de diciembre de 2026) ───
 
 - id: fisiquimicamente-circular
@@ -130,3 +138,41 @@
   licencia: No indicada
   consultado: '2026-12-10'
   uso: Només com a referència del tipus de problema de dos mòbils en una trajectòria circular (en el mateix sentit i en sentits contraris). No es reprodueix cap enunciat.
+
+# ─── Movimiento circular uniformemente acelerado (consultado el 14 de diciembre de 2026) ───
+
+- id: uv-bosch-mcua
+  tipo: referencia
+  titulo: Movimiento circular uniformemente acelerado (resum i problemes)
+  autor: Juan Bosch, Universitat de València
+  url: https://www.uv.es/jbosch/PDF/MCUA.pdf
+  licencia: No indicada
+  consultado: '2026-12-14'
+  uso: Només com a referència de tipus de problema. Hèlix que s’atura després d’un nombre de voltes, disc que arrenca fins a una acceleració normal donada i motor que canvia de règim. No es reprodueix cap enunciat.
+
+- id: artur-sjo-parcial-circular-25-26
+  tipo: referencia
+  titulo: Física 1r de Batxillerat. Examen parcial de moviment circular resolt (curs 2025-26)
+  autor: Artur Sjö, materials de Física de 1r de Batxillerat
+  url: https://artur-sjo.github.io/Fisica_1r_Batx/curs_25_26/parcial_circular_25_26_res.pdf
+  licencia: No indicada
+  consultado: '2026-12-14'
+  uso: Només com a referència del nivell i del format d’examen a Catalunya. Llegir ω₀ i α d’una equació, una bicicleta que fa un nombre de voltes en un temps i una sínia que arrenca (acceleracions tangencial, normal i total). No es reprodueix cap enunciat.
+
+- id: superprof-mcua
+  tipo: referencia
+  titulo: Ejercicios de movimiento circular uniformemente acelerado (MCUA)
+  autor: Superprof
+  url: https://www.superprof.es/apuntes/escolar/fisica/mecanica-clasica/cinematica/ejercicios-de-movimiento-circular-uniformemente-acelerado-mcua.html
+  licencia: No indicada
+  consultado: '2026-12-14'
+  uso: Només com a referència d’exercicis d’aplicació directa (temps de parada, velocitat angular en un instant, velocitat inicial cap enrere, voltes durant una frenada). No es reprodueix cap enunciat.
+
+- id: yoquieroaprobar-mcua
+  tipo: referencia
+  titulo: Problemas de movimiento circular uniformemente acelerado
+  autor: yoquieroaprobar.es
+  url: https://www.yoquieroaprobar.es/_pdf/04828.pdf
+  licencia: No indicada
+  consultado: '2026-12-14'
+  uso: Només com a referència del tipus de problema (CD, ventilador i roda que arrenquen o s’aturen). No es reprodueix cap enunciat.
