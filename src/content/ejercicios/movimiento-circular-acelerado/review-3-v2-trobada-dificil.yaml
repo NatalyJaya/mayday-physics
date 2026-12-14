@@ -1,0 +1,63 @@
+titulo: Retrobada, separació màxima i avançament
+tema: movimiento-circular-acelerado
+orden: 323
+procedencia: original
+nota_fuente: 'Variant difícil de l’exercici 3 del full «Exercicis moviment circular». Afegeix la separació màxima i el moment en què el mòbil accelerat treu una volta a l’altre.'
+coleccion: review-mcua-joan-oro
+variante_de: review-3-mcu-mcua-trobada
+dificultad: avanzado
+habilidades: [planteamiento, multipaso, graficas]
+resumen: A amb MCU de 3 rad/s i B amb α = 1,5 rad/s² des del repòs, R = 5 m. Trobada, separació màxima i quan B treu una volta a A.
+enunciado: |
+  En una circumferència de **5 m de radi**, dos mòbils surten junts i en el mateix sentit: **A** amb un **MCU de 3 rad/s** i **B** des del repòs amb **α = 1,5 rad/s²**.
+
+  Calcula quan i on es retroben (en voltes), la velocitat lineal de cadascun en aquell moment, la màxima separació angular abans de retrobar-se i l’instant en què B treu una volta d’avantatge a A.
+datos:
+  - { simbolo: '\cang{\omega_A}', valor: '3\un{rad/s}', significado: 'A (MCU)' }
+  - { simbolo: '\cang{\alpha_B}', valor: '1,5\un{rad/s^2}', significado: 'B (MCUA des del repòs)' }
+  - { simbolo: 'R', valor: '5\un{m}', significado: 'radi' }
+conceptos:
+  - 'Trobada: $\varphi_A = \varphi_B$. Volta d’avantatge: $\varphi_B - \varphi_A = 2\pi$.'
+  - 'La separació és màxima quan les velocitats angulars són iguals.'
+apartados:
+  - id: a
+    enunciado: 'Temps de la trobada, angle (en voltes) i velocitat lineal de cada mòbil.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: 't', etiqueta: Temps, unidad: s, valor: 4 }
+        - { simbolo: 'N', etiqueta: Voltes, unidad: voltes, valor: 1.910, trampas: [{ valor: 12, explicacion: 'Això són radiants.' }] }
+        - { simbolo: '\clin{v_A}', etiqueta: Velocitat d’A, unidad: m/s, valor: 15 }
+        - { simbolo: '\clin{v_B}', etiqueta: Velocitat de B, unidad: m/s, valor: 30 }
+    pasos:
+      - titulo: Iguala
+        desarrollo: '$3t = 0,75\,t^2 \Rightarrow t = 4$ s; $\varphi = 12$ rad $= 1,91$ voltes.'
+      - titulo: Velocitats
+        desarrollo: '$\cang{\omega_B} = 6$ rad/s; $\clin{v_A} = 15$ m/s, $\clin{v_B} = 30$ m/s.'
+    resultado: '$t = 4$ s, **1,91 voltes**, $v_A = 15$ m/s, $v_B = 30$ m/s.'
+  - id: b
+    enunciado: 'Màxima separació angular entre A i B abans de retrobar-se.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: 't_{\max}', etiqueta: Instant, unidad: s, valor: 2 }
+        - { simbolo: '\Delta\varphi_{\max}', etiqueta: Separació màxima, unidad: rad, valor: 3, trampas: [{ valor: 6, explicacion: 'Això és on és A als 2 s. Resta-hi on és B (3 rad).' }] }
+    pasos:
+      - titulo: Quan deixa de créixer la separació
+        desarrollo: 'Mentre $\omega_B < \omega_A$, A s’allunya. Quan $1,5\,t = 3$, és a dir $t = 2$ s, la separació deixa de créixer.'
+        porque: 'Igual que dos cotxes en una recta: la distància és màxima quan tenen la mateixa velocitat.'
+      - titulo: Separació
+        desarrollo: '$\varphi_A - \varphi_B = 3\cdot 2 - 0,75\cdot 4 = 6 - 3 = 3$ rad.'
+    resultado: 'Als **2 s**, **3 rad** de separació.'
+  - id: c
+    enunciado: En quin instant B treu una volta sencera d’avantatge a A?
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: 't', etiqueta: Instant, unidad: s, valor: 5.518, tolerancia: 0.01, trampas: [{ valor: 2.894, explicacion: 'Has escrit $0,75\,t^2 = 2\pi$: falta restar-hi el que avança A, $3t$.' }] }
+    pasos:
+      - titulo: Equació
+        desarrollo: |
+          $$0,75\,t^2 - 3t = 2\pi \;\Rightarrow\; 0,75\,t^2 - 3t - 6,283 = 0 \;\Rightarrow\; t = \frac{3 + \sqrt{9 + 18,85}}{1,5} \approx 5,52\un{s}$$
+        porque: 'L’arrel negativa no té sentit físic.'
+    resultado: '$t \approx$ **5,52 s**.'

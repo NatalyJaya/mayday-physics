@@ -1,0 +1,86 @@
+titulo: L’atracció de fira i el confort
+tema: movimiento-circular-acelerado
+orden: 22
+procedencia: original
+inspirado_en: [artur-sjo-parcial-circular-25-26]
+dificultad: avanzado
+habilidades: [planteamiento, vectores, multipaso]
+resumen: 'Uns cavallets de 4 m arrenquen amb α = 0,25 rad/s². Quan les dues acceleracions són iguals i fins quan poden accelerar si l’acceleració total no ha de passar de 3 m/s².'
+enunciado: |
+  Uns cavallets tenen els seients a **4 m** de l’eix. Arrenquen des del repòs amb una acceleració angular constant de **0,25 rad/s²**. Per confort dels passatgers, l’acceleració total d’un seient **no pot superar 3 m/s²**.
+figura:
+  tipo: circular
+  estilo: pista
+  radio: 'R = 4 m'
+  giro: 'α = 0,25 rad/s²'
+  puntos:
+    - { angulo: 30, etiqueta: 'seient', v: 'v', at: 'aₜ', a: 'aₙ', atotal: 'a ≤ 3 m/s²' }
+datos:
+  - { simbolo: 'R', valor: '4\un{m}', significado: 'distància dels seients a l’eix' }
+  - { simbolo: '\cang{\omega_0}', valor: '0', significado: 'arrenca des del repòs' }
+  - { simbolo: '\cang{\alpha}', valor: '0,25\un{rad/s^2}', significado: 'acceleració angular' }
+  - { simbolo: 'a_{\max}', valor: '3\un{m/s^2}', significado: 'acceleració total màxima permesa' }
+incognitas:
+  - L’acceleració tangencial d’un seient.
+  - L’instant en què les dues components són iguals, i l’acceleració total en aquell instant.
+  - Fins a quin instant pot durar l’arrencada, i a quina velocitat van llavors els seients.
+interpretacion: |
+  Durant l’arrencada, l’acceleració tangencial és **constant** i la normal **creix** amb $\omega^2$. Al principi domina la tangencial; després, la normal. Com que l’acceleració total creix sense parar, l’arrencada s’ha d’acabar quan arriba al límit.
+
+  És un problema **competencial**: la física et diu el límit de disseny d’una màquina real.
+conceptos:
+  - '$\cg{a_t} = \cang{\alpha}\,R$, $\cg{a_n} = \cang{\omega}^2 R$, $a = \sqrt{a_t^2 + a_n^2}$'
+  - '$\cang{\omega} = \cang{\alpha}\,t$'
+apartados:
+  - id: a
+    enunciado: Calcula l’acceleració tangencial d’un seient.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cg{a_t}', etiqueta: Acceleració tangencial, unidad: m/s², valor: 1 }
+    pasos:
+      - titulo: Tangencial
+        desarrollo: '$\cg{a_t} = \cang{\alpha}\,R = 0,25\cdot 4 = 1$ m/s², constant durant tota l’arrencada.'
+    resultado: '$a_t =$ **1 m/s²**.'
+  - id: b
+    enunciado: 'En quin instant són iguals les acceleracions tangencial i normal? Quant val llavors l’acceleració total, i quin angle forma amb el radi?'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: 't', etiqueta: Instant, unidad: s, valor: 2, trampas: [{ valor: 0.5, explicacion: 'Això és la velocitat angular d’aquell instant, $\sqrt{\alpha}$. El temps és $\omega/\alpha$.' }] }
+        - { simbolo: 'a', etiqueta: Acceleració total, unidad: m/s², valor: 1.414, trampas: [{ valor: 2, explicacion: 'Has sumat els mòduls. Són perpendiculars: $\sqrt{1^2 + 1^2}$.' }] }
+        - { simbolo: '\theta', etiqueta: Angle amb el radi, unidad: '°', valor: 45 }
+    pasos:
+      - titulo: Iguala les components
+        desarrollo: |
+          $$\cang{\alpha}\,R = \cang{\omega}^2 R \ \Rightarrow\ \cang{\omega} = \sqrt{0,25} = 0,5\un{rad/s} \ \Rightarrow\ t = \frac{0,5}{0,25} = 2\un{s}$$
+        porque: 'El radi es simplifica: passa alhora a tots els seients.'
+      - titulo: Total
+        desarrollo: '$a = \sqrt{1^2 + 1^2} = \sqrt2 \approx 1,41$ m/s², a **45°** del radi (i de la velocitat).'
+    resultado: 'A **$t = 2$ s**; $a \approx$ **1,41 m/s²**, a **45°** del radi.'
+  - id: c
+    enunciado: 'Fins a quin instant pot durar l’arrencada sense superar els 3 m/s²? A quina velocitat van llavors els seients?'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: 't_{\max}', etiqueta: Durada màxima de l’arrencada, unidad: s, valor: 3.364, trampas: [{ valor: 3.464, explicacion: 'Has imposat $a_n = 3$ m/s². El límit és per a la **total**, que inclou també la tangencial.' }] }
+        - { simbolo: '\clin{v}', etiqueta: Velocitat dels seients, unidad: m/s, valor: 3.364 }
+    pistas:
+      - 'Imposa $\sqrt{a_t^2 + a_n^2} = 3$ i aïlla $a_n$.'
+      - 'Amb $a_n$, troba $\omega$; amb $\omega$, el temps.'
+    pasos:
+      - titulo: Quina acceleració normal es permet
+        piensa: Si la total no pot passar de 3 m/s² i la tangencial ja és 1 m/s², quant pot valer la normal?
+        desarrollo: |
+          $$\cg{a_n} = \sqrt{3^2 - 1^2} = \sqrt8 \approx 2,83\un{m/s^2}$$
+      - titulo: Velocitat angular i temps
+        desarrollo: |
+          $$\cang{\omega} = \sqrt{\frac{2,83}{4}} \approx 0,841\un{rad/s} \qquad t_{\max} = \frac{0,841}{0,25} \approx 3,36\un{s}$$
+      - titulo: Velocitat dels seients
+        desarrollo: '$\clin{v} = \cang{\omega}\,R = 0,841\cdot 4 \approx 3,36$ m/s (uns 12 km/h).'
+        porque: 'A partir d’aquí, els cavallets han de deixar d’accelerar ($\alpha = 0$): aleshores la tangencial desapareix i la total baixa a $a_n = 2,83$ m/s².'
+    resultado: 'L’arrencada pot durar fins a **3,36 s**; els seients van llavors a **3,36 m/s**.'
+laboratorio: { radio: 4, omega: 0, alfa: 0.25 }
+errores:
+  - error: Imposar el límit a la normal
+    explicacion: 'El confort depèn de l’acceleració **total**. Mentre accelera, la total és més gran que la normal.'

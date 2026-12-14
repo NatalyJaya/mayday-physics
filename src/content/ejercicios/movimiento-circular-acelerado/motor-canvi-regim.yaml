@@ -1,0 +1,89 @@
+titulo: Un motor que puja de règim
+tema: movimiento-circular-acelerado
+orden: 1
+procedencia: original
+inspirado_en: [uv-bosch-mcua]
+dificultad: basico
+habilidades: [unidades, matematicas]
+resumen: Un motor passa de 600 a 1800 rpm en 8 s. Acceleració angular i voltes que fa mentre accelera.
+enunciado: |
+  El motor d’una moto passa de **600 rpm** a **1800 rpm** en **8 s**, amb acceleració angular constant.
+figura:
+  tipo: grafica
+  titulo: Velocitat angular del motor
+  x: { simbolo: 't', unidad: 's', min: 0, max: 8 }
+  y: { simbolo: 'ω', unidad: 'rad/s', min: 0, max: 200 }
+  series:
+    - { etiqueta: 'ω(t)', eje: x, puntos: [[0, 62.83], [8, 188.5]] }
+datos:
+  - { simbolo: '\cang{\omega_0}', valor: '600\un{rpm}', significado: 'velocitat angular inicial' }
+  - { simbolo: '\cang{\omega}', valor: '1800\un{rpm}', significado: 'velocitat angular final' }
+  - { simbolo: 't', valor: '8\un{s}', significado: 'durada de l’acceleració' }
+incognitas:
+  - Les velocitats angulars en rad/s i l’acceleració angular.
+  - Les voltes que fa el motor en aquests 8 s.
+interpretacion: |
+  La velocitat angular puja sempre el mateix cada segon: un **MCUA** que no parteix del repòs. A la gràfica $\omega$–$t$ és una recta que comença a 600 rpm; l’angle girat és l’**àrea del trapezi** que queda a sota.
+conceptos:
+  - '$\cang{\omega} = \text{rpm}\cdot\dfrac{2\pi}{60}$'
+  - '$\cang{\alpha} = \dfrac{\omega - \omega_0}{t}$'
+  - '$\Delta\cang{\varphi} = \dfrac{\omega_0 + \omega}{2}\,t$ i $N = \dfrac{\Delta\varphi}{2\pi}$'
+apartados:
+  - id: a
+    enunciado: Passa les dues velocitats angulars a rad/s i calcula l’acceleració angular.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\omega_0}', etiqueta: Velocitat angular inicial, unidad: rad/s, valor: 62.83, trampas: [{ valor: 600, explicacion: 'Això són les rpm. Multiplica per $2\pi/60$.' }] }
+        - { simbolo: '\cang{\omega}', etiqueta: Velocitat angular final, unidad: rad/s, valor: 188.5 }
+        - simbolo: '\cang{\alpha}'
+          etiqueta: Acceleració angular
+          unidad: rad/s²
+          valor: 15.71
+          trampas:
+            - { valor: 150, explicacion: 'Has fet $(1800 - 600)/8$ en rpm per segon. Passa abans a rad/s.' }
+            - { valor: 31.42, explicacion: 'Has dividit la velocitat final entre el temps, com si arrenqués del repòs. Cal la **diferència** de velocitats.' }
+    pistas:
+      - '60 rpm = $2\pi$ rad/s, així que 600 rpm = $20\pi$ rad/s.'
+    pasos:
+      - titulo: rpm a rad/s
+        desarrollo: |
+          $$\cang{\omega_0} = 600\cdot\frac{2\pi}{60} = 20\pi \approx 62,8\un{rad/s} \qquad \cang{\omega} = 1800\cdot\frac{2\pi}{60} = 60\pi \approx 188,5\un{rad/s}$$
+        porque: 'Les equacions només funcionen en rad/s.'
+      - titulo: Acceleració angular
+        desarrollo: |
+          $$\cang{\alpha} = \frac{60\pi - 20\pi}{8} = 5\pi \approx 15,7\un{rad/s^2}$$
+        porque: 'És el pendent de la recta de la gràfica $\omega$–$t$.'
+    resultado: '$\omega_0 = 20\pi \approx 62,8$ rad/s, $\omega = 60\pi \approx 188,5$ rad/s i $\alpha = 5\pi \approx$ **15,7 rad/s²**.'
+  - id: b
+    enunciado: Quantes voltes fa el motor en aquests 8 s?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 'N'
+          etiqueta: Voltes
+          unidad: voltes
+          valor: 160
+          trampas:
+            - { valor: 240, explicacion: 'Has suposat que girava tota l’estona a 1800 rpm. Cal la velocitat **mitjana**.' }
+            - { valor: 80, explicacion: 'Has fet servir només $\tfrac12\alpha t^2$, oblidant que el motor no parteix del repòs: falta $\omega_0 t$.' }
+            - { valor: 1005, explicacion: 'Això és l’angle en radiants. Divideix entre $2\pi$.' }
+    pistas:
+      - 'La velocitat angular mitjana és $(\omega_0 + \omega)/2$.'
+    pasos:
+      - titulo: Angle girat
+        piensa: Com que coneixes $\omega_0$, $\omega$ i $t$, quina equació et dona l’angle sense passar per $\alpha$?
+        desarrollo: |
+          $$\Delta\cang{\varphi} = \frac{\omega_0 + \omega}{2}\,t = \frac{20\pi + 60\pi}{2}\cdot 8 = 320\pi \approx 1005\un{rad}$$
+        porque: 'És l’àrea del trapezi sota la recta $\omega$–$t$. Amb l’altra equació: $20\pi\cdot 8 + \tfrac12\cdot 5\pi\cdot 64 = 320\pi$. ✓'
+      - titulo: En voltes
+        desarrollo: |
+          $$N = \frac{320\pi}{2\pi} = 160\ \text{voltes}$$
+        porque: 'També en voltes per segon: de 10 a 30 voltes/s, mitjana 20 voltes/s durant 8 s.'
+    resultado: 'El motor fa **160 voltes**.'
+errores:
+  - error: Oblidar $\omega_0 t$ a l’equació de l’angle
+    explicacion: 'Només val $\Delta\varphi = \tfrac12\alpha t^2$ si parteix del repòs. Aquí el motor ja girava a 600 rpm.'
+alternativas:
+  - titulo: En voltes per segon
+    desarrollo: '600 rpm = 10 voltes/s i 1800 rpm = 30 voltes/s. Mitjana: 20 voltes/s. En 8 s, 160 voltes, sense passar per radiants.'

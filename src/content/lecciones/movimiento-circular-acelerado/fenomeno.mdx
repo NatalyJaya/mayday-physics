@@ -1,0 +1,128 @@
+---
+tema: movimiento-circular-acelerado
+etapa: fenomeno
+titulo: Girs que s’acceleren i es frenen
+descripcion: Abans de cap fórmula, què passa quan un ventilador arrenca o una rentadora s’atura, per què ara hi ha dues acceleracions i què vol dir que el ritme de gir canviï «uniformement».
+minutos: 12
+---
+
+## Quan el ritme de gir canvia
+
+Al tema del MCU tot girava sempre al mateix ritme. Però pensa en el que veus cada dia:
+
+- Engegues un **ventilador**: les pales comencen quietes i, en un parell de segons, giren a tota velocitat.
+- La **rentadora** acaba el centrifugat: el tambor va cada vegada més a poc a poc fins que s’atura.
+- Una **sínia** arrenca suaument, una **bicicleta** accelera des d’un semàfor (i les seves rodes giren cada vegada més de pressa) o un **disc** de tocadiscos frena quan l’apagues.
+
+En tots aquests casos la trajectòria continua sent una **circumferència**, però el ritme de gir **canvia**. Quan canvia **sempre el mateix cada segon** (la velocitat angular puja, o baixa, el mateix a cada segon) l’anomenem **moviment circular uniformement accelerat (MCUA)**.
+
+<Callout tipo="repaso" titulo="El que ja saps del MRUA i del MCU">
+	- Al **MRUA** la velocitat canvia el mateix cada segon: l’**acceleració** és constant. Les distàncies recorregudes cada segon són cada vegada més grans (o més petites, si frena).
+	- Al **MCU** l’objecte escombra **angles iguals en temps iguals**, i la velocitat angular $\cang{\omega}$ és constant.
+
+	El **MCUA** és la barreja de les dues idees: és un **MRUA sobre una circumferència**. La velocitat angular canvia el mateix cada segon, i els angles escombrats cada segon ja no són iguals.
+</Callout>
+
+<AccelDiagram animate />
+
+Mira l’esquema. Les marques buides són la posició del punt a **intervals iguals de temps**. Fixa’t:
+
+- Les marques estan **cada vegada més separades**: cada interval escombra un angle més gran que l’anterior. És el senyal que el gir s’accelera. (Al MCU estaven totes igual de separades.)
+- La fletxa taronja, la **velocitat**, és sempre **tangent**, com al MCU, però ara **creix**.
+- Hi ha **dues fletxes verdes** d’acceleració. Ara veurem per què.
+
+<Predict
+	pregunta="Si féssim el mateix dibuix amb un ventilador que **es va aturant**, com quedarien les marques?"
+	opciones={[
+		{ texto: 'Igual de separades, perquè continua sent una circumferència.', explicacion: 'Això passaria si girés sempre al mateix ritme (MCU). Si es frena, en cada interval escombra **menys** angle que en l’anterior.' },
+		{ texto: 'Cada vegada més juntes, fins que l’última es repeteix.', correcta: true, explicacion: 'Cada interval de temps escombra un angle més petit, perquè gira cada vegada més a poc a poc. Quan s’atura, el punt ja no es mou i les marques queden l’una sobre l’altra.' },
+		{ texto: 'Cada vegada més separades, perquè les pales encara giren.', explicacion: 'Mentre giren es mouen, sí, però cada vegada menys en cada interval: les marques s’acosten.' },
+	]}
+	despues="És la mateixa idea que les marques d’un cotxe que frena en línia recta: cada interval recorre menys distància."
+/>
+
+<AccelDiagram modo="frena" />
+
+## Dues maneres de canviar la velocitat
+
+La velocitat és un **vector**, i un vector pot canviar de **dues maneres**:
+
+1. Pot canviar el seu **mòdul**: l’objecte va **més ràpid** o **més a poc a poc**.
+2. Pot canviar la seva **direcció**: l’objecte **gira**.
+
+Al MCU només passava la segona: la rapidesa era constant, però la direcció canviava contínuament. Això exigia una acceleració **normal** (o centrípeta), **cap al centre**.
+
+Al MCUA passen **totes dues coses alhora**. Per això hi ha **dues acceleracions**:
+
+- L’**acceleració tangencial**, $\cg{a_t}$: va **al llarg de la tangent** (la mateixa direcció que la velocitat) i fa que la rapidesa **augmenti o disminueixi**. Si el gir s’accelera, apunta **a favor** de la velocitat; si es frena, **en contra**.
+- L’**acceleració normal**, $\cg{a_n}$: apunta **cap al centre** i fa que la velocitat **canviï de direcció**, igual que al MCU.
+
+La **acceleració total** és la **suma vectorial** de les dues. Com que són perpendiculars, la total ja **no apunta al centre**: s’inclina cap endavant (si accelera) o cap enrere (si frena).
+
+<AccelCases />
+
+<Callout tipo="idea" titulo="Cada acceleració té una feina">
+	**Tangencial → canvia la rapidesa. Normal → canvia la direcció.** Si et pregunten «per què hi ha acceleració?», pensa quina de les dues coses està passant. Al MCU, només la direcció ($a_t = 0$). Al MCUA, totes dues. I en una recta, quan un cotxe frena, només la rapidesa ($a_n = 0$).
+</Callout>
+
+<Predict
+	pregunta="Un cotxe entra en una rotonda i, **mentre la recorre**, va accelerant. Cap a on apunta la seva acceleració total?"
+	opciones={[
+		{ texto: 'Cap al centre de la rotonda.', explicacion: 'Això només passa si la rapidesa és constant (MCU). Aquí, a més, el cotxe accelera: hi ha una component tangencial cap endavant.' },
+		{ texto: 'Cap endavant, en la direcció del moviment.', explicacion: 'Aquesta és només la component tangencial. Com que el cotxe gira, també hi ha una component cap al centre.' },
+		{ texto: 'Entre les dues: inclinada cap al centre i cap endavant.', correcta: true, explicacion: 'És la suma d’una component cap endavant ($a_t$) i una cap al centre ($a_n$). La total queda entre totes dues, més a prop de la que sigui més gran.' },
+	]}
+/>
+
+## Què vol dir «uniformement accelerat»
+
+Al MRUA, «uniformement accelerat» volia dir que la velocitat canviava **el mateix cada segon**. Aquí és el mateix, però amb la **velocitat angular**:
+
+| Instant | Ventilador que arrenca ($\cang{\omega}$ puja 30 rad/s cada segon) |
+| --- | --- |
+| $t = 0$ | $\cang{\omega} = 0$ (quiet) |
+| $t = 1$ s | $\cang{\omega} = 30$ rad/s |
+| $t = 2$ s | $\cang{\omega} = 60$ rad/s |
+| $t = 3$ s | $\cang{\omega} = 90$ rad/s |
+
+Aquest «30 rad/s cada segon» és l’**acceleració angular**, $\cang{\alpha} = 30$ rad/s². És la magnitud nova del tema: diu **com de pressa canvia el ritme de gir**. A l’etapa 2 li posarem unitats i signe.
+
+<Callout tipo="ojo" titulo="El que no és constant">
+	Al MCUA són **constants** l’acceleració angular $\alpha$ i l’acceleració tangencial $a_t$. **No** són constants la velocitat angular $\omega$, la velocitat lineal $v$, ni l’acceleració normal $a_n$, que **creix molt de pressa** quan el gir s’accelera (va amb $\omega^2$). Per això, al cap d’una estona d’arrencar, l’acceleració total apunta gairebé al centre.
+</Callout>
+
+## Comptar voltes ja no és multiplicar
+
+Al MCU, si un disc gira a 10 voltes per segon, en 5 segons fa 50 voltes: n’hi ha prou amb multiplicar. Però si el disc **arrenca** des del repòs i arriba a 10 voltes per segon en 5 segons, **no** fa 50 voltes: al principi anava molt a poc a poc.
+
+<Predict
+	pregunta="Un disc arrenca des del repòs i, accelerant uniformement, arriba a 10 voltes per segon en 5 s. Quantes voltes ha fet en aquests 5 s?"
+	opciones={[
+		{ texto: '50 voltes', explicacion: 'Això seria si hagués girat **tota l’estona** a 10 voltes/s. Al principi anava molt més a poc a poc.' },
+		{ texto: '25 voltes', correcta: true, explicacion: 'Com que el ritme puja uniformement de 0 a 10 voltes/s, la mitjana és **5 voltes/s**. En 5 s, 25 voltes. És la mateixa idea que la velocitat mitjana del MRUA: $(v_0 + v)/2$.' },
+		{ texto: '10 voltes', explicacion: 'Tot i que comença quiet, el disc gira cada vegada més de pressa: fa moltes més voltes de les que sembla.' },
+	]}
+	despues="A l’etapa 3 deduirem la fórmula general: és l’àrea sota la gràfica ω–t."
+/>
+
+## El que simplifiquem: el model
+
+Per descriure un moviment amb un MCUA suposem:
+
+1. **L’objecte és un punt** a una distància $R$ fixa del centre (la trajectòria és una circumferència).
+2. **L’acceleració angular és constant**: el ritme de gir canvia sempre el mateix cada segon.
+3. **El centre està quiet.** I, si és una roda que roda per terra, que **no patina**.
+
+<Callout tipo="limite">
+	Els motors reals no arrenquen exactament amb $\alpha$ constant: al principi solen accelerar més i, en acostar-se a la velocitat de règim, cada vegada menys. El MCUA és una bona aproximació **del tram** en què el ritme de gir canvia de manera regular. I quan un objecte que es frena **s’atura**, el model s’acaba: les equacions donarien que comença a girar al revés, cosa que un fre no fa.
+</Callout>
+
+## El que t’emportes d’aquesta etapa
+
+- El **MCUA** és un moviment en circumferència en què la **velocitat angular canvia el mateix cada segon**: l’**acceleració angular** $\alpha$ és constant.
+- A intervals iguals de temps, escombra angles **cada vegada més grans** (accelera) o **més petits** (frena).
+- La velocitat sempre és **tangent**, però ara el seu **mòdul** també canvia.
+- Hi ha **dues acceleracions**: la **tangencial** (canvia la rapidesa, al llarg de la tangent) i la **normal** (canvia la direcció, cap al centre). La **total** és la seva suma i ja no apunta al centre.
+- Per comptar voltes ja no n’hi ha prou amb multiplicar: cal fer servir la velocitat angular **mitjana**.
+
+A la següent etapa posem nom, símbol, unitats i signe a la magnitud nova, l’**acceleració angular**, i a les dues components de l’acceleració.

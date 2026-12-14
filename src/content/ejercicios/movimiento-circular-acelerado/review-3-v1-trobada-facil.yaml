@@ -1,0 +1,41 @@
+titulo: El patinet que atrapa la bici
+tema: movimiento-circular-acelerado
+orden: 322
+procedencia: original
+nota_fuente: Variant fàcil de l’exercici 3 del full «Exercicis moviment circular». Mateix plantejament amb altres nombres.
+coleccion: review-mcua-joan-oro
+variante_de: review-3-mcu-mcua-trobada
+dificultad: basico
+habilidades: [planteamiento]
+resumen: Una bici a 1 rad/s i un patinet que arrenca amb α = 0,5 rad/s² surten junts en una pista de 3 m. Quan i on es retroben?
+enunciado: |
+  En una pista circular de **3 m de radi**, una bici passa per la línia de sortida amb un **MCU de 1 rad/s** just quan un patinet hi arrenca, en el mateix sentit, amb **α = 0,5 rad/s²**. Quan i on es retroben, i a quina velocitat va cadascun?
+datos:
+  - { simbolo: '\cang{\omega_1}', valor: '1\un{rad/s}', significado: 'bici' }
+  - { simbolo: '\cang{\alpha_2}', valor: '0,5\un{rad/s^2}', significado: 'patinet, des del repòs' }
+  - { simbolo: 'R', valor: '3\un{m}', significado: 'radi' }
+conceptos:
+  - '$\cang{\omega_1}t = \tfrac12\cang{\alpha_2}t^2$'
+apartados:
+  - id: a
+    enunciado: Temps i angle de la trobada.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: 't', etiqueta: Temps, unidad: s, valor: 4, trampas: [{ valor: 2, explicacion: 'Als 2 s tenen la mateixa ω, però no estan al mateix lloc.' }] }
+        - { simbolo: '\cang{\varphi}', etiqueta: Angle, unidad: rad, valor: 4 }
+    pasos:
+      - titulo: Iguala
+        desarrollo: '$t = 0,25\,t^2 \Rightarrow t = 4$ s; $\varphi = 1\cdot 4 = 4$ rad.'
+    resultado: '$t =$ **4 s** i $\varphi =$ **4 rad**.'
+  - id: b
+    enunciado: Velocitat lineal de cadascun en aquell moment.
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\clin{v_1}', etiqueta: Bici, unidad: m/s, valor: 3 }
+        - { simbolo: '\clin{v_2}', etiqueta: Patinet, unidad: m/s, valor: 6 }
+    pasos:
+      - titulo: v = ωR
+        desarrollo: '$\cang{\omega_2} = 0,5\cdot 4 = 2$ rad/s; $\clin{v_1} = 3$ m/s, $\clin{v_2} = 6$ m/s.'
+    resultado: '**3 m/s** i **6 m/s**: el doble, com sempre en aquest tipus de trobada.'

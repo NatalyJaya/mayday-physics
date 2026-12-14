@@ -205,9 +205,22 @@ if (f.tipo === 'circular') {
 		const v = { x2: pos.x + tx * vL, y2: pos.y + ty * vL };
 		const a = { x2: pos.x + (cx - pos.x) * (aL / (R * p.r || 1)), y2: pos.y + (cy - pos.y) * (aL / (R * p.r || 1)) };
 		const out = { x: cx + (R * p.r + 22) * Math.cos(rad(p.angulo)), y: cy - (R * p.r + 22) * Math.sin(rad(p.angulo)) };
+		// MCUA: aceleración tangencial (a lo largo de la tangente, a favor de v o en contra si frena),
+		// dibujada un poco hacia fuera para no tapar la velocidad, y la total, suma de a_t y aₙ.
+		const ts = p.frena ? -1 : 1,
+			atL = 50,
+			ox = Math.cos(rad(p.angulo)) * 9,
+			oy = -Math.sin(rad(p.angulo)) * 9;
+		const at = { x1: pos.x + ox, y1: pos.y + oy, x2: pos.x + ox + tx * ts * atL, y2: pos.y + oy + ty * ts * atL };
+		const tot = { x2: pos.x + tx * ts * atL + (a.x2 - pos.x), y2: pos.y + ty * ts * atL + (a.y2 - pos.y) };
+		const totL = Math.hypot(tot.x2 - pos.x, tot.y2 - pos.y) || 1;
 		return {
 			...p,
 			...pos,
+			atLab: p.at ?? '',
+			totLab: p.atotal ?? '',
+			at: p.at ? { ...at, head: headAt(at.x1, at.y1, at.x2, at.y2, 9), lx: at.x2 + tx * ts * 8 + ox * 1.6, ly: at.y2 + ty * ts * 8 + oy * 1.6 + 5 } : null,
+			tot: p.atotal ? { ...tot, head: headAt(pos.x, pos.y, tot.x2, tot.y2, 10), lx: tot.x2 + ((tot.x2 - pos.x) / totL) * 14, ly: tot.y2 + ((tot.y2 - pos.y) / totL) * 14 + 5 } : null,
 			vLab: p.v ?? '',
 			aLab: p.a ?? '',
 			v: p.v ? { ...v, head: headAt(pos.x, pos.y, v.x2, v.y2), lx: v.x2 + tx * 6, ly: v.y2 + ty * 6 + 5 } : null,
@@ -742,6 +755,18 @@ if (f.tipo === 'transmision') {
 								<path d={p.a.head} />
 							</g>
 						)}
+						{p.at && (
+							<g class="c-at">
+								<line x1={p.at.x1} y1={p.at.y1} x2={p.at.x2} y2={p.at.y2} />
+								<path d={p.at.head} />
+							</g>
+						)}
+						{p.tot && (
+							<g class="c-atot">
+								<line x1={p.x} y1={p.y} x2={p.tot.x2} y2={p.tot.y2} />
+								<path d={p.tot.head} />
+							</g>
+						)}
 						{p.v && (
 							<g class="c-v">
 								<line x1={p.x} y1={p.y} x2={p.v.x2} y2={p.v.y2} />
@@ -757,6 +782,16 @@ if (f.tipo === 'transmision') {
 						{p.a && (
 							<text x={(p.x + p.a.x2) / 2 + (p.x < circ.cx ? 12 : -12)} y={(p.y + p.a.y2) / 2 - 8} text-anchor={p.x < circ.cx ? 'start' : 'end'} class:list={['lbl-a', { unk: p.aLab.includes('?') }]}>
 								{subs(p.aLab).map((q) => (q.sub ? <tspan dy="4" font-size="75%">{q.t}</tspan> : q.reset ? <tspan dy="-4">{q.t}</tspan> : q.t))}
+							</text>
+						)}
+						{p.at && (
+							<text x={p.at.lx} y={p.at.ly} text-anchor="middle" class:list={['lbl-a', { unk: p.atLab.includes('?') }]}>
+								{subs(p.atLab).map((q) => (q.sub ? <tspan dy="4" font-size="75%">{q.t}</tspan> : q.reset ? <tspan dy="-4">{q.t}</tspan> : q.t))}
+							</text>
+						)}
+						{p.tot && (
+							<text x={p.tot.lx} y={p.tot.ly} text-anchor="middle" class:list={['lbl', { unk: p.totLab.includes('?') }]}>
+								{subs(p.totLab).map((q) => (q.sub ? <tspan dy="4" font-size="75%">{q.t}</tspan> : q.reset ? <tspan dy="-4">{q.t}</tspan> : q.t))}
 							</text>
 						)}
 						{p.etiqueta && (
@@ -1208,6 +1243,21 @@ if (f.tipo === 'transmision') {
 	}
 	.c-a path {
 		fill: var(--q-g);
+	}
+	.c-at line {
+		stroke: var(--q-g);
+		stroke-width: 3;
+		stroke-dasharray: 6 4;
+	}
+	.c-at path {
+		fill: var(--q-g);
+	}
+	.c-atot line {
+		stroke: var(--q-v);
+		stroke-width: 3.5;
+	}
+	.c-atot path {
+		fill: var(--q-v);
 	}
 	.lbl-w {
 		fill: var(--q-x-text);

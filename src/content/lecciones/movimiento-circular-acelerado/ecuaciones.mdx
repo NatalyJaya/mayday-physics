@@ -1,0 +1,281 @@
+---
+tema: movimiento-circular-acelerado
+etapa: ecuaciones
+titulo: D’on surten les equacions del MCUA
+descripcion: Deduïm les equacions del gir a partir de l’acceleració angular constant (i de la gràfica ω–t), el pont amb les magnituds lineals, les acceleracions tangencial, normal i total, les frenades i les trobades. Quan fer servir cadascuna i quan no.
+minutos: 30
+---
+
+## Una idea de partida
+
+Tot el que ve a continuació surt d’un sol fet: **la velocitat angular canvia el mateix cada segon**, és a dir, l’acceleració angular és constant:
+
+$$
+\cang{\alpha} = \frac{\Delta\omega}{\Delta t} = \text{constant}
+$$
+
+I de la definició de radiant del tema del MCU, $\clin{s} = \cang{\varphi}\,R$, que fa de pont entre el que gira i el que avança. Són exactament els mateixos passos que vas fer per deduir el MRUA, amb lletres angulars.
+
+## La velocitat angular en cada instant
+
+<Derivation titulo="Equació de la velocitat angular">
+	<Paso titulo="Parteix de la definició d’acceleració angular" porque="Comencem a comptar el temps a $t_0 = 0$, quan la velocitat angular val $\omega_0$.">
+		$$
+		\cang{\alpha} = \frac{\cang{\omega} - \cang{\omega_0}}{t - 0}
+		$$
+	</Paso>
+	<Paso titulo="Aïlla ω" porque="Com que $\alpha$ és constant, la velocitat angular puja (o baixa) el mateix cada segon: és una recta en funció del temps, de pendent $\alpha$.">
+		$$
+		\cang{\omega} = \cang{\omega_0} + \cang{\alpha}\,t
+		$$
+	</Paso>
+</Derivation>
+
+<Formula
+	titulo="Velocitat angular del MCUA"
+	usala="et demanen la velocitat angular en un instant, el temps que triga a arribar a una velocitat angular o a aturar-se ($\omega = 0$), o l’acceleració angular a partir de dues velocitats i un temps."
+	nousar="l’enunciat no dona cap temps ni te’l demana (per exemple, «para després de 50 voltes»): fes servir l’equació sense temps."
+>
+	$$
+	\cang{\omega} = \cang{\omega_0} + \cang{\alpha}\,t \qquad\qquad \cang{\alpha} = \frac{\cang{\omega} - \cang{\omega_0}}{t}
+	$$
+</Formula>
+
+## L’angle girat: l’àrea sota la gràfica ω–t
+
+Al MCU, l’angle era $\omega\,t$: el **rectangle** sota la recta horitzontal de la gràfica $\omega$–$t$. Al MCUA la gràfica és una recta inclinada, i l’angle girat continua sent **l’àrea que queda a sota**:
+
+<OmegaAreaGraph w0={2} w={8} t={4} titulo="Un disc passa de 2 a 8 rad/s en 4 s" />
+
+<Derivation titulo="Equació de la posició angular">
+	<Paso titulo="L’angle girat és l’àrea sota la gràfica ω–t" porque="En un interval molt curt, $\omega$ gairebé no canvia i l’angle és $\omega\,\Delta t$: una franja estreta sota la gràfica. Sumant totes les franges surt l’àrea total. És el mateix argument que al MRUA amb $v$–$t$.">
+		$$
+		\Delta\cang{\varphi} = \text{àrea del trapezi} = \text{rectangle} + \text{triangle}
+		$$
+	</Paso>
+	<Paso titulo="Calcula les dues àrees" porque="El rectangle té base $t$ i altura $\omega_0$. El triangle té base $t$ i altura $\omega - \omega_0 = \alpha\,t$.">
+		$$
+		\Delta\cang{\varphi} = \cang{\omega_0}\,t + \frac12\,t\,(\cang{\alpha}\,t) = \cang{\omega_0}\,t + \frac12\,\cang{\alpha}\,t^2
+		$$
+	</Paso>
+	<Paso titulo="Afegeix la posició inicial" porque="Si a $t = 0$ el punt ja estava en un angle $\varphi_0$, la posició és aquest angle més el que ha girat.">
+		$$
+		\cang{\varphi} = \cang{\varphi_0} + \cang{\omega_0}\,t + \frac12\,\cang{\alpha}\,t^2
+		$$
+	</Paso>
+	<Paso titulo="Una forma equivalent: amb la velocitat angular mitjana" porque="L’àrea d’un trapezi també és la base per la mitjana de les dues altures. Molt pràctica quan coneixes $\omega_0$ i $\omega$ i no vols calcular $\alpha$.">
+		$$
+		\Delta\cang{\varphi} = \frac{\cang{\omega_0} + \cang{\omega}}{2}\,t
+		$$
+	</Paso>
+</Derivation>
+
+<Formula
+	titulo="Posició angular i voltes del MCUA"
+	usala="et demanen l’angle girat o el nombre de voltes en un temps, o on és el mòbil en un instant. També per a les trobades."
+	nousar="el ritme de gir és constant (MCU): aleshores $\alpha = 0$ i queda $\varphi = \varphi_0 + \omega t$. I compte amb les frenades: no la facis servir més enllà de l’instant en què s’atura."
+>
+	$$
+	\cang{\varphi} = \cang{\varphi_0} + \cang{\omega_0}\,t + \tfrac12\,\cang{\alpha}\,t^2 \qquad \Delta\cang{\varphi} = \frac{\cang{\omega_0} + \cang{\omega}}{2}\,t \qquad N = \frac{\Delta\varphi}{2\pi}
+	$$
+</Formula>
+
+<Callout tipo="ojo" titulo="El terme ½αt² amb α negativa">
+	En una frenada, $\alpha < 0$ i el terme $\tfrac12\alpha t^2$ **resta**. És correcte: el disc gira cada vegada menys. Però fixa’t que, si poses un temps més gran que el de parada, l’angle començaria a **disminuir** (com si girés enrere). Calcula sempre primer **quan s’atura**.
+</Callout>
+
+## L’equació sense temps
+
+Molts problemes no donen el temps: «una hèlix a 600 rpm s’atura després de fer 150 voltes». Podries calcular el temps primer, però hi ha una drecera.
+
+<Derivation titulo="Equació que no conté el temps">
+	<Paso titulo="Aïlla el temps de l’equació de la velocitat" porque="És l’única que el conté de manera senzilla.">
+		$$
+		t = \frac{\cang{\omega} - \cang{\omega_0}}{\cang{\alpha}}
+		$$
+	</Paso>
+	<Paso titulo="Substitueix-lo a la forma de la velocitat mitjana" porque="Així desapareix el temps.">
+		$$
+		\Delta\cang{\varphi} = \frac{\omega_0 + \omega}{2}\cdot\frac{\omega - \omega_0}{\alpha} = \frac{\omega^2 - \omega_0^2}{2\,\alpha}
+		$$
+	</Paso>
+	<Paso titulo="Reordena" porque="És la germana angular de $v^2 = v_0^2 + 2a\,\Delta x$.">
+		$$
+		\cang{\omega}^2 = \cang{\omega_0}^2 + 2\,\cang{\alpha}\,\Delta\cang{\varphi}
+		$$
+	</Paso>
+</Derivation>
+
+<Formula
+	titulo="Equació sense temps"
+	usala="l’enunciat parla de voltes (o d’angle) i de velocitats angulars, però no de temps: «para després de N voltes», «quantes voltes fa per passar de 1000 a 3000 rpm».">
+	$$
+	\cang{\omega}^2 = \cang{\omega_0}^2 + 2\,\cang{\alpha}\,\Delta\cang{\varphi}
+	$$
+</Formula>
+
+## Les frenades: quan s’atura i quantes voltes fa
+
+Les frenades són el problema més típic del tema. Totes es resolen igual: **«s’atura» vol dir $\omega = 0$**.
+
+<Derivation titulo="Frenada fins a parar">
+	<Paso titulo="Temps de parada" porque="Imposa $\omega = 0$ a l’equació de la velocitat. Com que $\alpha < 0$, el temps surt positiu.">
+		$$
+		0 = \cang{\omega_0} + \cang{\alpha}\,t_{\text{p}} \quad\Longrightarrow\quad t_{\text{p}} = -\frac{\cang{\omega_0}}{\cang{\alpha}}
+		$$
+	</Paso>
+	<Paso titulo="Angle fins a parar" porque="Amb l’equació sense temps i $\omega = 0$. També surt de la velocitat mitjana: $\Delta\varphi = \tfrac{\omega_0}{2}\,t_{\text{p}}$.">
+		$$
+		0 = \cang{\omega_0}^2 + 2\,\cang{\alpha}\,\Delta\cang{\varphi} \quad\Longrightarrow\quad \Delta\cang{\varphi} = -\frac{\cang{\omega_0}^2}{2\,\cang{\alpha}} = \frac{\cang{\omega_0}}{2}\,t_{\text{p}}
+		$$
+	</Paso>
+</Derivation>
+
+<Callout tipo="idea" titulo="La regla de la meitat">
+	Quan un gir s’atura uniformement (o arrenca des del repòs), la velocitat angular mitjana és **la meitat** de la màxima. Per tant, les voltes que fa són **la meitat** de les que faria si hagués girat tota l’estona a la velocitat màxima. Exemple: un CD a 2500 rpm que s’atura en 15 s fa $\tfrac12\cdot\tfrac{2500}{60}\cdot 15 \approx 312$ voltes.
+</Callout>
+
+## Del gir a l’avanç
+
+<Derivation titulo="Relació entre les magnituds angulars i les lineals">
+	<Paso titulo="Arc i velocitat, en cada instant" porque="Les relacions del MCU surten de la definició de radiant i valen en qualsevol instant, encara que $\omega$ canviï.">
+		$$
+		\clin{s} = \Delta\cang{\varphi}\,R \qquad\qquad \clin{v} = \cang{\omega}\,R
+		$$
+	</Paso>
+	<Paso titulo="Divideix el canvi de v entre el temps" porque="El ritme amb què canvia la rapidesa és l’acceleració tangencial. $R$ és constant, així que surt fora.">
+		$$
+		\cg{a_t} = \frac{\Delta v}{\Delta t} = \frac{\Delta\omega}{\Delta t}\,R = \cang{\alpha}\,R
+		$$
+	</Paso>
+	<Paso titulo="Les equacions del MRUA «sobre la circumferència»" porque="Multiplicant cada equació angular per $R$ surten les del punt que recorre l’arc, amb $a_t$ fent el paper de l’acceleració del MRUA.">
+		$$
+		\clin{v} = \clin{v_0} + \cg{a_t}\,t \qquad \clin{s} = \clin{v_0}\,t + \tfrac12\,\cg{a_t}\,t^2 \qquad \clin{v}^2 = \clin{v_0}^2 + 2\,\cg{a_t}\,\clin{s}
+		$$
+	</Paso>
+</Derivation>
+
+<Formula
+	titulo="Relació entre l’angular i el lineal"
+	usala="et donen dades d’un vehicle (velocitat en km/h, acceleració en m/s², distància) i et pregunten per les rodes, o al revés. Si la roda no patina, el vehicle avança el que avança la vora de la roda."
+	nousar="l’angle no és en radiants. I recorda: $v = \omega R$ només val amb la $\omega$ **d’aquell instant**."
+>
+	$$
+	\clin{s} = \Delta\cang{\varphi}\,R \qquad \clin{v} = \cang{\omega}\,R \qquad \cg{a_t} = \cang{\alpha}\,R
+	$$
+</Formula>
+
+<Callout tipo="analogia" titulo="El cotxe i les seves rodes">
+	Un cotxe que accelera de 0 a 100 km/h en 5 s fa un **MRUA** en línia recta, amb $a = 5,56$ m/s². Cada roda, en canvi, fa un **MCUA** al voltant del seu eix. La vora de la roda té la mateixa velocitat i la mateixa acceleració (tangencial) que el cotxe: $v_{\text{cotxe}} = \omega R$ i $a_{\text{cotxe}} = \alpha R$. El que el cotxe recorre, la roda ho «desenrotlla»: $s = \Delta\varphi\,R$.
+</Callout>
+
+## L’acceleració total
+
+<Derivation titulo="Les dues components de l’acceleració">
+	<Paso titulo="La component tangencial canvia el mòdul de v" porque="L’acabem de deduir. Va al llarg de la tangent: a favor de la velocitat si $\alpha$ té el mateix signe que $\omega$, i en contra si és de signe contrari.">
+		$$
+		\cg{a_t} = \cang{\alpha}\,R \qquad (\text{constant})
+		$$
+	</Paso>
+	<Paso titulo="La component normal canvia la direcció de v" porque="La deducció del MCU continua valent en cada instant: si la velocitat és $v$ i el radi $R$, el canvi de direcció exigeix $v^2/R$ cap al centre. Però ara $v$ canvia, i $a_n$ també.">
+		$$
+		\cg{a_n} = \frac{\clin{v}^2}{R} = \cang{\omega}^2\,R = (\cang{\omega_0} + \cang{\alpha}\,t)^2\,R
+		$$
+	</Paso>
+	<Paso titulo="Suma-les com a vectors" porque="Són perpendiculars (una tangent i l’altra radial), així que el mòdul surt de Pitàgores. L’angle amb el radi surt de la tangent: catet oposat entre catet contigu.">
+		$$
+		a = \sqrt{\cg{a_t}^2 + \cg{a_n}^2} \qquad\qquad \operatorname{tg}\theta = \frac{|\cg{a_t}|}{\cg{a_n}}
+		$$
+	</Paso>
+</Derivation>
+
+<AccelCases />
+
+<Formula
+	titulo="Acceleració tangencial, normal i total"
+	usala="et pregunten l’acceleració d’un punt en un instant concret. Calcula primer la $\omega$ d’aquell instant; $a_t$ no depèn de l’instant, $a_n$ sí."
+	nousar="sumis els mòduls directament ($a \ne a_t + a_n$): són perpendiculars."
+>
+	$$
+	\cg{a_t} = \cang{\alpha}\,R \qquad \cg{a_n} = \cang{\omega}^2 R \qquad a = \sqrt{\cg{a_t}^2 + \cg{a_n}^2}
+	$$
+</Formula>
+
+<Callout tipo="porque" titulo="Per què, al cap d’una estona, l’acceleració apunta gairebé al centre?">
+	$a_t = \alpha R$ no canvia, però $a_n = \omega^2 R$ creix amb el **quadrat** de la velocitat angular. Un ventilador de 20 cm que arrenca amb $\alpha = 30$ rad/s² té $a_t = 6$ m/s²; quan arriba a 120 rad/s, $a_n = 120^2\cdot 0,2 = 2880$ m/s². La tangencial ja és insignificant: l’acceleració total apunta pràcticament al centre. Per això, en la majoria de girs ràpids, l’acceleració que importa és la normal.
+</Callout>
+
+<Reveal titulo="Quan són iguals les dues components?">
+	$a_t = a_n$ vol dir $\alpha R = \omega^2 R$, és a dir, $\omega^2 = |\alpha|$. Si arrenca des del repòs, $\omega = \alpha t$, i:
+
+	$$
+	\alpha^2 t^2 = \alpha \quad\Longrightarrow\quad t = \frac{1}{\sqrt{\alpha}}
+	$$
+
+	En aquest instant l’acceleració total forma **45°** amb el radi (i amb la velocitat). Fixa’t que **no depèn del radi**: passa alhora a tots els punts del disc.
+</Reveal>
+
+## Les gràfiques del MCUA
+
+<Callout tipo="idea" titulo="Llegir les gràfiques">
+	- **$\omega$–$t$**: una **recta**. El **pendent** és $\alpha$; l’**ordenada a l’origen**, $\omega_0$; l’**àrea** sota la recta, l’angle girat.
+	- **$\varphi$–$t$**: una **paràbola**, oberta cap amunt si $\alpha > 0$ i cap avall si $\alpha < 0$. El pendent de la tangent en cada punt és la $\omega$ d’aquell instant. Al vèrtex ($\omega = 0$), el gir s’atura.
+	- **$\alpha$–$t$**: una recta **horitzontal**. L’àrea a sota és el canvi de velocitat angular, $\Delta\omega$.
+
+	Quan un moviment té **diverses fases** (arrenca, gira constant, frena), la gràfica $\omega$–$t$ és una sèrie de trams rectes i l’angle total és la **suma de les àrees** de cada tram.
+</Callout>
+
+## Problemes de trobada
+
+Dos mòbils a la mateixa circumferència, almenys un dels quals accelera. La idea és la mateixa que al MCU: **es troben quan els seus angles coincideixen** (o es diferencien en un nombre enter de voltes).
+
+<Derivation titulo="Trobada entre un mòbil en MCU i un altre en MCUA">
+	<Paso titulo="Escriu l’equació de cada mòbil" porque="Mateix origen d’angles, mateix sentit positiu i el mateix rellotge per a tots dos. Per exemple, A en MCU i B que arrenca des del repòs, des del mateix punt.">
+		$$
+		\cang{\varphi_A} = \cang{\omega_A}\,t \qquad\qquad \cang{\varphi_B} = \tfrac12\,\cang{\alpha_B}\,t^2
+		$$
+	</Paso>
+	<Paso titulo="Iguala els angles" porque="Al principi A va davant (B està quiet), però B accelera i acaba atrapant-lo. Es troben quan han girat el mateix angle.">
+		$$
+		\cang{\omega_A}\,t = \tfrac12\,\cang{\alpha_B}\,t^2
+		$$
+	</Paso>
+	<Paso titulo="Resol l’equació de segon grau" porque="Una solució és $t = 0$ (la sortida). L’altra és la trobada. Si hi ha avantatge inicial o més voltes, la constant no s’anul·la i cal la fórmula general.">
+		$$
+		t = \frac{2\,\cang{\omega_A}}{\cang{\alpha_B}}
+		$$
+	</Paso>
+</Derivation>
+
+<Callout tipo="ojo" titulo="El més ràpid no sempre és el mateix">
+	Al MCU, un mòbil anava sempre més ràpid que l’altre. Aquí no: al principi el de MCU va més ràpid i s’escapa; **quan les dues $\omega$ són iguals**, la distància entre ells és **màxima**; a partir d’aquí, el que accelera retalla distància fins a atrapar-lo. Després pot arribar a treure-li una volta: aleshores $\varphi_B = \varphi_A + 2\pi$.
+</Callout>
+
+## Resum: totes les fórmules del MCUA
+
+| Què relaciona | Fórmula | Unitats (SI) |
+| --- | --- | --- |
+| Acceleració angular | $\cang{\alpha} = \dfrac{\omega - \omega_0}{t}$ | rad/s² |
+| Velocitat angular | $\cang{\omega} = \cang{\omega_0} + \cang{\alpha}\,t$ | rad/s |
+| Posició angular | $\cang{\varphi} = \cang{\varphi_0} + \cang{\omega_0}\,t + \tfrac12\cang{\alpha}\,t^2$ | rad |
+| Angle amb la ω mitjana | $\Delta\cang{\varphi} = \dfrac{\omega_0 + \omega}{2}\,t$ | rad |
+| Sense temps | $\cang{\omega}^2 = \cang{\omega_0}^2 + 2\cang{\alpha}\,\Delta\cang{\varphi}$ | — |
+| Nombre de voltes | $N = \dfrac{\Delta\varphi}{2\pi}$ | adimensional |
+| Frenada: temps i angle fins a parar | $t_p = -\dfrac{\omega_0}{\alpha}$ · $\Delta\varphi = -\dfrac{\omega_0^2}{2\alpha}$ | s, rad |
+| Arc i velocitat lineal | $\clin{s} = \Delta\cang{\varphi}\,R$ · $\clin{v} = \cang{\omega}\,R$ | m, m/s |
+| Acceleració tangencial | $\cg{a_t} = \cang{\alpha}\,R$ | m/s² |
+| Acceleració normal | $\cg{a_n} = \cang{\omega}^2 R = \dfrac{\clin{v}^2}{R}$ | m/s² |
+| Acceleració total | $a = \sqrt{a_t^2 + a_n^2}$ · $\operatorname{tg}\theta = \dfrac{\lvert a_t\rvert}{a_n}$ | m/s² |
+| Trobades | $\cang{\varphi_1}(t) = \cang{\varphi_2}(t) + 2\pi k$ | rad |
+
+## Quan NO serveixen aquestes equacions
+
+<Callout tipo="limite">
+	- **Quan l’acceleració angular no és constant**: un motor que arrenca de manera irregular. Aleshores només serveixen les definicions ($\alpha = \Delta\omega/\Delta t$ com a valor **mitjà**) i les gràfiques.
+	- **Més enllà de l’instant en què s’atura**: un fre no fa girar el disc al revés. Calcula primer $t_p$ i no el superis.
+	- **Si la roda patina**: la velocitat del vehicle ja no és $\omega R$, ni la seva acceleració $\alpha R$.
+	- **Amb rpm o voltes sense convertir**: $v = \omega R$, $a_t = \alpha R$ i $s = \varphi R$ exigeixen radiants.
+	- **Per a l’acceleració total no hi ha «equació del MRUA»**: el vector acceleració canvia de direcció i de mòdul, així que no és un MRUA en el pla.
+</Callout>
+
+Als problemes de 1r de Batxillerat, tret que diguin el contrari, «uniformement» vol dir $\alpha$ constant, les rodes no patinen i un fre manté el disc quiet un cop aturat.

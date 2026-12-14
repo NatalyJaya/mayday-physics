@@ -1,0 +1,142 @@
+---
+tema: movimiento-circular-acelerado
+etapa: aplica
+titulo: Com es resol un problema de MCUA
+descripcion: El mètode en sis passos, tres problemes típics resolts pas a pas (arrencada, frenada fins a parar i acceleració total), els tipus de problema que surten als exàmens, els errors més freqüents i una guia ràpida per triar l’equació.
+minutos: 40
+---
+
+## El mètode, sempre el mateix
+
+Els problemes de MCUA són problemes de MRUA amb angles. Gairebé tots els errors venen de les **unitats**, del **signe** de $\alpha$ o de fer servir una magnitud **d’un altre instant**. Aquest mètode els evita:
+
+1. **Fes un dibuix**: la circumferència, el sentit de gir i, si te les demanen, les acceleracions en el punt i l’instant que et pregunten.
+2. **Passa totes les dades al SI**: rpm → rad/s, voltes → rad, km/h → m/s, radi en metres (no el diàmetre!).
+3. **Escriu les dades angulars amb el seu signe**: $\omega_0$, $\omega$ (si la saps), $\alpha$, $t$, $\Delta\varphi$. Pren positiu el sentit de gir: «arrenca» → $\omega_0 = 0$; «s’atura» → $\omega = 0$; «frena» → $\alpha < 0$.
+4. **Tria l’equació** que conté **tres dades conegudes i la incògnita** (tens la guia al final de la pàgina). Si no hi ha temps a l’enunciat, fes servir $\omega^2 = \omega_0^2 + 2\alpha\Delta\varphi$.
+5. **Passa al lineal** quan et demanin coses d’un punt: $v = \omega R$, $s = \Delta\varphi R$, $a_t = \alpha R$, $a_n = \omega^2 R$ (amb la $\omega$ **de l’instant** que et demanen).
+6. **Comprova**: el signe (un fre té $\alpha < 0$; el temps surt positiu), les unitats i l’ordre de magnitud.
+
+<Callout tipo="idea" titulo="Les cinc magnituds i les tres equacions">
+	Al MCUA hi ha cinc magnituds angulars, $\omega_0$, $\omega$, $\alpha$, $t$ i $\Delta\varphi$, i tres equacions. **Cadascuna en deixa fora una**: $\omega = \omega_0 + \alpha t$ no té $\Delta\varphi$; $\omega^2 = \omega_0^2 + 2\alpha\Delta\varphi$ no té $t$; $\Delta\varphi = \tfrac{\omega_0 + \omega}{2}\,t$ no té $\alpha$. Mira quina magnitud **ni et donen ni et demanen**, i tria l’equació que no la conté.
+</Callout>
+
+## Exemple 1: un ventilador que arrenca
+
+El problema més típic: dades en rpm, una arrencada des del repòs i totes les acceleracions d’un punt.
+
+<GuidedExample id="movimiento-circular-acelerado/ventilador-arrenca" n={1} />
+
+## Exemple 2: una rentadora que s’atura
+
+Ara el gir es frena, i l’enunciat no dona el temps, sinó les voltes que fa fins a parar.
+
+<GuidedExample id="movimiento-circular-acelerado/rentadora-frena" n={2} />
+
+## Exemple 3: la sínia que arrenca
+
+Un problema de dues fases (arrencada i gir uniforme) amb l’acceleració total i la seva direcció.
+
+<GuidedExample id="movimiento-circular-acelerado/sinia-arrenca" n={3} />
+
+## Els tipus de problema dels exàmens
+
+Revisant fulls d’exercicis i exàmens de 1r de Batxillerat (els trobaràs a la pàgina de fonts), gairebé tots els problemes de MCUA són d’un d’aquests tipus:
+
+| Tipus | Què et donen | Clau |
+| --- | --- | --- |
+| **Arrencada** (motor, ventilador, disc) | rpm finals i temps, des del repòs | $\alpha = \omega/t$; voltes amb $\tfrac12\alpha t^2$ |
+| **Frenada en un temps** (CD, roda, tambor) | rpm inicials i temps de parada | $\omega = 0$; voltes = la meitat de les «de MCU» |
+| **Frenada en unes voltes** (hèlix, batedora) | rpm inicials i voltes fins a parar | $\omega^2 = \omega_0^2 + 2\alpha\Delta\varphi$ |
+| **Canvi de règim** (motor de 2000 a 1000 rpm) | dues rpm i un temps | $\alpha = \Delta\omega/t$; $\Delta\varphi$ amb la ω mitjana |
+| **Vehicle i rodes** (cotxe, bici, moto) | velocitat en km/h, temps, radi de la roda | $\alpha = a/R$, $\omega = v/R$, $s = \varphi R$ |
+| **Equació donada** ($\varphi = 2 + 4t + 1,5t^2$) | l’equació del moviment | compara amb $\varphi_0 + \omega_0 t + \tfrac12\alpha t^2$ |
+| **Acceleracions en un instant** | qualsevol de les anteriors, i un instant | $a_t$ constant; $a_n$ amb la $\omega$ d’aquell instant; Pitàgores |
+| **Instant en què $a_n$ val…** | un valor d’$a_n$ o $a_n = a_t$ | $\omega = \sqrt{a_n/R}$, després $t$ |
+| **Gràfica ω–t** (diverses fases) | la gràfica | pendent = $\alpha$, àrea = angle |
+| **Trobades MCU–MCUA** | dos mòbils al mateix punt | $\varphi_1(t) = \varphi_2(t)$, equació de 2n grau |
+
+## Errors freqüents i com evitar-los
+
+<Callout tipo="ojo" titulo="1. Fer servir les rpm sense passar-les a rad/s">
+	Amb $\omega_0 = 2500$ «rpm» a $\alpha = -\omega_0/t$ surt un número sense sentit. **Abans de res**, multiplica per $2\pi/60$: 2500 rpm = 261,8 rad/s. I si et demanen **voltes**, divideix l’angle entre $2\pi$ al final.
+</Callout>
+
+<Callout tipo="ojo" titulo="2. Oblidar el signe de α en una frenada">
+	Si el disc es frena, $\alpha < 0$. Si poses $\alpha$ positiva a $\omega = \omega_0 + \alpha t$, el disc s’acceleraria i mai no s’aturaria; a $\omega^2 = \omega_0^2 + 2\alpha\Delta\varphi$, et sortiria un angle negatiu. Si et demanen el **mòdul**, dona’l positiu, però calcula amb el signe.
+</Callout>
+
+<Callout tipo="ojo" titulo="3. Multiplicar ω per t com si fos un MCU">
+	«Arriba a 3000 rpm en 10 s; quantes voltes fa?» **No** són $50\cdot 10 = 500$ voltes: comença quiet. Fes servir $\tfrac12\alpha t^2$ o la velocitat **mitjana**: $\tfrac{0 + 50}{2}\cdot 10 = 250$ voltes.
+</Callout>
+
+<Callout tipo="ojo" titulo="4. Fer servir una ω que no és la de l’instant">
+	$a_n = \omega^2 R$ i $v = \omega R$ s’han de calcular amb la velocitat angular **de l’instant que et pregunten**. Si et demanen l’acceleració normal a $t = 3$ s, calcula primer $\omega(3)$. No facis servir la final ni la inicial.
+</Callout>
+
+<Callout tipo="ojo" titulo="5. Sumar les acceleracions com si fossin números">
+	$a_t$ i $a_n$ són **perpendiculars**: $a = \sqrt{a_t^2 + a_n^2}$, mai $a_t + a_n$. I l’acceleració total del MCUA **no** apunta al centre.
+</Callout>
+
+<Callout tipo="ojo" titulo="6. Confondre l’acceleració angular amb la tangencial">
+	$\alpha$ (rad/s²) és la mateixa per a tot el disc; $a_t = \alpha R$ (m/s²) depèn del punt. Si l’enunciat dona l’acceleració d’un **cotxe** (m/s²), aquesta és la $a_t$ de la vora de la roda: per tenir $\alpha$, **divideix pel radi**.
+</Callout>
+
+<Callout tipo="ojo" titulo="7. Dir que al MCUA l’acceleració normal és constant">
+	Al MCU, el mòdul d’$a_n$ era constant. Al MCUA **no**: creix amb $\omega^2$ (o decreix, si frena). El que és constant és $\alpha$ i el mòdul d’$a_t$.
+</Callout>
+
+<Callout tipo="ojo" titulo="8. Passar-se de l’instant de parada">
+	Si un disc frena i s’atura a $t_p = 15$ s, a $t = 20$ s **continua quiet**: $\omega = 0$, no $\omega_0 + \alpha\cdot 20 < 0$. Calcula primer $t_p$ i compara.
+</Callout>
+
+<Callout tipo="ojo" titulo="9. Fer servir el període o la freqüència en un MCUA">
+	«Calcula el període» no té sentit si el gir s’accelera: cada volta dura menys que l’anterior. Si cal comptar voltes, fes servir l’angle. Si et donen «3000 rpm», és la freqüència **d’aquell instant**.
+</Callout>
+
+<Callout tipo="ojo" titulo="10. Trobades: descartar la solució equivocada">
+	L’equació de trobada MCU–MCUA és de segon grau. Una arrel pot ser $t = 0$ (la sortida) o negativa: no serveixen. Comprova també **qui va davant** abans de posar $+2\pi$: el que accelera pot començar per darrere i acabar traient una volta a l’altre.
+</Callout>
+
+<Callout tipo="ojo" titulo="11. Diàmetre en lloc de radi, i km/h sense convertir">
+	Els mateixos paranys del MCU: «una roda de 60 cm» sol ser el **diàmetre** ($R = 0,30$ m); 100 km/h són 27,8 m/s.
+</Callout>
+
+## Guia ràpida: quina equació faig servir?
+
+| Si et donen… | I et demanen… | Fes servir… |
+| --- | --- | --- |
+| $\omega_0$, $\omega$ i $t$ | $\alpha$ | $\alpha = \dfrac{\omega - \omega_0}{t}$ |
+| $\omega_0$, $\alpha$ i $t$ | $\omega$ | $\omega = \omega_0 + \alpha t$ |
+| $\omega_0$, $\alpha$ i $t$ | Angle o voltes | $\Delta\varphi = \omega_0 t + \tfrac12\alpha t^2$ · $N = \tfrac{\Delta\varphi}{2\pi}$ |
+| $\omega_0$, $\omega$ i $t$ | Angle o voltes | $\Delta\varphi = \dfrac{\omega_0 + \omega}{2}\,t$ |
+| $\omega_0$, $\omega$ i voltes (sense temps) | $\alpha$ | $\alpha = \dfrac{\omega^2 - \omega_0^2}{2\,\Delta\varphi}$ |
+| $\omega_0$ i $\alpha$ (frena) | Quan s’atura | $t_p = -\dfrac{\omega_0}{\alpha}$ |
+| $\omega_0$ i $\alpha$ (frena) | Voltes fins a parar | $\Delta\varphi = -\dfrac{\omega_0^2}{2\alpha}$ |
+| $\alpha$ i $R$ | Acceleració tangencial | $a_t = \alpha R$ |
+| $\omega$ d’un instant i $R$ | Acceleració normal, velocitat | $a_n = \omega^2 R$ · $v = \omega R$ |
+| $a_t$ i $a_n$ | Acceleració total | $a = \sqrt{a_t^2 + a_n^2}$ · $\operatorname{tg}\theta = \tfrac{\lvert a_t\rvert}{a_n}$ |
+| Un valor d’$a_n$ | Quan s’arriba | $\omega = \sqrt{a_n/R}$ → $t = \tfrac{\omega - \omega_0}{\alpha}$ |
+| Velocitat i acceleració d’un vehicle | Gir de les rodes | $\omega = v/R$ · $\alpha = a/R$ · $\Delta\varphi = s/R$ |
+| Una equació $\varphi(t)$ | $\varphi_0$, $\omega_0$, $\alpha$ | compara-la amb $\varphi_0 + \omega_0 t + \tfrac12\alpha t^2$ (compte amb el ½!) |
+| Dos mòbils al mateix punt | Quan es troben | $\varphi_1(t) = \varphi_2(t) + 2\pi k$ |
+
+<Callout tipo="analogia" titulo="Trucs per no perdre’t">
+	- **Paraules clau**: «parteix del repòs» → $\omega_0 = 0$. «S’atura», «es para» → $\omega = 0$. «Frena», «disminueix» → $\alpha < 0$. «Uniformement» → $\alpha$ constant. «Després de N voltes» → equació sense temps.
+	- **És un MRUA disfressat**: si et bloqueges, escriu el problema com si fos en línia recta ($x$, $v$, $a$) i després canvia les lletres ($\varphi$, $\omega$, $\alpha$).
+	- **La regla de la meitat**: arrencant des del repòs o aturant-se, les voltes són la meitat de les que faria a la velocitat màxima.
+	- **Estima abans de calcular**: un CD que s’atura en uns segons fa centenars de voltes; les rodes d’un cotxe, uns 10 rad/s per cada 10 km/h (amb $R \approx 0,3$ m); un cop el gir és ràpid, $a_n \gg a_t$.
+	- **Comprova amb la gràfica**: dibuixa la recta $\omega$–$t$ i calcula l’àrea. Si no coincideix amb el teu angle, hi ha un error.
+</Callout>
+
+## Abans de passar a practicar
+
+Repassa aquesta llista. Si la tens clara, estàs preparat per a l’etapa 6:
+
+- **rpm → rad/s** (· $2\pi/60$) i **voltes → rad** (· $2\pi$) abans de res.
+- $\alpha$ amb **signe**: negativa si frena.
+- Tres equacions, i cadascuna en deixa fora una magnitud: tria la que no conté la que no saps ni et demanen.
+- Les voltes **no** són $\omega\,t$: fes servir $\tfrac12\alpha t^2$ o la $\omega$ mitjana.
+- $a_t = \alpha R$ (constant); $a_n = \omega^2 R$ amb la $\omega$ **d’aquell instant**; $a = \sqrt{a_t^2 + a_n^2}$.
+- Un vehicle que no patina: $v = \omega R$, $a = \alpha R$, $s = \Delta\varphi R$.
+- Calcula primer **quan s’atura**, i no el superis.

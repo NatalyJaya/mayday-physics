@@ -1,0 +1,81 @@
+titulo: Qüestions de concepte sobre les acceleracions
+tema: movimiento-circular-acelerado
+orden: 5
+procedencia: original
+inspirado_en: [fisiquimicamente-circular, uv-bosch-mcua]
+dificultad: basico
+habilidades: [conceptual, vectores]
+resumen: Cinc preguntes curtes sobre l’acceleració tangencial, la normal i la total al MCU i al MCUA, de les que surten als exàmens.
+enunciado: |
+  Contesta aquestes qüestions sense fer càlculs llargs. Justifica cada resposta a partir de què fa cada component de l’acceleració: la **tangencial** canvia la rapidesa i la **normal**, la direcció.
+figura:
+  tipo: circular
+  estilo: disco
+  radio: 'R'
+  giro: 'ω augmenta'
+  puntos:
+    - { angulo: 45, v: 'v', at: 'aₜ', a: 'aₙ', atotal: 'a' }
+conceptos:
+  - '$\cg{a_t} = \cang{\alpha}\,R$: al llarg de la tangent, canvia el mòdul de $\vec v$.'
+  - '$\cg{a_n} = \cang{\omega}^2 R$: cap al centre, canvia la direcció de $\vec v$.'
+  - '$a = \sqrt{a_t^2 + a_n^2}$'
+apartados:
+  - id: a
+    enunciado: Un disc gira a velocitat angular constant. Quina de les afirmacions és correcta?
+    respuesta:
+      tipo: opciones
+      opciones:
+        - { texto: 'No té acceleració, perquè gira a ritme constant.', explicacion: 'La direcció de la velocitat canvia contínuament: hi ha acceleració normal.' }
+        - { texto: 'Només té acceleració normal, cap al centre.', correcta: true, explicacion: 'És un MCU: $\alpha = 0$, així que $a_t = 0$. Queda $a_n = \omega^2 R$, cap al centre.' }
+        - { texto: 'Té acceleració tangencial constant.', explicacion: 'La tangencial canvia la rapidesa. Si el ritme és constant, val zero.' }
+    pasos:
+      - { titulo: Raonament, desarrollo: 'Rapidesa constant → $a_t = 0$. Direcció que canvia → $a_n \neq 0$. És el MCU.' }
+    resultado: 'Només **acceleració normal**.'
+  - id: b
+    enunciado: 'Una roda es frena uniformement. Cap a on apunta la seva acceleració tangencial?'
+    respuesta:
+      tipo: opciones
+      opciones:
+        - { texto: 'En el mateix sentit que la velocitat.', explicacion: 'Això faria que la rapidesa augmentés.' }
+        - { texto: 'En sentit contrari a la velocitat.', correcta: true, explicacion: 'Per disminuir el mòdul de la velocitat, la component tangencial ha d’anar en contra seu. Per això $\alpha$ i $\omega$ tenen signes contraris.' }
+        - { texto: 'Cap al centre.', explicacion: 'Cap al centre apunta la normal, no la tangencial.' }
+    pasos:
+      - { titulo: Raonament, desarrollo: 'Frenar = disminuir la rapidesa. La component paral·lela a $\vec v$ ha d’anar en sentit contrari.' }
+    resultado: '**En contra** de la velocitat.'
+  - id: c
+    enunciado: 'En un MCUA que arrenca des del repòs, què li passa a l’acceleració normal amb el temps?'
+    respuesta:
+      tipo: opciones
+      opciones:
+        - { texto: 'És constant, com al MCU.', explicacion: 'Al MCU ho era perquè $\omega$ era constant. Ara $\omega$ creix.' }
+        - { texto: 'Creix proporcionalment al temps.', explicacion: 'Això li passa a $\omega$ i a $v$. $a_n = \omega^2 R$ va amb el quadrat.' }
+        - { texto: 'Creix amb el quadrat del temps.', correcta: true, explicacion: 'Des del repòs, $\omega = \alpha t$, així que $a_n = \alpha^2 R\,t^2$. Al doble de temps, quatre vegades més acceleració normal.' }
+    pasos:
+      - { titulo: Raonament, desarrollo: '$a_n = \omega^2 R = (\alpha t)^2 R = \alpha^2 R\,t^2$.' }
+    resultado: 'Creix amb **$t^2$**.'
+  - id: d
+    enunciado: 'Un cotxe accelera en una corba circular. L’acceleració total del cotxe…'
+    respuesta:
+      tipo: opciones
+      opciones:
+        - { texto: '…apunta cap al centre de la corba.', explicacion: 'Només en un MCU. Aquí hi ha a més una component cap endavant.' }
+        - { texto: '…està inclinada cap endavant respecte al radi.', correcta: true, explicacion: 'És la suma de $a_n$ (cap al centre) i $a_t$ (cap endavant, perquè accelera). Queda entre totes dues.' }
+        - { texto: '…apunta en la direcció del moviment.', explicacion: 'Això només passaria en línia recta ($a_n = 0$).' }
+        - { texto: '…val $a_t + a_n$.', explicacion: 'Són perpendiculars: el mòdul és $\sqrt{a_t^2 + a_n^2}$, que és menor que $a_t + a_n$.' }
+    pasos:
+      - { titulo: Raonament, desarrollo: 'Dues components perpendiculars: la suma vectorial queda entre totes dues, més a prop de la més gran.' }
+    resultado: 'Inclinada **cap endavant** respecte al radi.'
+  - id: e
+    enunciado: 'Dos punts d’un mateix disc que arrenca, l’un a 10 cm i l’altre a 20 cm de l’eix. En un mateix instant, què tenen igual?'
+    respuesta:
+      tipo: opciones
+      opciones:
+        - { texto: 'L’acceleració tangencial.', explicacion: '$a_t = \alpha R$: el punt de 20 cm en té el doble.' }
+        - { texto: 'La velocitat angular, l’acceleració angular i la direcció de l’acceleració total respecte al radi.', correcta: true, explicacion: '$\omega$ i $\alpha$ són del disc sencer. I com que $a_t/a_n = \alpha/\omega^2$ no depèn de $R$, l’acceleració total forma el mateix angle amb el radi en tots dos punts.' }
+        - { texto: 'L’acceleració total.', explicacion: 'Totes dues components són proporcionals a $R$: el de 20 cm té una acceleració total doble.' }
+    pasos:
+      - { titulo: Raonament, desarrollo: 'Les magnituds angulars són comunes. Les lineals són proporcionals a $R$, i el seu quocient no en depèn.' }
+    resultado: '$\omega$, $\alpha$ i **la direcció** de l’acceleració total.'
+errores:
+  - error: 'Pensar que «uniforme» vol dir «sense acceleració»'
+    explicacion: 'Al MCU hi ha acceleració normal. Al MCUA, «uniformement accelerat» vol dir $\alpha$ constant, i hi ha totes dues components.'

@@ -74,6 +74,25 @@ La colección de 15 ejercicios cubre todas estas tipologías en cuatro niveles.
 
 La colección de MCU tiene 3 ejemplos guiados y 26 ejercicios: 7 básicos, 7 intermedios, 6 avanzados y 6 de tipo examen (dos exámenes de práctica, con una pregunta competencial y una de teoría).
 
+### Movimiento circular uniformemente acelerado
+
+Fuentes consultadas el 14/12/2026 (solo tipologías, ningún enunciado copiado): [UV, J. Bosch, MCUA](https://www.uv.es/jbosch/PDF/MCUA.pdf), [Artur SJO, parcial de moviment circular 2025-26 resuelto](https://artur-sjo.github.io/Fisica_1r_Batx/curs_25_26/parcial_circular_25_26_res.pdf), [Superprof, ejercicios de MCUA](https://www.superprof.es/apuntes/escolar/fisica/mecanica-clasica/cinematica/ejercicios-de-movimiento-circular-uniformemente-acelerado-mcua.html) y [yoquieroaprobar, MCUA](https://www.yoquieroaprobar.es/_pdf/04828.pdf). Los ejercicios 1-3 de la hoja del INS Joan Oró están tal cual en la colección «Review MCUA».
+
+1. **Arrancadas y frenadas en un tiempo dado** (CD, ventilador, lavadora, motor): rpm → rad/s, α = Δω/Δt, vueltas con la ω media.
+2. **Frenadas en un número de vueltas** (hélice, disco duro): α sin el tiempo, con ω² = ω₀² + 2αΔφ; después, el tiempo de parada.
+3. **Cambios de régimen** (de N₁ a N₂ rpm): igual que el MRUA con ω₀ ≠ 0.
+4. **Ruedas de vehículos** (coche, bici, moto): aₜ del vehículo = αR de la rueda; vueltas = distancia / 2πR.
+5. **Leer la ecuación** φ(t) = φ₀ + ω₀t + ½αt² (y ω(t)): identificar coeficientes, sin olvidar el ½.
+6. **Aceleraciones de un punto**: aₜ constante, aₙ = ω²R creciente, a = √(aₜ² + aₙ²) y su ángulo con el radio; instante en que aₜ = aₙ.
+7. **Gráficas ω–t por tramos**: pendiente = α, área = Δφ.
+8. **Encuentros MCU–MCUA** (persecuciones, ventajas de una vuelta): ecuación de segundo grado; separación máxima cuando las ω se igualan.
+9. **Problemas inversos y de diseño** (centrifugadora con protocolo, límite de adherencia en una rotonda, confort en una atracción): despejar ω, α o t de un límite de aceleración.
+10. **Conceptuales**: signo de α, qué es constante y qué no, hacia dónde apunta a, un objeto parado puede tener α ≠ 0.
+
+**Dificultades frecuentes**: rpm o vueltas sin convertir, olvidar el ½ o el 2, α positiva en una frenada, aplicar las ecuaciones después de parar, sumar los módulos de aₜ y aₙ, usar ω₀ en vez de ω(t) para aₙ, dividir en vez de multiplicar por R, y confundir «misma ω» con «se encuentran».
+
+La colección de MCUA tiene 3 ejemplos guiados y 25 ejercicios: 9 básicos, 6 intermedios, 6 avanzados y 4 de tipo examen (un examen de práctica con una pregunta competencial y una de teoría).
+
 ## Correcciones respecto a los apuntes del alumno
 
 - Ventana de 20 m: el ángulo de llegada es 52,85°, así que redondeado es **52,9°** (en los apuntes pone 52,8°).

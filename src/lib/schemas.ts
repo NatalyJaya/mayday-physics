@@ -33,7 +33,7 @@ export const topicBaseSchema = z.object({
 	/** Portada del tema: ancla del repaso exprés dentro de la etapa «variables». */
 	repaso: z.string().optional(),
 	/** Portada del tema: esquema animado que la acompaña. */
-	esquema: z.enum(['descomposicion', 'circular']).optional(),
+	esquema: z.enum(['descomposicion', 'circular', 'acelerado']).optional(),
 	/** Portada del tema: mapa rápido «si te preguntan… → condición → te da…». La condición va en LaTeX. */
 	mapa: z.array(z.object({ pregunta: z.string(), condicion: z.string(), da: z.string() })).default([]),
 });
@@ -219,6 +219,12 @@ const circularFigureSchema = z.object({
 				v: z.string().optional(),
 				/** Dibuja la aceleración normal (hacia el centro) y su etiqueta. */
 				a: z.string().optional(),
+				/** MCUA: dibuja la aceleración tangencial (en el sentido de v, o al revés si `frena`) y su etiqueta. */
+				at: z.string().optional(),
+				/** MCUA: el giro se frena, así que a_t apunta en contra de la velocidad. */
+				frena: z.boolean().default(false),
+				/** MCUA: dibuja la aceleración total (suma de a_t y aₙ) y su etiqueta. */
+				atotal: z.string().optional(),
 				/** Dibuja el segmento desde el centro (una aguja de reloj, un radio). */
 				aguja: z.boolean().default(false),
 			}),
@@ -315,10 +321,12 @@ export const exerciseBaseSchema = z
 			.optional(),
 		/**
 		 * Parámetros para abrir la situación en el laboratorio del tema:
-		 * lanzamientos (v0, angulo, h0, g) o movimiento circular (radio en m, omega en rad/s).
+		 * lanzamientos (v0, angulo, h0, g), movimiento circular (radio en m, omega en rad/s)
+		 * o MCUA (además, alfa en rad/s²; omega es la velocidad angular inicial).
 		 */
 		laboratorio: z
 			.union([
+				z.object({ radio: z.number().positive(), omega: z.number(), alfa: z.number() }),
 				z.object({ v0: z.number(), angulo: z.number(), h0: z.number().default(0), g: z.number().default(9.8) }),
 				z.object({ radio: z.number().positive(), omega: z.number() }),
 			])

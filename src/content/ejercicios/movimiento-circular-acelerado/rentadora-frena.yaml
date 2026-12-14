@@ -1,0 +1,160 @@
+titulo: La rentadora s’atura
+tema: movimiento-circular-acelerado
+rol: ejemplo
+orden: 2
+procedencia: original
+inspirado_en: [uv-bosch-mcua, superprof-mcua]
+dificultad: intermedio
+habilidades: [unidades, planteamiento, multipaso]
+resumen: Un tambor de 25 cm que centrifuga a 1200 rpm s’atura després de 50 voltes. Acceleració angular sense conèixer el temps, temps de parada i acceleracions de la roba als 2 s.
+enunciado: |
+  El tambor d’una rentadora, de **25 cm** de radi, centrifuga a **1200 rpm**. En acabar el programa es frena uniformement i **s’atura després de fer 50 voltes**.
+figura:
+  tipo: circular
+  estilo: disco
+  radio: 'R = 25 cm'
+  giro: '1200 rpm → 0 en 50 voltes'
+  sentido: horario
+  puntos:
+    - { angulo: 40, etiqueta: 'roba', v: 'v', at: 'aₜ', a: 'aₙ', atotal: 'a', frena: true }
+datos:
+  - { simbolo: 'R', valor: '25\un{cm} = 0,25\un{m}', significado: 'radi del tambor (la roba va enganxada a la paret)' }
+  - { simbolo: '\cang{\omega_0}', valor: '1200\un{rpm}', significado: 'velocitat angular quan comença a frenar' }
+  - { simbolo: '\cang{\omega}', valor: '0', significado: '«s’atura»' }
+  - { simbolo: '\Delta\cang{\varphi}', valor: '50\ \text{voltes}', significado: 'angle girat mentre frena; cal passar-lo a radiants' }
+incognitas:
+  - L’acceleració angular (no et donen el temps!).
+  - El temps que triga a aturar-se.
+  - Les acceleracions tangencial, normal i total de la roba 2 s després de començar a frenar.
+interpretacion: |
+  La velocitat angular baixa uniformement fins a zero: és un **MCUA** amb $\alpha < 0$ (es frena). L’enunciat dona l’angle girat i les velocitats angulars inicial i final, però **no el temps**: és el cas de l’equació sense temps.
+
+  La roba, enganxada a la paret, té una acceleració tangencial **en contra** de la velocitat (frena) i una normal cap a l’eix, que va disminuint a mesura que el tambor perd velocitat.
+conceptos:
+  - '$\cang{\omega}^2 = \cang{\omega_0}^2 + 2\,\cang{\alpha}\,\Delta\cang{\varphi}$ (sense temps)'
+  - '$\cang{\omega} = \cang{\omega_0} + \cang{\alpha}\,t$'
+  - '$\cg{a_t} = \cang{\alpha}\,R$, $\cg{a_n} = \cang{\omega}^2 R$, $a = \sqrt{a_t^2 + a_n^2}$'
+visual:
+  - titulo: Quina equació, i per què
+    figura:
+      tipo: flujo
+      pasos:
+        - { eje: c, titulo: 'Unitats', texto: '1200 rpm → rad/s; 50 voltes → rad' }
+        - { eje: w, titulo: 'Sense temps', texto: '$\omega^2 = \omega_0^2 + 2\alpha\Delta\varphi$ → $\alpha$' }
+        - { eje: t, titulo: 'Temps de parada', texto: '$0 = \omega_0 + \alpha t$' }
+        - { eje: a, titulo: 'Als 2 s', texto: '$\omega(2)$, i després $a_t$, $a_n$ i $a$' }
+apartados:
+  - id: a
+    enunciado: Calcula l’acceleració angular del tambor mentre es frena.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\alpha}'
+          etiqueta: Acceleració angular
+          unidad: rad/s²
+          valor: -25.13
+          trampas:
+            - { valor: -14400, explicacion: 'Has fet servir rpm i voltes sense convertir: $1200^2/(2\cdot 50)$. Passa-ho tot a rad/s i rad.' }
+            - { valor: -50.27, explicacion: 'Has oblidat el 2 de $2\alpha\Delta\varphi$.' }
+    pistas:
+      - 'No tens el temps. Quina equació del MCUA no el conté?'
+      - '$\omega_0 = 40\pi$ rad/s i $\Delta\varphi = 50\cdot 2\pi = 100\pi$ rad.'
+    pasos:
+      - titulo: Passa les dades al SI
+        piensa: Quines dades estan en unitats que no són del SI?
+        desarrollo: |
+          $$\cang{\omega_0} = 1200\cdot\frac{2\pi}{60} = 40\pi \approx 125,7\un{rad/s} \qquad \Delta\cang{\varphi} = 50\cdot 2\pi = 100\pi \approx 314,2\un{rad}$$
+        porque: 'Les equacions del MCUA treballen amb rad/s i rad. Les voltes es passen a radiants multiplicant per $2\pi$.'
+      - titulo: Tria l’equació
+        piensa: Coneixes $\omega_0$, $\omega$ i $\Delta\varphi$, i vols $\alpha$. Quina magnitud ni et donen ni et demanen?
+        desarrollo: 'El temps. L’equació que no el conté és $\cang{\omega}^2 = \cang{\omega_0}^2 + 2\,\cang{\alpha}\,\Delta\cang{\varphi}$.'
+        porque: 'Cada equació del MCUA deixa fora una magnitud. Triar la correcta estalvia un pas.'
+      - titulo: Aïlla α
+        desarrollo: |
+          $$0 = (40\pi)^2 + 2\,\cang{\alpha}\cdot 100\pi \quad\Longrightarrow\quad \cang{\alpha} = -\frac{(40\pi)^2}{200\pi} = -8\pi \approx -25,1\un{rad/s^2}$$
+        porque: 'Surt negativa, com ha de ser en una frenada: la velocitat angular disminueix 25,1 rad/s cada segon.'
+    resultado: '$\alpha = -8\pi \approx$ **−25,1 rad/s²** (mòdul 25,1 rad/s²).'
+  - id: b
+    enunciado: Quant de temps triga el tambor a aturar-se?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 't_p'
+          etiqueta: Temps de parada
+          unidad: s
+          valor: 5
+          trampas:
+            - { valor: 2.5, explicacion: 'Això seria girar les 50 voltes a 1200 rpm tota l’estona. Com que es frena, la velocitat mitjana és la meitat i triga el doble.' }
+            - { valor: 0.2, explicacion: 'Has dividit al revés: $t = \omega_0/|\alpha|$.' }
+    pistas:
+      - '«S’atura» vol dir $\omega = 0$.'
+    pasos:
+      - titulo: Imposa ω = 0
+        piensa: Quina equació relaciona la velocitat angular amb el temps?
+        desarrollo: |
+          $$0 = \cang{\omega_0} + \cang{\alpha}\,t_p \quad\Longrightarrow\quad t_p = -\frac{\cang{\omega_0}}{\cang{\alpha}} = -\frac{40\pi}{-8\pi} = 5\un{s}$$
+        porque: 'El signe negatiu de $\alpha$ fa que el temps surti positiu.'
+      - titulo: Comprova-ho amb la velocitat mitjana
+        desarrollo: |
+          $$\Delta\varphi = \frac{\omega_0 + 0}{2}\,t_p = \frac{40\pi}{2}\cdot 5 = 100\pi\un{rad} = 50\ \text{voltes}\ \checkmark$$
+        porque: 'Una comprovació independent: si surt l’angle de l’enunciat, els dos resultats són coherents.'
+    resultado: 'S’atura en **5 s**.'
+  - id: c
+    enunciado: 'Calcula les acceleracions tangencial, normal i total de la roba 2 s després de començar a frenar.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega}(2)'
+          etiqueta: Velocitat angular als 2 s
+          unidad: rad/s
+          valor: 75.40
+          trampas:
+            - { valor: 175.9, explicacion: 'Has sumat $\alpha t$ en lloc de restar-lo: el tambor es frena, $\alpha$ és negativa.' }
+        - simbolo: '\cg{a_t}'
+          etiqueta: Acceleració tangencial
+          unidad: m/s²
+          valor: -6.283
+          trampas:
+            - { valor: -25.13, explicacion: 'Això és l’acceleració angular. La tangencial és $\alpha R$.' }
+        - simbolo: '\cg{a_n}'
+          etiqueta: Acceleració normal
+          unidad: m/s²
+          valor: 1421
+          trampas:
+            - { valor: 3948, explicacion: 'Has fet servir la velocitat angular inicial. Als 2 s el tambor ja gira més a poc a poc: $\omega(2) = 24\pi$ rad/s.' }
+        - simbolo: 'a'
+          etiqueta: Acceleració total
+          unidad: m/s²
+          valor: 1421
+    pistas:
+      - 'Calcula primer $\omega(2) = \omega_0 + \alpha\cdot 2$.'
+      - '$a_t$ és constant; $a_n$ es calcula amb $\omega(2)$.'
+    pasos:
+      - titulo: Velocitat angular als 2 s
+        piensa: Les acceleracions depenen de l’instant. Quina $\omega$ té el tambor a $t = 2$ s?
+        desarrollo: |
+          $$\cang{\omega}(2) = 40\pi - 8\pi\cdot 2 = 24\pi \approx 75,4\un{rad/s}$$
+        porque: 'Ha perdut 16π rad/s en 2 s. Sense aquest pas, $a_n$ sortiria malament.'
+      - titulo: Acceleració tangencial
+        desarrollo: |
+          $$\cg{a_t} = \cang{\alpha}\,R = -8\pi\cdot 0,25 = -2\pi \approx -6,28\un{m/s^2}$$
+        porque: 'El signe negatiu diu que va **en contra** de la velocitat: frena la roba. És la mateixa durant tota la frenada.'
+      - titulo: Acceleració normal
+        desarrollo: |
+          $$\cg{a_n} = \cang{\omega}^2\,R = (24\pi)^2\cdot 0,25 \approx 1421\un{m/s^2}$$
+        porque: 'Cap a l’eix. Al principi de la frenada valia $(40\pi)^2\cdot 0,25 \approx 3948$ m/s²: va baixant amb $\omega^2$.'
+      - titulo: Acceleració total
+        desarrollo: |
+          $$a = \sqrt{6,28^2 + 1421^2} \approx 1421\un{m/s^2}$$
+        porque: 'La normal és tan gran que la total gairebé no se’n distingeix; només s’inclina una mica (uns 0,25°) cap enrere.'
+    resultado: '$\omega(2) \approx 75,4$ rad/s; $a_t \approx$ **−6,28 m/s²** (en contra de $v$); $a_n \approx$ **1421 m/s²**; $a \approx$ **1421 m/s²**.'
+errores:
+  - error: Buscar primer el temps amb una equació que no el conté
+    explicacion: 'Sense temps a l’enunciat, el camí directe és $\omega^2 = \omega_0^2 + 2\alpha\Delta\varphi$. Després, si cal, el temps surt de $\omega = \omega_0 + \alpha t$.'
+  - error: Posar α positiva
+    explicacion: 'Amb $\alpha > 0$, $0 = \omega_0^2 + 2\alpha\Delta\varphi$ no té solució: el tambor no s’aturaria mai. Una frenada té $\alpha < 0$.'
+  - error: Fer servir les 50 voltes sense passar a radiants
+    explicacion: '$\Delta\varphi$ ha d’anar en radiants perquè $\omega$ va en rad/s: 50 voltes són $100\pi$ rad.'
+alternativas:
+  - titulo: Primer el temps, després α
+    desarrollo: 'Amb la velocitat mitjana, $\Delta\varphi = \tfrac{\omega_0}{2}\,t_p$, surt $t_p = 2\cdot 100\pi/40\pi = 5$ s. Després, $\alpha = (0 - 40\pi)/5 = -8\pi$ rad/s². El mateix resultat per un altre camí.'

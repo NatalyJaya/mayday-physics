@@ -1,0 +1,197 @@
+titulo: Un ventilador que arrenca
+tema: movimiento-circular-acelerado
+rol: ejemplo
+orden: 1
+procedencia: original
+inspirado_en: [uv-bosch-mcua, yoquieroaprobar-mcua]
+dificultad: basico
+habilidades: [unidades, planteamiento, conceptual]
+resumen: Pales de 20 cm que passen del repòs a 1200 rpm en 4 s. Acceleració angular, voltes durant l’arrencada i les tres acceleracions de la punta.
+enunciado: |
+  Les pales d’un ventilador fan **20 cm** des de l’eix fins a la punta. Quan l’engegues, passen **del repòs a 1200 rpm en 4 s**, amb acceleració angular constant.
+figura:
+  tipo: circular
+  estilo: rueda
+  radio: 'R = 20 cm'
+  giro: '0 → 1200 rpm en 4 s'
+  puntos:
+    - { angulo: 50, etiqueta: 'punta', v: 'v', at: 'aₜ', a: 'aₙ', atotal: 'a' }
+datos:
+  - { simbolo: 'R', valor: '20\un{cm} = 0,20\un{m}', significado: 'radi de la circumferència que descriu la punta' }
+  - { simbolo: '\cang{\omega_0}', valor: '0', significado: '«del repòs»: les pales comencen quietes' }
+  - { simbolo: '\cang{\omega}', valor: '1200\un{rpm}', significado: 'velocitat angular al final de l’arrencada; cal passar-la a rad/s' }
+  - { simbolo: 't', valor: '4\un{s}', significado: 'durada de l’arrencada' }
+incognitas:
+  - L’acceleració angular.
+  - Les voltes que fa mentre arrenca.
+  - 'La velocitat i les acceleracions tangencial, normal i total de la punta al final de l’arrencada.'
+  - L’instant en què les dues components de l’acceleració són iguals.
+interpretacion: |
+  La velocitat angular puja de 0 a 1200 rpm sempre al mateix ritme: és un **MCUA** amb $\alpha > 0$. Cada punt de la pala descriu una circumferència al voltant de l’eix; la punta, la de radi 20 cm.
+
+  Com que el gir s’accelera, la punta té una **acceleració tangencial** (constant, a favor de la velocitat) i una **normal** (cap a l’eix), que comença valent zero i creix molt de pressa.
+conceptos:
+  - 'De rpm a rad/s: $\cang{\omega} = \text{rpm}\cdot\dfrac{2\pi}{60}$'
+  - '$\cang{\omega} = \cang{\omega_0} + \cang{\alpha}\,t$ i $\Delta\cang{\varphi} = \cang{\omega_0}\,t + \tfrac12\cang{\alpha}\,t^2$'
+  - '$\cg{a_t} = \cang{\alpha}\,R$, $\cg{a_n} = \cang{\omega}^2 R$ i $a = \sqrt{a_t^2 + a_n^2}$'
+visual:
+  - titulo: Què calcula cada pas
+    figura:
+      tipo: flujo
+      pasos:
+        - { eje: c, titulo: 'Unitats', texto: '1200 rpm → rad/s; 20 cm → m' }
+        - { eje: w, titulo: 'El gir', texto: '$\alpha$ i les voltes: igual per a tota la pala' }
+        - { eje: l, titulo: 'La punta', texto: '$v = \omega R$' }
+        - { eje: a, titulo: 'Acceleracions', texto: '$a_t = \alpha R$, $a_n = \omega^2 R$ i la total' }
+  - titulo: La velocitat angular puja en línia recta
+    texto: 'L’àrea sota la recta és l’angle girat durant l’arrencada.'
+    figura:
+      tipo: grafica
+      titulo: Velocitat angular de les pales
+      x: { simbolo: 't', unidad: 's', min: 0, max: 5 }
+      y: { simbolo: 'ω', unidad: 'rad/s', min: 0, max: 140 }
+      series:
+        - { etiqueta: 'ω(t)', eje: x, puntos: [[0, 0], [4, 125.66], [5, 125.66]] }
+apartados:
+  - id: a
+    enunciado: Calcula l’acceleració angular de les pales.
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\alpha}'
+          etiqueta: Acceleració angular
+          unidad: rad/s²
+          valor: 31.42
+          trampas:
+            - { valor: 300, explicacion: 'Has dividit 1200 rpm entre 4 s sense passar a rad/s. Primer converteix: 1200 rpm = $40\pi$ rad/s.' }
+            - { valor: 5, explicacion: 'Això són voltes per segon cada segon (20 voltes/s entre 4 s). Multiplica per $2\pi$ per tenir rad/s².' }
+    pistas:
+      - 'Passa 1200 rpm a rad/s: multiplica per $2\pi/60$.'
+      - '$\alpha = \dfrac{\omega - \omega_0}{t}$, amb $\omega_0 = 0$.'
+    pasos:
+      - titulo: Passa les rpm a rad/s
+        piensa: Les equacions necessiten la velocitat angular en rad/s. Quins dos factors de conversió fas servir?
+        desarrollo: |
+          $$\cang{\omega} = 1200\ \frac{\text{voltes}}{\text{min}}\cdot\frac{2\pi\ \text{rad}}{1\ \text{volta}}\cdot\frac{1\ \text{min}}{60\ \text{s}} = 40\pi \approx 125,7\un{rad/s}$$
+        porque: 'Totes les fórmules del MCUA treballen amb radiants. Deixar-la com $40\pi$ evita arrossegar arrodoniments.'
+      - titulo: Acceleració angular
+        piensa: La velocitat angular passa de 0 a $40\pi$ rad/s en 4 s. Quant puja cada segon?
+        desarrollo: |
+          $$\cang{\alpha} = \frac{\cang{\omega} - \cang{\omega_0}}{t} = \frac{40\pi - 0}{4} = 10\pi \approx 31,4\un{rad/s^2}$$
+        porque: 'És la definició d’acceleració angular. Positiva, perquè el gir s’accelera: cada segon, la velocitat angular puja 31,4 rad/s.'
+    resultado: '$\alpha = 10\pi \approx$ **31,4 rad/s²**.'
+  - id: b
+    enunciado: Quantes voltes fan les pales mentre arrenquen?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 'N'
+          etiqueta: Voltes durant l’arrencada
+          unidad: voltes
+          valor: 40
+          trampas:
+            - { valor: 80, explicacion: 'Això seria girar tota l’estona a 1200 rpm (20 voltes/s durant 4 s). Al principi les pales anaven molt a poc a poc: la velocitat mitjana és la meitat.' }
+            - { valor: 251.3, explicacion: 'Això és l’angle en radiants. Per tenir voltes, divideix entre $2\pi$.' }
+    pistas:
+      - 'No és $\omega\,t$: la velocitat angular no ha estat sempre la mateixa.'
+      - '$\Delta\varphi = \omega_0\,t + \tfrac12\alpha t^2$, i després $N = \Delta\varphi/2\pi$.'
+    pasos:
+      - titulo: Angle girat
+        piensa: Quina equació et dona l’angle si coneixes $\omega_0$, $\alpha$ i $t$?
+        desarrollo: |
+          $$\Delta\cang{\varphi} = \cang{\omega_0}\,t + \tfrac12\,\cang{\alpha}\,t^2 = 0 + \tfrac12\cdot 10\pi\cdot 4^2 = 80\pi \approx 251,3\un{rad}$$
+        porque: 'És l’equació de la posició del MCUA. Comprovació amb la velocitat mitjana: $\tfrac{0 + 40\pi}{2}\cdot 4 = 80\pi$ rad. ✓'
+      - titulo: En voltes
+        desarrollo: |
+          $$N = \frac{\Delta\varphi}{2\pi} = \frac{80\pi}{2\pi} = 40\ \text{voltes}$$
+        porque: 'Cada volta són $2\pi$ rad. És just la meitat de les 80 voltes que faria si hagués girat 4 s a 1200 rpm: la regla de la meitat.'
+    resultado: 'Fan **40 voltes** ($80\pi \approx 251$ rad).'
+  - id: c
+    enunciado: 'Al final de l’arrencada ($t = 4$ s), calcula la velocitat de la punta i les seves acceleracions tangencial, normal i total.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\clin{v}'
+          etiqueta: Velocitat de la punta
+          unidad: m/s
+          valor: 25.13
+          trampas:
+            - { valor: 240, explicacion: 'Has fet servir 1200 rpm directament. Primer passa a rad/s.' }
+            - { valor: 2513, explicacion: 'Has fet servir el radi en centímetres. En el SI, 0,20 m.' }
+        - simbolo: '\cg{a_t}'
+          etiqueta: Acceleració tangencial
+          unidad: m/s²
+          valor: 6.283
+          trampas:
+            - { valor: 31.42, explicacion: 'Això és l’acceleració angular. La tangencial és $\alpha R$, en m/s².' }
+        - simbolo: '\cg{a_n}'
+          etiqueta: Acceleració normal
+          unidad: m/s²
+          valor: 3158
+          trampas:
+            - { valor: 0, explicacion: 'Al final de l’arrencada les pales giren molt de pressa: hi ha una acceleració normal enorme. La que és zero és la normal a $t = 0$.' }
+            - { valor: 197.4, explicacion: 'Has calculat $\alpha^2 R$. L’acceleració normal és $\omega^2 R$, amb la velocitat angular d’aquell instant.' }
+        - simbolo: 'a'
+          etiqueta: Acceleració total
+          unidad: m/s²
+          valor: 3158
+    pistas:
+      - 'A $t = 4$ s, $\omega = 40\pi$ rad/s.'
+      - '$a_t = \alpha R$ no depèn de l’instant; $a_n = \omega^2 R$ sí.'
+    pasos:
+      - titulo: Velocitat de la punta
+        piensa: Quina és la velocitat angular a $t = 4$ s? I com passes a la velocitat lineal?
+        desarrollo: |
+          $$\clin{v} = \cang{\omega}\,R = 40\pi\cdot 0,20 = 8\pi \approx 25,1\un{m/s}$$
+        porque: 'Uns 90 km/h a la punta: per això no s’hi han de posar els dits.'
+      - titulo: Acceleració tangencial
+        piensa: Quina part de l’acceleració fa augmentar la rapidesa? Canvia amb el temps?
+        desarrollo: |
+          $$\cg{a_t} = \cang{\alpha}\,R = 10\pi\cdot 0,20 = 2\pi \approx 6,28\un{m/s^2}$$
+        porque: 'És constant durant tota l’arrencada i tangent a la circumferència, a favor de la velocitat.'
+      - titulo: Acceleració normal
+        piensa: L’acceleració normal depèn de la velocitat angular. Quina has de fer servir?
+        desarrollo: |
+          $$\cg{a_n} = \cang{\omega}^2\,R = (40\pi)^2\cdot 0,20 \approx 3158\un{m/s^2}$$
+        porque: 'Amb la $\omega$ de l’instant $t = 4$ s. Apunta cap a l’eix. És unes 320 vegades la gravetat!'
+      - titulo: Acceleració total
+        desarrollo: |
+          $$a = \sqrt{\cg{a_t}^2 + \cg{a_n}^2} = \sqrt{6,28^2 + 3158^2} \approx 3158\un{m/s^2}$$
+        porque: 'Les dues components són perpendiculars. Com que $a_n$ és unes 500 vegades més gran que $a_t$, l’acceleració total pràcticament coincideix amb la normal i apunta gairebé a l’eix.'
+    resultado: '$v \approx$ **25,1 m/s**; $a_t \approx$ **6,28 m/s²**; $a_n \approx$ **3158 m/s²**; $a \approx$ **3158 m/s²**, gairebé cap a l’eix.'
+  - id: d
+    enunciado: 'En quin instant de l’arrencada les acceleracions tangencial i normal de la punta són iguals? Depèn de la distància a l’eix?'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 't'
+          etiqueta: Instant amb aₜ = aₙ
+          unidad: s
+          valor: 0.1784
+          tolerancia_abs: 0.002
+          trampas:
+            - { valor: 5.605, explicacion: 'Això és la velocitat angular d’aquell instant ($\sqrt{\alpha}$). El temps és $\omega/\alpha$.' }
+    pistas:
+      - 'Iguala $\alpha R = \omega^2 R$. El radi es simplifica.'
+      - 'Des del repòs, $\omega = \alpha t$.'
+    pasos:
+      - titulo: Iguala les dues components
+        piensa: Escriu $a_t$ i $a_n$ amb $\alpha$, $\omega$ i $R$, i iguala-les. Què passa amb el radi?
+        desarrollo: |
+          $$\cang{\alpha}\,R = \cang{\omega}^2\,R \quad\Longrightarrow\quad \cang{\omega} = \sqrt{\cang{\alpha}} = \sqrt{10\pi} \approx 5,60\un{rad/s}$$
+        porque: 'El radi es simplifica: passa alhora a **tots** els punts de la pala.'
+      - titulo: Instant
+        desarrollo: |
+          $$t = \frac{\cang{\omega}}{\cang{\alpha}} = \frac{5,60}{31,4} \approx 0,178\un{s}$$
+        porque: 'Només 0,18 s després d’engegar! A partir d’aquí domina l’acceleració normal, i cada vegada més.'
+    resultado: 'A $t \approx$ **0,18 s**, i és el mateix instant per a tots els punts de la pala (no depèn del radi).'
+errores:
+  - error: Calcular les voltes com si girés tota l’estona a 1200 rpm
+    explicacion: 'Donaria 80 voltes, el doble. Les pales arrenquen des del repòs: la velocitat mitjana és la meitat de la final.'
+  - error: Fer servir la ω final per a l’acceleració normal en qualsevol instant
+    explicacion: '$a_n = \omega^2 R$ canvia amb el temps. Cada instant té la seva $\omega$.'
+  - error: Sumar $a_t + a_n$
+    explicacion: 'Són perpendiculars. Es combinen amb Pitàgores.'
+alternativas:
+  - titulo: Tot en voltes per segon
+    desarrollo: '1200 rpm són 20 voltes/s. La velocitat mitjana és 10 voltes/s i en 4 s fa 40 voltes. Per a les acceleracions, però, cal passar a rad/s: $\omega = 2\pi\cdot 20 = 40\pi$ rad/s.'

@@ -1115,8 +1115,23 @@ radian-explorer,
 velocity-change,
 belt-transmission,
 release-demo,
-circle-diagram {
+circle-diagram,
+accelerated-lab,
+accel-diagram {
 	display: block;
+}
+/* MCUA: la aceleración tangencial es verde discontinua (como aₙ, pero a lo
+   largo de la tangente) y la total, del color de tinta. */
+.a-gt line {
+	stroke-dasharray: 6 4;
+}
+.sim-svg .lbl-v {
+	fill: var(--ink);
+	font-size: 15px;
+	font-weight: 700;
+	paint-order: stroke;
+	stroke: var(--surface);
+	stroke-width: 4px;
 }
 .sim-svg .mc-disc {
 	fill: var(--surface-2);

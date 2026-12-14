@@ -1,0 +1,179 @@
+titulo: La sínia arrenca
+tema: movimiento-circular-acelerado
+rol: ejemplo
+orden: 3
+procedencia: original
+inspirado_en: [artur-sjo-parcial-circular-25-26]
+dificultad: avanzado
+habilidades: [planteamiento, multipaso, vectores]
+resumen: Una sínia de 20 m de radi arrenca i arriba a 3 m/s en 30 s; després gira uniformement. Acceleracions, l’acceleració total i la seva direcció, i el temps de la primera volta (dues fases).
+enunciado: |
+  Una sínia de **20 m** de radi arrenca des del repòs amb acceleració angular constant i, al cap de **30 s**, les cabines van a **3 m/s**. A partir d’aquí, la sínia gira a ritme constant.
+figura:
+  tipo: circular
+  estilo: rueda
+  radio: 'R = 20 m'
+  giro: '0 → 3 m/s en 30 s'
+  puntos:
+    - { angulo: 20, etiqueta: 'cabina', v: 'v', at: 'aₜ', a: 'aₙ', atotal: 'a' }
+datos:
+  - { simbolo: 'R', valor: '20\un{m}', significado: 'radi de la circumferència de les cabines' }
+  - { simbolo: '\cang{\omega_0}', valor: '0', significado: 'arrenca des del repòs' }
+  - { simbolo: '\clin{v}', valor: '3\un{m/s}', significado: 'velocitat de les cabines a $t = 30$ s' }
+  - { simbolo: 't_1', valor: '30\un{s}', significado: 'durada de l’arrencada (MCUA)' }
+incognitas:
+  - La velocitat angular final, l’acceleració angular i la tangencial.
+  - L’acceleració total d’una cabina a $t = 10$ s i l’angle que forma amb el radi.
+  - El temps que triga una cabina a fer la primera volta completa.
+interpretacion: |
+  El moviment té **dues fases**: durant els primers 30 s és un **MCUA** que arrenca des del repòs; després, un **MCU** amb la velocitat angular que ha assolit.
+
+  L’enunciat dona una dada **lineal** (la velocitat de les cabines) i cal passar-la a l’angular amb $v = \omega R$. Durant l’arrencada, l’acceleració de la cabina té dues components perpendiculars, i la total no apunta al centre.
+conceptos:
+  - '$\clin{v} = \cang{\omega}\,R$ i $\cg{a_t} = \cang{\alpha}\,R$'
+  - '$\cang{\omega} = \cang{\alpha}\,t$ i $\cang{\varphi} = \tfrac12\cang{\alpha}\,t^2$ (des del repòs)'
+  - '$a = \sqrt{a_t^2 + a_n^2}$ i $\operatorname{tg}\theta = a_t/a_n$'
+  - 'Dues fases: l’angle de la segona continua des d’on acaba la primera.'
+visual:
+  - titulo: Dues fases a la gràfica ω–t
+    texto: 'Una recta que puja durant 30 s i després es manté horitzontal. L’àrea total sota la gràfica, fins a $2\pi$ rad, marca la primera volta.'
+    figura:
+      tipo: grafica
+      titulo: Velocitat angular de la sínia
+      x: { simbolo: 't', unidad: 's', min: 0, max: 60 }
+      y: { simbolo: 'ω', unidad: 'rad/s', min: 0, max: 0.2 }
+      series:
+        - { etiqueta: 'ω(t)', eje: x, puntos: [[0, 0], [30, 0.15], [60, 0.15]] }
+  - titulo: Com ho resolem
+    figura:
+      tipo: flujo
+      pasos:
+        - { eje: l, titulo: 'Del lineal a l’angular', texto: '$\omega = v/R$, $\alpha = \omega/t$' }
+        - { eje: a, titulo: 'Acceleracions a 10 s', texto: '$a_t$, $a_n$ amb $\omega(10)$, Pitàgores' }
+        - { eje: w, titulo: 'Fase 1 (MCUA)', texto: 'angle girat en 30 s' }
+        - { eje: w, titulo: 'Fase 2 (MCU)', texto: 'el que falta fins a $2\pi$, amb $\omega$ constant' }
+apartados:
+  - id: a
+    enunciado: 'Calcula la velocitat angular de la sínia a $t = 30$ s, la seva acceleració angular i l’acceleració tangencial de les cabines durant l’arrencada.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cang{\omega}'
+          etiqueta: Velocitat angular a 30 s
+          unidad: rad/s
+          valor: 0.15
+          tolerancia_abs: 0.001
+          trampas:
+            - { valor: 60, explicacion: 'Has multiplicat $v$ pel radi. És $\omega = v/R$.' }
+        - simbolo: '\cang{\alpha}'
+          etiqueta: Acceleració angular
+          unidad: rad/s²
+          valor: 0.005
+          tolerancia_abs: 0.0001
+          trampas:
+            - { valor: 0.1, tolerancia: 0.01, explicacion: 'Això és l’acceleració tangencial ($v/t$, en m/s²). L’angular és $\omega/t$, o $a_t/R$.' }
+        - simbolo: '\cg{a_t}'
+          etiqueta: Acceleració tangencial
+          unidad: m/s²
+          valor: 0.1
+          tolerancia_abs: 0.001
+    pistas:
+      - 'La velocitat de les cabines és la velocitat lineal: $v = \omega R$.'
+      - 'Des del repòs, $\alpha = \omega/t$; i $a_t = \alpha R$.'
+    pasos:
+      - titulo: Del lineal a l’angular
+        piensa: Et donen la velocitat de les cabines en m/s. Com obtens la velocitat angular de la sínia?
+        desarrollo: |
+          $$\cang{\omega} = \frac{\clin{v}}{R} = \frac{3}{20} = 0,15\un{rad/s}$$
+        porque: 'La velocitat lineal d’un punt és $\omega R$. Totes les cabines (a 20 m) tenen aquesta velocitat.'
+      - titulo: Acceleració angular
+        desarrollo: |
+          $$\cang{\alpha} = \frac{\cang{\omega} - 0}{t} = \frac{0,15}{30} = 0,005\un{rad/s^2}$$
+        porque: 'Arrenca des del repòs i guanya 0,15 rad/s en 30 s.'
+      - titulo: Acceleració tangencial
+        desarrollo: |
+          $$\cg{a_t} = \cang{\alpha}\,R = 0,005\cdot 20 = 0,1\un{m/s^2}$$
+        porque: 'També surt directament del lineal: la cabina guanya 3 m/s en 30 s, $a_t = 3/30 = 0,1$ m/s². Són dues comprovacions del mateix.'
+    resultado: '$\omega =$ **0,15 rad/s**, $\alpha =$ **0,005 rad/s²** i $a_t =$ **0,1 m/s²**.'
+  - id: b
+    enunciado: 'Calcula l’acceleració normal i l’acceleració total d’una cabina a $t = 10$ s, i l’angle que forma l’acceleració total amb el radi.'
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: '\cg{a_n}'
+          etiqueta: Acceleració normal a 10 s
+          unidad: m/s²
+          valor: 0.05
+          tolerancia_abs: 0.001
+          trampas:
+            - { valor: 0.45, explicacion: 'Has fet servir la velocitat angular final (0,15 rad/s). A $t = 10$ s la sínia encara va més a poc a poc.' }
+        - simbolo: 'a'
+          etiqueta: Acceleració total
+          unidad: m/s²
+          valor: 0.1118
+          tolerancia_abs: 0.001
+          trampas:
+            - { valor: 0.15, explicacion: 'Has sumat els mòduls. Són perpendiculars: $a = \sqrt{a_t^2 + a_n^2}$.' }
+        - simbolo: '\theta'
+          etiqueta: Angle amb el radi
+          unidad: '°'
+          valor: 63.43
+          trampas:
+            - { valor: 26.57, explicacion: 'Això és l’angle amb la tangent (amb la velocitat). Amb el radi, $\operatorname{tg}\theta = a_t/a_n$.' }
+    pistas:
+      - 'Calcula primer $\omega(10) = \alpha\cdot 10$.'
+      - 'L’angle amb el radi: el catet oposat és $a_t$ i el contigu, $a_n$.'
+    pasos:
+      - titulo: Velocitat angular a 10 s
+        piensa: Quina és la velocitat angular en aquest instant?
+        desarrollo: |
+          $$\cang{\omega}(10) = 0,005\cdot 10 = 0,05\un{rad/s}$$
+        porque: 'L’acceleració normal depèn de la $\omega$ de l’instant.'
+      - titulo: Acceleració normal
+        desarrollo: |
+          $$\cg{a_n} = \cang{\omega}^2 R = 0,05^2\cdot 20 = 0,05\un{m/s^2}$$
+        porque: 'Cap al centre de la sínia.'
+      - titulo: Acceleració total i direcció
+        piensa: Les dues components són perpendiculars. Com obtens el mòdul i l’angle?
+        desarrollo: |
+          $$a = \sqrt{0,1^2 + 0,05^2} \approx 0,112\un{m/s^2} \qquad \operatorname{tg}\theta = \frac{a_t}{a_n} = \frac{0,1}{0,05} = 2 \ \Rightarrow\ \theta \approx 63,4°$$
+        porque: 'A $t = 10$ s, la tangencial encara és el doble que la normal: l’acceleració total està més a prop de la tangent que del radi. A partir de $t = 1/\sqrt{\alpha} \approx 14$ s, dominarà la normal.'
+    resultado: '$a_n =$ **0,05 m/s²**; $a \approx$ **0,112 m/s²**, a **63,4°** del radi (inclinada cap endavant).'
+  - id: c
+    enunciado: Quant triga una cabina a completar la primera volta?
+    respuesta:
+      tipo: numerica
+      campos:
+        - simbolo: 't'
+          etiqueta: Temps de la primera volta
+          unidad: s
+          valor: 56.89
+          trampas:
+            - { valor: 50.13, explicacion: 'Has suposat que la sínia accelera tota la volta. Als 30 s deixa d’accelerar: a partir d’aquí és un MCU.' }
+            - { valor: 41.89, explicacion: 'Això és el període del MCU final ($2\pi/0,15$). Durant l’arrencada anava més a poc a poc.' }
+    pistas:
+      - 'Quin angle ha girat en els 30 s d’arrencada? És menys d’una volta?'
+      - 'L’angle que falta fins a $2\pi$ el fa a $\omega = 0,15$ rad/s constant.'
+    pasos:
+      - titulo: Angle girat durant l’arrencada
+        piensa: Quin angle gira en els primers 30 s?
+        desarrollo: |
+          $$\Delta\cang{\varphi_1} = \tfrac12\,\cang{\alpha}\,t^2 = \tfrac12\cdot 0,005\cdot 30^2 = 2,25\un{rad}$$
+        porque: '2,25 rad és menys que $2\pi \approx 6,28$ rad: quan acaba d’accelerar, encara no ha fet ni mitja volta.'
+      - titulo: El que falta, en MCU
+        desarrollo: |
+          $$\Delta\cang{\varphi_2} = 2\pi - 2,25 = 4,03\un{rad} \qquad t_2 = \frac{4,03}{0,15} \approx 26,9\un{s}$$
+        porque: 'A partir de $t = 30$ s gira a velocitat angular constant: $\Delta\varphi = \omega\,t$.'
+      - titulo: Temps total
+        desarrollo: |
+          $$t = 30 + 26,9 \approx 56,9\un{s}$$
+        porque: 'Els temps de les dues fases se sumen.'
+    resultado: 'La primera volta dura uns **56,9 s**.'
+errores:
+  - error: Fer servir les equacions del MCUA més enllà de la primera fase
+    explicacion: 'A partir de 30 s, $\alpha = 0$. Si continues amb $\tfrac12\alpha t^2$, la sínia acceleraria per sempre.'
+  - error: 'Confondre l’angle amb el radi i l’angle amb la velocitat'
+    explicacion: 'Són complementaris: 63,4° amb el radi és 26,6° amb la tangent. Llegeix bé quin et demanen i fes el dibuix.'
+alternativas:
+  - titulo: Tot en lineal
+    desarrollo: 'Fase 1: $s_1 = \tfrac12 a_t t^2 = \tfrac12\cdot 0,1\cdot 900 = 45$ m. Una volta són $2\pi\cdot 20 = 125,7$ m. Falten 80,7 m a 3 m/s: 26,9 s. Total: 56,9 s.'

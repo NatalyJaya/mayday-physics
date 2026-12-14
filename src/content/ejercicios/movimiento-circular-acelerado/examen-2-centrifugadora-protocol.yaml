@@ -1,0 +1,101 @@
+titulo: Programar una centrifugadora de laboratori
+tema: movimiento-circular-acelerado
+orden: 32
+procedencia: original
+inspirado_en: [uv-bosch-mcua, yoquieroaprobar-mcua]
+coleccion: examen-mcua-a
+dificultad: examen
+habilidades: [planteamiento, unidades, multipaso]
+resumen: 'Problema competencial: una centrifugadora ha d’arribar a 3000 g en 20 s com a màxim i aturar-se en menys de 60 voltes. Quina ω, quina α d’arrencada i quina de frenada cal programar?'
+enunciado: |
+  Un protocol de laboratori demana centrifugar unes mostres a una acceleració de **3000 g** (3000 vegades 9,8 m/s²). Les mostres són a **12 cm** de l’eix. Per no fer malbé les mostres, el rotor ha d’**arribar a la velocitat de treball en 20 s** com a màxim (arrencada uniforme des del repòs) i, en acabar, **s’ha d’aturar en menys de 60 voltes** (frenada uniforme).
+
+  a) Quina velocitat angular de treball cal programar, en rad/s i en rpm?
+
+  b) Quina acceleració angular mínima ha de tenir l’arrencada?
+
+  c) Quina acceleració angular de frenada cal, com a mínim (en mòdul)? Quant dura la frenada en aquest cas?
+
+  d) Durant aquesta frenada, quina acceleració tangencial suporten les mostres? Compara-la amb l’acceleració normal de treball.
+figura:
+  tipo: circular
+  estilo: disco
+  radio: 'R = 12 cm'
+  giro: 'ω = ?'
+  puntos:
+    - { angulo: 30, etiqueta: 'mostra', a: 'aₙ = 3000 g' }
+datos:
+  - { simbolo: '\cg{a_n}', valor: '3000\cdot 9,8 = 29\,400\un{m/s^2}', significado: 'acceleració de treball (a la velocitat de règim, $a_t = 0$)' }
+  - { simbolo: 'R', valor: '0,12\un{m}', significado: 'distància de les mostres a l’eix' }
+  - { simbolo: 't_{\text{arr}}', valor: '\le 20\un{s}', significado: 'temps màxim d’arrencada' }
+  - { simbolo: 'N_{\text{fre}}', valor: '\le 60\ \text{voltes}', significado: 'voltes màximes de frenada' }
+incognitas:
+  - La velocitat angular de treball.
+  - L’acceleració angular mínima d’arrencada i de frenada.
+  - L’acceleració tangencial de frenada.
+interpretacion: |
+  El protocol dona una **acceleració**, no una velocitat: primer cal traduir-la a $\omega$ amb $a_n = \omega^2 R$ (a la velocitat de treball el gir és uniforme i només hi ha acceleració normal). Després, cada condició del protocol (temps màxim, voltes màximes) es converteix en una $\alpha$ **mínima**.
+conceptos:
+  - '$\cg{a_n} = \cang{\omega}^2 R$'
+  - '$\cang{\omega} = \cang{\alpha}\,t$ i $\cang{\omega}^2 = \cang{\omega_0}^2 + 2\cang{\alpha}\Delta\cang{\varphi}$'
+  - '$\cg{a_t} = \cang{\alpha} R$'
+apartados:
+  - id: a
+    enunciado: Quina velocitat angular de treball cal programar, en rad/s i en rpm?
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\omega}', etiqueta: Velocitat angular de treball, unidad: rad/s, valor: 495.0, trampas: [{ valor: 156.5, explicacion: 'Has oblidat multiplicar per 9,8: 3000 g són 29 400 m/s².' }] }
+        - { simbolo: '\cang{\omega}', etiqueta: Velocitat angular de treball, unidad: rpm, valor: 4727 }
+    pasos:
+      - titulo: De l’acceleració a ω
+        desarrollo: |
+          $$\cang{\omega} = \sqrt{\frac{\cg{a_n}}{R}} = \sqrt{\frac{29\,400}{0,12}} = \sqrt{245\,000} \approx 495\un{rad/s}$$
+      - titulo: En rpm
+        desarrollo: '$495\cdot\dfrac{60}{2\pi} \approx 4727$ rpm.'
+    resultado: '$\omega \approx$ **495 rad/s** ≈ **4727 rpm**.'
+  - id: b
+    enunciado: Quina acceleració angular mínima ha de tenir l’arrencada?
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '\cang{\alpha}_{\text{arr}}', etiqueta: Acceleració angular mínima, unidad: rad/s², valor: 24.75 }
+    pasos:
+      - titulo: Arribar a ω en 20 s
+        desarrollo: '$\cang{\alpha} = \dfrac{495}{20} \approx 24,7$ rad/s². Amb menys, trigaria més de 20 s.'
+    resultado: '$\alpha \ge$ **24,7 rad/s²**.'
+  - id: c
+    enunciado: 'Quina acceleració angular de frenada cal, com a mínim (en mòdul)? Quant dura llavors la frenada?'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '|\cang{\alpha}_{\text{fre}}|', etiqueta: Acceleració angular de frenada, unidad: rad/s², valor: 324.9, trampas: [{ valor: 2042, explicacion: 'Has fet servir 60 voltes sense passar a radiants: $60\cdot 2\pi = 120\pi$ rad.' }, { valor: 649.9, explicacion: 'Has oblidat el 2 de $2\alpha\Delta\varphi$.' }] }
+        - { simbolo: 't_{\text{fre}}', etiqueta: Durada de la frenada, unidad: s, valor: 1.523 }
+    pistas:
+      - 'Equació sense temps amb $\omega = 0$ i $\Delta\varphi = 120\pi$ rad.'
+    pasos:
+      - titulo: Equació sense temps
+        desarrollo: |
+          $$0 = 495^2 + 2\,\cang{\alpha}\cdot 120\pi \ \Rightarrow\ \cang{\alpha} = -\frac{245\,000}{240\pi} \approx -325\un{rad/s^2}$$
+        porque: 'Amb menys frenada faria més de 60 voltes.'
+      - titulo: Durada
+        desarrollo: '$t = \dfrac{495}{325} \approx 1,52$ s.'
+    resultado: '$|\alpha| \ge$ **325 rad/s²**; la frenada dura uns **1,52 s**.'
+  - id: d
+    enunciado: 'Quina acceleració tangencial suporten les mostres durant la frenada? Quantes vegades és més petita que l’acceleració normal de treball?'
+    respuesta:
+      tipo: numerica
+      campos:
+        - { simbolo: '|\cg{a_t}|', etiqueta: Acceleració tangencial, unidad: m/s², valor: 38.99 }
+        - { simbolo: 'a_n/|a_t|', etiqueta: Quocient, unidad: '', valor: 754.0 }
+    pasos:
+      - titulo: Tangencial
+        desarrollo: '$|\cg{a_t}| = 325\cdot 0,12 \approx 39$ m/s² (uns 4 g), en contra del gir.'
+      - titulo: Comparació
+        desarrollo: '$\dfrac{29\,400}{39} \approx 754$. La tangencial és insignificant al costat de la normal: el que «estreny» les mostres és el gir, no la frenada.'
+    resultado: '$a_t \approx$ **39 m/s²**, unes **754 vegades** menor que l’acceleració normal de treball.'
+errores:
+  - error: Oblidar el factor g
+    explicacion: '3000 g vol dir 3000 · 9,8 m/s².'
+  - error: Donar la α de frenada positiva sense dir-ho
+    explicacion: 'Si et demanen el mòdul, dona’l positiu, però a l’equació ha d’anar negativa.'

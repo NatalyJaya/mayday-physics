@@ -84,6 +84,36 @@
     - { pregunta: 'Quan es troben dos mòbils?', condicion: '\cang{\varphi_1} = \cang{\varphi_2} + 2\pi k', da: 'l’instant de la trobada (k voltes de diferència)' }
     - { pregunta: 'Corretja, cadena o engranatges?', condicion: '\cang{\omega_1} R_1 = \cang{\omega_2} R_2', da: 'la velocitat angular de l’altra roda (mateix eix: mateixa ω)' }
 
+- id: movimiento-circular-acelerado
+  bloque: cinematica
+  titulo: Moviment circular uniformement accelerat
+  sigla: MCUA
+  estado: disponible
+  orden: 5
+  resumen: Girs que s’acceleren o es frenen al mateix ritme. Acceleració angular, les equacions del MRUA amb angles i les dues components de l’acceleració.
+  esencia: En un MCUA la velocitat angular canvia el mateix cada segon. Hi ha dues acceleracions alhora, una de tangent que canvia la rapidesa i una de normal que canvia la direcció, i l’acceleració total és la seva suma.
+  aprenderas:
+    - Què és l’acceleració angular α i què vol dir el seu signe
+    - 'Les equacions ω = ω₀ + α·t, φ = φ₀ + ω₀·t + ½·α·t² i ω² = ω₀² + 2·α·Δφ'
+    - 'L’acceleració tangencial aₜ = α·R, la normal aₙ = ω²·R i la total'
+    - 'Arrencades, frenades i voltes fins a parar; gràfiques ω–t i φ–t'
+    - Trobades entre un mòbil que accelera i un altre en MCU
+  requisitos: [movimiento-circular, mrua]
+  antes: 'El MCUA és un MRUA «enrotllat» en una circumferència. Et convé tenir fresc:'
+  repaso: repàs-exprés-del-mrua-als-angles
+  esquema: acelerado
+  mapa:
+    - { pregunta: 'Et donen dues velocitats angulars i un temps?', condicion: '\cang{\alpha} = \dfrac{\cang{\omega} - \cang{\omega_0}}{t}', da: 'l’acceleració angular (passa abans les rpm a rad/s)' }
+    - { pregunta: 'Quina ω té en un instant t?', condicion: '\cang{\omega} = \cang{\omega_0} + \cang{\alpha}\,t', da: 'la velocitat angular en aquell instant' }
+    - { pregunta: 'Quantes voltes fa en un temps t?', condicion: '\Delta\cang{\varphi} = \cang{\omega_0}\,t + \tfrac12\cang{\alpha}\,t^2', da: 'l’angle en rad; divideix entre 2π' }
+    - { pregunta: 'No et donen el temps (voltes fins a parar)?', condicion: '\cang{\omega}^2 = \cang{\omega_0}^2 + 2\cang{\alpha}\,\Delta\cang{\varphi}', da: 'α, ω o les voltes sense passar pel temps' }
+    - { pregunta: 'Quan s’atura?', condicion: '\cang{\omega} = 0', da: 't = −ω₀/α (amb α negativa)' }
+    - { pregunta: 'Acceleració tangencial?', condicion: '\cg{a_t} = \cang{\alpha}\,R', da: 'canvia la rapidesa; constant en un MCUA' }
+    - { pregunta: 'Acceleració normal en un instant?', condicion: '\cg{a_n} = \cang{\omega}^2 R', da: 'canvia la direcció; amb la ω d’aquell instant' }
+    - { pregunta: 'Acceleració total?', condicion: 'a = \sqrt{\cg{a_t}^2 + \cg{a_n}^2}', da: 'perpendiculars entre si: Pitàgores' }
+    - { pregunta: 'Et donen la velocitat d’un vehicle?', condicion: '\clin{v} = \cang{\omega}\,R \quad a_t = \cang{\alpha}\,R', da: 'passa del lineal a l’angular (rodes que no patinen)' }
+    - { pregunta: 'Quan es troben dos mòbils?', condicion: '\cang{\varphi_1}(t) = \cang{\varphi_2}(t) + 2\pi k', da: 'una equació de segon grau en t' }
+
 # ─── Dinámica ─────────────────────────────────────────────────────────────
 
 - id: leyes-de-newton
